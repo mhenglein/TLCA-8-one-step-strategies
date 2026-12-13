@@ -1,0 +1,812 @@
+% Supporting appendices for the contraction-only working paper.
+% This file is included after \appendix in paper/contractions.tex.
+
+\section{Finite commitments and comparison limits}
+\label{app:commitments}
+
+This appendix gives the finite-extension details behind the contraction-only
+results.  The main paper states the resulting guarantees and their exact
+quantifiers.  Here we record the certificates that make the construction
+effective, the controls that expose its limits, and the point at which an
+abstract rewriting argument stops applying to beta reduction.
+
+\subsection{Developments, return, and safe tables}
+
+For a term $t$, let $D(t)$ be the set of all reducts of $t$, including $t$.
+Write $t\Rightarrow u$ for one parallel beta step and write $\dev{t}$ for the
+complete parallel development of the redexes present in $t$.  We use
+$\red$ for the reflexive transitive closure of one contextual contraction.
+The de Bruijn convention is fixed throughout.  Index $0$ denotes the innermost
+surrounding binder, and an index is shifted when a subtree is placed below a
+new binder.  Thus alpha-equivalent named terms are represented by the same
+finite syntax tree.
+
+The triangle and projection properties of complete development give
+\begin{equation}
+  u\Rightarrow v \quad\Longrightarrow\quad v\red\dev{u},
+  \qquad
+  u\Rightarrow v\text{ and }u\red w
+  \quad\Longrightarrow\quad v\red\dev{w}.
+  \label{eq:appendix-projection}
+\end{equation}
+The first implication is the usual parallel-development triangle
+\cite{takahashi95}.  The second is obtained by induction on the finite path.
+It is the only form of projection used below.
+
+\begin{lemma}[Return criterion]
+\label{lem:appendix-return}
+For a finite beta term $t$, every reduct of $t$ reduces back to $t$ if and
+only if $\dev{t}\red t$.
+\end{lemma}
+
+\begin{proof}
+The forward implication follows because $\dev{t}$ is a reduct of $t$.  For
+the converse, induct on a path from $t$ to a reduct $u$.  If $u\red t$, project
+the next contraction across this return path using \eqref{eq:appendix-projection}.
+The resulting term reduces to $\dev{t}$ and then to $t$.  This is a finite
+positive certificate of return.
+\end{proof}
+
+The criterion is attributed to Böhm and Micali by Sekimoto and Hirokawa
+\cite{sekimoto86}.  The present proof uses the complete-development projection
+directly.  It does not assume normalization.  The corresponding formal
+declaration is linked in \cref{app:proofmap}.
+
+\begin{definition}[Finite commitment table]
+A finite table assigns at most one legal outgoing contraction to each of a
+finite set of terms called keys.  Let $R$ be the relation that permits the
+assigned contraction at a key and every beta contraction at a non-key.  A
+fixed path is an $R$-path that uses the table entries whenever it visits a
+key.  The table is safe when every key $u$ has an $R$-path into $D(\dev{u})$.
+\end{definition}
+
+Two elementary consequences of safety drive the finite construction.
+
+\begin{lemma}[Relative cofinality of a safe table]
+\label{lem:appendix-relative-cofinality}
+If a safe table contains a key $u$ and $u\red v$, then some $R$-path from $u$
+reaches $D(v)$.  A second finite extension can serve a requested reducible
+term $x$ by assigning its first permitted choice and fixing a path from $x$
+into $D(\dev{x})$.
+\end{lemma}
+
+The word ``some'' is essential.  Safety does not say that every allowed path
+remains cofinal.  For example, the empty table allows an infinite path that
+keeps contracting the self-reducing redex in $\Omega\,(I\,I)$ and can therefore
+miss a cone containing $\Omega\,I$.  The construction searches for one finite
+certificate for each requested reduct, not for a universal property of all
+paths.
+
+Fix a total recursive radius $b$ on pairs of syntax codes.  A fork has at least
+two distinct immediate reducts, and one of them may equal its source.  A
+directed ball
+of radius $b(u,v)$ contains every term reachable from its centre in at most
+$b(u,v)$ contractions.  Call a conversion class exceptional when it contains
+two distinct recurrent forks whose directed balls at this radius are disjoint.
+The radius need not be symmetric.  For a requested pair $x,y$, the exceptional
+alternative is witnessed by $x$ reducing to two such forks.
+The construction maintains one further positive rule.  Whenever two keys
+pass the finite ball-overlap test, their fixed paths must meet, unless a finite
+certificate witnesses that their class is exceptional.  This rule is imposed
+before the program knows whether either key is recurrent.
+
+\begin{proposition}[Steering in a nonexceptional class]
+\label{prop:appendix-steering}
+In a class without an exception, every two requested terms and all previously
+assigned keys can be given $R$-paths to a common destination while retaining
+safety.  If a recurrent term occurs in the class, the same conclusion follows
+from the positive meetings already fixed between recurrent fork keys.
+\end{proposition}
+
+For completeness, consider first a class with no recurrent term.  Starting at
+a common reduct, visit each reachable key in turn and then move to a descendant
+that cannot return to that key.  Each such move preserves the earlier
+exclusions.  A finite descendant cone is therefore free of keys.  Relative
+cofinality brings all requested starts into this cone, where ordinary confluence
+supplies a common descendant.
+
+If the class contains a recurrent term, choose a recurrent fork key when one
+exists, and otherwise choose any recurrent term.  Every start reduces to this
+term.  Follow a return path towards it.  The first forbidden edge can begin
+only at a recurrent fork key, because the assigned successor differs from the
+forbidden changing successor and every descendant of a recurrent term is
+recurrent.  The fixed meeting for recurrent fork keys therefore supplies a
+common allowed destination.
+
+The extension itself is installed backwards.  For a requested convertible pair
+$x,y$, first bring $x$, $y$, all old keys in the class, and $\dev{x}$ to one
+allowed destination $w$, joining one new start at a time.  If $w$ is recurrent,
+install the paths backwards and reuse an already installed suffix whenever a
+new path reaches an old key.  Every new key then has a fixed path to $w$ and an
+old safety path intercepted by a new key can continue to $w$.
+
+If $w$ is not recurrent, then $\dev{w}$ cannot reduce back to $w$.  Follow an
+$R$-path from $w$ into $D(\dev{w})$ and stop at its first point $z$ in that
+set.  Freeze this path backwards before attaching the other paths.  All newly
+created keys lie outside the resulting cone.  An old safety path intercepted
+by a new key can continue to $z$.  Confluence joins $z$ to the required
+development, and relative cofinality at $z$ reaches a reduct of that join
+without meeting a new key.  Safety is preserved.
+
+If a requested reducible $x$ is still unassigned, its path is empty and $x$
+is the current endpoint.  Assign any changing contraction there.  An old
+safety path that encounters $x$ has already succeeded at that point.  The
+relevant certificate uses projection together with the path
+$\dev{x}\red x$.  In an exceptional class, serve $x$ alone and retain the
+positive exception witness.  The construction never uses the class filter as
+an input test.
+
+\subsection{Effective scheduling and the radius guarantee}
+
+At stage $n$, enumerate all ordered term pairs in the finite syntax cover of
+depth $n$.  A bounded positive probe that exhibits a common reduct requests a
+fixed meeting, unless an exception witness is supplied.  If no such probe is
+present, the stage requests $(x,x)$.  It always also serves $x$.  The program
+enumerates finite tables, paths, and all safety, service, meeting, and exception
+certificates together until every requirement at that stage is witnessed.
+
+The two cases in \cref{prop:appendix-steering} prove termination of each stage.
+No recurrence or conversion decision is made by the program.  Every pair and
+every positive join certificate eventually appears in the enumeration.  Table
+entries persist, so the value at an input $x$ is computed by replaying the
+schedule through the first cover containing $x$ and reading its assigned step.
+This gives one total recursive legal strategy for each prescribed radius $b$.
+It is cofinal everywhere and joins every convertible pair outside the stated
+exceptional classes.  In particular, for each fixed $n$ one program covers all
+classes reaching a recurrent term whose terminal component has at most $n$
+descendants, since a shortest path within that component does not repeat a
+vertex.  This is a guarantee for each chosen $n$, not one strategy uniform in
+all $n$.
+
+The finite-table guarantee is the result stated in the main text as
+\cref{thm:fresh}.  Its comparison limit is developed in
+\cref{app:proper}.  A failed finite comparison does not show that two orbits
+remain disjoint.  It only shows that their meeting is not certified by that
+comparison radius.
+
+\subsection{Why the abstract graph obstruction is not a beta counterexample}
+
+The finite-extension argument cannot be justified from confluence, effective
+finite branching, and projection alone.  The following graph is a control, not
+a lambda-calculus construction.  For each lambda term $t$, create two origins,
+left and right.  Each origin has two arms.  An arm at depth $k$ can advance to
+depth $k+1$ or return to its own origin.  For bits $b,c\in\{0,1\}$, test whether
+$t$ applied to the Church numeral of its own syntax code reaches numeral
+$2b+c$ within $k$ beta contractions.  If the test succeeds, join left arm $b$
+and right arm $c$ at depth $k$ by edges in both directions.  There are no other
+edges.
+
+Every finite path in this graph has a return path.  An advance can be reversed
+by returning to the origin and advancing to the required depth.  Hence paths
+from a common origin can be joined by reversing both paths.  The successor
+lists and probes are computable and finite.  Beta confluence, normality, and
+the distinctness of the four numerals ensure that at most one arm pair acquires
+a bridge in a block.
+
+Suppose a total recursive directed strategy were given.  On input $e$, decode a
+term $t$, inspect the arms selected at its two origins, and return the code of
+the opposite pair $1-b,1-c$.  The recursive compiler represents this numerical
+program by a closed term $r$.  Taking $t=r$ creates a bridge between the unused
+arms.  The two chosen orbits remain on their own arms.  Returning to an origin
+forces the same choice again, and uniqueness excludes bridges from those arms,
+so the two orbits cannot meet.  Extending the graph to all natural-number codes
+with a self-loop at each invalid code preserves the argument and keeps genuine
+term paths inside their blocks.
+
+This is the obstruction recorded in \claim{019}{C019}.  The graph edges are not
+contextual beta contractions.  In particular, the diagonal does not exclude a
+lambda strategy that uses contractions under every available binder.  The
+positive existence theorem without computability and the later beta-specific
+constructions must therefore be kept separate \cite{klop07}.
+
+
+\section{Closing terms, proper forks, and marked calls}
+\label{app:proper}
+
+This section supplies the closed-input reduction and the comparison diagonal
+used by the main contraction-only paper.  It also records the strict improvement
+obtained by removing avoidable self-contractions.  The reduction is stated for
+one total map on all codes.  Its obligations are restricted to closed inputs,
+which is different from restricting the map's domain.
+
+\subsection{The closed restricted interface}
+
+A contraction is changing when its result differs from its source modulo alpha.
+A \emph{proper fork} has two distinct immediate reducts, both different from
+the source.  A recurrent term is one whose every reduct reduces back to it.
+The complete development is the same $\dev{x}$ used in
+\cref{app:commitments}.
+
+\begin{theorem}[Closed restricted interface]
+\label{thm:appendix-restricted}
+The contraction-only meeting problem is equivalent to the existence of one
+total recursive map $h$ on all term codes satisfying the following conditions
+on closed inputs.
+\begin{enumerate}
+  \item If a changing contraction exists at $x$, then $h(x)$ is changing.
+        Otherwise $h(x)=x$.
+  \item For every closed $x$, some iterate $h^i(x)$ belongs to
+        $D(\dev{x})$.
+  \item For convertible closed recurrent proper forks $x,y$, some iterates
+        $h^i(x)$ and $h^j(y)$ are equal.  The indices may differ and may be
+        zero.
+\end{enumerate}
+There is no behavioral condition on open inputs, but totality remains required
+on every code.
+\end{theorem}
+
+The forward direction replaces a stationary value $f(x)=x$ by the first
+changing contraction in the finite successor list whenever one exists.  Every
+old orbit point remains on the repaired orbit.  If an old step starts at a
+point already visited, the repaired orbit either follows that step or remains
+at the same point.  Induction on the old orbit length preserves every meeting,
+including the meeting with $\dev{x}$ required by condition 2.
+
+For the converse, conditions 1 and 2 first give cofinality on closed terms.
+Condition 2 is automatic at a recurrent term, where zero iterations suffice.
+Induct on a path from $x$ to $y$.  At the final step $u\to y$, the induction
+hypothesis supplies an orbit point in $D(u)$.  Projection gives
+$y\red\dev{w}$ for the corresponding orbit point $w\in D(u)$, and condition 2 continues
+the same orbit to a reduct of $y$.  Closedness is preserved by beta reduction.
+
+\subsection{De Bruijn closing and lifting}
+
+Let $d(x)$ be the least number of fresh outer lambdas needed to close $x$.
+For a variable of index $i$, $d$ is $i+1$.  At an application it is the
+maximum of the two requirements.  At an abstraction it is the predecessor,
+with floor zero.  Write $L_k(x)$ for $k$ leading lambdas.  With the de Bruijn
+convention fixed above, adding or removing a fixed prefix preserves and reflects
+single beta steps and finite paths.  It also preserves recurrence and proper
+forks.
+
+Given $h$, close $x$ with $L_{d(x)}(x)$, apply $h$ once, and strip the same
+number of lambdas.  Recompute the least prefix at every call.  This is a total
+recursive legal map $g$ on open and closed terms.  Erasure can decrease the
+prefix.  For example, $(\lambda z.I)\,v$ discards the free variable and can
+drop the required prefix from five to zero when $v$ has index four.  Duplication
+does not increase it.  For $(\lambda z.z\,z)\,v$ with $v$ at index four, the
+required prefix remains five.
+
+The quantity $d$ cannot increase along a beta path.  It therefore stabilizes
+along every $g$-orbit, although the program does not compute a stabilization
+time.  Once it has stabilized at $k$, the following identity holds for every
+$i$.
+\begin{equation}
+  L_k\bigl(g^i(u)\bigr)=h^i\bigl(L_k(u)\bigr).
+  \label{eq:appendix-prefix-orbit}
+\end{equation}
+Given a reduct $y$ of the original start, choose a stabilized orbit point $u$
+and a common reduct of $u$ and $y$ by confluence.  Closed cofinality applied to
+$L_k(u)$ and the prefixed common reduct, followed by stripping the fixed prefix,
+gives an iterate of $g$ below $y$.  Thus $g$ is cofinal everywhere.
+
+Two convertible recurrent terms reduce to one another and have the same least
+closing prefix.  Every descendant retains that prefix.  On a path from one to
+the other, ignore stationary edges.  If the $g$-orbit follows either path to
+its endpoint, the required meeting is immediate.  Otherwise the first
+disagreement on each path gives two distinct changing successors at recurrent
+terms.  Those terms are convertible closed recurrent proper forks, so condition
+3 applies.  The recurrent-fork reduction in the main paper then supplies a
+strategy for all conversion classes.  This proves the closed-interface theorem
+stated in \cref{thm:restricted}.
+
+\subsection{A sharper radius guarantee}
+
+For a prescribed total recursive radius $b$, delete self-loops from the
+successor lists before applying the finite-table construction of
+\cref{app:commitments}.  Reachability is unchanged.  The development and
+projection laws therefore remain valid.  The resulting strategy takes a
+changing contraction whenever one exists and leaves a normal term fixed.  It
+joins every convertible pair except possibly a class containing two distinct
+recurrent proper forks whose directed balls at radius $b$ are disjoint.  The
+exception is a necessary condition for this guarantee, not a proof that any
+strategy fails there.
+Equivalently, for a requested pair $x,y$, the stated alternative is that $x$
+reduces to two such forks.
+
+At a reducible term whose only available contraction is stationary, the
+repaired map may still fix the term.  This is a legal one-step value in the
+original system even though it is not a changing contraction.
+
+The improvement over the version that permits stationary forks is strict at
+radius zero.  Let
+\[
+  R=\lambda x\,y.\,y\,x\,x, \qquad
+  T(s)=\lambda z.\,z\,\Omega\,s,
+\]
+and set
+\[
+  A=T(R\,R\,R), \qquad
+  B=T\bigl((\lambda y.\,y\,R\,R)\,R\bigr).
+\]
+The full one-step lists are $[A,B]$ at $A$ and $[B,A]$ at $B$.  After
+stationary edges are removed they become $[B]$ and $[A]$.  Both terms are
+recurrent, their zero-radius balls are disjoint, and neither is a proper fork.
+No other term is reachable from this class.  The proper-fork guarantee therefore
+covers the whole class at radius zero.  The earlier guarantee might also have
+succeeded there, so this is a strict inclusion of guaranteed classes rather
+than a failure example.
+
+\subsection{The switch diagonal and all reduction orders}
+
+Let $I=\lambda x.x$, $S=\lambda r\,x\,y.\,r\,y\,x$, and let $a,n$ be closed
+normal terms.  Define
+\[
+  M(a,n)=a\,I\,n\,(\lambda z.S)\,I,
+  \qquad
+  L(q)=\lambda a\,n.\,M(a,n)\,(q\,a\,n),
+\]
+\[
+  W=\lambda w.\,L(w\,w), \qquad G=W\,W.
+\]
+Compare the closed terms
+\[
+  X=L(G)\,a\,n\,I\,S,
+  \qquad
+  Y=L(G)\,a\,n\,S\,I.
+\]
+At either input, one changing step applies the visible layer and another
+unfolds the recursive call inside $G$.  These successors are distinct.
+
+If $a\,I\,n$ returns Church zero, $M(a,n)$ reduces to $I$.  Each input then
+reduces to its own predecessor with $G$ in place of $L(G)$.  If it returns
+Church one, $M(a,n)$ reduces to $S$ and each input reaches the other predecessor.
+The complete development of each predecessor is the corresponding test term.
+The predecessors return from their developments in both modes, so $X$ and $Y$
+are closed recurrent proper forks.  In the second mode they are convertible.
+
+The zero case requires an order-independent argument.  Put
+\[
+  A_0=\lambda a\,n.\,\Omega, \qquad A_{k+1}=L(A_k).
+\]
+Every $A_k\,a\,n$ reduces to $\Omega$.  For a finite reduction of the actual
+term, use an approximation of sufficient depth.  A marked occurrence of $G$
+can only unfold to $L(G)$, so one approximation layer is consumed while the
+corresponding approximate side takes zero steps.  Every other contraction is
+copied, with the required depth lowered on untouched subtrees.
+
+More explicitly, let $F_j(s,t)$ match equal variables, applications and
+abstractions componentwise, and also match a marked call $G$ on the left with
+any $A_m$ on the right when $m\geq j$.  If $F_{j+1}(s,t)$ and $s\to s'$, then
+some reduct $t'$ of $t$ satisfies $F_j(s',t')$.  The marked-call case spends
+one unfolding level.  The ordinary root case follows by simultaneous
+substitution.  Under a binder, both substituted terms are shifted together.
+The marks and approximants are closed, so the shift does not alter them.
+Erasure discards marks and duplication creates copies with the same depth
+requirement.  Thus the relation survives substitution, binders, erasure, and
+duplication.
+
+A finite path from an actual term to a head abstraction would give a path from
+a sufficiently deep approximation to a head abstraction.  The marked-call
+rule cannot match a left abstraction, whereas every approximation applied to
+the program and numeral reduces to $\Omega$.  This contradicts confluence,
+since abstractions remain abstractions and $\Omega$ contracts only to itself.
+The same argument applies to $L(G)\,a\,n$, which is a reduct of $G\,a\,n$.
+Consequently the first normal argument and the second normal argument stay in
+their original positions through every zero-mode reduction.  The two orders in
+$X$ and $Y$ can never join.
+
+Finally, let $B$ be any total recursive binary test on term codes.  Interpret
+output one as acceptance.  On input $e$, decode $e$ as a closed normal literal
+$a$ and let $n$ be the Church numeral of $e$.  Evaluate $B$ on the resulting
+$X,Y$ pair and return the opposite Boolean.  The recursive compiler represents
+this numerical program by a closed term $r$.
+
+To produce the closed normal literal, replace every application $p\,q$
+recursively by $i\,p'\,q'$ for one fresh variable $i$, then abstract $i$.
+The resulting $a$ satisfies $a\,I\red r$.  Taking $e$ to be the code of this
+literal makes either answer of $B$ wrong on two closed recurrent proper forks.
+If positive answers are sound on the specified pairs, the error is necessarily
+a false negative.
+
+The formal predicate used for this argument requires computable input families
+to produce a computable Boolean family.  Any total recursive binary program on
+term codes supplies such a family by composition with the syntax encoding and
+equality with one.  The diagonal does not assume that the program is given a
+proof of recurrence, and it does not use a bound on when its represented
+program returns.
+
+Intersecting the two finite balls at a proposed radius is a total comparison
+whose positive answer implies conversion.  It therefore misses a convertible
+pair of closed recurrent proper forks for every total recursive radius.  This
+does not show that a contraction strategy fails forever on that pair.  It only
+rules out a computable comparison deadline.  The diagonal is the result in
+\cref{thm:fresh} and the formal predicates and simulation are mapped in
+\cref{app:proofmap}.
+
+
+\section{Guides, checkpoints, and finite extension}
+\label{app:guide}
+
+The recurrent-fork reduction is useful because it isolates the only unresolved
+choice.  A guide may be replaced by a different final strategy.  The guide is
+still total recursive on all term codes, takes one contextual contraction when
+possible, and fixes normal terms.
+
+\subsection{The guide equivalence}
+
+\begin{theorem}[Guide equivalence]
+\label{thm:appendix-guide}
+The following statements are equivalent.
+\begin{enumerate}
+  \item Some one-step strategy has intersecting orbits for every convertible
+        pair.
+  \item Some one-step strategy $h$ is cofinal on every term and has
+        intersecting orbits for every convertible pair of recurrent forks.
+\end{enumerate}
+Here a fork has at least two distinct immediate reducts, and a self-contraction
+counts as one possible reduct.  The two input forks need not share a predecessor
+and the meeting indices may be different or zero.
+\end{theorem}
+
+The first statement implies the second by meeting a term with each of its
+reducts.  The meeting lies below the requested reduct, which is exactly
+cofinality.
+
+For the converse, call the strategy in the second statement the guide.  If a
+conversion class contains a recurrent term $t$, confluence sends every member
+to a reduct of $t$, and recurrence sends that reduct back to $t$.  Cofinality
+therefore brings every guide orbit into $D(t)$.  Every member of $D(t)$ is
+recurrent, and any two such members reduce to one another.  Follow a path
+between two of them until the guide first disagrees.  If a path is followed to
+its end, the two orbits meet.  Otherwise the two first disagreements are
+recurrent forks, so the guide's hypothesis joins them.  Thus the guide already
+joins the whole class containing $t$.
+
+Classes without recurrent terms require a finite extension argument.  A table
+is safe as in \cref{app:commitments}.  In addition, for every key $u$ require a
+positive checkpoint $k$ satisfying
+\begin{equation}
+  h^i(u)\;R^{*}\;h^k(u)
+  \qquad (0\leq i<k).
+  \label{eq:appendix-checkpoint}
+\end{equation}
+At a free term $k=1$ is always available.  At a normal form the path is empty.
+Concatenating certified guide segments gives checkpoints arbitrarily far along
+an orbit.  If two guide orbits meet, take a checkpoint on one orbit beyond the
+meeting and then one on the other orbit beyond the corresponding occurrence.
+Both starts can reach the final endpoint using the table.
+
+\subsection{A control for the checkpoint condition}
+
+Let
+\[
+  V=\lambda a\,b.\,a\,b\,a, \qquad
+  T(s)=\lambda z.\,z\,\Omega\,s,
+\]
+and put
+\[
+  X=T(V\,V\,V), \qquad
+  Y=T\bigl((\lambda b.\,V\,b\,V)\,V\bigr).
+\]
+Each of $X$ and $Y$ contracts to the other and also has a self-contraction.
+The four reachable terms all return to both $X$ and $Y$.  A guide that swaps
+$X$ and $Y$ therefore remains cofinal when used with the ordinary cofinal
+strategy elsewhere.  Confluence reaches either chosen term from every requested
+reduct, and recurrence returns from the common descendant to both terms.
+
+Replacing both swaps by self-loops passes ordinary safety and the test from
+$i=0$ with $k=2$, but the two orbits do not meet.  The checkpoint condition
+rejects those self-loops and accepts the swap.  This control shows why every
+earlier point on a finite guide segment must be connected to the segment's
+endpoint.  It does not assert that checkpoints are a necessary property of
+every possible solution.
+
+\subsection{Extending a table in the two class cases}
+
+Consider a requested convertible pair $x,y$ and extend only within their
+conversion class.
+
+\paragraph{No recurrent term.}
+Move past every reachable key in turn to a descendant unable to return to it.
+Earlier exclusions persist, so the guide eventually enters a cone with no keys,
+say at position $\ell$.  For each $i<\ell$, relative cofinality gives an
+$R$-path from $h^i(u)$ to a reduct of $h^\ell(u)$.  Cofinality then brings the
+guide to a reduct of that endpoint.  Every later guide point is also a reduct
+of it.  Choose one sufficiently late free-cone index.  All earlier points of
+the segment can reach that index, so \eqref{eq:appendix-checkpoint} holds.
+The ordinary safe extension then fixes the requested meeting and serves the
+first input.
+
+\paragraph{A recurrent term.}
+Bring $x$, $y$, and every old key in the class to one allowed destination $w$,
+one start at a time.  Every destination remains recurrent.  Move $w$ to a
+later checkpoint on its guide orbit and install all routes backwards, reusing
+an installed suffix at temporary keys.  Every key in the class, including new
+keys, has a fixed path to the chosen endpoint.  To retain
+\eqref{eq:appendix-checkpoint}, the final endpoint $z$ must reach a positive
+guide iterate of every key $u$ in the class.  A guide segment can then either
+reach that iterate directly or visit a key and use its fixed route to $z$.
+
+If the orbit of $w$ repeats, choose $z$ on its cycle.  Every orbit in the class
+eventually reaches that cycle and visits $z$ at a positive index.  If $x$ is
+still free and reducible, then $x=z$.  Assign any legal step there.  All fixed
+paths to $z$ remain valid and $z\in D(\dev{x})$.
+
+If the orbit never repeats, choose a checkpoint whose future avoids $x$ and all
+original keys.  Move the endpoint forward along the guide past every temporary
+key introduced by installation.  At each move write the guide step at the
+current endpoint, replacing only the temporary choice there.  A fixed path to
+the old endpoint stops at its first visit to that endpoint and takes the new
+step.  If it reaches a later temporary key first, apply the same first-visit
+argument after that key becomes the endpoint.  No original choice changes.  At
+the final endpoint $z$, the whole remaining guide tail is permitted,
+$z\neq x$, and every orbit in the class eventually meets that tail.  Advancing
+once after a meeting supplies the required positive index and serves $x$.
+
+Thus the table preserves safety, meetings, and checkpoints.  The program does
+not decide which class case holds.  It searches tables and finite certificates
+in parallel.
+
+\subsection{One total recursive schedule}
+
+At stage $n$, enumerate every ordered term pair in the finite syntax cover
+through depth $n$.  A finite positive common-reduct certificate requests a
+meeting.  If no such certificate is currently present, request the diagonal
+pair $(x,x)$.  Search without a preset bound for a finite extension witnessing
+safety, service, all requested meetings, and every checkpoint.  The two class
+arguments above prove that the search terminates at each stage.  Every input is
+served at the stage where it first appears, and every convertible pair is
+eventually requested by exhaustive enumeration and confluence.  Replaying the
+finite schedule through the first stage containing an input yields one total
+recursive strategy.  The class distinctions are proof-level alternatives, not
+runtime tests.
+
+This is the equivalence used by the main theorem
+\cref{thm:restricted}.  It is an exact reduction, not a solution of the open
+question.  The comparison diagonal in \cref{app:proper} prevents replacing the
+finite-extension argument by a total test for conversion of recurrent forks.
+
+
+\section{A reversible counter and tagged conversion classes}
+\label{app:clock}
+
+The tagged construction shows how beta syntax can simulate an irreversible
+counter without changing the one-step rule.  It gives a positive family of
+conversion classes and an unbounded-meeting result.  It does not supply a
+counter for arbitrary inputs and does not settle the unrestricted question.
+
+\subsection{An increasing counter before encoding}
+
+Write
+\[
+  \pair{c}{x}=\lambda z.\,z\,c\,x,
+  \qquad I=\lambda z.z,
+  \qquad R=\lambda x\,y.\,y\,(x\,x\,y),
+\]
+and put $D=R\,R$ and $G=D\,I$.  A term is tagged when it is convertible to
+$\pair{G}{x}$ for some $x$.  The tag need not be visible in the input.
+
+First consider states $(x,n)$ with exactly two move kinds.  One move contracts
+once in $x$, and the other increments $n$.  A state $(x,n)$ reaches $(y,m)$
+exactly when $x\red y$ and $n\leq m$.  Hence convertible first components have
+a common destination after choosing a sufficiently large counter.  The
+finite-extension theorem of the main paper supplies one recursive choice $P$
+of a single move that joins all such states.
+
+Use $(\dev{x},n+1)$ as the development of $(x,n)$.  It is reachable.  A move or
+development from $(x,n)$ has a parallel first component and counter at most
+$n+1$.  Against a path to $(y,m)$, projection reaches
+$(\dev{y},m+1)$ and $n+1\leq m+1$.  Every state can move irreversibly beyond
+itself by incrementing the counter.  The states have paired numerical codes,
+effective finite covers, and computable finite successor lists, so the
+finite-extension hypotheses are met.
+
+\subsection{Realizing the counter by beta contractions}
+
+Set
+\[
+  H=(\lambda y.\,y\,(D\,y))\,I,
+  \qquad C_0=G,\quad C_1=H,\quad C_{n+2}=I\,C_n.
+\]
+The beta cycle is
+\[
+  G\to H\to I\,G\to G.
+\]
+Therefore $C_n\to C_{n+1}$ by one contraction under the leading copies of
+$I$.  To recover the counter index, strip leading applications of $I$, count
+two for each such application, and add zero for phase $G$ or one for phase
+$H$.  Reconstructing the candidate term verifies the phase.  This is a total
+finite syntax test.
+
+The bracket inserts the two de Bruijn subtrees literally under
+$\lambda z.\,z\,c\,x$.  Index zero at the root of $x$ therefore refers to the
+new binder $z$.  The application headed by $z$ cannot contract, and every beta
+step in a bracketed state affects exactly one of the two subtrees.  The chosen
+product move consequently becomes one actual beta contraction from
+$\pair{C_n}{x}$ to another bracketed state.
+
+\subsection{Recovery from arbitrary reduction orders}
+
+A reduction can unfold $D$ inside the abstraction of $H$, so visible membership
+in the sequence $(C_n)$ is not a sufficient test.  Let $A(t)$ count all
+applications in $t$, including applications under binders.  Let $r(t)$ contract
+the root exactly when that contraction removes one application in total, and
+let $r(t)=t$ otherwise.  Accept $t$ when
+\[
+  r^{A(t)}(t)=G.
+\]
+Acceptance implies $t\red G$.  If $t\neq G$ is accepted, the first reset must
+change $t$, since otherwise all iterates would equal $t$.  It therefore performs
+one contraction and leaves an accepted term whose application count is one
+smaller.
+
+To prove that every reduct of $G$ is accepted, use the grammar
+\[
+  F(a) ::= D\,a
+       \mid (\lambda y.\,y\,F(y))\,a
+       \mid a\,F(a),
+\]
+where $a$ is either $I$ or the current bound variable.  Substituting $a$ for
+the parameter of a term in $F(y)$ preserves membership in $F(a)$ and leaves
+the application count unchanged.  The relevant arguments are application-free,
+and $D$ and the inner abstractions are closed.
+
+The grammar is stable under every contraction.  In the first form, only $D$
+contracts and produces the second form.  In the second form, an internal step
+is handled by induction and the root step produces the third form by
+substitution.  In the third form, internal steps and removal of a leading $I$
+remain in the grammar.  Thus every reduct of $G$ lies in $F(I)$.  Except at
+$G$, its root contraction removes exactly one application.  Induction on
+$A(t)$ proves acceptance.  In particular, $G$ is recurrent.
+
+For example, unfolding $D$ under the binder of $H$ gives
+\[
+  J=(\lambda y.\,y\,((\lambda w.\,w\,(D\,w))\,y))\,I.
+\]
+This is not a canonical $C_n$, but one reset gives $I\,H=C_3$.  More nested
+unfoldings can require several recovery calls.  The formal control suite also
+checks unequal counters, a divergent second component, and an untagged class.
+
+\subsection{Dispatch and coverage}
+
+Call a term active when it has bracket shape and its first subtree passes the
+reset test.  On inactive inputs use an arbitrary total recursive cofinal
+strategy $f$.  On an active input with first component $C_n$, use the product
+choice $P$.  On an active input whose first component is not yet canonical, use
+one reset contraction in that component.  The reset count strictly decreases,
+so the dispatch is total and every active orbit reaches a canonical state.
+
+An orbit that enters the active region is a tagged orbit by the reset
+certificate.  Conversely, if $u\conv\pair{G}{x}$, choose a common reduct $w$.
+Splitting a beta path at the two literal subtrees and applying the grammar shows
+that every reduct of $w$ is active.  If the orbit from $u$ never entered the
+active region, it would agree with $f$ forever.  Cofinality of $f$ would then
+bring it to a reduct of $w$, a contradiction.  Every tagged orbit therefore
+reaches a canonical state.
+
+Splitting also shows
+\[
+  \pair{G}{x}\conv\pair{G}{y}
+  \quad\Longleftrightarrow\quad x\conv y.
+\]
+The product choice joins the canonical states, regardless of their counters.
+On untagged inputs the entire orbit agrees with $f$, index by index.  Cofinality
+on tagged inputs follows by joining each tagged input to each of its reducts.
+This proves the tagged-class theorem stated in \cref{thm:tagged}.
+
+\subsection{Unbounded meetings and the boundary of the construction}
+
+Fix the tagged strategy before choosing a radius.  For every total recursive
+radius $b$ on pairs of term codes, the comparison diagonal of
+\cref{app:proper}, transported through the bracket, supplies distinct
+convertible closed recurrent proper forks $u,v$ with disjoint directed balls
+of radius $b(u,v)$.  Wrapping preserves closedness, distinctness, recurrence,
+and proper forks.  A total comparison on wrapped pairs would decide conversion
+of the underlying pair, so a sound-overlap test must miss a convertible pair.
+At least one index of every meeting of that pair exceeds the supplied radius.
+The quantifiers are important.  There is one fixed tagged strategy, followed by
+the universal choice of $b$.
+
+For each radius separately, one can instead start with the radius-dependent
+proper-fork strategy, apply the tagged construction, and repair avoidable
+self-contractions.  This gives a strategy whose only remaining possible
+exceptions are untagged classes reaching distant recurrent proper forks.  The
+tagged pair lies in the old exceptional region for every radius, so the new
+exceptional set is strictly smaller.  These are guarantees about coverage.
+They do not exhibit a strategy whose orbits fail to meet.
+
+The tagged family cannot cover the original switch examples.  A recurrent
+application cannot be convertible to a bracketed lambda term, because a common
+reduct would have to be a lambda and no lambda reduces to an application.  The
+switch pair is a recurrent application.  We therefore have no construction that
+introduces a reversible counter into every conversion class.  The unrestricted
+contraction-only question remains open.
+
+
+\section{Formal declarations, sources, and verification map}
+\label{app:proofmap}
+
+The appendix uses only the checked claims and proof modules already recorded in
+the repository.  The links below are grouped by the argument they support.
+They are evidence pointers, not additional mathematical claims.
+The four source notes converted here remain available as
+\repo{paper/contractions.md}{commitments},
+\repo{paper/proper-forks.md}{proper forks},
+\repo{paper/recurrent-forks.md}{guide checkpoints}, and
+\repo{paper/clock.md}{counter recovery}.
+
+\paragraph{Problem statement and prior work.}
+The exact quantifiers and the distinction between conversion and contraction
+orbits are in \repo{research/problem.md}{the approved problem statement} and
+\repo{research/questions/Q005.md}{Q005}.  The source definitions and the
+contraction-only qualification are in \repo{sources/README.md}{the source
+notes}.  The original four clauses are
+\href{https://tlca.di.unito.it/opltlca/problem8.pdf}{Statman's TLCA 8 sheet},
+the full definitions are in \statman{10}{Statman's 1996 report}, and the
+survey context is \survey.  The relevant background includes
+\cite{tlca8,statman96,statman97,klop07,barendregt84,bergstra79,sekimoto86,
+takahashi95}.
+
+\paragraph{Finite commitments and the abstract control.}
+The radius guarantee and its positive numerical program are
+\claim{016}{C016}, \claim{017}{C017}, and \claim{022}{C022}.  The finite-table
+construction, return criterion, projection, and scheduler are recorded in
+\repo{formal/FrontierResearch/ProtectBeta.lean}{ProtectBeta},
+\repo{formal/FrontierResearch/DirectedBeta.lean}{DirectedBeta},
+\repo{formal/FrontierResearch/ProtectReach.lean}{ProtectReach},
+\repo{formal/FrontierResearch/ProtectInstall.lean}{ProtectInstall},
+\repo{formal/FrontierResearch/ProtectExtend.lean}{ProtectExtend},
+\repo{formal/FrontierResearch/ProtectRule.lean}{ProtectRule},
+\repo{formal/FrontierResearch/StrictSchedule.lean}{StrictSchedule}, and
+\repo{formal/FrontierResearch/StrictProgram.lean}{StrictProgram}.  The four-term
+control is in \repo{formal/FrontierResearch/Contractions.lean}{Contractions}.
+The graph obstruction and its numerical extension are \claim{019}{C019},
+\repo{formal/FrontierResearch/Barrier.lean}{Barrier},
+\repo{formal/FrontierResearch/BarrierCode.lean}{BarrierCode}, and
+\repo{formal/FrontierResearch/BarrierNat.lean}{BarrierNat}.
+
+\paragraph{Closing, proper forks, and the switch.}
+The closed restricted interface is \claim{021}{C021}, and its formal maps are
+\repo{formal/FrontierResearch/ProperRule.lean}{ProperRule},
+\repo{formal/FrontierResearch/ProperScope.lean}{ProperScope},
+\repo{formal/FrontierResearch/ProperLift.lean}{ProperLift}, and
+\repo{formal/FrontierResearch/ProperJoin.lean}{ProperJoin}.  The strict
+radius control is \claim{022}{C022}, with
+\repo{formal/FrontierResearch/ProperSystem.lean}{ProperSystem},
+\repo{formal/FrontierResearch/ProperBound.lean}{ProperBound}, and
+\repo{formal/FrontierResearch/ProperExamples.lean}{ProperExamples}.  The
+comparison diagonal and all-order simulation are \claim{018}{C018},
+\repo{formal/FrontierResearch/SwitchCore.lean}{SwitchCore},
+\repo{formal/FrontierResearch/SwitchPrefix.lean}{SwitchPrefix},
+\repo{formal/FrontierResearch/SwitchPair.lean}{SwitchPair}, and
+\repo{formal/FrontierResearch/SwitchDiagonal.lean}{SwitchDiagonal}.  The
+proper-fork radius limit is in
+\repo{formal/FrontierResearch/ProperLimits.lean}{ProperLimits}.
+
+\paragraph{Guide, checkpoints, and extension.}
+The exact equivalence is \claim{020}{C020}.  The guide and checkpoint modules
+are \repo{formal/FrontierResearch/TailGuide.lean}{TailGuide},
+\repo{formal/FrontierResearch/TailControls.lean}{TailControls},
+\repo{formal/FrontierResearch/TailExtend.lean}{TailExtend},
+\repo{formal/FrontierResearch/TailHub.lean}{TailHub},
+\repo{formal/FrontierResearch/TailOrbit.lean}{TailOrbit},
+\repo{formal/FrontierResearch/TailMove.lean}{TailMove}, and
+\repo{formal/FrontierResearch/TailProgram.lean}{TailProgram}.  The combined
+verification receipt is \repo{results/forks.json}{the fork replay record}.
+
+\paragraph{Counter encoding and limits.}
+The tagged construction and its recovery test are \claim{023}{C023} and
+\claim{024}{C024}.  Their declarations are
+\repo{formal/FrontierResearch/ClockProduct.lean}{ClockProduct},
+\repo{formal/FrontierResearch/ClockTerms.lean}{ClockTerms},
+\repo{formal/FrontierResearch/ClockReturn.lean}{ClockReturn},
+\repo{formal/FrontierResearch/ClockReset.lean}{ClockReset},
+\repo{formal/FrontierResearch/ClockDispatch.lean}{ClockDispatch},
+\repo{formal/FrontierResearch/ClockCover.lean}{ClockCover},
+\repo{formal/FrontierResearch/ClockCode.lean}{ClockCode},
+\repo{formal/FrontierResearch/ClockRange.lean}{ClockRange}, and
+\repo{formal/FrontierResearch/ClockResult.lean}{ClockResult}.  The controls
+are in \repo{formal/FrontierResearch/ClockChecks.lean}{ClockChecks}, and the
+combined verification receipt is \repo{results/clock.json}{the clock replay
+record}.
+
+The independent mathematical reviews are \repo{reviews/forks.md}{the guide
+review}, \repo{reviews/proper-forks.md}{the proper-fork review},
+\repo{reviews/clock.md}{the counter review}, and
+\repo{reviews/recurrence.md}{the finite-commitment review}.  They are internal
+reviews rather than external peer review.  None of the checked results above
+settles Q005.  In particular, a bounded comparison failure is not a permanent
+orbit-separation result, the graph counterexample is not a beta counterexample,
+and a strategy chosen for each radius does not provide one strategy for all
+radii.
