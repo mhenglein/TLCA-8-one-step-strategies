@@ -1950,7 +1950,8 @@ $F$. In particular, every reduct of $x$ with a clear weak head path
 can reach all these targets while avoiding $F$.
 \end{theorem}
 
-The point is that $E$ works for all the sources at once. The proof
+The same $E$ works for all sources at once and for targets of
+arbitrary positive period. The proof
 looks for a part of the term in which the difficulty persists. If
 two large parts can change independently, change them in an order
 that always leaves one large. Otherwise the problem passes to one
@@ -1986,7 +1987,11 @@ appropriate to its depth. Fix contexts $C,D$ with the hole in the
 same position. From $C$ to $D$ there is a fixed reduction in sibling
 subtrees, so for some $r$ we have $C[q]\Rightarrow^r D[q]$
 for every filling $q$. The variable bound in the hole includes all the
-binders above it. All fillings below respect this bound.
+binders above it. All fillings below respect this bound. For each
+fixed size bound this gives a finite list of fillings. There are
+only finitely many tree shapes, and at each leaf the available
+indices come from the given free variables and the finitely many
+enclosing binders.
 
 Suppose there are examples for arbitrarily large $n$ with
 \begin{enumerate}
@@ -1996,13 +2001,18 @@ of size at least $n$ at each position, and
 \item $D[v]$ distant at level $n$ from $s$, with a weak head position
 of size at most $b$.
 \end{enumerate}
-Here $s,u,v$ may vary. Initially both contexts are the empty context,
-$u=s$ and $v=t$. We show that we can increase the depth of the hole
-by one, again with a fixed pair of contexts and examples at arbitrarily
-large levels. This is impossible. Once the depth exceeds the size of
-every member of $F$, we can reduce $u$ to $v$ inside $C$ without
-hitting $F$. Then $C[v]\Rightarrow^r D[v]$ contradicts distance for
-$n\ge r$.
+Here $s,u,v$ may vary. If the lemma were false, we could start with
+both contexts empty, $u=s$ and $v=t$. We shall maintain all three
+conditions at arbitrarily large levels while increasing the depth
+of the hole by one. At each depth we may choose new contexts and a
+new $r$, but we fix them before choosing a level.
+
+This descent cannot continue. Once the depth exceeds the size of
+every member of $F$, reducing $u$ to $v$ inside $C$ never meets
+$F$, since the part outside the hole stays in place. Hence $C[v]$
+is accessible. For $n\ge r$ the comparison
+$C[v]\Rightarrow^r D[v]$ now contradicts distance already at the
+initial position of $D[v]$.
 
 \emph{Testing the hole.}
 Put a fresh free variable $p$ in the hole, lifting its index under
@@ -2032,7 +2042,7 @@ already $p$ at the head.
 \emph{First copy or first exposure.}
 Follow the test from $C[p]$ to first duplication or exposure.
 Erasure before this point would preclude exposure. Say the prefix
-has length $m$. Prior to its endpoint the sole occurrence represents
+has length $m$. Prior to its endpoint the sole marker in the test represents
 the filling with a fixed substitution, independent of that filling.
 At the first duplication the substituted argument contains the
 sole occurrence and the body contains none. Thus the copies at
@@ -2112,15 +2122,22 @@ periodic targets whose cycles meet
 \[
                      B(F)\ \cup\ W_n\bigl(S\cup W_n(F)\bigr).
 \]
-There are only finitely many, since the cycles of a function are
-disjoint. Enlarge the exceptional set by $F$.
+This removes only finitely many targets. Parallel reduction is
+finitely branching and distinct cycles of a function are disjoint.
+Include $F$ itself in the exceptional set $E$ so that accessibility
+also ensures avoidance at the final target. Neither $N$ nor $E$
+depends on $s$.
 
 Suppose a remaining target $t$ is inaccessible from such an $s$.
 Each phase $a$ of $t$ is then distant at level $n$. Indeed, for
 $a\to_h^i z$ with $i\le n$ the triangle gives
-$z\Rightarrow^i d^i a$. To see this, use induction on the path,
-projecting the first step to the corresponding development at the
-end of the induction. Thus $z\notin S\cup W_n(F)$. Any chain
+$z\Rightarrow^i d^i a$. For $i=0$ this is immediate. For a first
+step $a\to_h a'$ followed by $i-1$ steps, induction gives
+$z\Rightarrow^{i-1}d^{i-1}a'$. Now $a'\Rightarrow d a$, and
+applying $d^{i-1}$ preserves this parallel step. If
+$z\in S\cup W_n(F)$, the phase $d^i a$ would therefore be in the
+discarded set. This proves $|z|\ge n$ and $z\notin W_n(F)$.
+Any chain
 $w\Rightarrow^j z$ with $j\le n$ serializes without meeting $F$,
 since each intermediate vertex can still reach $z$ in at most $j$
 parallel steps. The chain from $z$ to $d^i a$ is safe for the
@@ -2156,12 +2173,14 @@ visits $F$.
 \end{theorem}
 
 \begin{proof}
-Fix a periodic $x$ in the class. If its weak head path runs without
-repetition, take $F$ witnessing failure. No periodic term can reach
-a clear position while avoiding $F$, by \cref{thm:uniform}.
-In particular every phase of every periodic term visits $F$ on its
-weak head path. This also proves the second assertion, since
-\cref{prop:transport} transfers nonrepetition between recurrent terms.
+Fix a periodic $x$ in the class. If a recurrent member $y$ has
+a weak head path running forever without repetition, so does $x$
+by $x\red y$ and \cref{prop:transport}. In this case choose $F$
+witnessing failure. If any periodic term could reach a clear
+position while avoiding $F$, we could continue from that reduct
+of $x$ to all but finitely many periodic terms by \cref{thm:uniform}.
+This proves the second assertion. In particular the weak head path
+from every phase of every periodic term visits $F$.
 
 It suffices to find finitely many reducts of $x$ from which internal
 reductions alone cover $T(x)$. If the weak head path of $x$ stops or
