@@ -1,10 +1,10 @@
-# How far can one contraction take us?
+# Proof notes on commitments, comparisons and the graph counterexample
 
-13 December 2026 · [Q005](../research/questions/Q005.md) · [Lean proofs](../formal/FrontierResearch/ProtectBeta.lean) · [Comparison theorem](../formal/FrontierResearch/SwitchDiagonal.lean)
+[Working paper, pp. 4–5](../output/pdf/contractions.pdf#page=4) · [LaTeX](contractions.tex) · [Q005](../research/questions/Q005.md) · [Lean proofs](../formal/FrontierResearch/ProtectBeta.lean) · [Comparison theorem](../formal/FrontierResearch/SwitchDiagonal.lean)
 
-**Question.** Can one total recursive function on untyped lambda terms choose a single beta contraction at each reducible term, fix each normal form and make the orbits of every convertible pair intersect? The two indices may differ and may be zero. Each call sees only the current term. We allow reduction under binders and use de Bruijn indices to identify bound-variable renamings. The [original TLCA problem](../research/problem.md) permits expansions for joining. See the [source notes](../sources/README.md#contraction-only-question) for the distinction between this question, existence without computation and algorithms using multiple steps per call.
+These details support [C016–C018](../research/approaches/A006.md) and [C019](../research/claims/C019.md). Section 2 spells out the recursive switch. Section 3 explains why the graph counterexample does not settle the beta case. For the step condition and its history see the [source guide](../sources/README.md#contraction-only-question).
 
-**Partial answer.** Fix any total computable radius $b(u,v)$ on pairs of term codes. There is one total recursive contraction strategy, cofinal everywhere, which joins every convertible pair except possibly in classes containing two distinct recurrent forks whose directed balls of that radius are disjoint. A term is *recurrent* if every reduct reduces back to it. A *fork* has at least two different immediate reducts. The ball contains all terms reachable in at most the given number of contractions.
+**Radius guarantee ([C017](../research/claims/C017.md)).** Fix any total computable radius $b(u,v)$ on pairs of term codes. There is one total recursive contraction strategy, cofinal everywhere, which joins every convertible pair except possibly in classes containing two distinct recurrent forks whose directed balls of that radius are disjoint. A term is *recurrent* if every reduct reduces back to it. A *fork* has at least two different immediate reducts. The ball contains all terms reachable in at most the given number of contractions.
 
 **Limit.** Every such radius misses a convertible pair of closed recurrent forks. Every total computable yes-or-no test gives a wrong answer on some such pair. If all positive answers are sound there, the error must be a false negative. This leaves the strategy question open. The orbits may meet arbitrarily late.
 

@@ -1,9 +1,11 @@
 # Two papers on effective one-step strategies
 
-| Paper | Scope | Editable source | PDF |
+| Paper | Scope | Reading copy | Editable source |
 |---|---|---|---|
-| One step at a time | The four original TLCA 8 clauses under Statman’s definitions | [LaTeX](one-step.tex) | [4 pages](../output/pdf/one-step.pdf) |
-| Can two contraction orbits always meet? | [Q005](../research/questions/Q005.md), working paper on partial results | [LaTeX](contractions.tex) | [9 pages](../output/pdf/contractions.pdf) |
+| One step at a time | The four original TLCA 8 clauses under Statman’s definitions | [PDF, 4 pages](../output/pdf/one-step.pdf) | [LaTeX](one-step.tex) |
+| Can two contraction orbits always meet? | [Q005](../research/questions/Q005.md), working paper on partial results | [PDF, 9 pages](../output/pdf/contractions.pdf) | [LaTeX](contractions.tex) |
+
+Edit the LaTeX sources to change the papers. The Markdown notes below supply additional proofs and are independent of the build.
 
 The [shared style](tlca8.sty) implements the same page layout for both papers. Each source contains its mathematics, examples and references. There are no separate figures, bibliography files or generated text to fetch. The PDFs link the [sources](../sources/README.md), proof records and specific Lean declarations. The project wrote both papers with AI assistance. The [original review](../reviews/exposition.md) predates the LaTeX edition.
 
@@ -27,7 +29,7 @@ mkdir -p output/pdf
 (cd paper && SOURCE_DATE_EPOCH=1797120000 TZ=UTC tectonic --untrusted -o ../output/pdf contractions.tex)
 ```
 
-## Proof map
+## Supporting proofs
 
 * The original paper covers [cofinality](../research/claims/C002.md), [joining](../research/claims/C003.md), [enumeration](../research/claims/C004.md) and [nonexistence of a total selector](../research/claims/C005.md). Its [technical appendix](../research/appendix.md) explains the programming model and two additional impossibility results.
 * The working paper covers the [finite comparisons](contractions.md), [recurrent case](recurrent-forks.md), [closed-input equivalence](proper-forks.md), [counter construction](clock.md) and [nonrepeating developments](../research/claims/C025.md). Pages 8–9 explain which classes still lack a guarantee. Original item 2 permits expansion.

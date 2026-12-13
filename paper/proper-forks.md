@@ -1,12 +1,12 @@
-# Only closed forks with two changing steps need to meet
+# Proof notes on closing terms, erasure and marked calls
 
-13 December 2026 · [Q005](../research/questions/Q005.md) · [Lean statement](../formal/FrontierResearch/ProperRule.lean) · [Equivalence](../formal/FrontierResearch/ProperJoin.lean)
+[Working paper, pp. 3–5](../output/pdf/contractions.pdf#page=3) · [LaTeX](contractions.tex) · [Q005](../research/questions/Q005.md) · [Lean statement](../formal/FrontierResearch/ProperRule.lean) · [Equivalence](../formal/FrontierResearch/ProperJoin.lean)
 
-**Question.** Is there a single total recursive strategy on untyped lambda terms whose orbits intersect for every convertible pair? In this note we require one beta contraction on every reducible input and the identity on every normal form. We allow steps under binders. No call receives history. The [original TLCA joining problem](../research/problem.md) permits expansions.
+These details justify the passage to closed inputs and the claim about all reduction orders in the switch argument. For the intermediate equivalence see [the guide proof](recurrent-forks.md).
 
 A contraction *changes* a term if its result differs from its source, modulo renaming bound variables. A *proper fork* has at least two distinct immediate reducts different from itself. A term is *recurrent* if all its reducts reduce back to it. Write $D(x)$ for all reducts of $x$, including $x$, and $x^\star$ for its complete development.
 
-**Theorem 1.** Q005 is equivalent to the existence of one total recursive map $h$ on term codes with the following obligations on **closed inputs only**.
+**Closed inputs ([C021](../research/claims/C021.md)).** Q005 is equivalent to the existence of one total recursive map $h$ on term codes with the following obligations on **closed inputs only**.
 
 1. If a changing contraction exists, take one. Otherwise fix the input.
 2. For each closed $x$, some $h^i(x)$ belongs to $D(x^\star)$.
@@ -40,7 +40,7 @@ For arbitrary convertible recurrent terms, take a path each way. Ignore self-ste
 
 ## A stronger unconditional guarantee
 
-**Theorem 2.** Fix any total recursive radius $b(u,v)$ on term codes. There is one legal cofinal total recursive strategy on all terms that always takes a changing step when available. It joins every convertible pair except possibly in classes with two distinct recurrent **proper** forks $u,v$ whose beta balls of radius $b(u,v)$ are disjoint. A ball consists of all terms reachable in at most that many steps. This guarantee needs no assumption from Theorem 1.
+**Radius guarantee ([C022](../research/claims/C022.md)).** Fix any total recursive radius $b(u,v)$ on term codes. There is one legal cofinal total recursive strategy on all terms that always takes a changing step when available. It joins every convertible pair except possibly in classes with two distinct recurrent **proper** forks $u,v$ whose beta balls of radius $b(u,v)$ are disjoint. A ball consists of all terms reachable in at most that many steps. This argument is unconditional.
 
 Delete self-loops from the successor lists. This is computable and preserves finite reachability by dropping stationary steps. The same complete development and projection law therefore work. Apply the [finite-table construction](contractions.md#1-protect-the-choices-already-made) to these lists, keeping the original beta balls for its comparisons. The exceptional keys must have two different remaining successors. The resulting map fixes vertices without a changing step, which is legal in the original system. [System](../formal/FrontierResearch/ProperSystem.lean) · [Program](../formal/FrontierResearch/ProperBound.lean)
 
@@ -50,7 +50,7 @@ $$
   A=T(R\,R\,R),\qquad B=T((\lambda y.y\,R\,R)\,R).
 $$
 
-The full successor lists are $[A,B]$ and $[B,A]$. Removing self-loops leaves $[B]$ and $[A]$. Thus both terms are recurrent. Their zero-radius balls are disjoint and both were forks in the [earlier guarantee](../research/claims/C017.md). Neither is a proper fork. No other terms are reachable, so Theorem 2 covers the entire class already at radius zero. This separates the two guarantees. The earlier program could still have succeeded here. [Lean controls](../formal/FrontierResearch/ProperExamples.lean)
+The full successor lists are $[A,B]$ and $[B,A]$. Removing self-loops leaves $[B]$ and $[A]$. Thus both terms are recurrent. Their zero-radius balls are disjoint and both were forks in the [earlier guarantee](../research/claims/C017.md). Neither is a proper fork. No other terms are reachable, so C022 covers the entire class already at radius zero. This separates the two guarantees. The earlier program could still have succeeded here. [Lean controls](../formal/FrontierResearch/ProperExamples.lean)
 
 **Limit.** Every comparison satisfying [the Lean predicate `Switch.Decider`](../formal/FrontierResearch/SwitchDiagonal.lean) makes an error on a pair of distinct closed recurrent proper forks. The predicate requires computable input families to give a computable Boolean output family. This includes any total recursive binary program on term codes that answers yes by returning 1. Compose it with the two input codes and compare the result with 1. The [short Lean derivation](../reviews/proper-forks.md#binary-comparisons) uses `C.binary` and `C.eq`. In the [earlier diagonal](contractions.md#2-no-computable-radius-suffices), each switch input can start applying its layer or unfold the recursive call inside it. The first step removes an application of the layer. The second retains that application and changes the body. The two reducts and the source are pairwise different by their syntax. The same diagonal therefore works on the smaller set. Ball overlap is sound, so any proposed total recursive radius misses a convertible pair there. This supplies no bound on when a strategy's orbits can meet. [Lean](../formal/FrontierResearch/ProperLimits.lean)
 

@@ -1,17 +1,15 @@
-# It suffices to join recurrent forks
+# Proof notes on the guide and its checkpoints
 
-13 December 2026 · [Question Q005](../research/questions/Q005.md) · [Lean theorem](../formal/FrontierResearch/TailProgram.lean) · [Earlier results](contractions.md)
+[Working paper, pp. 3–4](../output/pdf/contractions.pdf#page=3) · [LaTeX](contractions.tex) · [Question Q005](../research/questions/Q005.md) · [Lean theorem](../formal/FrontierResearch/TailProgram.lean) · [Earlier results](contractions.md)
 
-A *strategy* here is one total recursive map on all untyped lambda terms modulo renaming of bound variables. It sees only its current input, fixes normal forms and otherwise performs one beta contraction, including under a binder. A contraction may reproduce its source. Write $D(x)$ for the set of reducts of $x$, including $x$.
+The [recurrent-fork reduction](../research/claims/C020.md) is the intermediate step used in the working paper. Below, $D(x)$ includes $x$ and a strategy always obeys the one-contraction rule on page 1.
 
-**Theorem.** The following existence statements are equivalent.
+**Intermediate equivalence.** We prove both implications between these statements.
 
 1. Some strategy joins every convertible pair. That is, $f^i(x)=f^j(y)$ for some $i,j\ge 0$ whenever $x$ and $y$ are convertible.
 2. Some strategy $h$ is cofinal on every term and joins every convertible pair of recurrent forks.
 
 Cofinal means that for each $y\in D(x)$ some $h^i(x)$ belongs to $D(y)$. A term is *recurrent* if all its reducts reduce back to it. A *fork* has two distinct immediate reducts. In 2 both inputs must themselves be recurrent and be forks. They need not come from a common predecessor in one step. The same $h$ must work on the entire domain.
-
-**The gap.** We have proved this reduction. We have yet to construct or refute the strategy in 2. The [original TLCA question](../research/problem.md) allows expansions for joining. Here even the strategy in 2 uses contractions alone.
 
 ## From the guide to a finite test
 
