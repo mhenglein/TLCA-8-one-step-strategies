@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test comparison on fixed root redexes.
 
+- [A017: Compare the parts of a fixed application](../research/approaches/A017.md) (active)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Track the two component classes across root steps in a periodic path.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)

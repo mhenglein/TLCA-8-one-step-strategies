@@ -1,0 +1,78 @@
+{
+  "revision": "44da61b17ff0ab750e2d2001478a125bb19536cb",
+  "date": "2026-12-13",
+  "scope": "Both articles and their technical appendices through C036. Editorial changes only. Q005 remains open.",
+  "baseline": "d88335884f43d9195dd625caf8ffc4cd2eb5cb2f",
+  "commands": [
+    "git archive 44da61b17ff0ab750e2d2001478a125bb19536cb | tar -x -C <empty-directory>",
+    "python3 paper/build.py --check",
+    "unzip -q output/latex/TLCA-8-sources.zip -d <another-empty-directory>",
+    "cd <another-empty-directory> && python3 paper/build.py",
+    "Compare the two PDFs and source ZIP byte for byte with the checked revision."
+  ],
+  "tectonic": "0.17.0",
+  "python": "3.12.16",
+  "pypdf": "6.12.2",
+  "source_date_epoch": 1797120000,
+  "timezone": "UTC",
+  "papers": {
+    "one-step": {
+      "pages": 13,
+      "old_distinct_urls": 36,
+      "retained": 36,
+      "url_annotations": 133,
+      "distinct_urls": 86,
+      "pinned_declarations": 19,
+      "internal": 44
+    },
+    "contractions": {
+      "pages": 30,
+      "old_distinct_urls": 178,
+      "retained": 178,
+      "url_annotations": 288,
+      "distinct_urls": 248,
+      "pinned_declarations": 157,
+      "internal": 106
+    }
+  },
+  "checks": [
+    "PASS clean archive and standalone source build, both PDFs and ZIP byte-identical",
+    "PASS final TeX and BibTeX logs, A4, metadata, extracted text, annotations and internal destinations",
+    "PASS all pages rendered with pdftoppm, inspected visually and rechecked where changed",
+    "PASS all older PDF URLs retained, all 24 and 63 local targets of the previous notes preserved",
+    "PASS pinned declaration locations in both revisions, 148 proof inputs match results/fixed.json"
+  ],
+  "standalone_files": 10,
+  "distinct_pinned_declarations": 176,
+  "external_document_http_status": {
+    "https://csetzer.github.io/articles/constrmath.pdf": "200",
+    "https://doi.org/10.1006/inco.1995.1057": "200",
+    "https://doi.org/10.2307/2273363": "200",
+    "https://link.springer.com/chapter/10.1007/3-540-62950-5_79": "200",
+    "https://link.springer.com/chapter/10.1007/978-3-540-73147-4_5": "200",
+    "https://ndownloader.figshare.com/files/11909192": "200",
+    "https://plato.stanford.edu/archives/sum2024/entries/lambda-calculus/recursive-functions.html": "200",
+    "https://tlca.di.unito.it/opltlca/opltlcase2.html": "200",
+    "https://tlca.di.unito.it/opltlca/problem8.pdf": "200",
+    "https://wrla2026.github.io/preproceedings/preproceedings.pdf": "200",
+    "https://www.cs.vu.nl/~femke/ps/jpj60.pdf": "200",
+    "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0591-13.pdf": "200",
+    "https://www.ps.uni-saarland.de/static/kaiser-diss/files/thesis-publication.pdf": "200"
+  },
+  "review": "reviews/journal.md",
+  "source_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "output/latex/TLCA-8-sources.zip": "63f520165a58c27ee9efef07c526180aa0c4c9bf9bb5974a04fb57af687986ad",
+    "output/pdf/contractions.pdf": "3ff03c9738b17fa76a6ddccfd58018bf6a5e8d59775193b8e465a7b6534ba7df",
+    "output/pdf/one-step.pdf": "a42278d111dfec3a655134a4a3675296d6ab9cfb9b514d932910d1ea812a519e",
+    "paper/README.md": "62562ae81551dcdecdb1e45715a8be3074b440763c69a996d61ee77adc810aed",
+    "paper/build.py": "a9bf584d63c32ef2ee89d5d7ae968873fb6346c8edce1207b96d94c63523390b",
+    "paper/contractions-appendix.tex": "a6a778c56f205e19777c491970378aa59439d7479d195ef3a116fc357c34ee17",
+    "paper/contractions.tex": "ade44d7c8543f7dce72e8dd7255ace9055cf3fc86d54fc7c9666afc8192fd0e0",
+    "paper/one-step-appendix.tex": "bb7aeeeac0a6158232b56dd82f3c241f879ba65aee682f9c8b6f83fa1259db30",
+    "paper/one-step.tex": "ccbf74b40941a74ad4ba463018a63581cfd0b9d21d5bb248172b67c59b9e0b9f",
+    "paper/references.bib": "b382f67d60616cbd4da17d35088bb50b00cadce3bfce2be4c5904ff385119de6",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "paper/tlca8.sty": "1ea4e6e42548c0f6d16f35698d14845387188647eeec42e7433faf2ef76a652e"
+  }
+}

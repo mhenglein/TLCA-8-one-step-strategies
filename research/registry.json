@@ -97,6 +97,7 @@
       ],
       "evidence": [
         "paper/one-step.tex",
+        "paper/one-step-appendix.tex",
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Strategy.lean",
         "formal/FrontierResearch/Cofinal.lean",
@@ -126,6 +127,7 @@
       ],
       "evidence": [
         "paper/one-step.tex",
+        "paper/one-step-appendix.tex",
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Joining.lean",
         "formal/FrontierResearch/RedirectCore.lean",
@@ -153,6 +155,7 @@
       ],
       "evidence": [
         "paper/one-step.tex",
+        "paper/one-step-appendix.tex",
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Chains.lean",
         "formal/FrontierResearch/Enumeration.lean",
@@ -181,6 +184,7 @@
       ],
       "evidence": [
         "paper/one-step.tex",
+        "paper/one-step-appendix.tex",
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Boxes.lean",
         "formal/FrontierResearch/Diagonal.lean",
@@ -215,17 +219,23 @@
       "evidence": [
         "paper/build.py",
         "paper/one-step.tex",
+        "paper/one-step-appendix.tex",
         "output/pdf/one-step.pdf",
         "results/all.json",
         "formal/FrontierResearch.lean",
         "formal/FrontierResearch/Strengthening.lean",
-        "results/strengthened.json"
+        "results/strengthened.json",
+        "paper/references.bib",
+        "paper/tlca8.sty",
+        "output/latex/TLCA-8-sources.zip",
+        "results/journal.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
         "reviews/recheck.md",
-        "reviews/strengthening.md"
+        "reviews/strengthening.md",
+        "reviews/journal.md"
       ]
     },
     {
@@ -544,18 +554,15 @@
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
-        "paper/contractions.md",
+        "paper/contractions-appendix.tex",
         "results/recurrence.json",
         "formal/FrontierResearch/TailProgram.lean",
-        "paper/recurrent-forks.md",
         "results/forks.json",
         "formal/FrontierResearch/ProperRule.lean",
         "formal/FrontierResearch/ProperJoin.lean",
-        "paper/proper-forks.md",
         "results/proper-forks.json",
         "formal/FrontierResearch/ClockCode.lean",
         "formal/FrontierResearch/ClockResult.lean",
-        "paper/clock.md",
         "results/clock.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf",
@@ -581,7 +588,8 @@
         "formal/FrontierResearch/OriginLimit.lean",
         "formal/FrontierResearch/RotorResult.lean",
         "results/fixed.json",
-        "results/fixed-paper.json"
+        "results/fixed-paper.json",
+        "results/journal.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -593,7 +601,8 @@
         "reviews/blocks.md",
         "reviews/projection.md",
         "reviews/peaks.md",
-        "reviews/fixed.md"
+        "reviews/fixed.md",
+        "reviews/journal.md"
       ]
     },
     {
@@ -613,7 +622,7 @@
         "formal/FrontierResearch/StrictSchedule.lean",
         "formal/FrontierResearch/ProtectRule.lean",
         "formal/FrontierResearch/SwitchDiagonal.lean",
-        "paper/contractions.md",
+        "paper/contractions-appendix.tex",
         "results/recurrence.json"
       ],
       "reviews": [
@@ -661,7 +670,7 @@
         "formal/FrontierResearch/StrictProgram.lean",
         "formal/FrontierResearch/DirectedReturn.lean",
         "formal/FrontierResearch/DirectedBeta.lean",
-        "paper/contractions.md",
+        "paper/contractions-appendix.tex",
         "results/recurrence.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -688,7 +697,7 @@
         "formal/FrontierResearch/ProtectCode.lean",
         "formal/FrontierResearch/ProtectBall.lean",
         "formal/FrontierResearch/ProtectBeta.lean",
-        "paper/contractions.md",
+        "paper/contractions-appendix.tex",
         "results/recurrence.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -715,7 +724,7 @@
         "formal/FrontierResearch/SwitchPrefix.lean",
         "formal/FrontierResearch/SwitchPair.lean",
         "formal/FrontierResearch/SwitchDiagonal.lean",
-        "paper/contractions.md",
+        "paper/contractions-appendix.tex",
         "results/recurrence.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -772,7 +781,7 @@
         "formal/FrontierResearch/TailExtend.lean",
         "formal/FrontierResearch/TailProgram.lean",
         "formal/FrontierResearch/TailControls.lean",
-        "paper/recurrent-forks.md",
+        "paper/contractions-appendix.tex",
         "results/forks.json"
       ],
       "reviews": [
@@ -799,7 +808,7 @@
         "formal/FrontierResearch/TailExtend.lean",
         "formal/FrontierResearch/TailProgram.lean",
         "formal/FrontierResearch/TailControls.lean",
-        "paper/recurrent-forks.md",
+        "paper/contractions-appendix.tex",
         "results/forks.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -831,7 +840,7 @@
         "formal/FrontierResearch/SwitchDiagonal.lean",
         "formal/FrontierResearch/ProperLimits.lean",
         "formal/FrontierResearch/ProperExamples.lean",
-        "paper/proper-forks.md",
+        "paper/contractions-appendix.tex",
         "results/proper-forks.json"
       ],
       "reviews": [
@@ -856,7 +865,7 @@
         "formal/FrontierResearch/ProperLift.lean",
         "formal/FrontierResearch/ProperJoin.lean",
         "formal/FrontierResearch/ProperExamples.lean",
-        "paper/proper-forks.md",
+        "paper/contractions-appendix.tex",
         "results/proper-forks.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -883,7 +892,7 @@
         "formal/FrontierResearch/SwitchDiagonal.lean",
         "formal/FrontierResearch/ProperLimits.lean",
         "formal/FrontierResearch/ProperExamples.lean",
-        "paper/proper-forks.md",
+        "paper/contractions-appendix.tex",
         "results/proper-forks.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -915,7 +924,7 @@
         "formal/FrontierResearch/ClockRange.lean",
         "formal/FrontierResearch/ClockResult.lean",
         "formal/FrontierResearch/ClockChecks.lean",
-        "paper/clock.md",
+        "paper/contractions-appendix.tex",
         "results/clock.json"
       ],
       "reviews": [
@@ -942,7 +951,7 @@
         "formal/FrontierResearch/ClockCover.lean",
         "formal/FrontierResearch/ClockCode.lean",
         "formal/FrontierResearch/ClockChecks.lean",
-        "paper/clock.md",
+        "paper/contractions-appendix.tex",
         "results/clock.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -967,7 +976,7 @@
         "formal/FrontierResearch/ClockRange.lean",
         "formal/FrontierResearch/ClockResult.lean",
         "formal/FrontierResearch/ClockChecks.lean",
-        "paper/clock.md",
+        "paper/contractions-appendix.tex",
         "results/clock.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf"
@@ -1485,6 +1494,26 @@
       "reviews": [
         "reviews/fixed.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Compare the parts of a fixed application",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "active",
+      "next_step": "Track the two component classes across root steps in a periodic path.",
+      "depends_on": [
+        "C025",
+        "C029",
+        "C030",
+        "C036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlockInfinite.lean",
+        "formal/FrontierResearch/RayOrbit.lean",
+        "research/questions/Q005.md"
+      ],
+      "reviews": []
     }
   ]
 }

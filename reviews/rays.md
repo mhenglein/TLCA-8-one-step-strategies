@@ -6,7 +6,7 @@
 
 ## Reconstructing the argument before Lean
 
-The first reader used the original problem, Q005 and the working paper without opening Lean or earlier reviews. The account obtained from [pages 8–9](../output/pdf/contractions.pdf#page=8) was as follows.
+The first reader used the original problem, Q005 and the working paper without opening Lean or earlier reviews. The account obtained from [pages 8–9](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/89663eba034659b79b64e5df6390e024133b299e/output/pdf/contractions.pdf#page=8) was as follows.
 
 1. At a blocked parallel step the remaining endpoint lies in the ball of the blocking key. The obligation supplies an exact iterate of that endpoint. For a step from index i to i+1 this reaches index i+1+k, strictly larger even if k = 0.
 2. Every fixed finite union of balls is eventually avoided on a nonrepeating orbit. A sufficiently late parallel step can be serialized despite the table. The two triangle arrows carry this access along a conversion path with a shift of zero or one at each edge.

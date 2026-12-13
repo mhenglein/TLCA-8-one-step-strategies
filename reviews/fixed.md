@@ -2,7 +2,7 @@
 
 13 December 2026 · Internal independent checks for [C034](../research/claims/C034.md), [C035](../research/claims/C035.md) and [C036](../research/claims/C036.md). Issues [42](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/42), [43](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/43) and [44](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/44).
 
-Scope covers the [formal changes](https://github.com/mhenglein/TLCA-8-one-step-strategies/compare/476f6a2c401da440ff4f1492d25054d8520225cf...ea3adafbb0fe6af597c5328b54959c4c38dcce70) and [pages 16–18](../output/pdf/contractions.pdf#page=16). The reviewers used separate read-only sessions. These were internal AI-assisted reviews. Neither reviewer edited the proofs or ran the build.
+Scope covers the [formal changes](https://github.com/mhenglein/TLCA-8-one-step-strategies/compare/476f6a2c401da440ff4f1492d25054d8520225cf...ea3adafbb0fe6af597c5328b54959c4c38dcce70) and [pages 16–18](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/58a9c3cc17994bcc37f0f095cd5ef8b69e96f00e/output/pdf/contractions.pdf#page=16). The reviewers used separate read-only sessions. These were internal AI-assisted reviews. Neither reviewer edited the proofs or ran the build.
 
 ## First reading without Lean
 

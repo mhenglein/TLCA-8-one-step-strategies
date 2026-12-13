@@ -1,6 +1,6 @@
 # Independent readings of the four size counterexamples
 
-13 December 2026 · [Issue 41](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/41) · [C033](../research/claims/C033.md) · [Paper](../output/pdf/contractions.pdf#page=15)
+13 December 2026 · [Issue 41](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/41) · [C033](../research/claims/C033.md) · [Paper](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/d6218ed9001fda98205ada7724824433e5fbf8e1/output/pdf/contractions.pdf#page=15)
 
 Two internal AI readers checked the proposed counterexamples independently. Neither edited sources or ran a build. Both agreed that each size restriction fails on the graph of periodic parallel steps. This is a result about four search limits. It gives no failure of actual strategy orbits.
 
