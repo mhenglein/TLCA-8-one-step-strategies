@@ -1,3 +1,4 @@
+import FrontierResearch.RootPair
 import FrontierResearch.RotorControls
 import FrontierResearch.OriginLimit
 import FrontierResearch.PeakCost
@@ -630,3 +631,9 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Rotor.twoSlots
 #print axioms FrontierResearch.Rotor.openIndices
 #print axioms FrontierResearch.Rotor.manySlots
+#print axioms FrontierResearch.Root.delay
+#print axioms FrontierResearch.Root.root
+#print axioms FrontierResearch.Root.forks
+#print axioms FrontierResearch.Root.left
+#print axioms FrontierResearch.Root.right
+#print axioms FrontierResearch.Root.counterexample
