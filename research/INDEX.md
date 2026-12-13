@@ -88,7 +88,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A021: Lift a weak head prefix backwards around a development cycle](../research/approaches/A021.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.
+  - Next: See C044 for the detour in the example L P₀ and C045 for the two remaining cases.
+
+- [A022: Detours through a nonperiodic function](../research/approaches/A022.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.
+
+- [A023: Return to a periodic term after a weak head prefix](../research/approaches/A023.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
 
 ## Claims
 
@@ -262,7 +270,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C043: Finite internal families imply finite avoidance](../research/claims/C043.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.
+  - Next: See C044 for the detour in the example L P₀ and C045 for the two remaining cases.
+
+- [C044: Finite avoidance for every class of the form L a](../research/claims/C044.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.
+
+- [C045: Return along weak head paths and a smaller test for finite avoidance](../research/claims/C045.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
 
 ## Experiments
 
@@ -288,8 +304,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Try finite avoidance for closed periodic root redexes, comparison on closed fixed points or a direct obstruction to all total strategies.
+  - Next: Test finite avoidance on the remaining classes in C045, compare closed fixed points, or give an obstruction against every total strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.
+  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component. Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.

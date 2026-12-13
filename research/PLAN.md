@@ -61,7 +61,9 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [A020](approaches/A020.md) separates internal steps from the weak head path. [C041](claims/C041.md) narrows possible failures and [C042](claims/C042.md) checks the transfer of late paths. See [issue 61](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/61) and [review 62](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/62).
 
-[A021](approaches/A021.md) proves [C043](claims/C043.md), ruling out the second alternative of C041 by lifting across the phases of each cycle. See [issue 63](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/63) and [review 64](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/64). The case with infinite internal families remains open. Test whether late weak head positions can return to periodic targets outside a finite forbidden set in [issue 65](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/65).
+[A021](approaches/A021.md) proves [C043](claims/C043.md), ruling out the second alternative of C041 by lifting across the phases of each cycle. See [issue 63](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/63) and [review 64](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/64). The case with infinite internal families remains open. [Issue 65](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/65) tests return to periodic targets outside a finite forbidden set.
+
+[A022](approaches/A022.md) settles the family L a in [C044](claims/C044.md). [A023](approaches/A023.md) proves a return path and gives the [remaining test for (E)](claims/C045.md). See [issue 66](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/66) and [review 67](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/67). Investigate [whether a fixed term can occur on infinitely many nonrepeating paths from periodic terms](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/68). For repeating paths, seek a detour that preserves a variable argument or an example blocking every such detour.
 
 ## Article and working paper editions
 

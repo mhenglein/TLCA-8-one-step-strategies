@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Try finite avoidance for closed periodic root redexes, comparison on closed fixed points or a direct obstruction to all total strategies.",
+      "next_step": "Test finite avoidance on the remaining classes in C045, compare closed fixed points, or give an obstruction against every total strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -557,7 +557,9 @@
         "C040",
         "C041",
         "C042",
-        "C043"
+        "C043",
+        "C044",
+        "C045"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -612,7 +614,11 @@
         "results/count-paper.json",
         "formal/FrontierResearch/CountTrap.lean",
         "formal/FrontierResearch/CountTransport.lean",
-        "formal/FrontierResearch/LiftHeadEscape.lean"
+        "formal/FrontierResearch/LiftHeadEscape.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "formal/FrontierResearch/DetourEscape.lean",
+        "formal/FrontierResearch/ReturnHeadTest.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -629,7 +635,8 @@
         "reviews/roots.md",
         "reviews/ends.md",
         "reviews/heads.md",
-        "reviews/count.md"
+        "reviews/count.md",
+        "reviews/detour.md"
       ]
     },
     {
@@ -1665,7 +1672,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
+      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component. Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.",
       "depends_on": [
         "A018",
         "C038",
@@ -1673,7 +1680,9 @@
         "C040",
         "C041",
         "C042",
-        "C043"
+        "C043",
+        "C044",
+        "C045"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1690,12 +1699,17 @@
         "results/count-paper.json",
         "formal/FrontierResearch/CountTrap.lean",
         "formal/FrontierResearch/CountTransport.lean",
-        "formal/FrontierResearch/LiftHeadEscape.lean"
+        "formal/FrontierResearch/LiftHeadEscape.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "formal/FrontierResearch/DetourEscape.lean",
+        "formal/FrontierResearch/ReturnHeadTest.lean"
       ],
       "reviews": [
         "reviews/ends.md",
         "reviews/heads.md",
-        "reviews/count.md"
+        "reviews/count.md",
+        "reviews/detour.md"
       ]
     },
     {
@@ -1860,7 +1874,7 @@
       "path": "research/approaches/A021.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
+      "next_step": "See C044 for the detour in the example L P\u2080 and C045 for the two remaining cases.",
       "depends_on": [
         "C041",
         "C042"
@@ -1897,7 +1911,7 @@
       "path": "research/claims/C043.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
+      "next_step": "See C044 for the detour in the example L P\u2080 and C045 for the two remaining cases.",
       "depends_on": [
         "A021",
         "C041"
@@ -1926,6 +1940,108 @@
       ],
       "reviews": [
         "reviews/count.md"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Detours through a nonperiodic function",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.",
+      "depends_on": [
+        "C041",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DetourStep.lean",
+        "formal/FrontierResearch/DetourGraph.lean",
+        "formal/FrontierResearch/DetourEscape.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/detour.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "Finite avoidance for every class of the form L a",
+      "path": "research/claims/C044.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.",
+      "depends_on": [
+        "A022",
+        "C041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DetourStep.lean",
+        "formal/FrontierResearch/DetourGraph.lean",
+        "formal/FrontierResearch/DetourEscape.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/detour.md"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "Return to a periodic term after a weak head prefix",
+      "path": "research/approaches/A023.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.",
+      "depends_on": [
+        "C042",
+        "C043",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReturnHeadPath.lean",
+        "formal/FrontierResearch/ReturnHeadEscape.lean",
+        "formal/FrontierResearch/ReturnHeadProduct.lean",
+        "formal/FrontierResearch/ReturnHeadTest.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/detour.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Return along weak head paths and a smaller test for finite avoidance",
+      "path": "research/claims/C045.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.",
+      "depends_on": [
+        "A023",
+        "C040",
+        "C042",
+        "C043",
+        "C044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReturnHeadPath.lean",
+        "formal/FrontierResearch/ReturnHeadEscape.lean",
+        "formal/FrontierResearch/ReturnHeadProduct.lean",
+        "formal/FrontierResearch/ReturnHeadTest.lean",
+        "results/detour.json",
+        "results/detour-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/detour.md"
       ]
     }
   ]
