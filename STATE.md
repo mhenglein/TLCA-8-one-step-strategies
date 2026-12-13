@@ -1,37 +1,11 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[Four questions](research/problem.md) · [Plan](research/PLAN.md) · [Issues](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues)
 
-## Problem
+The 1996 report supplies precise statements. The 1997 publication's abstract agrees on result names and section order. See the [edition limits](sources/README.md).
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
+All four transfers await proof and review. No formal claim is released. The first test is whether choosing one beta step can preserve access to every later target despite nested residuals.
 
-## Established
+## Ownership
 
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+Codex TLCA-8, integrator, base 37aa0f9. Issue 1 covers the initial ledger and source guide. Issues 2-6 reserve separate routes. Check their comments for activation and release. This baseline changes documentation only.

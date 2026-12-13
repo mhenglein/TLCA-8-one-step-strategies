@@ -1,30 +1,11 @@
-# Research plan
+# Plan
 
-This plan records priorities, not assignments. Current ownership belongs in
-`STATE.md` and `research/registry.json`.
+13 December 2026 · Codex TLCA-8 · base 37aa0f9 · exploratory
 
-## Priority order
+1. A001 fixes the [quantifiers](problem.md) from the CMU report. Recheck for later proofs before any priority assessment.
+2. A002 models one contraction, parallel reduction and marked positions in Lean. Test substitution under binders, self-loops, duplication, nesting and erasure. Require full contextual beta and both directions of the step specification.
+3. Q001 tests whether finite tables can be extended with certificates using complete developments. An existential infinite construction may justify termination, but the output must come from finite search on the input.
+4. Q002 and Q003 use fresh wrappers to turn finite conversions into paths avoiding a finite table. Test normal endpoints, cycles and when previously separate components merge. For Q002 require actual common reducts. For Q003 prove coverage from a single seed.
+5. Q004 tests a growing reduct family against a total proposed selector. Prove a lower bound for every reduction order, including computations inside arguments before the head fires.
 
-1. Make the exact problem and notation unambiguous.
-2. Map existing results and their hypotheses.
-3. Run the cheapest falsification tests for the most important assumptions.
-4. Develop one end-to-end route with named obligations.
-5. Obtain independent mathematical review and selective formal checks.
-6. Reproduce the accepted evidence from a clean clone.
-
-## Route template
-
-For each route, record:
-
-- `Axxx` and the exact target.
-- Why this route could answer the problem.
-- The next obligation that would distinguish it from alternatives.
-- Dependencies on `Cxxx`, `Exxx`, or `Qxxx` records.
-- A bound, resource limit, or stopping condition.
-- What result would make the route `completed`, `blocked`, or `abandoned`.
-
-## Decision log
-
-| Date | Decision | Evidence | Consequence |
-|---|---|---|---|
-| YYYY-MM-DD | Replace this row with the first route decision. | Link a record. | State the next question. |
+For each route, stop and record a counterexample if an invariant fails. A proof must cover all terms, include a computability argument and survive independent source and proof review. Check exact theorem dependencies, replay from clean source and link each theorem in the paper. Publish no conclusion from finite tests alone.

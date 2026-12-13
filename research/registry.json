@@ -1,4 +1,84 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Recover the four source statements and separate strategy domains",
+      "path": "research/approaches/A001.md",
+      "status": "completed",
+      "owner": "Codex TLCA-8 / scope",
+      "next_step": "Check later editions and subsequent developments again at release.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md",
+        "research/problem.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q001",
+      "title": "Cofinality: can finite commitments preserve access to all reducts?",
+      "path": "research/questions/Q001.md",
+      "status": "open",
+      "owner": "Codex TLCA-8 / cofinal",
+      "next_step": "Assume full beta and a memoryless selector. Try projection along committed paths. Test loops with exits, nested residuals, duplication and erasure. Depends on #1.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q002",
+      "title": "Church-Rosser: connect finite orbit segments by fresh conversion paths",
+      "path": "research/questions/Q002.md",
+      "status": "open",
+      "owner": "Codex TLCA-8 / conversion",
+      "next_step": "Assume conversion steps are permitted. Test whether all intermediate vertices can avoid a finite set, including normal endpoints. Compare the orbit condition to section 5 before claiming transfer. Depends on #1.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q003",
+      "title": "Enumeration: identify the initial state and prove or refute coverage",
+      "path": "research/questions/Q003.md",
+      "status": "open",
+      "owner": "Codex TLCA-8 / enumeration",
+      "next_step": "Separate a fixed seed, one unary orbit from every term, and two-sided orbits. Test a class with infinitely many expansions and suffix collisions. Depends on #1.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Confluence function: separate totality from promised search",
+      "path": "research/questions/Q004.md",
+      "status": "open",
+      "owner": "Codex TLCA-8 / confluence",
+      "next_step": "Test total output against two disjoint normal forms and nonnormalizing inputs. Check for additional arguments in section 3. Depends on #1.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Beta syntax and tests for surviving redexes",
+      "path": "research/approaches/A002.md",
+      "status": "proposed",
+      "owner": "Codex TLCA-8 / beta",
+      "next_step": "Use de Bruijn syntax, exact contractions and marked redexes. Test capture, erasure, duplication and nesting. Audit axioms and replay from source. Depends on #1 for scope only.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [],
+      "reviews": []
+    }
+  ]
 }
