@@ -25,3 +25,8 @@ The [OpenAlex record](https://openalex.org/W1500208768) had two indexed citation
 | TLCA sheet | `0ba32e3b5a0de52e64b0152a5a213beddafa00b3f8efa133e9f5fa21e425fb5c` |
 | CMU full scan | `0b187746a6a076385e80fd4e4c8cbd4697142872fb540eaa50af80cff953c1c5` |
 | KOVR author copy | `37a1153e9281580a16e9d479348b2f98e3636788d5c3faf663547bf2c3974770` |
+
+## Background for the proofs
+
+* The proof of [C002](../research/claims/C002.md) uses Tait and Martin-Löf parallel reduction with Takahashi's triangle property. See [Setzer, §2.1, Theorem 2.1.15 and proof](https://csetzer.github.io/articles/constrmath.pdf#page=34) for beta confluence and [Kaiser, §2.4](https://www.ps.uni-saarland.de/static/kaiser-diss/files/thesis-publication.pdf#page=34) for the triangle formulation. This concerns full beta, with no normalization assumption.
+* For [C005](../research/claims/C005.md), see [the recursive functions appendix](https://plato.stanford.edu/archives/sum2024/entries/lambda-calculus/recursive-functions.html) on Church's representation theorem. Closed terms can compute every total recursive unary numerical function on Church numerals. Equality with the numeral suffices, since confluence and normality give a reduction to it.

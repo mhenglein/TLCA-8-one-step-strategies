@@ -14,9 +14,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / beta
   - Next: Use de Bruijn syntax, exact contractions and marked redexes. Test capture, erasure, duplication and nesting. Audit axioms and replay from source. Depends on #1 for scope only.
 
+- [A003: Integration and review](../research/approaches/A003.md) (active)
+  - Owner: Codex TLCA-8 / paper
+  - Next: Reconstruct all proofs and check source correspondence.
+
 ## Claims
 
-No records yet.
+- [C002: A computable one-step cofinal beta strategy](../research/claims/C002.md) (supported)
+  - Owner: Codex TLCA-8
+  - Next: Independent review and Lean verification.
+
+- [C003: One-step conversion with genuine common reducts](../research/claims/C003.md) (supported)
+  - Owner: Codex TLCA-8
+  - Next: Independent review and Lean verification.
+
+- [C004: One computable successor and one seed per conversion class](../research/claims/C004.md) (supported)
+  - Owner: Codex TLCA-8
+  - Next: Independent review and Lean verification.
+
+- [C005: A total selector would bound its own diagonal](../research/claims/C005.md) (supported)
+  - Owner: Codex TLCA-8
+  - Next: Independent review and Lean verification.
 
 ## Experiments
 

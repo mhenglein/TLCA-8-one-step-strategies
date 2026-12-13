@@ -79,6 +79,85 @@
       ],
       "evidence": [],
       "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "A computable one-step cofinal beta strategy",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-8",
+      "next_step": "Independent review and Lean verification.",
+      "depends_on": [
+        "Q001"
+      ],
+      "evidence": [
+        "output/pdf/one-step.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "One-step conversion with genuine common reducts",
+      "status": "supported",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-8",
+      "next_step": "Independent review and Lean verification.",
+      "depends_on": [
+        "Q002"
+      ],
+      "evidence": [
+        "output/pdf/one-step.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "One computable successor and one seed per conversion class",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-8",
+      "next_step": "Independent review and Lean verification.",
+      "depends_on": [
+        "Q003"
+      ],
+      "evidence": [
+        "output/pdf/one-step.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "A total selector would bound its own diagonal",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-8",
+      "next_step": "Independent review and Lean verification.",
+      "depends_on": [
+        "Q004"
+      ],
+      "evidence": [
+        "output/pdf/one-step.pdf"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A003",
+      "title": "Integration and review",
+      "path": "research/approaches/A003.md",
+      "status": "active",
+      "owner": "Codex TLCA-8 / paper",
+      "next_step": "Reconstruct all proofs and check source correspondence.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C004",
+        "C005"
+      ],
+      "evidence": [
+        "paper/build.py",
+        "output/pdf/one-step.pdf"
+      ],
+      "reviews": []
     }
   ]
 }
