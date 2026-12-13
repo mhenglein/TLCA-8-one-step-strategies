@@ -112,7 +112,8 @@ There is another route. By \cref{thm:escape}, it would suffice that in
 each class with infinitely many periodic terms, after any finite deletion
 some remaining periodic term can still reach all but finitely many of them.
 We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
-The general case remains open.
+By \cref{thm:heads} it suffices to consider classes containing a
+closed periodic root redex. This case remains open.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1258,10 +1259,164 @@ one such class and a finite set $F$ for which every remaining periodic
 start misses infinitely many periodic targets when avoiding $F$.
 Finding this obstruction alone would leave the strategy question open.
 
+\section{It suffices to consider closed root redexes}\label{sec:heads}
+
+Write $T(x)$ for the periodic terms convertible to $x$. Call a term
+$(\lambda z.b)\,a$ a \emph{root redex}. We can restrict the class
+representatives in the premise of \cref{thm:escape}.
+
+\begin{theorem}\label{thm:heads}
+Every class with infinitely many periodic terms satisfies \emph{(E)}
+if and only if this holds for each such class containing a closed
+periodic root redex.
+\end{theorem}
+
+Two reductions give the result. First we remove outer constructors
+that never participate in a contraction. Then we replace free variables
+by closed terms that act as markers. The difficulty is that a reduction
+may create the very same marker. We show how to recover the original
+periodic term despite these coincidences.
+
+\subsection{When the root stays intact}
+
+\begin{lemma}\label{lem:parts}
+If some class with infinitely many periodic terms fails \emph{(E)},
+then some such failing class contains a periodic root redex.
+\end{lemma}
+
+\begin{proof}
+Choose a periodic $x$ of least size among all such failures.
+Every term of $T(x)$ is reachable from $x$ by recurrence of the
+target. Thus $x$ cannot be a variable. If $x=\lambda z.b$, then
+$T(x)$ consists exactly of the abstractions over $T(b)$, treating
+$z$ as free in the body. Both reduction and development act under
+the binder. In particular $b$ is periodic. Apply minimality to $b$,
+forbidding the bodies of the forbidden abstractions, and lift
+the resulting paths under the binder.
+
+Suppose $x=f\,a$. If any phase of $x$ is a root redex, we are done.
+Otherwise development acts separately on the two parts throughout
+the cycle. Hence both parts are periodic. No reduct of $f$ can be
+an abstraction, since it would have to reduce back to the nonabstraction
+$f$. All ordinary reductions therefore preserve the two positions. Thus
+\[
+  T(x)=\{g\,b\mid g\in T(f),\ b\in T(a)\}.
+\]
+Indeed a path to a periodic term splits into component paths, and a
+return by development gives a return in each position. Conversely,
+reach each component by recurrence and take a common multiple of
+their periods.
+
+For a finite forbidden set $F$, let $L,R$ be the left and right
+projections of \emph{all} applications in $F$, including transient
+ones. At least one factor of the product is infinite. If only one
+is infinite, apply minimality to it, forbidding its projection.
+Hold the resulting source fixed while moving the finite coordinate
+from its initial value to the desired target. Now follow the avoiding
+path in the infinite coordinate. The exceptions lie in the product of
+a finite set with the finite factor.
+
+If both factors are infinite, choose periodic source coordinates
+outside $L$ and $R$, respectively. For any target outside $L\times R$,
+first move a coordinate whose final value avoids its projection.
+Then move the other one. Recurrence gives both paths. At each move
+the stationary coordinate excludes every forbidden pair. This leaves
+only a finite rectangle of exceptions, again a contradiction.
+\end{proof}
+
+The class may change. In fact a failure would lift under a lambda,
+since any avoiding paths between abstractions can be stripped of that
+binder when the forbidden set is lifted too. All periodic members of
+the lifted class would be abstractions.
+
+\subsection{Recovering a marked term}
+
+Let $x$ be periodic. Choose a free variable $a$ of $x$ and write
+$\sigma u=u[a:=M]$ with capture avoided. Choose a closed
+nonabstraction $M$ larger than $x$, fixed by $d$, whose only
+contractions reproduce $M$. A sufficiently long left-associated
+application of copies of $\Omega=(\lambda z.z\,z)(\lambda z.z\,z)$
+works. Ordinary steps are preserved by $\sigma$, and
+$d(\sigma u)=\sigma(d u)$. Indeed the substitution exposes no new
+redex across the boundary of a copy. Thus each step out of $\sigma u$
+either leaves it unchanged or lifts to a step from $u$. Induction
+gives path lifting from any chosen preimage, omitting stationary
+steps inside the copies.
+
+\begin{example}
+The distinct terms $(\lambda z.a)\,M$ and $(\lambda z.a)\,a$
+have the same image. Both contract to $a$. Unrestricted recovery
+from the image is impossible.
+\end{example}
+
+\begin{lemma}\label{lem:recover}
+If $x\red u$, $x\red v$ and $\sigma u=\sigma v$, then $d^n u=d^n v$
+for all sufficiently large $n$. Moreover $\sigma$ maps $T(x)$
+bijectively onto $T(\sigma x)$.
+\end{lemma}
+
+\begin{proof}
+Let $R(u)$ replace every literal subtree $M$ in $u$ by the free
+variable $a$, renaming binders as needed. Then $R(\sigma u)=R(u)$.
+Any newly substituted copy already has size $|M|$, so no strictly
+larger subtree containing it can equal $M$. Existing copies are closed.
+
+Replace the literal copies in $u$ instead by one fresh variable $c$,
+giving $w$. Then $w[c:=M]=u$ and $w[c:=a]=R(u)$. Recurrence gives
+$u\red x$. Lift this path from $w$ to a term $w'$ with $w'[c:=M]=x$.
+Since $|x|<|M|$, we have $w'=x$. Some $d^j w$ is a reduct of $x$.
+Indeed, along $w\red x$ each new edge advances the index by one
+by projection (\cref{sec:tables}). Thus $c$ is absent from $d^n w$
+for all $n\ge j$ because contractions cannot introduce free variables. Both substitutions commute with development, so
+\[
+    d^n u=d^n w=d^n R(u)\qquad(n\ge j).
+\]
+Apply this to both preimages and use $R(u)=R(v)$.
+
+For periodic $u,v$ take $n$ a sufficiently large common multiple
+of their periods to deduce $u=v$. Preservation of periodicity and
+reachability gives the map on $T(x)$. For surjectivity, lift a path
+from $\sigma x$ to a periodic $y$ in its class. The lifted endpoint
+$u$ has $\sigma u=y$. As $x$ is periodic, $d^n u$ is periodic for
+all sufficiently large $n$ by \cref{lem:invariant}. Taking $n$ divisible
+by the period of $y$ gives a periodic preimage of $y$.
+\end{proof}
+
+\subsection{Correcting the end of a path}
+
+\begin{proof}[Proof of \cref{thm:heads}]
+Only sufficiency needs proof. By \cref{lem:parts} take a periodic
+root redex $x$ with infinite $T(x)$. We show that (E) for the class
+of $\sigma x$ implies (E) for the class of $x$. This suffices by
+induction on the number of free variables, since $\sigma x$ remains
+a periodic root redex, loses a free variable and has infinitely many
+periodic terms in its class by \cref{lem:recover}.
+
+Given $F$, apply (E) with $\sigma F$ forbidden, obtaining a source
+$\sigma s$ with $s\in T(x)$ and a finite exception set $D$.
+Put $B(F)=\bigcup_{u\in F}B(u)$ as in \cref{rem:ends}. Exclude the
+$t\in T(x)$ for which some $\sigma(d^i t)$ lies in
+$D\cup\sigma B(F)$. There are only finitely many such $t$, since
+each listed image has at most one periodic preimage, and each preimage
+lies on just one finite cycle.
+
+Lift an avoiding path from $\sigma s$ to $\sigma t$ starting at $s$.
+It avoids $F$ and ends at some $v$ with $\sigma v=\sigma t$. Now
+$x\red s\red v$. By \cref{lem:recover}, $d^n v=t$ for some large
+multiple $n$ of the period of $t$. Serialize these $n$ developments.
+If a segment visited $u\in F$, its endpoint $d^i v$ would belong
+to $B(u)$ by the serialization in \cref{sec:fresh}. But $\sigma(d^i v)=\sigma(d^i t)$
+was excluded from $\sigma B(F)$. The correction therefore avoids
+$F$ as well.
+\end{proof}
+
+The remaining question concerns closed periodic root redexes of
+arbitrary period. We have no proof of (E) for all their classes.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the seven principal theorems and the counterexamples above.
+Lean checks the eight principal theorems and the counterexamples above.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends} and \cref{cor:untagged}
 are ordinary deductions on paper.
@@ -1269,11 +1424,12 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/ends.json}{recorded replay} extends the
+The \repo{results/heads.json}{recorded replay} extends the checks for
+\repo{results/ends.json}{finite avoidance}, the
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 678 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 747 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1538,6 +1694,34 @@ For the extension see
 \lean{EndControls}{20}{Nonempty table},
 \lean{EndControls}{29}{Rejected loops} and
 \lean{EndControls}{43}{Necessary obstruction}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{b6be87c0756e9762f68869ef372e3b5640b39e4e}
+\paragraph{Closed root redexes.}
+In \href{\project/tree/\proofrev/formal}{revision \texttt{b6be87c}} see
+\lean{EndParts}{52}{Periodic factors},
+\lean{EndProduct}{55}{Two infinite factors},
+\lean{EndRoot}{17}{Intact root},
+\lean{EndRoot}{104}{Root criterion} and
+\lean{EndSealControls}{33}{Change of class}.
+For closing, Lean removes the highest free index at each step.
+See \lean{EndSeal}{20}{Markers},
+\lean{EndSealPath}{54}{Development},
+\lean{EndSealPath}{103}{Path lifting},
+\lean{EndSealRead}{51}{Reading},
+\lean{EndSealEqual}{28}{Erasure},
+\lean{EndSealEqual}{50}{Eventual equality},
+\lean{EndSealEqual}{61}{Injectivity} and
+\lean{EndSealEqual}{76}{Surjectivity}.
+For the last step see
+\lean{EndSealEscape}{29}{Finite exceptions},
+\lean{EndSealEscape}{43}{Correction},
+\lean{EndSealEscape}{63}{Reflection},
+\lean{EndSealRoot}{27}{Closed criterion},
+\lean{EndSealRoot}{34}{Obstruction},
+\lean{EndSealControls}{42}{Collision} and
+\lean{EndSealControls}{51}{Examples}.
 \endgroup
 
 \subsection{Supporting records}
