@@ -418,6 +418,28 @@
       "reviews": [
         "reviews/limits.md"
       ]
+    },
+    {
+      "id": "C013",
+      "title": "Sufficient conditions for three effective strategies",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C004",
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Abstract.lean",
+        "formal/FrontierResearch/AbstractMeeting.lean",
+        "formal/FrontierResearch/AbstractExamples.lean"
+      ],
+      "reviews": [
+        "reviews/abstract.md"
+      ]
     }
   ]
 }
