@@ -2,12 +2,12 @@
 
 [Four-page draft](../output/pdf/one-step.pdf) · [Source guide](../sources/README.md)
 
-The paper gives ordinary arguments for all four clauses. The proof records contain additional checks and definitions. Lean verifies [all four statements](../formal/README.md). Pages 2-4 link declarations at [49c689a](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/49c689a13a109f0683d6a9743f9fc349d0c88d33/formal).
+The paper gives ordinary arguments for all four clauses. The proof records contain additional checks and definitions. Lean verifies [all four statements](../formal/README.md). Pages 2-4 link declarations at [e885f83](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/e885f8369a7c31ccdbd56b81137e246a870efa07/formal).
 
 * Page 1 fixes the statement and shows a loop with an exit.
-* Page 2 proves [cofinality](../research/claims/C002.md).
-* Page 3 proves [enumeration](../research/claims/C004.md) and [joining](../research/claims/C003.md).
-* Page 4 rules out [total selectors](../research/claims/C005.md).
+* Page 2 reduces [cofinality](../research/claims/C002.md) to [one target](../research/claims/C006.md).
+* Page 3 proves [enumeration](../research/claims/C004.md) and [joining](../research/claims/C003.md) on both [domains](../research/claims/C007.md).
+* Page 4 rules out even a [total size bound](../research/claims/C005.md). The appendices cover [numerical programs](../research/claims/C008.md) and [tree codes](../research/claims/C009.md).
 
 ## Rebuild
 

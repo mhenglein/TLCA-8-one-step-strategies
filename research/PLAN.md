@@ -12,4 +12,11 @@ For each route, stop and record a counterexample if an invariant fails. A proof 
 
 ## Outcome
 
-C002 implements the certificate search. C004 implements the chain extension. For C003 the final proof uses [A004](approaches/A004.md) to redirect that enumeration at certified centers. C005 uses a single program covering every input pair. [Exact declarations](../formal/FrontierResearch.lean) and [the clean replay](../results/all.json) cover the four targets. The earlier cycle construction is historical. Any future work on reduction-only meetings must state a separate problem.
+C002 implements the certificate search. C004 implements the chain extension. For C003 the final proof uses [A004](approaches/A004.md) to redirect that enumeration at certified centers. C005 uses a single program covering every input pair. [Exact declarations](../formal/FrontierResearch.lean) and [the first clean replay](../results/all.json) cover the four targets. The earlier cycle construction is historical. Any future work on reduction-only meetings must state a separate problem.
+
+## Follow-up checks at 6258048
+
+1. Test the closed-domain reading with an erasing expansion. [C007](claims/C007.md) proves the failure of unrestricted E and C to preserve closedness and supplies the restricted maps. Recheck [C002](claims/C002.md), [C003](claims/C003.md) and [C004](claims/C004.md) against both domains.
+2. Use the projection argument in both directions and concatenate pairwise meetings. [C006](claims/C006.md) verifies the one-target condition and simultaneous finite meetings.
+3. Strengthen [C005](claims/C005.md) to defeat even numerical bounds with B fixed. [C008](claims/C008.md) proves the representation direction for all defined recursive runs. [C009](claims/C009.md) removes any reliance on the earlier template input by proving the result directly on bijective arithmetic codes.
+4. Check the [combined proof](../results/strengthened.json), [reader objections](../reviews/strengthening.md) and [paper](../paper/README.md). The [original question](problem.md) is unchanged.

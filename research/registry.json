@@ -100,12 +100,16 @@
         "formal/FrontierResearch/Strategy.lean",
         "formal/FrontierResearch/Cofinal.lean",
         "results/cofinal.json",
-        "results/all.json"
+        "results/all.json",
+        "formal/FrontierResearch/Strengthening.lean",
+        "formal/FrontierResearch/Closed.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
       ]
     },
     {
@@ -123,12 +127,16 @@
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Joining.lean",
         "formal/FrontierResearch/RedirectCore.lean",
-        "results/all.json"
+        "results/all.json",
+        "formal/FrontierResearch/Closed.lean",
+        "formal/FrontierResearch/Strengthening.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
       ]
     },
     {
@@ -145,34 +153,44 @@
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Chains.lean",
         "formal/FrontierResearch/Enumeration.lean",
-        "results/all.json"
+        "results/all.json",
+        "formal/FrontierResearch/Closed.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
       ]
     },
     {
       "id": "C005",
-      "title": "A total selector would bound its own diagonal",
+      "title": "No total upper bound with the right input fixed",
       "status": "established",
       "path": "research/claims/C005.md",
       "owner": "Codex TLCA-8",
       "next_step": "Preserve the stated quantifiers and repeat the audit on changes.",
       "depends_on": [
-        "Q004"
+        "Q004",
+        "C008",
+        "C009"
       ],
       "evidence": [
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Boxes.lean",
         "formal/FrontierResearch/Diagonal.lean",
-        "results/all.json"
+        "results/all.json",
+        "formal/FrontierResearch/Bounds.lean",
+        "formal/FrontierResearch/Encoding.lean",
+        "formal/FrontierResearch/TreeCode.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
       ]
     },
     {
@@ -186,18 +204,23 @@
         "C002",
         "C003",
         "C004",
-        "C005"
+        "C005",
+        "C006",
+        "C007"
       ],
       "evidence": [
         "paper/build.py",
         "output/pdf/one-step.pdf",
         "results/all.json",
-        "formal/FrontierResearch.lean"
+        "formal/FrontierResearch.lean",
+        "formal/FrontierResearch/Strengthening.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
         "reviews/source-and-proof.md",
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
       ]
     },
     {
@@ -232,10 +255,103 @@
       "evidence": [
         "formal/FrontierResearch/Joining.lean",
         "formal/FrontierResearch/RedirectCore.lean",
-        "results/all.json"
+        "results/all.json",
+        "formal/FrontierResearch/Closed.lean",
+        "results/strengthened.json"
       ],
       "reviews": [
-        "reviews/recheck.md"
+        "reviews/recheck.md",
+        "reviews/strengthening.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "One target and simultaneous finite meetings",
+      "path": "research/claims/C006.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Check both meetings if the base strategy changes.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Strengthening.lean",
+        "formal/FrontierResearch/Joining.lean",
+        "formal/FrontierResearch.lean",
+        "results/strengthened.json"
+      ],
+      "reviews": [
+        "reviews/strengthening.md"
+      ]
+    },
+    {
+      "id": "C007",
+      "title": "Closed trajectories and failures of the unrestricted maps",
+      "path": "research/claims/C007.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Retest the closed wrapper on graph changes.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Closed.lean",
+        "formal/FrontierResearch/Joining.lean",
+        "formal/FrontierResearch/RedirectCore.lean",
+        "formal/FrontierResearch.lean",
+        "results/strengthened.json"
+      ],
+      "reviews": [
+        "reviews/strengthening.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "Closed representation of defined recursive computations",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Preserve sequential search and the forward simulation.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RecursiveCode.lean",
+        "formal/FrontierResearch/Numerals.lean",
+        "formal/FrontierResearch/RecursiveTerms.lean",
+        "formal/FrontierResearch/RecursiveCompiler.lean",
+        "formal/FrontierResearch/RecursiveControls.lean",
+        "formal/FrontierResearch.lean",
+        "results/strengthened.json"
+      ],
+      "reviews": [
+        "reviews/strengthening.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Direct impossibility on bijective arithmetic tree codes",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Check the size bound and constructor operations after any recoding.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Encoding.lean",
+        "formal/FrontierResearch/TreeCode.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Boxes.lean",
+        "formal/FrontierResearch.lean",
+        "results/strengthened.json"
+      ],
+      "reviews": [
+        "reviews/strengthening.md"
       ]
     }
   ]

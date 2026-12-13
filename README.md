@@ -2,22 +2,28 @@
 
 [Four-page paper](output/pdf/one-step.pdf) · [Four Lean theorems](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**All four results transfer to full beta reduction under Statman’s conversion definition.** [A clean build](results/all.json) checked all four Lean proofs, 43 exact axiom inventories and fresh kernel replay. The review was by independent AI readers. No priority or peer review claim.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. The [clean verification](results/strengthened.json) passed 107 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
-[Our selector](formal/FrontierResearch/Cofinal.lean) builds finite tables of choices. Before adding a step it checks that every assigned term still has a route to a reduct of its complete development. The search is computable and very expensive.
+[Our selector](formal/FrontierResearch/Cofinal.lean) builds finite tables of choices. Before adding a step it checks that every assigned term still has a route to a reduct of its complete development. This single target is [equivalent to cofinality](research/claims/C006.md). The search terminates but can be very expensive.
 
 | Statement from Statman | Argument | Evidence |
 |---|---|---|
 | One contraction can catch up with every reduct | [Finite extensions](research/claims/C002.md) | [Strategy.A](formal/FrontierResearch/Strategy.lean) |
 | Conversion orbits can meet at a common reduct | [Redirect at a certified center](research/approaches/A004.md) | [Joining.C](formal/FrontierResearch/Joining.lean) |
 | One orbit can list a whole conversion class | [Join finite chains](research/claims/C004.md) | [Enumeration.E](formal/FrontierResearch/Enumeration.lean) |
-| No total common-reduct selector exists | [Growing tail](research/claims/C005.md) | [Diagonal.noSelector](formal/FrontierResearch/Diagonal.lean) |
+| No total common-reduct selector exists | [Fixed right input](research/claims/C005.md) | [noTotalSelector](formal/FrontierResearch.lean) |
 
 The [precise statements](research/problem.md) matter. Church-Rosser here permits expansions. Enumeration needs one seed per class. The last result concerns a function defined on all pairs, even nonconvertible ones.
 
-The strategies are executable Lean definitions. The fourth result uses one closed lambda program on numerical codes. The [coding argument](research/claims/C005.md) uses Church’s representation theorem in ordinary mathematics. See [formal scope and controls](formal/README.md).
+## What is stronger
+
+* The same joining algorithm works for any [nonempty finite family](research/claims/C006.md) of mutually convertible terms. Members can take different numbers of steps.
+* The unrestricted enumeration and joining algorithms can introduce free variables. The [closed-only constructions](research/claims/C007.md) keep every intermediate term closed.
+* Even fixing one closed input, no total algorithm can bound the size of the smallest common reduct on joinable closed pairs. Lean [translates recursive programs](research/claims/C008.md) and checks the argument on a [bijective numbering of terms](research/claims/C009.md).
+
+The positive strategies are executable Lean definitions. Their effectiveness follows from the given algorithms and termination proofs. The negative theorem uses finite recursive programs on numerical codes. See the [formal scope](formal/README.md) and [independent AI review](reviews/strengthening.md). No priority or external peer review claim is made.
 
 ## Check the proof
 

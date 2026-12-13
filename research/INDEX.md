@@ -40,9 +40,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Preserve the stated quantifiers and repeat the audit on changes.
 
-- [C005: A total selector would bound its own diagonal](../research/claims/C005.md) (established)
+- [C005: No total upper bound with the right input fixed](../research/claims/C005.md) (established)
   - Owner: Codex TLCA-8
   - Next: Preserve the stated quantifiers and repeat the audit on changes.
+
+- [C006: One target and simultaneous finite meetings](../research/claims/C006.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Check both meetings if the base strategy changes.
+
+- [C007: Closed trajectories and failures of the unrestricted maps](../research/claims/C007.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Retest the closed wrapper on graph changes.
+
+- [C008: Closed representation of defined recursive computations](../research/claims/C008.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Preserve sequential search and the forward simulation.
+
+- [C009: Direct impossibility on bijective arithmetic tree codes](../research/claims/C009.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Check the size bound and constructor operations after any recoding.
 
 ## Experiments
 
