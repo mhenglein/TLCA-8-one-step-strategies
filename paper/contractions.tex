@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 \hypersetup{pdftitle={Can two contraction orbits always meet?}}
-\newcommand{\proofrev}{5465aa55c9c59e24c7fffaa5689fc5f4ee2d9896}
+\newcommand{\proofrev}{c38469f0a167e4fd132ea2d8d5a195908ffb7ddf}
 \newcommand{\papertype}{working paper}
-\newcommand{\pages}{9}
+\newcommand{\pages}{12}
 \newcommand{\pair}[2]{[#1,#2]}
 \newcommand{\conv}{\simeq_{\beta}}
 \begin{document}
@@ -49,9 +49,9 @@ orbits on every other class. For every total computable radius
 on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
-Pages 2--4 prove Theorem 1 and a bound-dependent guarantee. Pages 5--7 prove
-Theorem 2 and identify what remains. Lean checks the three theorems in the numerical program model. The narrowing on page 7 of the remaining task is an ordinary consequence.
-Pages 8--9 add all classes whose complete developments never repeat.
+Pages 8--9 add nonrepeating complete developments. Pages 10--12 show that a
+conversion test on periodic terms alone would suffice. Lean checks the four theorems.
+The further reduction on page 7 is an ordinary consequence.
 
 \sources{
 \links{Question}{\repo{research/questions/Q005.md}{Exact scope}\quad
@@ -467,4 +467,150 @@ a separately chosen strategy for the missing classes would itself require proof.
  \lean{RayPair}{9}{Remaining pair}}
 \links{Examples}{\lean{RayControls}{22}{Return}\quad\lean{RayControls}{36}{Growth}\quad
  \lean{RayControls}{51}{No repetition}\quad\lean{RayControls}{69}{Infinite reducts}}}
+
+\pagehead{Theorem 4\quad /\quad Periodic terms}{Keeping a block of phases reachable}
+Call $t$ \emph{periodic} if $d^p(t)=t$ for some $p>0$. A repeating class contains
+a periodic term. Every member reduces to each such term by recurrence.
+
+\textbf{Theorem 4.} Let $W$ be a computably enumerable relation on ordered pairs
+of terms. Whenever periodic $u,v$ are in different classes, require $W(u,v)$.
+There is one total recursive cofinal contraction strategy taking a changing step
+whenever possible and joining every convertible pair, unless the following holds.
+\panel{The class is untagged and contains periodic $u,v$ with $W(u,v)$.}
+
+Thus it would suffice to recognize nonconversion on periodic pairs, with no behavior
+required off that domain. This is a sufficient condition. A warning $W$ may also
+give false alarms. Page 12 gives unconditional applications.
+
+Here $W$ has a total recursive test on two term codes and a depth. It never
+accepts a pair outside $W$ and eventually accepts at every greater depth on $W$.
+For an enumerator, test for appearance within that many steps. Lean uses the
+finite test directly.
+
+\subhead{What the table must certify}
+Say $F(x,y)$ holds when $x\red u$ and $y\red v$ for some periodic $u,v$ with
+$W(u,v)$. Every member of either class reduces to the corresponding periodic point by
+confluence and recurrence. Hence $F$ depends only on the classes, and $F(x,x)$ is
+equivalent to a false alarm in the class. As on page 8, $P$ denotes allowed steps and $B(a)$ the finite ball.
+A key $a$ is \emph{strong} when
+\formula{\forall z\in B(a)\ \exists n\ge0\ \forall j\in[n,2n]\quad a\ P^*\ z_j.}
+A key has a \emph{fixed meeting with a cycle} if it and every phase of some periodic
+term have fixed paths to a single point. The cycle may depend on the key.
+
+For each key require strength, $F(a,a)$, or a fixed meeting with a cycle. For each
+ordered pair of keys $a,b$ require that one is strong, $F(a,b)$ holds, or they
+have fixed paths to a common point. All are positive tests. Keep ordinary safety. The search need never decide that
+a key fails to be strong. It checks a disjunction of positive certificates.
+
+\subhead{If only strong keys are reachable}
+From a start $x$ assume all keys reachable by $P$ are strong. If $x\,P^* a$
+and $a\Rightarrow b$, then $x$ can reach all $b_j$ for $j$ in some $[n,2n]$.
+Use the first key on the serialization as on page 8, or take $n=0$.
+Consequently if $x\red t$, some $t_i$ is reachable. Induct along this reduction,
+lifting the next step by $a_i\Rightarrow b_i$ and adding the shift obtained above.
+
+\sources{
+\links{Conditions}{\lean{BlockRule}{13}{Warning hypothesis}\quad\lean{BlockRule}{16}{Class test}\quad
+ \lean{BlockRule}{19}{Cycle}\quad\lean{BlockRule}{29}{Table}}
+\links{Reach}{\lean{BlockAccess}{10}{Strong keys}\quad\lean{BlockAccess}{43}{One step}\quad
+ \lean{BlockAccess}{61}{Some phase}\quad\lean{BlockAccess}{75}{Next block}}
+\links{Theorem 4}{\lean{BlockProgram}{60}{Uniform guarantee}\quad
+ \lean{BlockProgram}{77}{Sufficient condition}}}
+
+\pagehead{Theorem 4\quad /\quad Proof}{Why two starts can still meet}
+Fix a repeating class without a false alarm. Suppose first that each start can reach
+only strong keys. Free terms, including any free starts, have all choices until we
+install paths. Choose a periodic $t$ of period $p$. For each start mark the indices
+$i$ for which $t_i$ is reachable by $P$. Both sets have period $p$. Each is nonempty
+by the last paragraph of page 10, since both starts reduce to $t$. From any marked $i$, applying page 10 to $t_i\Rightarrow t_{i+1}$
+marks the entire interval
+\formula{[i+1+n,\ i+1+2n]\qquad\text{for some }n\ge0.}
+
+Suppose the two sets are disjoint. Take a longest consecutive run from either set,
+of length $L$. It exists since neither set can contain $p$ consecutive indices.
+Shift this run by a multiple of $p$ so that the other set has a last index $i$
+before the run. The next block forced from $i$ must start after the run, so
+$n\ge L$. That block has length $n+1>L$, a contradiction. A shared index gives
+a common destination.
+
+If only one start can reach a key that is not strong, that key has a fixed meeting
+with a cycle by the key test, since $F$ fails inside the class. The other start
+can reach a phase of that cycle. If both reach such
+keys, use the pair test. In each case the two starts have a common $P$-destination.
+
+\subhead{Install a meeting and retain the tests}
+Given $x,y$ in this class, include $d(x)$, all keys of this class and all phases of
+one chosen periodic term. Join these finitely many starts successively by the argument
+above. The endpoint $w$ is below $d(x)$ and recurrent, since a cycle point reduces
+to it. Install paths backwards, retaining old choices and reusing installed suffixes.
+Every key of this class now has a fixed path to $w$. This restores safety since
+$d(a)\red w$ for each such key $a$. If $x=w$ still needs a step, assign any step
+there as on page 2. Every fixed path to $w$ remains available, including empty ones.
+All affected keys now have fixed meetings with the same cycle and with one another.
+
+On a class with a false alarm, serve $x$ by ordinary safety. The same two periodic
+witnesses give $F$ for every pair of keys in this class, including each diagonal.
+On a nonrepeating class use pages 8--9. All keys there must be strong, since either alternative witnesses repetition.
+Strength implies the old test. Access to all late iterates restores strength.
+
+Each extension changes only one class. Other classes retain all earlier paths.
+Two keys in different classes either satisfy the pair test by strength or are
+both in repeating classes. In the latter case each can reach a periodic term,
+and the hypothesis gives $F$ between them. This proves extension.
+
+\sources{
+\links{Meeting}{\lean{BlockRun}{29}{Longer run}\quad\lean{BlockRun}{54}{Overlap}\quad
+ \lean{BlockAccess}{80}{Shared phase}\quad\lean{BlockMeet}{33}{All cases}}
+\links{Install}{\lean{BlockMeet}{53}{Finite family}\quad\lean{BlockExtend}{11}{Cycle phases}\quad
+ \lean{BlockKeep}{27}{Preservation}\quad\lean{BlockKeep}{61}{Late iterates}}
+\links{Extension}{\lean{BlockExtend}{48}{All classes}\quad\lean{BlockProbe}{70}{Scheduling rule}}}
+
+\pagehead{Theorem 4\quad /\quad Consequences}{What a periodic test buys us}
+The case split on page 11 proves that finite witnesses exist. In the schedule on
+page 4 raise one depth bound for all candidate tables, paths, periods, blocks and
+warning tests together. Accept any extension passing the positive tests and serving
+$x$, with a fixed meeting or $F(x,x)$. Even in the false-alarm case, a finite
+extension and the two witnesses eventually appear with a positive warning. No test
+waits for a negative answer. Apply Theorem 2, then repair stationary choices.
+
+\textbf{Corollary.} For any total recursive radius $b(u,v)$ use as $W$ disjointness
+of the two balls of this radius. Overlap implies conversion. Hence the only possible
+exceptions are untagged classes containing two distinct periodic terms with disjoint
+balls. Even at radius zero this covers every class with at most one periodic term.
+
+\subhead{How to certify a finite set of periodic terms}
+Suppose a finite set $S$ contains a member of the class, is closed under $d$ and
+passes this test for each $a\in S$.
+\formula{a\Rightarrow b\quad\Longrightarrow\quad
+       \exists i\ge0\quad b_i\in S.}
+Then $S$ contains every periodic term of the class. From the member in $S$ reduce
+to any such term $t$. Induct along the path as on page 10, using the test instead
+of strength. Some $t_i$ belongs to $S$, hence so does $t$ by cycling. Conversely,
+if all periodic terms of a repeating class form a finite set, it is closed under $d$.
+For $a\Rightarrow b$ as above, $b$ repeats by class invariance. It therefore reaches
+a periodic $b_i$ in this set. The finite list of parallel endpoints is computable by syntax. To certify an exact
+list for a repeating class, additionally verify membership in the class and periodicity
+for every listed element, and require a nonempty list. All these tests admit finite
+witnesses. Their failure to finish is no evidence of an infinite list.
+
+\textbf{Example.} The bare counter $G$ has infinitely many reducts, yet $S=\{I\,H\}$
+works. Here $H,J$ are from pages 6--7. The parallel outcomes of $H$ are
+$H,J,I\,G,I\,H$. For $I\,H$ each may also retain its leading $I$.
+Two rounds of $d$ send each outcome to $I\,H$, itself fixed. Thus the corollary
+covers this entire untagged class, which Theorem 3 left exceptional.
+
+\textbf{Limit.} Put $V=\lambda x a.x\,x\,(a\,I)$ and $K=\lambda a.V\,V\,(a\,I)$.
+For every left-associated chain $A$ of at least two copies of $I$, $K\,A$ is fixed
+under $d$. One $I$ disappears and one is appended. Ordinary contractions can shorten
+the chain. For every reduct of $K\,A$, page 2 gives a path back since $d(K\,A)=K\,A$.
+These recurrent applications are untagged by page 7 and all belong to one class. Finiteness therefore
+fails in general. We have no exact periodic comparison or unrestricted strategy.
+
+\sources{
+\links{Program}{\lean{BlockCode}{17}{Warning}\quad\lean{BlockProgram}{33}{Tests}\quad
+ \lean{BlockProgram}{39}{Search}\quad\lean{BlockBounds}{41}{Radius}}
+\links{Finite sets}{\lean{BlockCore}{20}{Coverage}\quad\lean{BlockCore}{40}{Converse}\quad
+ \lean{BlockExample}{14}{Singleton}\quad\lean{BlockExample}{29}{Counter class}}
+\links{Limit}{\lean{BlockInfinite}{29}{Infinite family}\quad\lean{BlockExample}{34}{No finite set}\quad
+ \lean{BlockExample}{54}{Radius zero}}}
 \end{document}
