@@ -1,3 +1,4 @@
+import FrontierResearch.ProtectBeta
 import FrontierResearch.DirectedBeta
 import FrontierResearch.StrictExamples
 import FrontierResearch.StrictProgram
@@ -187,3 +188,14 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.DirectedBeta.loop
 #print axioms FrontierResearch.DirectedBeta.exception
 #print axioms FrontierResearch.DirectedBeta.unbounded
+#print axioms FrontierResearch.Protect.converge
+#print axioms FrontierResearch.Protect.many
+#print axioms FrontierResearch.Protect.installList
+#print axioms FrontierResearch.Protect.collect
+#print axioms FrontierResearch.Protect.localExtension
+#print axioms FrontierResearch.Protect.ready
+#print axioms FrontierResearch.Protect.strategy
+#print axioms FrontierResearch.Protect.finiteBall
+#print axioms FrontierResearch.ProtectBeta.controlled
+#print axioms FrontierResearch.ProtectBeta.bounded
+#print axioms FrontierResearch.ProtectBeta.fourControl
