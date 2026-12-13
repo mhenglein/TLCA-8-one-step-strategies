@@ -1,3 +1,4 @@
+import FrontierResearch.MeetingTime
 import FrontierResearch.Positive
 import FrontierResearch.Controls
 import FrontierResearch.Strengthening
@@ -28,17 +29,7 @@ theorem conversionClass :
 
 /-- Conversion here needs no ranking function or enumeration algorithm. -/
 theorem joinConverts {x y z} (u : Multi x z) (v : Multi y z) : Converts x y := by
-  have forward : Converts x z := by
-    clear v
-    induction u with
-    | refl => exact .nil _
-    | tail _ e ih => exact ih.trans (.one (.inl e))
-  have backward : Converts z y := by
-    clear forward u
-    induction v with
-    | refl => exact .nil _
-    | tail _ e ih => exact .cons (.inr e) ih
-  exact forward.trans backward
+  exact joinConversion ⟨z,u,v⟩
 
 /-- A single total recursive binary program on the bijective tree codes
 must compute the output code on every pair, even nonconvertible ones. -/

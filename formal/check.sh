@@ -20,6 +20,7 @@ modules=(
   FrontierResearch/{Numerals,RecursiveCode,RecursiveTerms,RecursiveCompiler,RecursiveControls,Bounds,Encoding,TreeCode}
   FrontierResearch/{Effective,Compute,ListCode,Below,Binder,SyntaxCode}
   FrontierResearch/{CoverCode,PathCode,CofinalCode,ChainCode,Positive}
+  FrontierResearch/MeetingTime
   FrontierResearch AxiomAudit
 )
 for mod in "${modules[@]}"; do

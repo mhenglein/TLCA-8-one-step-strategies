@@ -128,3 +128,6 @@ import FrontierResearch
 #print axioms FrontierResearch.Chains.Graph.selfCheck
 #print axioms FrontierResearch.Chains.Graph.assigned
 #print axioms FrontierResearch.Chains.Graph.entry
+#print axioms FrontierResearch.Eff.C.maxSize
+#print axioms FrontierResearch.noMeetingDeadline
+#print axioms FrontierResearch.lateMeetings
