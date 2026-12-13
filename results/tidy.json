@@ -1,0 +1,28 @@
+{
+  "revision": "3b1b35c8eda6e4beb9a4ac5039dd81967bc108bb",
+  "date": "2026-12-13",
+  "scope": "Typesetting and PDF verification for the four original results and Q005 through C026. No new formal claims.",
+  "commands": [
+    "git archive 3b1b35c8eda6e4beb9a4ac5039dd81967bc108bb | tar -x -C <empty-directory>",
+    "python3 paper/build.py --check"
+  ],
+  "tectonic": "0.17.0",
+  "pypdf": "6.12.2",
+  "source_date_epoch": 1797120000,
+  "summary": [
+    "PASS one-step: 4 pages, 36 links, SHA-256 095a9db0167da1d4c797b178fbb0f723f459c31d259f33b2f44df8e094875702",
+    "PASS contractions: 9 pages, 83 links, SHA-256 f814879b69be1a299586f76f7e2fb269d3cec88c94a76928e74942fb633a6112"
+  ],
+  "original_links_retained": 34,
+  "distinct_pinned_declarations": 77,
+  "distinct_external_documents_http_200": 7,
+  "source_sha256": {
+    "paper/one-step.tex": "c6aa6ee6a16004532f4f21b0ae5b2a17187788649d754f84f740f64168ab6797",
+    "paper/contractions.tex": "fc9615ad6d0515b9da9e2c0fb175533d0619cbcab5997f3cc855d19dc9ba9269",
+    "paper/tlca8.sty": "de5466aa4b5a34c16f35e3ef4e526bb2dc2ac7e20eae39065c137ed5c8bcc6fc",
+    "paper/build.py": "885d98677adb6601fa8415f796ddefa59e6c9da5f1ecc1c89dfcdb0b2ee54ec2",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "output/pdf/one-step.pdf": "095a9db0167da1d4c797b178fbb0f723f459c31d259f33b2f44df8e094875702",
+    "output/pdf/contractions.pdf": "f814879b69be1a299586f76f7e2fb269d3cec88c94a76928e74942fb633a6112"
+  }
+}

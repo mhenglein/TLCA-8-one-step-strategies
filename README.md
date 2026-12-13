@@ -27,6 +27,6 @@ For example, let I be the identity and let Ω reduce to itself. In Ω (I I), con
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/rays.json) · [Paper checks](results/rays-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/rays.json) · [Paper checks](results/tidy.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

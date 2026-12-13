@@ -24,7 +24,7 @@ Read the [separate note](paper/contractions.md), [internal review](reviews/recur
 
 ## Editable papers
 
-[Issue 36](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/36) covers the [four original results](paper/one-step.tex) and the [contraction-only working paper](paper/contractions.tex). See the [PDFs and build](paper/README.md), [review](reviews/latex.md) and [verification](results/latex.json). Keep the sources, matching PDFs and public links together on each revision. The [next build](results/rays-paper.json) covers both papers through C026.
+[Issue 36](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/36) covers the [four original results](paper/one-step.tex) and the [contraction-only working paper](paper/contractions.tex). See the [PDFs and build](paper/README.md), [review](reviews/latex.md) and [verification](results/latex.json). Keep the sources, matching PDFs and public links together on each revision. The [next build](results/rays-paper.json) covers both papers through C026. [Issue 39](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/39) covers cleanup, the [audit of merged work and supporting proof notes](reviews/tidy.md) and [revised PDFs](results/tidy.json).
 
 ## Scope and review
 
