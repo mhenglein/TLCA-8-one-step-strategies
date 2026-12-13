@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 \hypersetup{pdftitle={Can two contraction orbits always meet?}}
-\newcommand{\proofrev}{0c83ec886127c54ff65bbd86ff851a3d18a72f73}
+\newcommand{\proofrev}{933ceb65ee93b755ba8b2618bd52c0e57012dc0a}
 \newcommand{\papertype}{working paper}
-\newcommand{\pages}{14}
+\newcommand{\pages}{15}
 \newcommand{\pair}[2]{[#1,#2]}
 \newcommand{\conv}{\simeq_{\beta}}
 \begin{document}
@@ -50,8 +50,8 @@ on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
 Pages 8--14 cover nonrepeating developments and classes with a bounded number
-of cycles. A conversion test on periodic terms would suffice. Lean checks all five
-theorems. The further reduction on page 7 is an ordinary consequence.
+of cycles. Testing conversion on periodic terms would suffice. Page 15 rules out four
+size limits. Lean checks all five theorems. Page 7 ends with an ordinary corollary.
 
 \sources{
 \links{Question}{\repo{research/questions/Q005.md}{Exact scope}\quad
@@ -703,4 +703,55 @@ leave the strategy question open.
  \lean{PhaseSearch}{75}{Both ways}\quad\lean{PhaseSearch}{83}{Sufficiency}}
 \links{Examples}{\lean{PhaseExamples}{23}{Three-cycle}\quad\lean{PhaseResult}{68}{Periods alone}\quad
  \lean{PhaseExamples}{48}{Edge}\quad\lean{PhaseExamples}{63}{First steps}}}
+
+\pagehead{Search limits\quad /\quad Examples}{When a detour is necessary}
+Measure a cycle by the minimum, maximum, sum or mean of the syntax sizes of its
+distinct phases. Can we always connect two convertible cycles on the graph of
+page 13 without exceeding the larger endpoint value? \textbf{No, for each measure.}
+
+It suffices to isolate the starting cycle at or below a threshold. Inspect parallel edges
+out of one phase. Any exit elsewhere shifts to an exit from this phase, since $d$
+preserves parallel steps and permutes each cycle. We can also shift the target
+forward when computing its score. Only periodic targets matter.
+
+\subhead{Minimum and maximum}
+Let $I$ denote the identity. For $j=0,2$ use $j$ extra copies of $I$ and $j$
+unused binders in
+\formula{Y=\lambda z u b_1\ldots b_j w.w\,u\,u\,z,\qquad
+ X=\lambda x a y.y\,Y\,x\,\underbrace{I\,\cdots\,I}_{j}\,x.}
+Start at $T=X\,X\,X\,Y$. The only redex consumes one argument at a time, first
+in $X$, then in $Y$, returning to $T$. For $j=0,2$ the two lists of phase sizes are
+\formula{(70,85,64,61,58,73),\qquad (96,119,90,87,84,107,103,99).}
+In $\pair{T_i}{T_{i+r}}$ use indices modulo the period. A parallel step changes
+the offset $r$ by at most one, since it can advance either, both or neither.
+All offsets are convertible. Add the two phase sizes and four nodes for the pair.
+
+\textbf{Maximum.} With six phases, offsets 1 and 3 score 159 and 147. Leaving
+offset 1 requires 0 or 2, scoring 174 or 162.
+
+\textbf{Minimum.} With eight phases, offsets 4 and 0 score 184 and 172. Leaving
+offset 4 requires 3 or 5, both scoring 187.
+
+\subhead{Sum and mean}
+Use the six phases again. Set $U=\lambda p a b c e x.x\,p\,p\,I\,I\,I\,x$ and
+$S(r)=U\,T_r\,T_r\,I\,I\,I\,U$. All $S(r)$ are convertible by advancing both
+copies. Six developments restore the term. The outer spine loses one argument
+per round before the last step restores it, so the period is least. There are two
+copies of $T_{r+i}$ at round $i$ and one extra at $i=1$. Counting the other nodes gives
+\formula{56+52+50+46+42+38 + 2\sum_{i=0}^5 |T_i| + |T_{r+1}|=1106+|T_{r+1}|.}
+Compare offsets 5 and 3, with sums 1176 and 1164. In $S(5)$ the head and both
+copies may advance independently. The second argument disappears within two
+rounds. For a periodic successor, read its cycle after these rounds. Advancing
+the first copy alone relative to the head gives offset 0, advancing the head alone
+gives 4, and matching choices retain 5. Other successors can be transient.
+Offsets 0 and 4 have sums 1191 and 1179. Thus every exit exceeds 1176 in sum
+and 196 in mean. Other computable bounds remain possible.
+
+\sources{
+\links{Method}{\lean{PeakCut}{31}{Shift}\quad\lean{PeakCut}{42}{Separation}\quad
+ \lean{PeakList}{20}{All successors}\quad\lean{PeakList}{33}{Converse}}
+\links{Pairs}{\lean{PeakTerms}{42}{Six}\quad\lean{PeakTerms}{45}{Eight}\quad
+ \lean{PeakResult}{22}{Maximum}\quad\lean{PeakResult}{43}{Minimum}}
+\links{Copies}{\lean{PeakCarried}{43}{Choices}\quad\lean{PeakCarried}{85}{Sums}\quad
+ \lean{PeakCost}{57}{Sum barrier}\quad\lean{PeakCost}{60}{Mean barrier}}}
 \end{document}
