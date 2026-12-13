@@ -1,3 +1,4 @@
+import FrontierResearch.Positive
 import FrontierResearch.Controls
 import FrontierResearch.Strengthening
 import FrontierResearch.Bounds
@@ -72,5 +73,24 @@ theorem noRecursiveConfluenceFunction :
       ∀ x y, Converts x y → Multi x (H x y) ∧ Multi y (H x y) := by
   rintro ⟨H,eff,sel⟩
   exact noConfluenceFunction ⟨H,Recursive.pairProgram eff,sel⟩
+
+/-- The three concrete witnesses and the impossibility statement share
+one numerical notion of computation and one bijection on all terms. -/
+theorem tlcaEight :
+    (Eff.EffectiveStrategy Strategy.A ∧
+      (∀ x, ((∀ y, ¬ Step x y) ∧ Strategy.A x = x) ∨ Step x (Strategy.A x)) ∧
+      ∀ x y, Multi x y → ∃ n, Multi y (System.iterate Strategy.A x n)) ∧
+    (Eff.EffectiveStrategy Joining.C ∧
+      (∀ x, Step x (Joining.C x) ∨ Step (Joining.C x) x) ∧
+      ∀ x y, Converts x y →
+        ∃ m n z, System.iterate Joining.C x m = z ∧ System.iterate Joining.C y n = z ∧
+          Multi x z ∧ Multi y z) ∧
+    (Eff.EffectiveStrategy E ∧
+      (∀ x, Step x (E x) ∨ Step (E x) x) ∧
+      ∀ x, ∃ s, Converts x s ∧ ∀ y, Converts x y → ∃ n, System.iterate E s n = y) ∧
+    (¬ ∃ H, EffectiveOnCodes H ∧
+      ∀ x y, Converts x y → Multi x (H x y) ∧ Multi y (H x y)) := by
+  obtain ⟨a,c,e,_⟩ := Eff.effectiveStrategies
+  exact ⟨⟨a,cofinalReduction⟩,⟨c,commonReduct⟩,⟨e,conversionClass⟩,noTotalSelector⟩
 
 end FrontierResearch

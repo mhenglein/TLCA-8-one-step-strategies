@@ -1,5 +1,5 @@
 import FrontierResearch.ChainCode
-import FrontierResearch.Closed
+import FrontierResearch.SyntaxCode
 
 /-! Uniform total recursive programs on all numerical inputs. -/
 namespace FrontierResearch.Eff
@@ -86,4 +86,15 @@ theorem programs (d : SyntaxOps) :
   simp only [effective_iff]
   exact ⟨a.choose Covered.termsCover (C.id Tm),d.redirect e,e,d.redirect c,c⟩
 end SyntaxOps
+
+theorem syntaxOps : SyntaxOps :=
+  ⟨(C.id Tm).stepList,(C.id Tm).develop,(C.id Tm).tmSize,C.closedAt (C.const _ 0) (C.id Tm)⟩
+
+/-- All five programs terminate on every natural number. The last two
+witness the closed-domain versions, with total extensions to open inputs. -/
+theorem effectiveStrategies :
+    EffectiveStrategy A ∧ EffectiveStrategy Joining.C ∧ EffectiveStrategy E ∧
+    EffectiveStrategy Restricted.joinStep ∧ EffectiveStrategy Restricted.enumStep :=
+  syntaxOps.programs
+
 end FrontierResearch.Eff
