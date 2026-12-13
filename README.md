@@ -1,6 +1,8 @@
 # TLCA 8 · Effective one-step strategies
 
-[Four-page paper](output/pdf/one-step.pdf) · [Technical appendix](research/appendix.md) · [Combined Lean theorem](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
+**Original results** · [Four-page PDF](output/pdf/one-step.pdf) · [LaTeX](paper/one-step.tex) · [Technical appendix](research/appendix.md) · [Combined Lean theorem](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
+
+**Contraction-only question** · [Working paper PDF](output/pdf/contractions.pdf) · [LaTeX](paper/contractions.tex) · [Shared style](paper/tlca8.sty) · [Build both papers](paper/README.md#rebuild-or-verify)
 
 **All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/clock.json) passed 314 exact axiom checks and fresh kernel replay.
 

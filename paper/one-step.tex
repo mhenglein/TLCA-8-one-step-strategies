@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tlca8}
+\hypersetup{pdftitle={One step at a time}}
+\newcommand{\proofrev}{70ce1e48a663bd2157737add945fba1f14c28f79}
+\newcommand{\papertype}{research draft}
+\newcommand{\pages}{4}
+\begin{document}
+
+\pagehead{The four results}{One step at a time}
+\lead{A single choice can lose a reduction forever. Let $I=\lambda x.x$.
+In the term $M$ below, contracting the left redex recreates $M$.}
+\panel{$\Omega=(\lambda x.x\,x)(\lambda x.x\,x)\qquad M=\Omega\,(I\,I)$\\[3bp]
+       $M\to M\qquad\text{or}\qquad M\to\Omega\,I$}
+
+A strategy sees only its current term. Choosing the loop once means choosing it forever.
+Yet $\Omega\,I$ has no reduct except itself. To catch up with this alternative the
+strategy must choose the right redex. How can it make safe choices on every input?
+
+\subhead{Theorem\quad /\quad All four results transfer}
+For finite untyped $\lambda$-terms up to renaming of bound variables, write $\to$ for one
+$\beta$-contraction anywhere, $\red$ for zero or more, and $\leftrightarrow$ for one
+contraction or expansion. A finite $\leftrightarrow$ path gives conversion.
+Write $D(x)$ for all reducts of $x$, including $x$. We use total recursive functions
+on syntax codes. Iteration starts at zero.
+
+\textbf{1.} A computable $A$ contracts once on reducible $x$ and fixes normal forms.
+For every $y\in D(x)$, some iterate of $A$ on $x$ belongs to $D(y)$.
+
+\textbf{2.} A computable $C$ takes one $\leftrightarrow$ step. For convertible $x$ and $y$,
+some $m,n$ and $z$ satisfy $C^m(x)=z=C^n(y)$ and $z\in D(x)\cap D(y)$. Counts may
+differ. The same $C$ works for any nonempty finite family.
+
+\textbf{3.} A computable $E$ takes one $\leftrightarrow$ step. Each class contains a seed
+$s$ whose orbit visits every member. No total recursive function can select such a
+seed from a class member.
+
+\textbf{4.} No computable $H$ defined on all pairs returns a common reduct whenever one
+exists. For one fixed closed $B$ and a varying closed input, no total algorithm bounds
+the size of the smallest common reduct. For $C$, both indices of every successful
+meeting can exceed any proposed computable deadline.
+
+\subhead{Scope and verification}
+These are Statman's step conditions from the 1996 report. In 2, expansion is allowed.
+Each strategy sees just the current term. We include open terms. An expansion can
+introduce a free variable, as in $I\leftrightarrow(\lambda u.I)\,v$. There are also
+versions preserving closedness.
+
+Lean verifies all four statements in the same numerical program model. The appendix
+gives the coding, search proofs and the two further impossibility results.
+
+\sources{
+\links{Question}{\href{https://tlca.di.unito.it/opltlca/problem8.pdf}{TLCA 8}\quad
+ \statman{3}{Statman, definitions}\quad\statman{10}{Conversion condition}}
+\links{Context}{\survey\quad\repo{sources/README.md}{Source guide}}
+\links{Proof}{\href{\proofbase/FrontierResearch.lean\#L48}{All four in Lean}\quad
+ \lean{Positive}{83}{Programs}\quad\repo{research/appendix.md}{Technical appendix}}}
+
+\pagehead{Proof of 1}{One target per term}
+Write $x\Rightarrow y$ for parallel $\beta$ and $\dev{x}$ for the complete development
+of the original redexes of $x$. Each $\beta$-step is parallel and each parallel step
+is a finite reduction. Takahashi's triangle says that $x\Rightarrow y$ implies
+$y\Rightarrow\dev{x}$. This gives confluence by the diamond property. It also gives the
+projection rule
+\panel{$u\Rightarrow v \qquad\text{and}\qquad u\red w
+        \qquad\text{imply}\qquad v\red\dev{w}.$}
+
+For $w=u$ use the triangle. For each step $s\to t$, two triangles give
+$\dev{s}\Rightarrow\dev{t}$. This extends the result along the path.
+
+It suffices to reach $D(\dev{x})$ from each $x$. Suppose $v$ reduces to an iterate
+$w$ of $x$ and $v\to t$. Projection gives $t\red\dev{w}$. Continue the orbit from $w$
+into $D(\dev{w})$. Induct from $v=x$. Conversely, cofinality includes the target
+$\dev{x}$ because $x\red\dev{x}$.
+
+\subhead{A finite table of choices}
+Fix one contraction at finitely many terms. Let $R$ allow only that step there, and
+all contractions elsewhere. Require an $R$-path from each assigned $u$ into
+$D(\dev{u})$. Two paths with the same end certify each requirement.
+
+Every $u$ now has such a path. Follow $u\red\dev{u}$ to the first assigned $w$, if
+any. Project $u\Rightarrow\dev{u}$ along the prefix to get $\dev{u}\red\dev{w}$.
+Finish by the certificate at $w$. The same induction as above, concatenating $R$-paths,
+reaches $D(t)$ from $u$ for every $u\red t$.
+
+\subhead{Make a route permanent}
+Choose a shortest $R$-path from $x$ into $D(\dev{x})$. If nonempty, fix its edges.
+No vertex repeats. Only the last vertex $z$ belongs to $D(\dev{x})$. Thus all new
+keys lie outside $D(\dev{x})$, and no reduct of $z$ can be a new key.
+
+We must retain a route into $D(\dev{u})$ for every $u$, even a new key. Follow the old
+route until it ends or hits the first new key. In the latter case take the fixed suffix
+to $z$. Since $u\red z$, confluence joins $z$ and $\dev{u}$ at some $t$. From $z$ the
+preceding induction gives an old $R$-path into $D(t)$. It avoids every new key,
+so it still works.
+
+If $\dev{x}\red x$, the empty path suffices. Assign any legal step at $x$ if needed.
+An old path from $u$ hitting $x$ already succeeded there, since projection gives
+$\dev{u}\red\dev{x}\red x$.
+
+Shortest paths prove existence only. Process terms in order. Search finite tables and paths
+until one preserves old choices, certifies every key, assigns reducible $x$ and fixes a
+route into $D(\dev{x})$. Check each edge. Replay through $x$ to compute $A(x)$.
+All fixed paths persist.
+
+\sources{
+\links{Proof}{\claim{002}{Finite extension}\quad
+ \href{https://csetzer.github.io/articles/constrmath.pdf\#page=34}{Parallel reduction}}
+\links{Prior work}{\statman{4}{Statman, algorithm A}}
+\links{Lean}{\lean{Strengthening}{8}{One target}\quad\lean{Strategy}{83}{One step}\quad
+ \lean{Strategy}{92}{Cofinality}\quad\lean{Cofinal}{196}{Extension}\quad
+ \lean{Triangle}{126}{Triangle}}}
+
+\fontsize{11.7bp}{16bp}\selectfont
+\pagehead{Proofs of 3 and 2}{From enumeration to joining}
+Use de Bruijn terms and bijective tree codes. Schedule witnessed conversions $x,y$
+fairly, including $x,x$. Keep disjoint finite simple chains headed by their least codes.
+A missing endpoint starts as a singleton. Only free tails acquire successors.
+
+\subhead{Join two chains without touching a third}
+For distinct chains, connect the tail $a$ of the smaller head to the other head $b$.
+The chains and the request give a conversion from $a$ to $b$. Remove loops. Wrap each
+term $t$ of this path in $W(t)=(\lambda u.t)\,L$, with $u$ fresh. Go from $a$ to
+$W(a)$, follow the wrapped path, then contract $W(b)$ to $b$. Choose $L$ anew each time,
+adding lambdas to $I$ until every wrapper has higher code than all terms in use. The
+wrappers are distinct and their codes unbounded.
+
+This preserves disjointness and the least head. Append a fresh larger wrapper to the
+resulting tail, even if the endpoints already shared a chain. Thus both endpoints have
+successors. To compute $E(x)$, replay through the stage containing $x,x$. The empty walk
+certifies that request. Take the assigned successor.
+
+The least term $s$ of a class heads its chain once present. Every member $y$ joins this
+chain at the latest when the request $s,y$ is served. Only $s$ can head the resulting
+chain. Thus $E$ visits $y$ from $s$. Starting further along this orbit omits at most a
+finite prefix.
+
+\subhead{How to meet at a reduct}
+A center $c$ has a finite set $S$ containing $c$, closed under every contraction,
+whose members all reduce to $c$ and have code at least that of $c$. Every term
+convertible to $c$ reduces to $c$. Indeed, their common reduct lies in $S$ and reduces
+back to $c$. Two centers in one class reduce to each other, so their codes agree by
+closure and minimality.
+
+If $D(d)$ is finite, choose $t$ there minimizing the size of $D(t)$. For each
+$v\in D(t)$, the subset $D(v)$ equals $D(t)$. Its least member is a center.
+
+At $x$ test all immediate reducts for center certificates up to stage $\code{x}$.
+Enumerate finite sets and return paths by depth, checking closure by listing all
+contractions. Every certificate is visible at all sufficiently late stages. $C$ takes
+the first certified step, else $E(x)$.
+
+If $c$ is a center, infinitely many wrappers $W(c)$ contract to it. Choose one beyond
+both omitted prefixes and the certificate threshold. Both $E$-orbits visit it.
+By then $C$ redirects to $c$ by uniqueness. Without a center $C$ follows $E$.
+For any common reduct $d$, $D(d)$ is then infinite. A member outside both omitted
+prefixes is visited by both orbits.
+
+For a finite family, join the meeting point with the next input and concatenate paths.
+For closed inputs use closed conversions. Confluence supplies one through a common
+reduct, contraction preserves closedness and the wrappers stay closed.
+
+\sources{
+\links{Proofs}{\claim{004}{Enumeration}\quad\repo{research/approaches/A004.md}{Center certificates}}
+\links{Prior work}{\statman{8}{Statman, \S\S4--5}}
+\links{Lean}{\lean{Chains}{271}{Chains}\quad\lean{Chains}{397}{Lookup}\quad
+ \lean{Joining}{188}{Common reduct}\quad\lean{Strengthening}{53}{Families}\quad
+ \lean{Closed}{239}{Closed}}}
+
+\pagehead{Proof of 4}{No computable size bound}
+\lead{Fix the right input $B=\lambda a.N$. We adapt Statman's growing tail.}
+\panel{$D=\lambda x.a\,(x\,x)\qquad N=D\,D\qquad
+        N\to a\,N\to a\,(a\,N)\to\cdots$}
+
+$D$ is normal, so $N$ has exactly the reducts $a^k N$ for $k\ge 0$. Write
+$[n]=\lambda f.\lambda x.f^n x$. For any $U$ and distinct variables $a$ and $b$,
+the box lemma says
+\formula{U\,a\,b\red a^n b\qquad\text{and}\qquad U\,a\,N\red a^k N
+  \qquad\text{imply}\qquad k\ge n.}
+
+\subhead{Changing reduction order cannot save space}
+Box the last $N$ in $U\,a\,N$. The box grows with it. Replace each whole box by $b$.
+The same result $a\,N$ projects to $b$ on the left and $a\,b$ on the right.
+\formula{[0]\,a\,\langle N\rangle\red\langle N\rangle\to\langle a\,N\rangle
+              \qquad [1]\,a\,\langle N\rangle\red a\,\langle N\rangle}
+
+A box contains $a^j N$, always an application. It cannot supply a $\lambda$ across its
+boundary. An inside step increases $j$ and projects to equality. Outside steps copy,
+move or erase whole boxes. Avoid capture of $a$ and $b$. By induction on the body,
+projection commutes with substitution. Each outside step thus projects to a $\beta$-step.
+
+Thus $U\,a\,b$ reduces to the projection and to the normal form $a^n b$. If no box
+survives, the projection is $a^k N$, whose reducts all lack $b$. This contradicts
+confluence. In $a^k N$ all occurrences of $a^j N$ are nested suffixes. Exactly one
+disjoint box survives. Replacing it gives a normal form $a^i b$ with $i\le k$.
+Confluence forces $n=i\le k$.
+
+\subhead{The diagonal input}
+Count one node per variable, application or $\lambda$. Tree codes give
+$\operatorname{size}(t)\le \code{t}+1$. To build $q(e)=\code{X}$, insert $e$ for the
+code of $R$ and form $[e]$ by iteration.
+\formula{X=\lambda a.(R\,[e])\,a\,N\qquad\text{where } e=\code R}
+
+Suppose a total recursive $f$ bounds the minimum size of a common reduct with $B$ on
+closed joinable inputs. Define $g(e)=f(q(e))$. Take a closed program $R$ computing $g$
+and put $e=\code R$. Then $X$ is closed and $R\,[e]\red[g(e)]$.
+
+Put $U=R\,[e]$. Then $U\,a\,b\red a^{g(e)} b$ and both inputs reduce to
+$\lambda a.a^{g(e)} N$. Every common reduct is $\lambda a.a^k N$ since it comes
+from $B$. Under the binder $U\,a\,N\red a^k N$. Hence $k\ge g(e)$. The binder
+makes the size exceed $g(e)=f(\code X)$, a contradiction.
+
+A selector bounds size by its output code plus one. Path search may diverge elsewhere.
+Lean builds $R$ by composition and self-application for recursion and search.
+Induction on a successful run gives the output numeral.
+
+\sources{
+\links{Proof}{\claim{005}{Diagonal}\quad\claim{008}{Compiler}\quad\claim{009}{Tree codes}}
+\links{Sources}{\statman{7}{Statman, \S3}\quad
+ \href{https://plato.stanford.edu/archives/sum2024/entries/lambda-calculus/recursive-functions.html}{Church representation}}
+\links{Lean}{\lean{Boxes}{130}{Projection}\quad\lean{Boxes}{238}{Box bound}\quad
+ \lean{RecursiveCompiler}{231}{Translation}\quad\lean{TreeCode}{40}{Size bound}\quad
+ \lean{TreeCode}{44}{Selector}}}
+\end{document}
