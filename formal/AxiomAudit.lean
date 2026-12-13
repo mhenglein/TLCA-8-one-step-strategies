@@ -1,3 +1,4 @@
+import FrontierResearch.TailControls
 import FrontierResearch.BarrierNat
 import FrontierResearch.SwitchDiagonal
 import FrontierResearch.ProtectBeta
@@ -225,3 +226,27 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Barrier.Numeric.recurrent
 #print axioms FrontierResearch.Barrier.Numeric.impossible
 #print axioms FrontierResearch.Barrier.Numeric.counterexample
+#print axioms FrontierResearch.Tail.meetCore
+#print axioms FrontierResearch.Tail.meetClass
+#print axioms FrontierResearch.Tail.more
+#print axioms FrontierResearch.Tail.converge
+#print axioms FrontierResearch.Tail.escapePoint
+#print axioms FrontierResearch.Tail.gather
+#print axioms FrontierResearch.Tail.Hub.push
+#print axioms FrontierResearch.Tail.Hub.good
+#print axioms FrontierResearch.Tail.cycleTarget
+#print axioms FrontierResearch.Tail.avoidList
+#print axioms FrontierResearch.Tail.cycle
+#print axioms FrontierResearch.Tail.advance
+#print axioms FrontierResearch.Tail.openTail
+#print axioms FrontierResearch.Tail.recurrentCase
+#print axioms FrontierResearch.Tail.extend
+#print axioms FrontierResearch.Tail.pointCode
+#print axioms FrontierResearch.Tail.testCode
+#print axioms FrontierResearch.Tail.upgrade
+#print axioms FrontierResearch.Tail.equivalence
+#print axioms FrontierResearch.Tail.Controls.effective
+#print axioms FrontierResearch.Tail.Controls.catches
+#print axioms FrontierResearch.Tail.Controls.two
+#print axioms FrontierResearch.Tail.Controls.contrast
+#print axioms FrontierResearch.Tail.Controls.goodLoop
