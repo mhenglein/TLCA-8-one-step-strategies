@@ -12,6 +12,8 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 [Contraction-only joining](research/questions/Q005.md) remains unresolved here. [C016](research/claims/C016.md) gives one total program outside nontrivial recurrent components. [C017](research/claims/C017.md) also covers any prescribed terminal size, including the [earlier counterexample](research/claims/C014.md). A single unbounded strategy is missing. [C018](research/claims/C018.md) defeats every total comparison even on closed recurrent forks. [C019](research/claims/C019.md) rules out an abstract extension of the theorem, with a counterexample on numbers.
 
+[C020](research/claims/C020.md) gives an exact reduction. It suffices to find one total recursive legal guide, cofinal on all terms, that joins convertible recurrent forks. The [proof](paper/recurrent-forks.md) uses finite paths to keep the guide accessible when a step is fixed. See [review](reviews/forks.md) and [237 checks with fresh kernel replay](results/forks.json) at [018c054](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/018c0547a7cf347d179dbe4b522ac4e2d118390c/formal). [Issue 33](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/33) covers this reduction.
+
 Read the [separate note](paper/contractions.md), [internal review](reviews/recurrence.md) and [combined verification](results/recurrence.json). Source [4faf07e](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/4faf07eb2d254dab51c4769259ddb0b97c740fc6/formal) passed 213 exact axiom checks and fresh kernel replay. The [old sufficient condition](research/claims/C015.md) is a special case of the new schedule. Its failure on arbitrary safe tables still stands.
 
 ## Scope and review

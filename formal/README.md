@@ -56,3 +56,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 * [ProtectBeta.numerical](FrontierResearch/ProtectBeta.lean) takes any total recursive binary radius. Its output is a single total recursive cofinal contraction strategy with a precisely bounded guarantee. The theorems `bounded` and `fourControl` give positive controls.
 * [Switch.against and Switch.far](FrontierResearch/SwitchDiagonal.lean) supply closed recurrent forks outside any proposed total correct comparison or computable radius. The [finite unfolding argument](FrontierResearch/SwitchPrefix.lean) covers arbitrary contextual steps.
 * [Barrier.Numeric.counterexample](FrontierResearch/BarrierNat.lean) refutes the general graph claim on numbers. Its one-step relation uses [graph edges](FrontierResearch/Barrier.lean), not the constructors of [Beta.Step](FrontierResearch/Beta.lean).
+
+## Equivalent form of the open question
+
+[Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../paper/recurrent-forks.md) and [combined verification](../results/forks.json).

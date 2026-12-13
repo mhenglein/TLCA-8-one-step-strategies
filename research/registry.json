@@ -510,7 +510,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Preserve a future meeting without deciding conversion first, or force two disjoint traps under actual beta steps.",
+      "next_step": "Construct or refute a single total recursive cofinal contraction strategy joining all convertible recurrent forks.",
       "depends_on": [
         "A005",
         "C014",
@@ -518,15 +518,20 @@
         "C016",
         "C017",
         "C018",
-        "C019"
+        "C019",
+        "C020"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
         "paper/contractions.md",
-        "results/recurrence.json"
+        "results/recurrence.json",
+        "formal/FrontierResearch/TailProgram.lean",
+        "paper/recurrent-forks.md",
+        "results/forks.json"
       ],
       "reviews": [
-        "reviews/recurrence.md"
+        "reviews/recurrence.md",
+        "reviews/forks.md"
       ]
     },
     {
@@ -672,6 +677,63 @@
       ],
       "reviews": [
         "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "A008",
+      "title": "Preserve access to a common guide orbit",
+      "path": "research/approaches/A008.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Find a cofinal guide on beta with the recurrent meeting property.",
+      "depends_on": [
+        "C002",
+        "C014",
+        "C015",
+        "C016",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailGuide.lean",
+        "formal/FrontierResearch/TailReach.lean",
+        "formal/FrontierResearch/TailHub.lean",
+        "formal/FrontierResearch/TailOrbit.lean",
+        "formal/FrontierResearch/TailMove.lean",
+        "formal/FrontierResearch/TailExtend.lean",
+        "formal/FrontierResearch/TailProgram.lean",
+        "formal/FrontierResearch/TailControls.lean",
+        "paper/recurrent-forks.md",
+        "results/forks.json"
+      ],
+      "reviews": [
+        "reviews/forks.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Joining recurrent forks suffices for a cofinal strategy",
+      "path": "research/claims/C020.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Apply the reduction to the remaining beta-specific question.",
+      "depends_on": [
+        "A008",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TailGuide.lean",
+        "formal/FrontierResearch/TailReach.lean",
+        "formal/FrontierResearch/TailHub.lean",
+        "formal/FrontierResearch/TailOrbit.lean",
+        "formal/FrontierResearch/TailMove.lean",
+        "formal/FrontierResearch/TailExtend.lean",
+        "formal/FrontierResearch/TailProgram.lean",
+        "formal/FrontierResearch/TailControls.lean",
+        "paper/recurrent-forks.md",
+        "results/forks.json"
+      ],
+      "reviews": [
+        "reviews/forks.md"
       ]
     }
   ]

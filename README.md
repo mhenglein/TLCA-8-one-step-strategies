@@ -2,7 +2,7 @@
 
 [Four-page paper](output/pdf/one-step.pdf) · [Technical appendix](research/appendix.md) · [Combined Lean theorem](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/recurrence.json) passed 213 exact axiom checks and fresh kernel replay.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/forks.json) passed 237 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -31,7 +31,7 @@ The [combined theorem](formal/FrontierResearch.lean) uses finite recursive progr
 
 [Three abstract theorems](research/claims/C013.md) separate the assumptions that give cofinality, enumeration and joining. The proofs apply beyond lambda calculus.
 
-**Can both orbits use contractions alone?** [This stronger question](research/questions/Q005.md) remains open here. A [separate note](paper/contractions.md) gives a program for each prescribed size bound on a recurrent component. It also handles all classes without a nontrivial recurrent component. [Every total computable comparison](research/claims/C018.md) misses or misclassifies some pair of closed recurrent forks. That leaves room for a strategy that meets arbitrarily late. A [counterexample on numbers](research/claims/C019.md) rules out an argument using the general graph properties alone.
+**Can both orbits use contractions alone?** [This stronger question](research/questions/Q005.md) remains open here. [It suffices to find one cofinal strategy joining all convertible recurrent forks](paper/recurrent-forks.md). A recurrent term can return from any reduct. A fork has two different immediate reducts. A [separate note](paper/contractions.md) gives a program for each prescribed size bound on a recurrent component. It also handles all classes without a nontrivial recurrent component. [Every total computable comparison](research/claims/C018.md) misses or misclassifies some pair of closed recurrent forks. That leaves room for a strategy that meets arbitrarily late. A [counterexample on numbers](research/claims/C019.md) rules out an argument using the general graph properties alone.
 
 ## Check the proof
 

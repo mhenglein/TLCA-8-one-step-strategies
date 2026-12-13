@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Check all contextual reductions before transferring the graph obstruction.
 
+- [A008: Preserve access to a common guide orbit](../research/approaches/A008.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a cofinal guide on beta with the recurrent meeting property.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -112,6 +116,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test whether lambda-specific properties exclude the two trapped arms.
 
+- [C020: Joining recurrent forks suffices for a cofinal strategy](../research/claims/C020.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Apply the reduction to the remaining beta-specific question.
+
 ## Experiments
 
 No records yet.
@@ -136,4 +144,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Preserve a future meeting without deciding conversion first, or force two disjoint traps under actual beta steps.
+  - Next: Construct or refute a single total recursive cofinal contraction strategy joining all convertible recurrent forks.

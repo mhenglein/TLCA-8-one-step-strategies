@@ -33,4 +33,6 @@ The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cove
 
 [Q005](questions/Q005.md) has its own target. Starting from 174acb1, [A006](approaches/A006.md) isolates recurrent components, protects witnessed comparisons between keys and tests whether one computable radius could protect all of them. [C018](claims/C018.md) rules that out. [A007](approaches/A007.md) tests whether the remaining problem can be solved from the graph hypotheses alone. [C019](claims/C019.md) gives a counterexample on natural numbers. See [the note](../paper/contractions.md) for the proofs and [the replay](../results/recurrence.json) for the combined sources.
 
+[A008](approaches/A008.md) reduces Q005 exactly to finding [one cofinal strategy that joins recurrent forks](claims/C020.md). This leaves a question about ordinary beta steps in recurrent components.
+
 Next isolate a property of actual beta steps that keeps later connections available after a finite commitment, or build a beta term forcing two permanent, incompatible choices. Conversion steps and bounded comparison tests do not suffice. The original four targets remain unchanged.
