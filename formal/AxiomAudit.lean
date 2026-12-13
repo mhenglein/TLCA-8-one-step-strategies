@@ -1,3 +1,4 @@
+import FrontierResearch.ReturnHeadTest
 import FrontierResearch.DetourEscape
 import FrontierResearch.LiftHeadControls
 import FrontierResearch.CountControls
@@ -883,3 +884,28 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Detour.escapeAt
 #print axioms FrontierResearch.Detour.family
 #print axioms FrontierResearch.Detour.outside
+#print axioms FrontierResearch.ReturnHead.one
+#print axioms FrontierResearch.ReturnHead.project
+#print axioms FrontierResearch.ReturnHead.safe
+#print axioms FrontierResearch.ReturnHead.phase
+#print axioms FrontierResearch.ReturnHead.around
+#print axioms FrontierResearch.ReturnHead.back
+#print axioms FrontierResearch.ReturnHead.length
+#print axioms FrontierResearch.ReturnHead.returns
+#print axioms FrontierResearch.ReturnHead.access
+#print axioms FrontierResearch.ReturnHead.misses
+#print axioms FrontierResearch.ReturnHead.escape
+#print axioms FrontierResearch.ReturnHead.few
+#print axioms FrontierResearch.ReturnHead.scarce
+#print axioms FrontierResearch.ReturnHead.clearMost
+#print axioms FrontierResearch.ReturnHead.escapeAt
+#print axioms FrontierResearch.ReturnHead.stable
+#print axioms FrontierResearch.ReturnHead.chainPath
+#print axioms FrontierResearch.ReturnHead.leftPath
+#print axioms FrontierResearch.ReturnHead.productFew
+#print axioms FrontierResearch.ReturnHead.productDrift
+#print axioms FrontierResearch.ReturnHead.productWide
+#print axioms FrontierResearch.ReturnHead.product
+#print axioms FrontierResearch.ReturnHead.necessary
+#print axioms FrontierResearch.ReturnHead.criterion
+#print axioms FrontierResearch.ReturnHead.obstruction
