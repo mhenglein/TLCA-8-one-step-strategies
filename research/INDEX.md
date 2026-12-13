@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test whether large intermediate cycles can be removed.
 
+- [A014: Try to remove large intermediate cycles](../research/approaches/A014.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Check whether constructor origins control peak sizes.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -187,6 +191,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C032: For each fixed cycle count one strategy joins every class within that count](../research/claims/C032.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Look for a single strategy with no prescribed cycle count.
+
+- [C033: Four cycle size bounds fail](../research/claims/C033.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find an estimate allowing larger intermediate cycles.
 
 ## Experiments
 

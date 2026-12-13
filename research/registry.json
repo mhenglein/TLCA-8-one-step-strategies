@@ -536,7 +536,8 @@
         "C029",
         "C030",
         "C031",
-        "C032"
+        "C032",
+        "C033"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -569,7 +570,11 @@
         "formal/FrontierResearch/PhaseSearch.lean",
         "formal/FrontierResearch/PhaseResult.lean",
         "results/projection.json",
-        "results/projection-paper.json"
+        "results/projection-paper.json",
+        "formal/FrontierResearch/PeakResult.lean",
+        "formal/FrontierResearch/PeakCost.lean",
+        "results/peaks.json",
+        "results/peaks-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -579,7 +584,8 @@
         "reviews/latex.md",
         "reviews/rays.md",
         "reviews/blocks.md",
-        "reviews/projection.md"
+        "reviews/projection.md",
+        "reviews/peaks.md"
       ]
     },
     {
@@ -1269,6 +1275,63 @@
       ],
       "reviews": [
         "reviews/projection.md"
+      ]
+    },
+    {
+      "id": "A014",
+      "title": "Try to remove large intermediate cycles",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Check whether constructor origins control peak sizes.",
+      "depends_on": [
+        "C030",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PeakCut.lean",
+        "formal/FrontierResearch/PeakList.lean",
+        "formal/FrontierResearch/PeakTerms.lean",
+        "formal/FrontierResearch/PeakResult.lean",
+        "formal/FrontierResearch/PeakWeight.lean",
+        "formal/FrontierResearch/PeakCarried.lean",
+        "formal/FrontierResearch/PeakCost.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/peaks.json",
+        "results/peaks-paper.json"
+      ],
+      "reviews": [
+        "reviews/peaks.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "Four cycle size bounds fail",
+      "path": "research/claims/C033.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Find an estimate allowing larger intermediate cycles.",
+      "depends_on": [
+        "A014",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PeakCut.lean",
+        "formal/FrontierResearch/PeakList.lean",
+        "formal/FrontierResearch/PeakTerms.lean",
+        "formal/FrontierResearch/PeakResult.lean",
+        "formal/FrontierResearch/PeakWeight.lean",
+        "formal/FrontierResearch/PeakCarried.lean",
+        "formal/FrontierResearch/PeakCost.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/peaks.json",
+        "results/peaks-paper.json"
+      ],
+      "reviews": [
+        "reviews/peaks.md"
       ]
     }
   ]

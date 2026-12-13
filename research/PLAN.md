@@ -51,4 +51,6 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [A013](approaches/A013.md) projects a path onto periodic points ([C030](claims/C030.md)). A total computable bound on the distance to the target cycle with two supplied return times is equivalent to negative periodic comparison ([C031](claims/C031.md)). [C032](claims/C032.md) gives one strategy for each fixed cycle count and rules out using only the periods.
 
-[Issue 41](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/41) tests whether an effective order on cycles allows removal of high intermediate cycles. Check independence of phases and all possible parallel neighbors. A failed order leaves the general comparison and Q005 open.
+[A014](approaches/A014.md) tests paths bounded by the larger endpoint score. [C033](claims/C033.md) gives explicit counterexamples for minimum, maximum, sum and mean syntax sizes on a cycle. This leaves the general criterion of C031 open.
+
+[Issue 42](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/42) traces surviving syntax constructors through duplication and erasure. Determine what comparison can recover from these origins and test the converse on actual periodic terms.
