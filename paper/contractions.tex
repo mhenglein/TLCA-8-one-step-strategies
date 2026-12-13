@@ -1155,8 +1155,8 @@ keys. Apply (E) to $K\cup L$, with $L$ from \cref{lem:almost}.
 This gives a periodic $s_0$ accessible from all starts, with paths to
 all but finitely many periodic terms avoiding $K$. Install the paths to
 $s_0$ temporarily. Let $F_1$ contain exactly $x$ and the current keys.
-A point is \emph{good} if it lies outside $F_1$ and reaches all but
-finitely many periodic terms of the class while avoiding $F_1$.
+Call a point outside $F_1$ \emph{good} if ordinary contractions avoiding
+$F_1$ take it to all but finitely many periodic terms of the class.
 
 Enlarge $F_1$ by the finite exceptions for $s_0$ and apply (E) again.
 We obtain a good point reachable from $s_0$ by a path avoiding $K$.
@@ -1165,7 +1165,8 @@ At each step assign the outgoing edge at the current destination,
 possibly replacing a temporary choice. Any fixed path to it can stop
 at its first visit and then take the new edge. Thus all starts and keys
 in the class still have fixed paths to the current destination.
-All good points remain unassigned, since we stop before writing at $w$.
+Only points before the first good one receive entries. Every good point
+therefore remains free.
 Also $w\ne x$, so $x$ has received a step.
 
 The newly written prefix might appear to obstruct the paths promised
@@ -1173,18 +1174,20 @@ at $w$. Apply (E) once more, forbidding $F_1$, all final keys and the
 finite exceptions for $w$. The selected periodic $s$ can be reached
 from $w$ while avoiding $F_1$. Every vertex on this last path is good,
 since it can continue to $s$ and use the paths from $s$ avoiding $F_1$.
-The path is therefore allowed. The paths from $s$ avoiding all final keys
-show that $w$ still has allowed access to all but finitely many periodic
-terms in the class.
+No source on this path received an entry, so the path is allowed.
+Continue from $s$ avoiding all final keys. Thus $w$ retains allowed
+access to all but finitely many periodic terms.
 
 In either repeating case $w$ is a reduct of a periodic term and hence
-recurrent. Every class member reduces to $w$. In particular $w\in D(\dev{x})$.
-Every member also has an allowed path to $w$. Follow an ordinary reduction
-until meeting a key, then use its fixed path. This gives safety and sharing.
-There is an accessible periodic point from $w$, and only finitely many
-periodic exceptions. At each key take $b$ large enough to include all
-exceptions, possible since each is recurrent. For every required $v$
-take a periodic $v_k$. It lies in the ball or is accessible through $w$.
+recurrent. By confluence any class member, including $\dev{x}$, reaches
+a reduct of $w$, which can return to $w$.
+Thus $w\in D(\dev{x})$. Follow such a reduction up to the first key,
+if any, then use its fixed path. This gives allowed access to $w$,
+hence safety and sharing. From $w$ at least one periodic point is
+accessible and only finitely many are missed. Each missed point is
+recurrent, so the same confluence argument makes it a reduct of every key
+in the class. At each key take a radius $b$ covering this finite list.
+For every required $v$ take a periodic $v_k$. It lies in the ball or is accessible through $w$.
 All skipped terms share at $w$. Thus the table is ready again. Paths in
 other classes never encounter a changed entry.
 
@@ -1217,7 +1220,7 @@ Its possible results, for $r=n,n+1$, are
 \[
        K\,A_r,\qquad H\,A_r,\qquad J\,A_{r+1},\qquad K\,A_{r+1}.
 \]
-The boundary term $K\,I$ develops to $P_0$. Also
+At $n=r=0$ the boundary term $K\,I$ develops to $P_0$. Also
 $d(H\,A_r)=P_{\max(1,r)}$ and $d(J\,A_{r+1})=K\,A_r$.
 Thus the middle two terms and $K\,I$ eventually reach
 fixed points distinct from their starting terms and cannot be periodic. Only the asserted indices remain.
