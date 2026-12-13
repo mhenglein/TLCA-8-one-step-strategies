@@ -6,7 +6,7 @@ These details support [C016–C018](../research/approaches/A006.md) and [C019](.
 
 **Radius guarantee ([C017](../research/claims/C017.md)).** Fix any total computable radius $b(u,v)$ on pairs of term codes. There is one total recursive contraction strategy, cofinal everywhere, which joins every convertible pair except possibly in classes containing two distinct recurrent forks whose directed balls of that radius are disjoint. A term is *recurrent* if every reduct reduces back to it. A *fork* has at least two different immediate reducts. The ball contains all terms reachable in at most the given number of contractions.
 
-**Limit.** Every such radius misses a convertible pair of closed recurrent forks. Every total computable yes-or-no test gives a wrong answer on some such pair. If all positive answers are sound there, the error must be a false negative. This leaves the strategy question open. The orbits may meet arbitrarily late.
+**Limit.** Every such radius misses a convertible pair of closed recurrent forks. Every total computable Boolean test for conversion on term pairs gives a wrong answer on some such pair. If all positive answers are sound there, the error must be a false negative. A missed comparison does not imply that orbits stay separate. They may meet arbitrarily late.
 
 ## 1. Protect the choices already made
 

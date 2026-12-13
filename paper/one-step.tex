@@ -34,11 +34,11 @@ differ. The same $C$ works for any nonempty finite family.
 $s$ whose orbit visits every member. Even on closed inputs no total recursive function
 can select a covering seed for $E$. This obstruction holds for every fixed orbit map.
 
-\textbf{4.} No computable $H$ defined on all pairs returns a common reduct whenever one
-exists. For one fixed closed $B$ and a varying closed input, no total algorithm bounds
-the size of the smallest common reduct. For every total recursive deadline $b$,
-there is a closed $x$ convertible to $B$ such that every meeting of the $C$-orbits
-of $x,B$ at a common reduct has both indices greater than $b(\code x)$.
+\textbf{4.} No computable $H$ total on all pairs returns a common reduct for every
+convertible pair. Fix a suitable closed $B$. No total algorithm bounds the size of
+the smallest common reduct of $x,B$ for all closed $x$ convertible to $B$.
+For every total recursive deadline $b$, some such $x$ forces both indices of every
+$C$-orbit meeting at a common reduct to exceed $b(\code x)$.
 
 \subhead{Scope and verification}
 These are Statman's step conditions from the 1996 report. In 2, expansion is allowed.
