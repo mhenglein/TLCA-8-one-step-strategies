@@ -515,7 +515,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Test whether commitments can preserve access to common periodic phases and remain compatible after later discoveries of conversion.",
+      "next_step": "Seek a negative semidecision procedure for conversion restricted to periodic pairs, or pursue a strategy without such a comparison.",
       "depends_on": [
         "A005",
         "C014",
@@ -530,7 +530,10 @@
         "C023",
         "C024",
         "C025",
-        "C026"
+        "C026",
+        "C027",
+        "C028",
+        "C029"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -553,7 +556,12 @@
         "formal/FrontierResearch/RayProgram.lean",
         "formal/FrontierResearch/RayResult.lean",
         "results/rays.json",
-        "results/rays-paper.json"
+        "results/rays-paper.json",
+        "formal/FrontierResearch/BlockProgram.lean",
+        "formal/FrontierResearch/BlockBounds.lean",
+        "formal/FrontierResearch/BlockExample.lean",
+        "results/blocks.json",
+        "results/blocks-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -561,7 +569,8 @@
         "reviews/proper-forks.md",
         "reviews/clock.md",
         "reviews/latex.md",
-        "reviews/rays.md"
+        "reviews/rays.md",
+        "reviews/blocks.md"
       ]
     },
     {
@@ -1026,6 +1035,122 @@
       ],
       "reviews": [
         "reviews/rays.md"
+      ]
+    },
+    {
+      "id": "A012",
+      "title": "Keep a consecutive block of phases reachable",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Determine how to compare periodic terms using paths projected onto cycles.",
+      "depends_on": [
+        "C015",
+        "C023",
+        "C025",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlockRun.lean",
+        "formal/FrontierResearch/BlockAccess.lean",
+        "formal/FrontierResearch/BlockRule.lean",
+        "formal/FrontierResearch/BlockMeet.lean",
+        "formal/FrontierResearch/BlockKeep.lean",
+        "formal/FrontierResearch/BlockExtend.lean",
+        "formal/FrontierResearch/BlockProbe.lean",
+        "formal/FrontierResearch/BlockCode.lean",
+        "formal/FrontierResearch/BlockProgram.lean",
+        "formal/FrontierResearch/BlockBounds.lean",
+        "formal/FrontierResearch/BlockCore.lean",
+        "formal/FrontierResearch/BlockInfinite.lean",
+        "formal/FrontierResearch/BlockExample.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/blocks.json",
+        "results/blocks-paper.json"
+      ],
+      "reviews": [
+        "reviews/blocks.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "Recognizing nonconversion on periodic pairs would suffice",
+      "path": "research/claims/C027.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Decide whether periodic pairs admit an exact warning.",
+      "depends_on": [
+        "A012",
+        "C015",
+        "C023",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlockRun.lean",
+        "formal/FrontierResearch/BlockAccess.lean",
+        "formal/FrontierResearch/BlockRule.lean",
+        "formal/FrontierResearch/BlockMeet.lean",
+        "formal/FrontierResearch/BlockKeep.lean",
+        "formal/FrontierResearch/BlockExtend.lean",
+        "formal/FrontierResearch/BlockProbe.lean",
+        "formal/FrontierResearch/BlockCode.lean",
+        "formal/FrontierResearch/BlockProgram.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/blocks.json",
+        "results/blocks-paper.json"
+      ],
+      "reviews": [
+        "reviews/blocks.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Only comparisons between periodic terms enter the radius guarantee",
+      "path": "research/claims/C028.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use comparisons that account for whole cycles.",
+      "depends_on": [
+        "A012",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlockBounds.lean",
+        "formal/FrontierResearch/BlockProgram.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/blocks.json",
+        "results/blocks-paper.json"
+      ],
+      "reviews": [
+        "reviews/blocks.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "One untagged class has a single periodic term and another has infinitely many",
+      "path": "research/claims/C029.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test effective certificates on infinite periodic sets.",
+      "depends_on": [
+        "A012",
+        "C028",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BlockCore.lean",
+        "formal/FrontierResearch/BlockInfinite.lean",
+        "formal/FrontierResearch/BlockExample.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/blocks.json",
+        "results/blocks-paper.json"
+      ],
+      "reviews": [
+        "reviews/blocks.md"
       ]
     }
   ]

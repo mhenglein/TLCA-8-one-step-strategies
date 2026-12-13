@@ -47,4 +47,6 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 ## Complete developments
 
-[A011](approaches/A011.md) proves access to all sufficiently late developments on nonrepeating classes under a stronger certificate. [C025](claims/C025.md) gives a uniform strategy and [C026](claims/C026.md) combines it with the counter. [Issue 38](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/38) tests whether certificates covering consecutive iterates can keep routes open until periodicity is detected. Check whether separately detected cycles can be handled together, including cycles with different phases in the same class.
+[A011](approaches/A011.md) proves access to all sufficiently late developments on nonrepeating classes under a stronger certificate. [C025](claims/C025.md) gives a uniform strategy and [C026](claims/C026.md) combines it with the counter. [A012](approaches/A012.md) keeps a consecutive block of phases reachable. [C027](claims/C027.md) proves a sufficient condition for Q005. [C028](claims/C028.md) applies it and [C029](claims/C029.md) shows both the gain and the limits of finite certification.
+
+[Issue 40](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/40) tests conversion on pairs of periodic terms. Project an arbitrary path to periodic parallel steps, allowing intermediate terms on different cycles. Determine if a search can stop on negative instances without assuming all such classes finite. Failure of this route alone would leave Q005 open.

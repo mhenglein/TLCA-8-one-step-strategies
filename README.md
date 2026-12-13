@@ -21,12 +21,14 @@ For example, let I be the identity and let Ω reduce to itself. In Ω (I I), con
 
 [Working paper PDF](output/pdf/contractions.pdf) · [Editable LaTeX](paper/contractions.tex) · [Exact open question](research/questions/Q005.md) · [Lean definition](formal/FrontierResearch/ProtectBeta.lean)
 
-[One program](research/claims/C026.md) joins every convertible pair except possibly in classes where complete parallel development repeats and the [specified counter](research/claims/C023.md) is absent. No failure of that program follows from the exception. We still need a single program covering every class or a proof that none exists. The [closed-term reduction](research/claims/C021.md) and [limits of finite comparisons](research/claims/C022.md) narrow the search.
+[One program](research/claims/C028.md) joins all convertible pairs except possibly in classes that lack [the counter](research/claims/C023.md) and contain two distinct periodic terms. A periodic term returns to itself after one or more rounds of contracting all current redexes in parallel.
+
+[A conversion test on periodic pairs would suffice](research/claims/C027.md). We have no such test. We still need one program covering every class or a proof that none exists. The [closed-term reduction](research/claims/C021.md) and [limits of finite comparisons](research/claims/C022.md) narrow the search.
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/rays.json) · [Paper checks](results/tidy.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/blocks.json) · [Paper checks](results/blocks-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

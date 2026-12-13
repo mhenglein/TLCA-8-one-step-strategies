@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Keep routes to periodic phases available before detecting repetition.
 
+- [A012: Keep a consecutive block of phases reachable](../research/approaches/A012.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Determine how to compare periodic terms using paths projected onto cycles.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -156,6 +160,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Investigate how to join untagged periodic terms within the same strategy.
 
+- [C027: Recognizing nonconversion on periodic pairs would suffice](../research/claims/C027.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Decide whether periodic pairs admit an exact warning.
+
+- [C028: Only comparisons between periodic terms enter the radius guarantee](../research/claims/C028.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use comparisons that account for whole cycles.
+
+- [C029: One untagged class has a single periodic term and another has infinitely many](../research/claims/C029.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test effective certificates on infinite periodic sets.
+
 ## Experiments
 
 No records yet.
@@ -180,4 +196,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Test whether commitments can preserve access to common periodic phases and remain compatible after later discoveries of conversion.
+  - Next: Seek a negative semidecision procedure for conversion restricted to periodic pairs, or pursue a strategy without such a comparison.
