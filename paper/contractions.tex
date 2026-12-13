@@ -1332,7 +1332,7 @@ the lifted class would be abstractions.
 \subsection{Recovering a marked term}
 
 Let $x$ be periodic. Choose a free variable $a$ of $x$ and write
-$\sigma u=u[a:=M]$ with capture avoided. Choose a closed
+$\sigma u=u[a:=M]$ with all binders renamed away from the free variables in use. Choose a closed
 nonabstraction $M$ larger than $x$, fixed by $d$, whose only
 contractions reproduce $M$. A sufficiently long left-associated
 application of copies of $\Omega=(\lambda z.z\,z)(\lambda z.z\,z)$
@@ -1346,7 +1346,8 @@ comes from a redex in $u$, since an inserted copy cannot supply an
 abstraction at its root. Contract that redex in $u$. Its image is the
 required endpoint by the substitution law, even when copies are erased
 or duplicated. Under a binder $M$ remains unchanged by closedness.
-Iteration lifts any path, omitting steps inside inserted copies.
+Iteration lifts any path, omitting steps inside inserted copies. A step inside a literal copy already in $u$
+can be taken in $u$ itself and also repeats its source.
 The same argument by induction on $u$, using $d(M)=M$ at the replaced
 variable, gives $d(\sigma u)=\sigma(d u)$.
 
@@ -1405,9 +1406,10 @@ by the period of $y$ gives a periodic preimage of $y$.
 Only sufficiency needs proof. By \cref{lem:parts} take a periodic
 root redex $x$ with infinite $T(x)$. We show that (E) for the class
 of $\sigma x$ implies (E) for the class of $x$. This suffices by
-induction on the number of free variables, since $\sigma x$ remains
-a periodic root redex, loses a free variable and has infinitely many
-periodic terms in its class by \cref{lem:recover}.
+induction on the least closing depth of \cref{sec:encoding}.
+Replacing the highest free index lowers that depth. By \cref{lem:recover},
+$\sigma x$ remains a periodic root redex with infinitely many periodic
+terms in its class.
 
 Given $F$, apply (E) with $\sigma F$ forbidden, obtaining a source
 $\sigma s$ with $s\in T(x)$ and a finite exception set $D$.
@@ -1426,9 +1428,9 @@ equality at \emph{every} index by commutation,
   \sigma(d^i v)=d^i(\sigma v)=d^i(\sigma t)=\sigma(d^i t)
   \qquad (i\ge 0).
 \]
-Serialize the $n$ developments. If a segment visited $u\in F$,
-its endpoint $d^i v$ would belong to $B(u)$ by the serialization
-in \cref{sec:fresh}. But $\sigma(d^i t)$ was excluded from
+Serialize the $n$ developments. If the segment starting at $d^i v$
+visited $u\in F$, its endpoint $d^{i+1}v$ would belong to $B(u)$
+by \cref{sec:fresh}. But $\sigma(d^{i+1}t)$ was excluded from
 $\sigma B(F)$. The correction therefore avoids $F$ as well.
 \end{proof}
 
