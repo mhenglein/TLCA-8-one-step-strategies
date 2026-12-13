@@ -76,18 +76,6 @@ def Join (u v : Tm) := ∃ w, Multi u w ∧ Multi v w
 def Selector (H : Tm → Tm → Tm) :=
   ∀ u v, Closed u → Closed v → Join u v → Multi u (H u v) ∧ Multi v (H u v)
 
-theorem lower {H : Tm → Tm → Tm} (h : Selector H) {t n}
-    (c : Closed t) (p : Multi t (numeral n)) : n ≤ size (H (M t) B) := by
-  have run (a : Tm) : Multi (app (app t (var 0)) a) (spine 0 a n) :=
-    trans ((p.app (.refl _)).app (.refl _)) (applyNumeral n a)
-  obtain ⟨u,v⟩ := h _ _ (closedM c) closedB ⟨_,(run (N 0)).lam,(tailReach n).lam⟩
-  obtain ⟨w,e,hw⟩ := unLam v
-  obtain ⟨i,rfl⟩ := reduct (i := 0) (k := 0) hw
-  obtain ⟨z,f,hz⟩ := unLam u
-  rw [e] at f ⊢
-  cases Tm.lam.inj f
-  exact Nat.le_trans (bound (run (var 1)) hz) (Nat.le_succ_of_le (sizeTail _))
-
 /-- Primitive enumeration of all pairs by diagonals. -/
 def unpair : Nat → Nat × Nat
   | 0 => (0,0)
@@ -180,27 +168,68 @@ def Computable (H : Tm → Tm → Tm) :=
     Multi (app (app (app (app r (numeral p)) (numeral q)) (numeral m)) (numeral n))
       (numeral (output H p q m n))
 
+def query (e : Nat) := M (app (decode e) (numeral e))
+
+/-- Even a numerical upper bound fails on a fixed family, with the right
+input fixed to B. Only closed, joinable instances are needed. -/
+theorem defeatsSizeBound (g : Nat → Nat) (r : Tm) (cr : Closed r)
+    (computes : ∀ e, Multi (app r (numeral e)) (numeral (g e))) :
+    ∃ e, Closed (query e) ∧ Join (query e) B ∧
+      ∀ z, Multi (query e) z → Multi B z → g e < size z := by
+  let e := (number r).val
+  refine ⟨e,?_⟩
+  have er : decode e = r := decode_number _
+  unfold query
+  rw [er]
+  let t := app r (numeral e)
+  have run (a : Tm) : Multi (app (app t (var 0)) a) (spine 0 a (g e)) :=
+    Strategy.trans (((computes e).app (.refl _)).app (.refl _)) (applyNumeral _ _)
+  refine ⟨closedM ⟨cr,closedNumeral _⟩, ⟨_,(run (N 0)).lam,(tailReach (g e)).lam⟩,?_⟩
+  intro z left right
+  obtain ⟨w,rfl,hw⟩ := unLam right
+  obtain ⟨i,rfl⟩ := Boxes.reduct (i := 0) (k := 0) hw
+  obtain ⟨u,eq,hu⟩ := unLam left
+  have eu := Tm.lam.inj eq
+  subst u
+  exact Nat.lt_succ_of_le (Nat.le_trans (Boxes.bound (run (var 1)) hu) (sizeTail i))
+
+
+/-- It suffices to compute the proposed bound along a single template. -/
+def patternCode := (number (lam
+  (app (app (app (var 0) (var 1)) (var 2)) (literal (N 0))))).val
+
+theorem input_query (e : Nat) : input patternCode e = query e := by
+  unfold input patternCode
+  rw [decode_number]
+  simp only [fill,fill_literal,query,M]
+
+theorem defeatsAtB (f : Tm → Nat) (r : Tm) (cr : Closed r)
+    (run : ∀ e, Multi (app r (numeral e)) (numeral (f (input patternCode e)))) :
+    ∃ x, Closed x ∧ Join x B ∧
+      ∀ z, Multi x z → Multi B z → f x < size z := by
+  simp only [input_query] at run
+  obtain ⟨e,c,j,h⟩ := defeatsSizeBound (fun e => f (query e)) r cr run
+  exact ⟨query e,c,j,h⟩
+
+theorem defeatsSelectorAtB (H : Tm → Tm → Tm) (eff : Computable H) :
+    ∃ x, Closed x ∧ Join x B ∧
+      ∀ z, Multi x z → Multi B z → size (H x B) < size z := by
+  obtain ⟨r,cr,run⟩ := eff
+  let q := (number (literal B)).val
+  let t := app (app (app r (numeral patternCode)) (numeral q)) (numeral 0)
+  have ct : Closed t := ⟨⟨⟨cr,closedNumeral _⟩,closedNumeral _⟩,closedNumeral _⟩
+  have right : input q 0 = B := input_literal _ _
+  have computes := run patternCode q 0
+  unfold output at computes
+  rw [right] at computes
+  obtain ⟨x,c,j,h⟩ := defeatsAtB (fun u => (number (H u B)).val) t ct computes
+  exact ⟨x,c,j,fun z l k => Nat.lt_trans (number _).property.2 (h z l k)⟩
+
 theorem noSelector (H : Tm → Tm → Tm) (eff : Computable H) : ¬ Selector H := by
   intro sel
-  obtain ⟨r,cr,run⟩ := eff
-  let pattern := lam (app (app (app (var 0) (var 1)) (var 2)) (literal (N 0)))
-  let p := (number pattern).val
-  let q := (number (literal B)).val
-  let t := app (app (app r (numeral p)) (numeral q)) (numeral 0)
-  have ct : Closed t := ⟨⟨⟨cr,closedNumeral p⟩,closedNumeral q⟩,closedNumeral 0⟩
-  let e := (number t).val
-  have de : decode e = t := decode_number _
-  have left : input p e = M (app t (numeral e)) := by
-    unfold input p
-    rw [decode_number]
-    simp only [pattern,fill,fill_literal,de,M]
-  have right : input q 0 = B := input_literal _ _
-  have compute := run p q 0 e
-  unfold output at compute
-  rw [left,right] at compute
-  have le := lower sel (t := app t (numeral e)) ⟨ct,closedNumeral e⟩ compute
-  exact Nat.not_lt_of_ge le (number _).property.2
-
+  obtain ⟨x,c,j,h⟩ := defeatsSelectorAtB H eff
+  obtain ⟨l,k⟩ := sel x B c closedB j
+  exact (Nat.lt_irrefl _) (h _ l k)
 
 theorem substClosed {k x} (c : ClosedAt k x) (σ : Nat → Tm)
     (h : ∀ i, i < k → σ i = var i) : subst σ x = x := by
