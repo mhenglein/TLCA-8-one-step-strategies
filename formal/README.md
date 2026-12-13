@@ -1,31 +1,20 @@
-# Optional Lean lane
+# Check the cofinal strategy
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
-
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+With Lean 4.33.1 and Python 3 installed, run from the repository root.
 
 ```sh
-python3 scripts/check_formal.py
+./formal/check.sh
 ```
 
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
+The script copies source to a new temporary directory, compiles with warnings as errors, checks the [exact axiom inventory](audit.json) and runs `leanchecker --fresh`. There are no external Lean libraries. CI also runs [the Lake check](../scripts/check_formal.py).
 
-When adding a reviewed formal claim:
+## Read the result
 
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
+[Strategy.A, oneStep and cofinal](FrontierResearch/Strategy.lean) solve the first statement on all untyped terms. Unbound de Bruijn indices represent free variables. [Step](FrontierResearch/Beta.lean) is exactly one contextual contraction. Multi is its reflexive transitive closure. The proofs cover self-steps, normal inputs and reductions beneath abstractions.
 
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+* [Triangle](FrontierResearch/Triangle.lean) proves parallel substitution compatibility and the triangle property. Strategy.project derives the projection to a later complete development directly by induction.
+* [Cofinal](FrontierResearch/Cofinal.lean) gives the general finite extension proof. System.install works backwards from a witness. The first hit of the target cone can end the route, and a repeated vertex reuses the installed suffix. System.preserve certifies **all** new keys. System.emptyCase treats the empty path separately.
+* Probe.seek increments a natural number until a finite test succeeds. Classical choice provides a bound in its erased termination proof. It supplies no runtime value. System.chooseStep recomputes a finite series of tables on input x. Each level processes a finite list covering more terms. The executable witness is a proof of computability by algorithm, with no formal compiler-to-Turing-machine translation. Exhaustive enumeration is very expensive.
+* [Controls](FrontierResearch/Controls.lean) derives the forced exit on the paper's example and executes the search on a small graph. [Residual](FrontierResearch/Residual.lean) follows marks through substitution and proves that forgetting marks yields a real step. It exhibits nested copies, capture avoidance, erasure and self-contraction. These tests are separate from the general proof.
+
+The remaining three statements have ordinary proofs in the [draft](../output/pdf/one-step.pdf). They are outside this audit.

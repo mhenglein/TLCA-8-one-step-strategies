@@ -19,9 +19,9 @@
       "id": "Q001",
       "title": "Cofinality: can finite commitments preserve access to all reducts?",
       "path": "research/questions/Q001.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "Codex TLCA-8 / cofinal",
-      "next_step": "Assume full beta and a memoryless selector. Try projection along committed paths. Test loops with exits, nested residuals, duplication and erasure. Depends on #1.",
+      "next_step": "See C002 and the audited selector.",
       "depends_on": [
         "A001"
       ],
@@ -71,29 +71,38 @@
       "id": "A002",
       "title": "Beta syntax and tests for surviving redexes",
       "path": "research/approaches/A002.md",
-      "status": "proposed",
+      "status": "completed",
       "owner": "Codex TLCA-8 / beta",
-      "next_step": "Use de Bruijn syntax, exact contractions and marked redexes. Test capture, erasure, duplication and nesting. Audit axioms and replay from source. Depends on #1 for scope only.",
+      "next_step": "Check against the exact definitions in review.",
       "depends_on": [
         "A001"
       ],
-      "evidence": [],
+      "evidence": [
+        "formal/FrontierResearch/Beta.lean",
+        "formal/FrontierResearch/Residual.lean"
+      ],
       "reviews": []
     },
     {
       "id": "C002",
       "title": "A computable one-step cofinal beta strategy",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Independent review and Lean verification.",
+      "next_step": "Keep the proof and exact axiom checks pinned when integrating other targets.",
       "depends_on": [
         "Q001"
       ],
       "evidence": [
-        "output/pdf/one-step.pdf"
+        "output/pdf/one-step.pdf",
+        "formal/FrontierResearch/Strategy.lean",
+        "formal/FrontierResearch/Cofinal.lean",
+        "results/cofinal.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/first-reader.md",
+        "reviews/source-and-proof.md"
+      ]
     },
     {
       "id": "C003",
@@ -101,14 +110,17 @@
       "status": "supported",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Independent review and Lean verification.",
+      "next_step": "Formalize the remaining argument and recheck source correspondence.",
       "depends_on": [
         "Q002"
       ],
       "evidence": [
         "output/pdf/one-step.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/first-reader.md",
+        "reviews/source-and-proof.md"
+      ]
     },
     {
       "id": "C004",
@@ -116,14 +128,17 @@
       "status": "supported",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Independent review and Lean verification.",
+      "next_step": "Formalize the remaining argument and recheck source correspondence.",
       "depends_on": [
         "Q003"
       ],
       "evidence": [
         "output/pdf/one-step.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/first-reader.md",
+        "reviews/source-and-proof.md"
+      ]
     },
     {
       "id": "C005",
@@ -131,14 +146,17 @@
       "status": "supported",
       "path": "research/claims/C005.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Independent review and Lean verification.",
+      "next_step": "Formalize the remaining argument and recheck source correspondence.",
       "depends_on": [
         "Q004"
       ],
       "evidence": [
         "output/pdf/one-step.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/first-reader.md",
+        "reviews/source-and-proof.md"
+      ]
     },
     {
       "id": "A003",
@@ -156,6 +174,25 @@
       "evidence": [
         "paper/build.py",
         "output/pdf/one-step.pdf"
+      ],
+      "reviews": [
+        "reviews/first-reader.md",
+        "reviews/source-and-proof.md"
+      ]
+    },
+    {
+      "id": "C001",
+      "title": "Full beta steps and the marks on their residuals",
+      "path": "research/claims/C001.md",
+      "status": "supported",
+      "owner": "Codex TLCA-8",
+      "next_step": "Independent check of the mark projection.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Residual.lean",
+        "results/cofinal.json"
       ],
       "reviews": []
     }

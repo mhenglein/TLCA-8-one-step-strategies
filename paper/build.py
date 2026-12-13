@@ -78,7 +78,7 @@ class Page:
             self.links.append(url)
 
     def para(self, body, *, lead=False):
-        font, size, line = ("Sans", 12.25, 17.4) if lead else ("Text", 11.15, 16.1)
+        font, size, line = ("Sans", 12.25, 17.4) if lead else ("Text", 10.8, 15.2) if self.number in (3, 4) else ("Text", 11.15, 16.1)
         row = ""
         for word in body.split():
             added = (row + " " + word).strip()
@@ -122,6 +122,17 @@ class Page:
         self.pdf.showPage()
 
 
+def declaration(module, name):
+    path = "formal/FrontierResearch/" + module + ".lean"
+    pattern = re.compile(r"^(?:def|theorem) " + re.escape(name) + r"(?=\s)")
+    hits = [i for i, line in enumerate((ROOT / path).read_text().splitlines(), 1)
+            if pattern.match(line)]
+    if len(hits) != 1:
+        raise ValueError("Missing or ambiguous declaration " + name)
+    base = LOCAL.removesuffix("main/") + "afd7ad4450583b580cc319b2954dcd26fa372592/"
+    return base + path + "#L" + str(hits[0])
+
+
 def compose():
     stream, links = BytesIO(), []
     pdf = canvas.Canvas(stream, pagesize=A4, invariant=1)
@@ -131,7 +142,7 @@ def compose():
     p = Page(pdf, 1, "The four results", TITLE, links)
     p.para("Can a function see only the current term, contract one redex and still catch up with every other reduction? Yes. Fix finitely many choices at a time and check that each leaves a route to one specific set.", lead=True)
     p.heading("Theorem   /   All four results transfer")
-    p.para("Use finite untyped λ-terms up to renaming of bound variables. Write → for one β-contraction anywhere, →* for zero or more and ↔ for one contraction or expansion. Terms are convertible if a finite ↔ path connects them. D(t) consists of all u with t →* u. Effective means total recursive on syntax codes.")
+    p.para("We transfer Statman’s weak combinator results to full β on finite untyped λ-terms modulo renaming of bound variables. Write → for one β-contraction anywhere, →* for zero or more and ↔ for one contraction or expansion. Terms are convertible if a finite ↔ path connects them. D(t) consists of all u with t →* u. Effective means total recursive on syntax codes.")
     p.para("1. A computable A contracts once on every reducible x and fixes normal forms. For every x →* y, some iterate of A on x belongs to D(y).")
     p.para("2. A computable C takes one ↔ step. From convertible x and y, its two orbits meet at a term in D(x) ∩ D(y). The iteration counts can differ.")
     p.para("3. A computable E takes one ↔ step. Each conversion class has a seed whose forward E-orbit covers that class. No seed finder is assumed.")
@@ -140,11 +151,12 @@ def compose():
     p.math("I = λx.x       Ω = (λx.x x)(λx.x x)       M = Ω (I I)", "M → M        or        M → Ω I", highlight=True)
     p.para("The first choice repeats forever because the screen is unchanged. The only reduct of Ω I is Ω I itself. The second choice is therefore forced for any cofinal A. Page 2 gives a finite test excluding exactly this kind of lost opportunity.")
     p.para("We follow Statman’s 1996 report, §§1–5. Strategy 2 above allows expansions. A one-step reduction-only Church-Rosser strategy is a separate question. The positive constructions work on open terms and also within the closed terms. Each call rebuilds its finite table from scratch. No computation bound is claimed.")
+    p.para("Lean checks the first result and its executable selector. The other three proofs are mathematical arguments in this draft.")
     p.finish([("Question", [("TLCA 8", TLCA), ("Statman, definitions", CMU+"3"), ("Conversion condition", CMU+"10")]),
               ("Context", [("Klop, van Oostrom and van Raamsdonk, §§6–7", KOVR), ("Source guide", LOCAL+"sources/README.md")])])
 
     p = Page(pdf, 2, "Proof of 1", "Keeping a route open", links)
-    p.para("Write ⇒ for parallel β and x* for the complete development of x, which contracts all original redexes in parallel. We use Takahashi’s triangle property. If x ⇒ y then y ⇒ x*. One step is parallel and parallel steps are finite reductions. Thus two parallel steps from x join in one parallel step each. Projecting across a finite reduction gives")
+    p.para("Write ⇒ for parallel β and x* for the complete development of x, contracting its original redexes in parallel. We use Takahashi’s triangle property. If x ⇒ y then y ⇒ x*. One step is parallel and parallel steps are finite reductions. Thus two parallel steps from x join in one parallel step each. Projecting across a finite reduction gives")
     p.math("u ⇒ v,    u →* w     imply     v →* q    and    w ⇒ q ⇒ w*.", highlight=True)
     p.heading("A finite certificate")
     p.para("Fix one legal step at each of finitely many terms. Let R allow only that step there and all β-steps elsewhere. Require an R-path from each assigned u into D(u*). Two finite paths ending together certify each requirement.")
@@ -152,22 +164,25 @@ def compose():
     p.para("Now for every u →* t an R-path from u reaches D(t). Induct on the reduction. Zero steps suffice initially. For a last step v → t, induction reaches w with v →* w. Project v ⇒ t to get t →* q ⇒ w*. Use the preceding paragraph at w.")
     p.heading("One permanent route for each input x")
     p.para("Choose a shortest R-path from x into D(x*). If nonempty, fix all its edges. No vertex repeats. From its end z no reduction can revisit an earlier vertex, since D(x*) is closed under reduction and this was the first entry.")
-    p.para("Any old certificate from u still works until it meets a new choice. Then follow the fixed suffix to z. Since u →* z, confluence joins z and u* at some t. The preceding induction gives an old R-path from z into D(t). It cannot encounter a new choice, so it still works.")
+    p.para("For every u, including every new key, take the old R-path into D(u*). Stop at the first newly assigned key, possibly u itself. If interrupted, take the fixed suffix to z. Since u →* z, confluence joins z and u* at some t. The preceding induction gives an old R-path from z into D(t). It cannot encounter a new choice, so it still works.")
     p.para("If x* →* x, the empty path suffices. Assign any legal step at x if needed. An old route from u hitting x already succeeded there, since projection gives u* →* q ⇒ x* →* x.")
-    p.para("Process terms by code. Search jointly for an extending table, certificates, an assignment at x if reducible and a fully fixed path from x into D(x*). Existence above makes search total. Shortest paths are never computed. In the limit every u has its fixed path, so the same induction gives cofinality.")
+    p.para("Process terms by code. Enumerate finite extensions and path witnesses jointly by increasing total code length. Check every edge, table agreement, certificates at all keys, assignment at reducible x and a fixed path from x into D(x*) with a witness from x*. Each check is finite. Existence above ensures termination without testing minimality. In the limit every u has its fixed path, so the same induction gives cofinality.")
     p.finish([("Proof", [("Finite extension", claim+"2.md"), ("Parallel reduction", TRI)]),
-              ("Prior work", [("Statman, algorithm A", CMU+"4")])])
+              ("Prior work", [("Statman, algorithm A", CMU+"4")]),
+              ("Lean", [("Selector", declaration("Strategy","A")), ("One step", declaration("Strategy","oneStep")),
+                        ("Cofinality", declaration("Strategy","cofinal")), ("Extension", declaration("Cofinal","extend")),
+                        ("Triangle", declaration("Triangle","par_star"))])])
 
     p = Page(pdf, 3, "Proofs of 3 and 2", "Connecting two orbits", links)
-    p.para("Enumerate finite conversions fairly, including each reflexive one. Use an injective computable coding with decidable decoding. At the request for x and y, fix both successors if still missing. Replay through the reflexive request to compute a term’s successor. Never change a fixed edge.")
+    p.para("Enumerate finite conversions fairly, including each reflexive one. Order terms by injective codes with decidable decoding. Break all ties by code. At the request for x and y, fix both successors if still missing. Replay through the reflexive request to compute a term’s successor. Never change a fixed edge.")
     p.heading("Fresh paths")
-    p.para("To connect convertible a and b avoiding finitely many internal vertices, remove loops from a conversion and wrap each term t in W(t) = (λu.t) L with u fresh. Expand a to W(a), follow the wrapped conversion and contract W(b) to b. Each edge is one conversion. Try longer closed normal forms L until all wrappers have larger codes than all terms in use. Each wrapper varies injectively with L. For a = b use one expansion and its reverse.")
+    p.para("For distinct endpoints a,b remove loops from a known conversion and wrap each term t in W(t) = (λu.t) L with u fresh. Expand a to W(a), follow the wrapped conversion and contract W(b) to b. Each edge is one conversion. Try longer closed normal forms L until all wrappers have larger codes than all terms in use. Each wrapper varies injectively with L. Only to close a certified cycle below may we expand and immediately return.")
     p.heading("Enumeration")
-    p.para("Keep disjoint finite simple chains headed by their least codes. Insert missing endpoints as singletons. Join distinct chains by a fresh path from the tail of the chain with smaller head to the other head. Append a fresh larger wrapper to the combined or already shared chain. Both successors are now fixed. The least term of a class always heads its chain once present. Every other member eventually joins that chain by its request with the least term.")
+    p.para("Keep disjoint finite simple chains headed by their least codes. Insert missing endpoints as singletons. Join only distinct chains, from the smaller head’s tail to the other head. The given conversion and chain edges supply the path. Fresh interiors preserve disjointness and the least head. Append a fresh larger wrapper to the combined or already shared chain. Only free tails acquire successors. Both inputs now have one. The least term of a class always heads its chain once present. Every other member, including any wrapper, joins it by its request with the least term.")
     p.heading("Meeting at a common reduct")
-    p.para("Use a separate table allowing branches to merge. Each cycle must contain the least member c of a finite nonempty set S closed under β, with all members mutually reachable. Two such sets in one class coincide. Confluence makes them intersect, then mutual reachability gives equality. Every term in the class reduces to c. If either orbit cycles, connect any free tip to c by a fresh path.")
-    p.para("Otherwise find a common reduct d by confluence and search from d for an unassigned z. Stop at the first one or when all reachable terms have been visited. This terminates since only finitely many terms are assigned. If z is free, connect each distinct tip other than z to z by fresh paths. Append a fresh expansion at z if it still needs a successor as an input.")
-    p.para("If exhausted, take a terminal strongly connected component S of this finite graph and put z = c. Any cycle in the class already contains z. If z leads to a free tip, connect that tip back to z by a fresh path, certifying the new cycle by S. Route remaining tips to z. In each case both orbits now share a common reduct.")
+    p.para("Use a separate table. Follow each input to a cycle or an unassigned tip. Each cycle must contain the least member c of a finite nonempty set S closed under β-steps, with all members mutually reachable by β-reduction. Two such sets in one class coincide. Confluence makes them intersect, then mutual reachability gives equality. Every term in the class, even a fresh wrapper, reduces to c. Join it with c by confluence. The join is in S by closure and reduces back to c. If either orbit cycles, connect any free tip to c by a fresh path. Both orbits visit c.")
+    p.para("Otherwise find a common reduct d by confluence and search from d for an unassigned z. Stop at the first one or when all reachable terms have been visited. This terminates since only finitely many terms are assigned. If z is free, connect each distinct tip other than z to z by fresh paths. This merges paths without a cycle. Append a fresh expansion at z if it still needs a successor as an input.")
+    p.para("If exhausted, take a terminal strongly connected component S of this finite graph and put z = c. Any cycle in the class already contains z. If z leads to a free tip, connect that tip back to z by a fresh path, certifying the new cycle by S. Recompute and connect remaining tips to z. Only free vertices get edges. Both orbits visit z in D(d).")
     p.finish([("Proofs", [("Enumeration", claim+"4.md"), ("Church-Rosser conversion", claim+"3.md")]),
               ("Prior work", [("Statman, §§4–5", CMU+"8")])])
 
@@ -177,12 +192,12 @@ def compose():
     p.para("Write aᵏ t for k nested applications of a to t. Since D is normal, the reducts of N are exactly the terms aᵏ N. Suppose closed U reduces to the Church numeral for n, written [n] = λf.λx.fⁿ x. We claim")
     p.math("U a N →* aᵏ N       implies       k ≥ n.")
     p.heading("Why another reduction order cannot save space")
-    p.para("Mark the argument N as a box. A step inside it changes aʲ N to aʲ⁺¹ N. Other steps copy, erase or move whole boxes. No box can supply the abstraction of a redex across its boundary. Avoid capture of a and replace all boxes by a fresh variable b. Inside steps disappear and all other steps remain valid.")
-    p.para("At least one box survives. Otherwise the result lacks b, yet U a b reduces to the normal form aⁿ b. Confluence would force the result to reduce to that form, introducing a fresh free variable. In aᵏ N every subterm of shape aʲ N is a suffix on the same spine. Disjoint boxes therefore leave just one. Replacing it gives a normal form aⁱ b with i ≤ k. Uniqueness gives i = n.")
+    p.para("Mark the argument N as a box. A step inside it changes aʲ N to aʲ⁺¹ N. Other steps copy, erase or move whole boxes. No box can supply the abstraction of a redex across its boundary. Avoid capture of a and replace all boxes by a fresh variable b. Inside steps disappear. For an outside step, replacement commutes with substitution by induction on the body, since b is fresh and never bound. Thus the projected path starts at U a b.")
+    p.para("At least one box survives. With no boxes the projection would be exactly aᵏ N, which lacks b regardless of where its N came from. Yet U a b reduces to the normal form aⁿ b. Confluence would force the result to reduce to that form, introducing a fresh free variable. In aᵏ N every subterm of shape aʲ N is a suffix on the same spine. Disjoint boxes therefore leave just one. Replacing it gives a normal form aⁱ b with i ≤ k. Uniqueness gives i = n.")
     p.heading("Diagonalization on closed inputs")
     p.para("Decode e as a closed term Tₑ, using I for invalid codes. Take B = λa.N and Mₑ = λa.(Tₑ [e]) a N. A total computable selector H would make the following function total recursive, even on inputs that do not convert.")
     p.math("f(e) = 1 + the syntax size of H(Mₑ, B)")
-    p.para("Choose a closed term representing f on Church numerals and let e be its code. Then Tₑ [e] reduces to [n] for n = f(e). Both inputs reduce to λa.aⁿ N. By the bound beneath the binder, every common reduct has size at least n. But H returns one of size n − 1, a contradiction.")
+    p.para("Choose a closed term representing f on Church numerals and let e be its code. Then Tₑ [e] reduces to [n] for n = f(e). Both inputs reduce to λa.aⁿ N. Every step preserves the outer binder. Removing it from a common reduct leaves aᵏ N reached from (Tₑ [e]) a N. Thus k ≥ n, and the syntax tree has at least n application nodes. But H returns one of size n − 1, a contradiction.")
     p.para("On promised convertible inputs a search of both reduction trees does halt. Totality on all pairs is the decisive extra requirement.")
     p.finish([("Proof", [("Box projection and diagonal", claim+"5.md"), ("Numerical representation", SEP)]),
               ("Prior work", [("Statman, §3", CMU+"7")])])
@@ -209,10 +224,10 @@ def main():
         for ref in page["/Annots"]:
             obj = ref.get_object()
             uri = obj["/A"]["/URI"]
-            if not uri.startswith((LOCAL, CMU, KOVR, TLCA, SEP, TRI)):
+            if not uri.startswith((LOCAL.removesuffix("main/"), CMU, KOVR, TLCA, SEP, TRI)):
                 raise ValueError(f"Unexpected link {uri}")
             actual.append(uri)
-    if actual != links or len(links) < 10:
+    if actual != links or len(links) < 19:
         raise ValueError("Missing or reordered PDF references")
     if args.check:
         if data != OUT.read_bytes():

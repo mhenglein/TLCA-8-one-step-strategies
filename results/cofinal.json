@@ -1,0 +1,49 @@
+{
+  "revision": "afd7ad4450583b580cc319b2954dcd26fa372592",
+  "scope": "Cofinality, beta syntax and controls only",
+  "infrastructure": "PASS",
+  "commands": [
+    "python3.12 scripts/reproduce.py --output <new-directory>",
+    "./formal/check.sh"
+  ],
+  "standalone_clean_clone": [
+    "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "'FrontierResearch.Beta.mem_steps_iff_step' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Beta.step_imp_par' does not depend on any axioms",
+    "'FrontierResearch.Beta.par_imp_multi' does not depend on any axioms",
+    "'FrontierResearch.Residual.underlying' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Residual.nesting' does not depend on any axioms",
+    "'FrontierResearch.Residual.erasure' does not depend on any axioms",
+    "'FrontierResearch.Residual.capture' does not depend on any axioms",
+    "'FrontierResearch.Residual.selfStep' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Cofinal.System.extend' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Cofinal.System.chooseStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Cofinal.System.legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Cofinal.System.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Strategy.project' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Strategy.A' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Strategy.oneStep' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Strategy.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Controls.choices' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Controls.badLoop' depends on axioms: [propext, Quot.sound]",
+    "'FrontierResearch.Controls.takesExit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FrontierResearch.Beta.par_star' depends on axioms: [propext, Quot.sound]",
+    "PASS 20 exact axiom checks",
+    "PASS fresh kernel replay"
+  ],
+  "sha256": {
+    "formal/AxiomAudit.lean": "5afb6a909bf5671eb01009faccc2db698ddb7612a8671dff6edcaa946d6fcd73",
+    "formal/FrontierResearch.lean": "f389d32b1e0e80c5036a4994b29638f42f05410d222906c8f027818a9496516c",
+    "formal/FrontierResearch/Beta.lean": "3d57c4877967911be76291d0c7a340e6e3027919e12eedb6151010fdc4091f9e",
+    "formal/FrontierResearch/Cofinal.lean": "63a1bbf5e83610f6c6cb99d454ea6ac9818424f8884e6fd9b289bc7a60bf8c49",
+    "formal/FrontierResearch/Controls.lean": "958f5dd8f082757cf9fbebaa3eee51ba7daee4b415690f5281fb24b309e7cd16",
+    "formal/FrontierResearch/Residual.lean": "249790a15f3275d153b335a78df82374b8a138fe74437d26432f8fc73778eb17",
+    "formal/FrontierResearch/Strategy.lean": "cc25f4ffc506458d35a6892fd7feb3c0cdb6ef6f960552aaf79001b881d81f70",
+    "formal/FrontierResearch/Triangle.lean": "11018d48cab6f2b59d7ef4a3d3872667adce691414de5c425e5b0a0a0e35785d",
+    "formal/audit.json": "5822baef77b304501972b75b056637a98300b431e864d3e91f1f4fceb10394a7",
+    "formal/check.sh": "ad9f3488b85d11e239bdfd936db394dade61ba7dda67dcb59b0572f04a3668ad",
+    "formal/lake-manifest.json": "64590e24c96d6253be08cc97bbb6d2434da128aa7e1ffba6efac1ebf20330bbb",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb"
+  }
+}
