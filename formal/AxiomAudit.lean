@@ -199,3 +199,5 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.ProtectBeta.controlled
 #print axioms FrontierResearch.ProtectBeta.bounded
 #print axioms FrontierResearch.ProtectBeta.fourControl
+#print axioms FrontierResearch.ProtectBeta.numerical
+#print axioms FrontierResearch.ProtectBeta.requiredForRefutation

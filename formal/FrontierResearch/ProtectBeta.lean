@@ -90,4 +90,32 @@ theorem fourControl :
   exact m x y (a.trans (graph.reverse b)) (.inr
     ⟨X,cone,Strategy.trans xw (r _ Xw),r,by decide,fun _ => toCone (by simp [cone])⟩)
 
+/-- The family formulation of Budget includes every total recursive
+binary function on the actual codes of the two terms. -/
+theorem numerical (b : Nat → Nat → Nat) (hb : Recursive.Binary b) :
+    ∃ f, EffectiveStrategy f ∧ Legal f ∧ Catches f ∧
+      ∀ x y, Converts x y → Intersect f x y ∨
+        Hard (fun u v => b (TreeCode.encode u) (TreeCode.encode v)) x :=
+  controlled _ (fun hu hv => hu.num.binary hv.num hb)
+
+def Goal := ∃ f, EffectiveStrategy f ∧ Legal f ∧
+  ∀ x y, Converts x y → Intersect f x y
+
+/-- A negative solution would force arbitrarily hard recurrent forks.
+This implication alone does not assert a negative solution. -/
+theorem requiredForRefutation (no : ¬ Goal) (b : Nat → Nat → Nat)
+    (hb : Recursive.Binary b) :
+    ∃ u v, RecurrentTerm u ∧ RecurrentTerm v ∧ Branch u ∧ Branch v ∧
+      u ≠ v ∧ Converts u v ∧
+        ∀ z, z ∈ ball betaSystem u (b (TreeCode.encode u) (TreeCode.encode v)) →
+          z ∉ ball betaSystem v (b (TreeCode.encode u) (TreeCode.encode v)) := by
+  obtain ⟨f,h,l,_,m⟩ := numerical b hb
+  apply Classical.byContradiction
+  intro n
+  refine no ⟨f,h,l,?_⟩
+  intro x y p
+  refine (m x y p).resolve_right ?_
+  rintro ⟨u,v,xu,xv,r,t,a,c,j,k⟩
+  exact n ⟨u,v,r,t,a,c,j,(graph.reverse (converted xu)).trans (converted xv),k⟩
+
 end FrontierResearch.ProtectBeta
