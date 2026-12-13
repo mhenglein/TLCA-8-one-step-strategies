@@ -1,3 +1,4 @@
+import FrontierResearch.LiftHeadControls
 import FrontierResearch.CountControls
 import FrontierResearch.EndSealControls
 import FrontierResearch.EndControls
@@ -834,3 +835,29 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Count.erase
 #print axioms FrontierResearch.Count.transient
 #print axioms FrontierResearch.Count.control
+#print axioms FrontierResearch.LiftHead.SplitTo.left
+#print axioms FrontierResearch.LiftHead.under
+#print axioms FrontierResearch.LiftHead.SplitTo.sub
+#print axioms FrontierResearch.LiftHead.splitTo
+#print axioms FrontierResearch.LiftHead.Walk.path
+#print axioms FrontierResearch.LiftHead.prepend
+#print axioms FrontierResearch.LiftHead.pass
+#print axioms FrontierResearch.LiftHead.first
+#print axioms FrontierResearch.LiftHead.longer
+#print axioms FrontierResearch.LiftHead.suffix
+#print axioms FrontierResearch.LiftHead.limit
+#print axioms FrontierResearch.LiftHead.limitList
+#print axioms FrontierResearch.LiftHead.prior
+#print axioms FrontierResearch.LiftHead.witness
+#print axioms FrontierResearch.LiftHead.hitOnLift
+#print axioms FrontierResearch.LiftHead.previous
+#print axioms FrontierResearch.LiftHead.liftCycle
+#print axioms FrontierResearch.LiftHead.crossing
+#print axioms FrontierResearch.LiftHead.few
+#print axioms FrontierResearch.LiftHead.clear
+#print axioms FrontierResearch.LiftHead.escapeAt
+#print axioms FrontierResearch.LiftHead.obstruction
+#print axioms FrontierResearch.LiftHead.chain
+#print axioms FrontierResearch.LiftHead.families
+#print axioms FrontierResearch.LiftHead.finite
+#print axioms FrontierResearch.LiftHead.triple
