@@ -1,7 +1,6 @@
 import FrontierResearch.Boxes
 
-/-! A diagonal argument on syntax. A computable function can be tested
-on effectively generated input pairs, observing the size of the output. -/
+/-! One numerical realizer on all input codes yields an impossible size bound. -/
 namespace FrontierResearch.Diagonal
 open Beta Tm Boxes Strategy
 
@@ -116,25 +115,6 @@ theorem pairAll (i j : Nat) : ∃ n, unpair n = (i,j) := by
 def decode (n : Nat) : Tm :=
   ((terms (unpair n).1)[(unpair n).2]?).getD (var 0)
 
-theorem universal (t : Tm) : ∃ n, decode n = t := by
-  obtain ⟨k,h⟩ := syntaxCover.full t
-  have m : t ∈ terms k := h k (Nat.le_refl _)
-  obtain ⟨j,ej⟩ := List.mem_iff_getElem?.mp m
-  obtain ⟨n,e⟩ := pairAll k j
-  exact ⟨n,by simp [decode,e,ej]⟩
-
-
-/-- Inputs are elementary streams of terms. In particular we can enumerate
-all pairs and also build syntax around the decoded term and its index. -/
-inductive Stream : (Nat → Tm) → Prop
-  | constant (t) : Stream (fun _ => t)
-  | index : Stream decode
-  | left : Stream (fun n => decode (unpair n).1)
-  | right : Stream (fun n => decode (unpair n).2)
-  | number : Stream numeral
-  | apply {f g} : Stream f → Stream g → Stream (fun n => app (f n) (g n))
-  | bind {f} : Stream f → Stream (fun n => lam (f n))
-
 /-- Padded syntax numbers. The depth component can be made arbitrarily large. -/
 def Codes (n : Nat) (t : Tm) := decode n = t ∧ size t < n
 
@@ -154,21 +134,101 @@ theorem hasCode (t : Tm) : ∃ n, Codes n t := by
   rw [e] at le
   exact ⟨n,by simp [Codes,decode,e,ej]; omega⟩
 
-/-- Computability in the Church numeral model, allowing different
-algorithms for different computable input streams. A code for the output
-must be produced even when those inputs are not convertible. -/
+/-- A canonical, injective number for output syntax. -/
+def number (x : Tm) : {n // Codes n x} :=
+  Cofinal.Probe.seek
+    ⟨fun n => List.range (n+1),fun k => ⟨k,fun _ h => List.mem_range.mpr (by omega)⟩⟩
+    (fun n => (Cofinal.Probe.check (decode n = x)).both
+      (.check (size x < n))) (hasCode x)
+
+theorem decode_number (x : Tm) : decode (number x).val = x := (number x).property.1
+
+/-- A two-number input is a syntax template and a data index. Raw
+template leaves 0 and 1 stand for the indexed tree and its Church numeral.
+All remaining leaves stand for literal de Bruijn indices. This operation on
+codes is not beta substitution. -/
+def fill (n : Nat) : Tm → Tm
+  | var 0 => decode n
+  | var 1 => numeral n
+  | var (i+2) => var i
+  | lam b => lam (fill n b)
+  | app f a => app (fill n f) (fill n a)
+
+def literal : Tm → Tm
+  | var i => var (i+2)
+  | lam b => lam (literal b)
+  | app f a => app (literal f) (literal a)
+
+theorem fill_literal (n : Nat) (t : Tm) : fill n (literal t) = t := by
+  induction t with
+  | var => rfl
+  | lam _ ih => simp [literal,fill,ih]
+  | app _ _ ih jh => simp [literal,fill,ih,jh]
+
+def input (p n : Nat) := fill n (decode p)
+
+theorem input_literal (n : Nat) (x : Tm) : input (number (literal x)).val n = x := by
+  rw [input,decode_number,fill_literal]
+
+def output (H : Tm → Tm → Tm) (p q m n : Nat) :=
+  (number (H (input p n) (input q m))).val
+
+/-- One closed lambda program realizes the numerical function on all
+four-tuples. The two templates precede their data, in right-to-left data order. -/
 def Computable (H : Tm → Tm → Tm) :=
-  ∀ f g, Stream f → Stream g → ∃ t, Closed t ∧ ∀ n, ∃ m,
-    Multi (app t (numeral n)) (numeral m) ∧ Codes m (H (f n) (g n))
+  ∃ r, Closed r ∧ ∀ p q m n,
+    Multi (app (app (app (app r (numeral p)) (numeral q)) (numeral m)) (numeral n))
+      (numeral (output H p q m n))
 
 theorem noSelector (H : Tm → Tm → Tm) (eff : Computable H) : ¬ Selector H := by
   intro sel
-  have inputs : Stream (fun n => M (app (decode n) (numeral n))) :=
-    .bind (.apply (.apply (.apply .index .number) (.constant _)) (.constant _))
-  obtain ⟨t,ct,run⟩ := eff _ _ inputs (.constant B)
-  obtain ⟨e,et⟩ := universal t
-  obtain ⟨m,h,_,lt⟩ := run e
-  simp only [et] at lt
-  exact Nat.not_lt_of_ge (lower sel (t := app t (numeral e)) ⟨ct,closedNumeral e⟩ h) lt
+  obtain ⟨r,cr,run⟩ := eff
+  let pattern := lam (app (app (app (var 0) (var 1)) (var 2)) (literal (N 0)))
+  let p := (number pattern).val
+  let q := (number (literal B)).val
+  let t := app (app (app r (numeral p)) (numeral q)) (numeral 0)
+  have ct : Closed t := ⟨⟨⟨cr,closedNumeral p⟩,closedNumeral q⟩,closedNumeral 0⟩
+  let e := (number t).val
+  have de : decode e = t := decode_number _
+  have left : input p e = M (app t (numeral e)) := by
+    unfold input p
+    rw [decode_number]
+    simp only [pattern,fill,fill_literal,de,M]
+  have right : input q 0 = B := input_literal _ _
+  have compute := run p q 0 e
+  unfold output at compute
+  rw [left,right] at compute
+  have le := lower sel (t := app t (numeral e)) ⟨ct,closedNumeral e⟩ compute
+  exact Nat.not_lt_of_ge le (number _).property.2
+
+
+theorem substClosed {k x} (c : ClosedAt k x) (σ : Nat → Tm)
+    (h : ∀ i, i < k → σ i = var i) : subst σ x = x := by
+  induction x generalizing k σ with
+  | var i => exact h i c
+  | app _ _ ih jh => rw [subst,ih c.1 σ h,jh c.2 σ h]
+  | lam b ih =>
+    rw [subst,ih (k := k+1) c]
+    intro i hi
+    cases i with
+    | zero => rfl
+    | succ i => rw [up,h i (by omega)]; rfl
+
+theorem discard {x} (c : Closed x) (a : Tm) : Step (app (lam x) a) x := by
+  have e : beta x a = x := substClosed c _ (by intros; omega)
+  exact (congrArg (Step (app (lam x) a)) e).mp (.root _ _)
+
+/-- The numerical model has inhabitants on all inputs, including bad codes. -/
+theorem constant (x : Tm) : Computable (fun _ _ => x) := by
+  let t := numeral (number x).val
+  have c0 : Closed t := closedNumeral _
+  have c1 : Closed (lam t) := weaken c0
+  have c2 : Closed (lam (lam t)) := weaken c1
+  have c3 : Closed (lam (lam (lam t))) := weaken c2
+  refine ⟨lam (lam (lam (lam t))),weaken c3,?_⟩
+  intro p q m n
+  exact .tail (.tail (.tail (.tail (.refl _)
+    (.appLeft (.appLeft (.appLeft (discard c3 _)))))
+    (.appLeft (.appLeft (discard c2 _)))) (.appLeft (discard c1 _))) (discard c0 _)
 
 end FrontierResearch.Diagonal
