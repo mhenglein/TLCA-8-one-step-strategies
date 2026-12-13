@@ -21,6 +21,7 @@ modules=(
   FrontierResearch/{Effective,Compute,ListCode,Below,Binder,SyntaxCode}
   FrontierResearch/{CoverCode,PathCode,CofinalCode,ChainCode,Positive}
   FrontierResearch/MeetingTime
+  FrontierResearch/Seed
   FrontierResearch AxiomAudit
 )
 for mod in "${modules[@]}"; do

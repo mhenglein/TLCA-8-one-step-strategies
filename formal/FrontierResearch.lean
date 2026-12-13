@@ -1,3 +1,4 @@
+import FrontierResearch.Seed
 import FrontierResearch.MeetingTime
 import FrontierResearch.Positive
 import FrontierResearch.Controls

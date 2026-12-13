@@ -131,3 +131,10 @@ import FrontierResearch
 #print axioms FrontierResearch.Eff.C.maxSize
 #print axioms FrontierResearch.noMeetingDeadline
 #print axioms FrontierResearch.lateMeetings
+#print axioms FrontierResearch.noDecisionAtB
+#print axioms FrontierResearch.Seed.periodic
+#print axioms FrontierResearch.Seed.unique
+#print axioms FrontierResearch.Seed.noFinder
+#print axioms FrontierResearch.Seed.full
+#print axioms FrontierResearch.Seed.restricted
+#print axioms FrontierResearch.Seed.finiteControl
