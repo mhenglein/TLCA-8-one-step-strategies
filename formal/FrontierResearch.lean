@@ -1,10 +1,4 @@
-import FrontierResearch.Seed
-import FrontierResearch.MeetingTime
 import FrontierResearch.Positive
-import FrontierResearch.Controls
-import FrontierResearch.Strengthening
-import FrontierResearch.Bounds
-import FrontierResearch.TreeCode
 
 /-! The four statements in TLCA order. Iteration starts at zero.
 Conversion is the reflexive transitive closure of a single step either way. -/
@@ -30,7 +24,7 @@ theorem conversionClass :
 
 /-- Conversion here needs no ranking function or enumeration algorithm. -/
 theorem joinConverts {x y z} (u : Multi x z) (v : Multi y z) : Converts x y := by
-  exact joinConversion ⟨z,u,v⟩
+  exact (converted u).trans (graph.reverse (converted v))
 
 /-- A single total recursive binary program on the bijective tree codes
 must compute the output code on every pair, even nonconvertible ones. -/
@@ -48,23 +42,6 @@ theorem noTotalSelector :
   rintro x _ ⟨z,xz,bz⟩
   have p := joinConverts xz bz
   exact ⟨H x Diagonal.B,(sel _ _ p).1,(sel _ _ p).2,computes _ _⟩
-
-/- Separate checks for the uniform template interface of the first release. -/
-theorem noConfluenceFunction :
-    ¬ ∃ H, Diagonal.Computable H ∧
-      ∀ x y, Converts x y → Multi x (H x y) ∧ Multi y (H x y) := by
-  rintro ⟨H,eff,sel⟩
-  apply Diagonal.noSelector H eff
-  rintro x y _ _ ⟨z,xz,yz⟩
-  exact sel x y (joinConverts xz yz)
-
-/-- Statement 4 with total recursive programs on codes. The earlier
-realizer formulation above is a lemma, proved independently of the compiler. -/
-theorem noRecursiveConfluenceFunction :
-    ¬ ∃ H, Recursive.OnPairs H ∧
-      ∀ x y, Converts x y → Multi x (H x y) ∧ Multi y (H x y) := by
-  rintro ⟨H,eff,sel⟩
-  exact noConfluenceFunction ⟨H,Recursive.pairProgram eff,sel⟩
 
 /-- The three concrete witnesses and the impossibility statement share
 one numerical notion of computation and one bijection on all terms. -/

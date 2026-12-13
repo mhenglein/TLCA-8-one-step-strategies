@@ -1,4 +1,4 @@
-import FrontierResearch.RecursiveControls
+import FrontierResearch.RecursiveCompiler
 
 /-! A direct diagonal for ordinary arithmetic tree codes.
 The algorithm need only agree with some common reduct at each joinable

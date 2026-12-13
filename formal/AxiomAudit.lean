@@ -1,4 +1,6 @@
-import FrontierResearch
+import FrontierResearch.Contracts
+import FrontierResearch.Legacy
+import FrontierResearch.Strengthening
 
 #print axioms FrontierResearch.Beta.mem_steps_iff_step
 #print axioms FrontierResearch.Beta.step_imp_par
@@ -138,3 +140,4 @@ import FrontierResearch
 #print axioms FrontierResearch.Seed.full
 #print axioms FrontierResearch.Seed.restricted
 #print axioms FrontierResearch.Seed.finiteControl
+#print axioms FrontierResearch.Contracts.four

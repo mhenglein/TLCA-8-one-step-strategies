@@ -1,4 +1,4 @@
-name: Optional formal checks
+name: Lean proof and fresh replay
 
 on:
   workflow_dispatch:
@@ -43,4 +43,4 @@ jobs:
           echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
           "$ELAN_HOME/bin/elan" --version
       - name: Run formal checks
-        run: python3 scripts/check_formal.py
+        run: ./formal/check.sh

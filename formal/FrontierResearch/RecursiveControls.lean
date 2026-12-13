@@ -4,37 +4,6 @@ import FrontierResearch.RecursiveCompiler
 namespace FrontierResearch.Recursive
 variable {n : Nat}
 
-theorem totalOfRun {f : Args n → Nat} (p : Code n)
-    (h : ∀ x, run p x (f x)) : TotalRecursive f :=
-  ⟨p,fun x y => ⟨fun r => deterministic p x y _ r (h x),fun e => e.symm ▸ h x⟩⟩
-
-def constant (n : Nat) : Nat → Code n
-  | 0 => .zero
-  | k+1 => .comp .succ (fun _ => constant n k)
-
-theorem constantRun (k : Nat) (x : Args n) : run (constant n k) x k := by
-  induction k with
-  | zero => rw [constant,run]
-  | succ k ih =>
-    rw [constant,run]
-    exact ⟨fun _ => k,fun _ => ih,by rw [run]⟩
-
-theorem totalConstant (n k : Nat) : TotalRecursive (n := n) (fun _ => k) :=
-  totalOfRun (constant n k) (constantRun k)
-
-/-- The step reads the previous answer in slot 1. Slot 0 is the counter. -/
-def plus : Code 2 := .recn (.proj 0) (.comp .succ (fun _ => .proj 1))
-
-theorem plusRun (x : Args 2) : run plus x (x 1 + x 0) := by
-  rw [plus,run]
-  generalize x 0 = k
-  induction k with
-  | zero => apply Iterate.start; rw [run]; rfl
-  | succ i ih =>
-    apply Iterate.more ih
-    rw [run]
-    exact ⟨fun _ => x 1 + i,fun _ => by rw [run]; rfl,by rw [run]; rfl⟩
-
 /-- Search past one positive test and stop at zero. -/
 def firstOne (n : Nat) : Code n := .mu (.recn (constant n 1) .zero)
 
