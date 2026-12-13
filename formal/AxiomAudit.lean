@@ -1,3 +1,4 @@
+import FrontierResearch.PhaseExamples
 import FrontierResearch.BlockExample
 import FrontierResearch.RayPair
 import FrontierResearch.ClockChecks
@@ -428,3 +429,59 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Block.covered
 #print axioms FrontierResearch.Block.notFinite
 #print axioms FrontierResearch.Block.possible
+#print axioms FrontierResearch.Phase.shift
+#print axioms FrontierResearch.Phase.eventual
+#print axioms FrontierResearch.Phase.Short.weaken
+#print axioms FrontierResearch.Phase.Short.snoc
+#print axioms FrontierResearch.Phase.Short.path
+#print axioms FrontierResearch.Phase.Adj.track
+#print axioms FrontierResearch.Phase.inside
+#print axioms FrontierResearch.Phase.project
+#print axioms FrontierResearch.Phase.back
+#print axioms FrontierResearch.Phase.bounded
+#print axioms FrontierResearch.Phase.exactPath
+#print axioms FrontierResearch.Phase.red
+#print axioms FrontierResearch.Phase.iffPath
+#print axioms FrontierResearch.Phase.collision
+#print axioms FrontierResearch.Phase.cancel
+#print axioms FrontierResearch.Phase.bound
+#print axioms FrontierResearch.Phase.contains
+#print axioms FrontierResearch.Phase.sound
+#print axioms FrontierResearch.Phase.center
+#print axioms FrontierResearch.Phase.grow
+#print axioms FrontierResearch.Phase.below
+#print axioms FrontierResearch.Phase.before
+#print axioms FrontierResearch.Phase.Short.member
+#print axioms FrontierResearch.Phase.waveCode
+#print axioms FrontierResearch.Phase.Around.trans
+#print axioms FrontierResearch.Phase.Around.rev
+#print axioms FrontierResearch.Phase.Around.move
+#print axioms FrontierResearch.Phase.cut
+#print axioms FrontierResearch.Phase.jump
+#print axioms FrontierResearch.Phase.annotate
+#print axioms FrontierResearch.Phase.distance
+#print axioms FrontierResearch.Phase.numerical
+#print axioms FrontierResearch.Phase.succeeds
+#print axioms FrontierResearch.Phase.covers
+#print axioms FrontierResearch.Phase.returnsCode
+#print axioms FrontierResearch.Phase.meetsCode
+#print axioms FrontierResearch.Phase.testCode
+#print axioms FrontierResearch.Phase.exactOf
+#print axioms FrontierResearch.Phase.halts
+#print axioms FrontierResearch.Phase.computed
+#print axioms FrontierResearch.Phase.complete
+#print axioms FrontierResearch.Phase.equivalence
+#print axioms FrontierResearch.Phase.sufficient
+#print axioms FrontierResearch.Phase.uniform
+#print axioms FrontierResearch.Phase.cycles
+#print axioms FrontierResearch.Phase.fresh
+#print axioms FrontierResearch.Phase.finite
+#print axioms FrontierResearch.Phase.failure
+#print axioms FrontierResearch.Phase.unbounded
+#print axioms FrontierResearch.Phase.noPeriodsOnly
+#print axioms FrontierResearch.Phase.triple
+#print axioms FrontierResearch.Phase.oneCycle
+#print axioms FrontierResearch.Phase.gain
+#print axioms FrontierResearch.Phase.adjacent
+#print axioms FrontierResearch.Phase.transient
+#print axioms FrontierResearch.Phase.noFirst
