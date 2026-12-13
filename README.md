@@ -2,7 +2,7 @@
 
 [Four-page paper](output/pdf/one-step.pdf) · [Four Lean theorems](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. The [clean verification](results/uniform.json) passed 123 exact axiom checks and fresh kernel replay.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. The [clean verification](results/limits.json) passed 139 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -19,11 +19,14 @@ The [precise statements](research/problem.md) matter. Church-Rosser here permits
 
 ## What is stronger
 
+* No total algorithm can give a [deadline for either meeting index](research/claims/C011.md), even with the other input fixed.
+* A covering seed exists for each class. [No total algorithm can select it](research/claims/C012.md), even with correctness required only on closed inputs.
+
 * The same joining algorithm works for any [nonempty finite family](research/claims/C006.md) of mutually convertible terms. Members can take different numbers of steps.
 * The unrestricted enumeration and joining algorithms can introduce free variables. The [closed-only constructions](research/claims/C007.md) keep every intermediate term closed.
 * Even fixing one closed input, no total algorithm can bound the size of the smallest common reduct on joinable closed pairs. Lean [translates recursive programs](research/claims/C008.md) and checks the argument on a [bijective numbering of terms](research/claims/C009.md).
 
-The [combined theorem](formal/FrontierResearch.lean) uses finite recursive programs on arithmetic tree codes for all four statements. The [effectiveness proof](research/claims/C010.md) covers the original strategies and their closed-term versions. See the [formal scope](formal/README.md) and [independent AI review](reviews/strengthening.md). No priority or external peer review claim is made.
+The [combined theorem](formal/FrontierResearch.lean) uses finite recursive programs on arithmetic tree codes for all four statements. The [effectiveness proof](research/claims/C010.md) covers the original strategies and their closed-term versions. See the [formal scope](formal/README.md) and [independent AI review](reviews/uniform.md). No priority or external peer review claim is made.
 
 ## Check the proof
 

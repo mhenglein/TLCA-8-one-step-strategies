@@ -64,6 +64,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Recheck after any change to the theorem statements.
 
+- [C011: No recursive deadline for either side of a common-reduct meeting](../research/claims/C011.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
+- [C012: A covering seed exists but cannot be selected uniformly](../research/claims/C012.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
 ## Experiments
 
 No records yet.

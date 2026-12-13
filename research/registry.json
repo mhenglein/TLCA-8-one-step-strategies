@@ -378,6 +378,46 @@
       "reviews": [
         "reviews/uniform.md"
       ]
+    },
+    {
+      "id": "C011",
+      "title": "No recursive deadline for either side of a common-reduct meeting",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MeetingTime.lean",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/limits.md"
+      ]
+    },
+    {
+      "id": "C012",
+      "title": "A covering seed exists but cannot be selected uniformly",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "C004",
+        "C007",
+        "C009",
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Seed.lean",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/limits.md"
+      ]
     }
   ]
 }
