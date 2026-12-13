@@ -43,8 +43,9 @@ $h$ on all codes with these obligations on \emph{closed inputs only}.
 \subhead{The part we can solve}
 \textbf{Theorem 2.} Let $I=\lambda z.z$, $R=\lambda x y.y\,(x\,x\,y)$ and $G=R\,R\,I$.
 Call a term \emph{tagged} if it is convertible to $\pair{G}{x}=\lambda z.z\,G\,x$ for
-some $x$. A single strategy joins every convertible tagged pair. It can preserve
-any given cofinal strategy on every other class. For every total computable radius
+some $x$. Given any total recursive cofinal contraction strategy, there is one
+such strategy joining every convertible tagged pair and preserving the given
+orbits on every other class. For every total computable radius
 on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
@@ -329,7 +330,7 @@ $J=(\lambda y.y\,((\lambda w.w\,(D_0\,w))\,y))\,I$. This is no $C_n$.
 Its first reset gives $I\,H=C_3$.
 
 \subhead{One strategy on the whole domain}
-Use any total recursive cofinal strategy until the term has shape $\pair c x$
+Use any total recursive cofinal contraction strategy until the term has shape $\pair c x$
 with $c$ accepted. Then take one reset in $c$ per call until a phase $C_n$ is
 recognized, and thereafter use the product program. These are recursive tests.
 Entering implies taggedness. Conversely a tagged input and $\pair G x$ for some $x$

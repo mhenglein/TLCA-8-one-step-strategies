@@ -31,13 +31,14 @@ some $m,n$ and $z$ satisfy $C^m(x)=z=C^n(y)$ and $z\in D(x)\cap D(y)$. Counts ma
 differ. The same $C$ works for any nonempty finite family.
 
 \textbf{3.} A computable $E$ takes one $\leftrightarrow$ step. Each class contains a seed
-$s$ whose orbit visits every member. No total recursive function can select such a
-seed from a class member.
+$s$ whose orbit visits every member. Even on closed inputs no total recursive function
+can select a covering seed for $E$. This obstruction holds for every fixed orbit map.
 
 \textbf{4.} No computable $H$ defined on all pairs returns a common reduct whenever one
 exists. For one fixed closed $B$ and a varying closed input, no total algorithm bounds
-the size of the smallest common reduct. For $C$, both indices of every successful
-meeting can exceed any proposed computable deadline.
+the size of the smallest common reduct. For every total recursive deadline $b$,
+there is a closed $x$ convertible to $B$ such that every meeting of the $C$-orbits
+of $x,B$ at a common reduct has both indices greater than $b(\code x)$.
 
 \subhead{Scope and verification}
 These are Statman's step conditions from the 1996 report. In 2, expansion is allowed.
@@ -53,7 +54,8 @@ gives the coding, search proofs and the two further impossibility results.
  \statman{3}{Statman, definitions}\quad\statman{10}{Conversion condition}}
 \links{Context}{\survey\quad\repo{sources/README.md}{Source guide}}
 \links{Proof}{\href{\proofbase/FrontierResearch.lean\#L48}{All four in Lean}\quad
- \lean{Positive}{83}{Programs}\quad\repo{research/appendix.md}{Technical appendix}}}
+ \lean{Positive}{83}{Programs}\quad\repo{research/appendix.md}{Technical appendix}\quad
+ \lean{Seed}{86}{Seeds}\quad\lean{MeetingTime}{72}{Deadlines}}}
 
 \pagehead{Proof of 1}{One target per term}
 Write $x\Rightarrow y$ for parallel $\beta$ and $\dev{x}$ for the complete development
