@@ -17,7 +17,7 @@ export LEAN_PATH="$PWD"
 modules=(
   FrontierResearch/{Beta,Residual,Triangle,Cofinal,Strategy,Controls,Boxes,Diagonal}
   FrontierResearch/{Chains,Enumeration,RedirectCore,Joining,Closed,Strengthening}
-  FrontierResearch/{Numerals,RecursiveCode,RecursiveTerms,RecursiveCompiler,RecursiveControls,Bounds}
+  FrontierResearch/{Numerals,RecursiveCode,RecursiveTerms,RecursiveCompiler,RecursiveControls,Bounds,Encoding,TreeCode}
   FrontierResearch AxiomAudit
 )
 for mod in "${modules[@]}"; do

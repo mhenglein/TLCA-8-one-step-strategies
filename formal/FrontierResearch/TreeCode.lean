@@ -37,7 +37,9 @@ theorem pairInj {a b x y} (h : pair a b = pair x y) : a = x ∧ b = y := by
     · exact (Nat.ne_of_lt (pairLt r) h.symm).elim
   unfold pair at h
   rw [u] at h
-  omega
+  have eq : a = x := Nat.add_left_cancel h
+  rw [eq] at u
+  exact ⟨eq,Nat.add_left_cancel u⟩
 
 theorem pairOnto (n : Nat) : ∃ x y, pair x y = n := by
   induction n with

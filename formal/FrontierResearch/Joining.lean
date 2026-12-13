@@ -4,7 +4,7 @@ import FrontierResearch.RedirectCore
 /-! Redirect the enumeration successor only when a bounded check proves
 that an immediate reduct is the least point of a finite terminal component. -/
 namespace FrontierResearch
-abbrev Converts := Cofinal.Path Enumeration.graph.edge
+abbrev Converts := Cofinal.Path Enumeration.Change
 namespace Joining
 open Beta Strategy Enumeration Cofinal Diagonal
 
