@@ -2,7 +2,7 @@
 
 [Four-page draft](../output/pdf/one-step.pdf) · [Source guide](../sources/README.md)
 
-The paper gives ordinary arguments for all four clauses. The proof records contain additional checks and definitions. Lean verifies [the first result](../formal/README.md). Page 2 links the audited declarations at afd7ad4. Formal verification of the other three is in progress.
+The paper gives ordinary arguments for all four clauses. The proof records contain additional checks and definitions. Lean verifies [all four statements](../formal/README.md). Pages 2-4 link declarations at [49c689a](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/49c689a13a109f0683d6a9743f9fc349d0c88d33/formal).
 
 * Page 1 fixes the statement and shows a loop with an exit.
 * Page 2 proves [cofinality](../research/claims/C002.md).

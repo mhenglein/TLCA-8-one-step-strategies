@@ -16,7 +16,7 @@ First checked here on 13 December 2026. Dates below distinguish the original wor
 
 ## Search limits
 
-The [OpenAlex record](https://openalex.org/W1500208768) had two indexed citations, one relevant (the 2007 survey). Title, TLCA, cofinality, enumeration and one-step searches on the web and GitHub README searches including Statman and TLCA did not locate a verified full solution. The [OpenTCS entry](https://www.opentcs.cc/problems/one-step-strategies-in-lambda-calculus/) repeats the older list. Indexing is incomplete. Recheck before release.
+The [OpenAlex record](https://openalex.org/W1500208768) had two indexed citations, one relevant (the 2007 survey). Title, TLCA, cofinality, enumeration and one-step searches on the web and GitHub README searches including Statman and TLCA did not locate a verified full solution. The [OpenTCS entry](https://www.opentcs.cc/problems/one-step-strategies-in-lambda-calculus/) repeats the older list. Indexing is incomplete.
 
 ## SHA-256 of consulted files
 
@@ -30,3 +30,7 @@ The [OpenAlex record](https://openalex.org/W1500208768) had two indexed citation
 
 * The proof of [C002](../research/claims/C002.md) uses Tait and Martin-Löf parallel reduction with Takahashi's triangle property. See [Setzer, §2.1, Theorem 2.1.15 and proof](https://csetzer.github.io/articles/constrmath.pdf#page=34) for beta confluence and [Kaiser, §2.4](https://www.ps.uni-saarland.de/static/kaiser-diss/files/thesis-publication.pdf#page=34) for the triangle formulation. This concerns full beta, with no normalization assumption.
 * For [C005](../research/claims/C005.md), see [the recursive functions appendix](https://plato.stanford.edu/archives/sum2024/entries/lambda-calculus/recursive-functions.html) on Church's representation theorem. Closed terms can compute every total recursive unary numerical function on Church numerals. Equality with the numeral suffices, since confluence and normality give a reduction to it.
+
+## Release search on 13 December 2026
+
+Repeated searches for the problem number, title and combinations of Statman, one-step, cofinality, lambda calculus, arXiv and Lean. Checked GitHub README matches, including available TLCA collections, and the [indexed citations to the 2007 survey](https://api.openalex.org/works?filter=cites:W1777396002). The retrieved titles did not identify a settlement of the four clauses. Rechecked the [RTA table of contents](https://link.springer.com/book/10.1007/3-540-62950-5?page=2). The report remains the full source for the definitions here. Search results, metadata and publication dates cannot rule out earlier proofs or an unpublished solution.

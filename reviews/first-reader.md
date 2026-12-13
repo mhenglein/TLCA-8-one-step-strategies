@@ -12,3 +12,5 @@ The reader started from the TLCA sheet and CMU report, then used the paper at 7e
 4. **Boxes.** The reader asked whether a syntactic copy of N could have come from the program rather than the argument. The argument requires no assumption about its origin. With zero surviving boxes the projected term is the unchanged final syntax aᵏ N, free of b regardless of how it arose. As it would have to reduce to aⁿ b this is impossible. The final draft makes this case and the preserved outer binder explicit.
 
 The last clarifications are the integrator's response. Do not attribute assent on them to the reader. Formal coverage and release status are tracked [separately](../STATE.md).
+
+The final paper uses [a different proof of item 2](../research/approaches/A004.md). See the [later review](recheck.md).

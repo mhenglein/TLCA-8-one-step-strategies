@@ -1,8 +1,8 @@
 # TLCA 8 · Effective one-step strategies
 
-[Four-page paper](output/pdf/one-step.pdf) · [Lean proof of cofinality](formal/FrontierResearch/Strategy.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
+[Four-page paper](output/pdf/one-step.pdf) · [Four Lean theorems](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**The paper argues that all four results transfer to full beta reduction.** Lean verifies the first result. The other three formal proofs are in progress. No claim of priority or acceptance by the TLCA list.
+**All four results transfer to full beta reduction under Statman’s conversion definition.** [A clean build](results/all.json) checked all four Lean proofs, 43 exact axiom inventories and fresh kernel replay. The review was by independent AI readers. No priority or peer review claim.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -10,12 +10,14 @@ Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting
 
 | Statement from Statman | Argument | Evidence |
 |---|---|---|
-| One contraction can catch up with every reduct | [Finite extensions](research/claims/C002.md) | [Lean](formal/README.md) · [Clean replay](results/cofinal.json) |
-| Conversion orbits can meet at a common reduct | [Finite closed components](research/claims/C003.md) | Paper page 3 |
-| One orbit can list a whole conversion class | [Join finite chains](research/claims/C004.md) | Paper page 3 |
-| No total common-reduct selector exists | [Growing tail](research/claims/C005.md) | Paper page 4 |
+| One contraction can catch up with every reduct | [Finite extensions](research/claims/C002.md) | [Strategy.A](formal/FrontierResearch/Strategy.lean) |
+| Conversion orbits can meet at a common reduct | [Redirect at a certified center](research/approaches/A004.md) | [Joining.C](formal/FrontierResearch/Joining.lean) |
+| One orbit can list a whole conversion class | [Join finite chains](research/claims/C004.md) | [Enumeration.E](formal/FrontierResearch/Enumeration.lean) |
+| No total common-reduct selector exists | [Growing tail](research/claims/C005.md) | [Diagonal.noSelector](formal/FrontierResearch/Diagonal.lean) |
 
 The [precise statements](research/problem.md) matter. Church-Rosser here permits expansions. Enumeration needs one seed per class. The last result concerns a function defined on all pairs, even nonconvertible ones.
+
+The strategies are executable Lean definitions. The fourth result uses one closed lambda program on numerical codes. The [coding argument](research/claims/C005.md) uses Church’s representation theorem in ordinary mathematics. See [formal scope and controls](formal/README.md).
 
 ## Check the proof
 

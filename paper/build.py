@@ -129,7 +129,7 @@ def declaration(module, name):
             if pattern.match(line)]
     if len(hits) != 1:
         raise ValueError("Missing or ambiguous declaration " + name)
-    base = LOCAL.removesuffix("main/") + "afd7ad4450583b580cc319b2954dcd26fa372592/"
+    base = LOCAL.removesuffix("main/") + "49c689a13a109f0683d6a9743f9fc349d0c88d33/"
     return base + path + "#L" + str(hits[0])
 
 
@@ -150,20 +150,20 @@ def compose():
     p.heading("A step that loses the way")
     p.math("I = λx.x       Ω = (λx.x x)(λx.x x)       M = Ω (I I)", "M → M        or        M → Ω I", highlight=True)
     p.para("The first choice repeats forever because the screen is unchanged. The only reduct of Ω I is Ω I itself. The second choice is therefore forced for any cofinal A. Page 2 gives a finite test excluding exactly this kind of lost opportunity.")
-    p.para("We follow Statman’s 1996 report, §§1–5. Strategy 2 above allows expansions. A one-step reduction-only Church-Rosser strategy is a separate question. The positive constructions work on open terms and also within the closed terms. Each call rebuilds its finite table from scratch. No computation bound is claimed.")
-    p.para("Lean checks the first result and its executable selector. The other three proofs are mathematical arguments in this draft.")
+    p.para("We follow Statman’s 1996 report, §§1–5. Strategy 2 above allows expansions. A one-step reduction-only Church-Rosser strategy is a separate question. The positive constructions work on open terms and also within the closed terms. Each call uses only its input. Iteration starts at zero. No computation bound is claimed.")
+    p.para("Lean checks all four statements. The first three use executable functions. For the fourth we use numerical λ-computability. Page 4 explains the coding.")
     p.finish([("Question", [("TLCA 8", TLCA), ("Statman, definitions", CMU+"3"), ("Conversion condition", CMU+"10")]),
               ("Context", [("Klop, van Oostrom and van Raamsdonk, §§6–7", KOVR), ("Source guide", LOCAL+"sources/README.md")])])
 
     p = Page(pdf, 2, "Proof of 1", "Keeping a route open", links)
-    p.para("Write ⇒ for parallel β and x* for the complete development of x, contracting its original redexes in parallel. We use Takahashi’s triangle property. If x ⇒ y then y ⇒ x*. One step is parallel and parallel steps are finite reductions. Thus two parallel steps from x join in one parallel step each. Projecting across a finite reduction gives")
+    p.para("Write ⇒ for parallel β and x* for the complete development of x, contracting all original redexes and their residuals, excluding newly created redexes. We use Takahashi’s triangle property. If x ⇒ y then y ⇒ x*. One step is parallel and parallel steps are finite reductions. Thus two parallel steps from x join in one parallel step each. Projecting across a finite reduction gives")
     p.math("u ⇒ v,    u →* w     imply     v →* q    and    w ⇒ q ⇒ w*.", highlight=True)
     p.heading("A finite certificate")
     p.para("Fix one legal step at each of finitely many terms. Let R allow only that step there and all β-steps elsewhere. Require an R-path from each assigned u into D(u*). Two finite paths ending together certify each requirement.")
     p.para("This works at every u. Follow u →* u* to the first assigned w, if any. Project u ⇒ u* along the prefix. Then u* →* q ⇒ w*, so the certificate at w finishes. With no assigned vertex the original path works.")
     p.para("Now for every u →* t an R-path from u reaches D(t). Induct on the reduction. Zero steps suffice initially. For a last step v → t, induction reaches w with v →* w. Project v ⇒ t to get t →* q ⇒ w*. Use the preceding paragraph at w.")
     p.heading("One permanent route for each input x")
-    p.para("Choose a shortest R-path from x into D(x*). If nonempty, fix all its edges. No vertex repeats. From its end z no reduction can revisit an earlier vertex, since D(x*) is closed under reduction and this was the first entry.")
+    p.para("Choose a shortest R-path from x into D(x*). If nonempty, fix all its edges. No vertex repeats. Only the end z lies in D(x*), so all new keys lie outside it. Since D(x*) is closed under reduction, no reduct of z is a new key.")
     p.para("For every u, including every new key, take the old R-path into D(u*). Stop at the first newly assigned key, possibly u itself. If interrupted, take the fixed suffix to z. Since u →* z, confluence joins z and u* at some t. The preceding induction gives an old R-path from z into D(t). It cannot encounter a new choice, so it still works.")
     p.para("If x* →* x, the empty path suffices. Assign any legal step at x if needed. An old route from u hitting x already succeeded there, since projection gives u* →* q ⇒ x* →* x.")
     p.para("Process terms by code. Enumerate finite extensions and path witnesses jointly by increasing total code length. Check every edge, table agreement, certificates at all keys, assignment at reducible x and a fixed path from x into D(x*) with a witness from x*. Each check is finite. Existence above ensures termination without testing minimality. In the limit every u has its fixed path, so the same induction gives cofinality.")
@@ -176,31 +176,38 @@ def compose():
     p = Page(pdf, 3, "Proofs of 3 and 2", "Connecting two orbits", links)
     p.para("Enumerate finite conversions fairly, including each reflexive one. Order terms by injective codes with decidable decoding. Break all ties by code. At the request for x and y, fix both successors if still missing. Replay through the reflexive request to compute a term’s successor. Never change a fixed edge.")
     p.heading("Fresh paths")
-    p.para("For distinct endpoints a,b remove loops from a known conversion and wrap each term t in W(t) = (λu.t) L with u fresh. Expand a to W(a), follow the wrapped conversion and contract W(b) to b. Each edge is one conversion. Try longer closed normal forms L until all wrappers have larger codes than all terms in use. Each wrapper varies injectively with L. Only to close a certified cycle below may we expand and immediately return.")
+    p.para("For distinct endpoints a,b remove loops from a known conversion and wrap each term t in W(t) = (λu.t) L with u fresh. Expand a to W(a), follow the wrapped conversion and contract W(b) to b. Each edge is one conversion. Try longer closed normal forms L until all wrappers have larger codes than all terms in use. Each wrapper varies injectively with L. The same L works along the whole path.")
     p.heading("Enumeration")
     p.para("Keep disjoint finite simple chains headed by their least codes. Insert missing endpoints as singletons. Join only distinct chains, from the smaller head’s tail to the other head. The given conversion and chain edges supply the path. Fresh interiors preserve disjointness and the least head. Append a fresh larger wrapper to the combined or already shared chain. Only free tails acquire successors. Both inputs now have one. The least term of a class always heads its chain once present. Every other member, including any wrapper, joins it by its request with the least term.")
     p.heading("Meeting at a common reduct")
-    p.para("Use a separate table. Follow each input to a cycle or an unassigned tip. Each cycle must contain the least member c of a finite nonempty set S closed under β-steps, with all members mutually reachable by β-reduction. Two such sets in one class coincide. Confluence makes them intersect, then mutual reachability gives equality. Every term in the class, even a fresh wrapper, reduces to c. Join it with c by confluence. The join is in S by closure and reduces back to c. If either orbit cycles, connect any free tip to c by a fresh path. Both orbits visit c.")
-    p.para("Otherwise find a common reduct d by confluence and search from d for an unassigned z. Stop at the first one or when all reachable terms have been visited. This terminates since only finitely many terms are assigned. If z is free, connect each distinct tip other than z to z by fresh paths. This merges paths without a cycle. Append a fresh expansion at z if it still needs a successor as an input.")
-    p.para("If exhausted, take a terminal strongly connected component S of this finite graph and put z = c. Any cycle in the class already contains z. If z leads to a free tip, connect that tip back to z by a fresh path, certifying the new cycle by S. Recompute and connect remaining tips to z. Only free vertices get edges. Both orbits visit z in D(d).")
-    p.finish([("Proofs", [("Enumeration", claim+"4.md"), ("Church-Rosser conversion", claim+"3.md")]),
-              ("Prior work", [("Statman, §§4–5", CMU+"8")])])
+    p.para("Call c a center if a finite set S contains c, is closed under every β-step, and each member reduces to c and has code at least that of c. Every term convertible to c reduces to c. Indeed, join it with c by confluence. The join lies in S and reduces back to c. Two centers in a class thus reduce to each other, so their codes agree by closure and minimality.")
+    p.para("If D(d) is finite, choose t in D(d) minimizing the size of D(t). For each v in D(t), the subset D(v) must equal D(t). The least member of D(t) is therefore a center.")
+    p.para("At x test each immediate reduct for a center certificate. Bound the list of terms in S and the return paths by the code of x, both in length and in term codes. Closure is decidable by listing all contractions. C takes the first certified step, else E(x). Each fixed certificate passes at all sufficiently large bounds.")
+    p.para("Every E-orbit omits at most a finite prefix of the seed orbit. If a center c exists, every orbit of E visits a wrapper W(c) of code large enough to pass the test for c. At that point or earlier, C redirects to c by uniqueness. Thus both C-orbits visit a common reduct.")
+    p.para("Without a center C follows E. For convertible inputs take a common reduct d. Now D(d) is infinite, so some member lies outside both omitted prefixes. Both orbits visit it.")
+    p.finish([("Proofs", [("Enumeration", claim+"4.md"), ("Center certificates", LOCAL+"research/approaches/A004.md")]),
+              ("Prior work", [("Statman, §§4–5", CMU+"8")]),
+              ("Lean", [("Chains", declaration("Chains","extend")), ("Enumeration", declaration("Enumeration","enumerates")),
+                        ("One step", declaration("Joining","oneStep")), ("Common reduct", declaration("Joining","churchRosser"))])])
 
     p = Page(pdf, 4, "Proof of 4", "A bound that defeats the selector", links)
-    p.para("Statman uses a growing tail. Here a variable at the head lets us count how much of that tail any proposed answer must expose.", lead=True)
+    p.para("We adapt Statman’s growing tail by giving it a variable head.", lead=True)
     p.math("D = λx.a (x x)       N = D D       N → a N → a (a N) → …", highlight=True)
     p.para("Write aᵏ t for k nested applications of a to t. Since D is normal, the reducts of N are exactly the terms aᵏ N. Suppose closed U reduces to the Church numeral for n, written [n] = λf.λx.fⁿ x. We claim")
     p.math("U a N →* aᵏ N       implies       k ≥ n.")
     p.heading("Why another reduction order cannot save space")
-    p.para("Mark the argument N as a box. A step inside it changes aʲ N to aʲ⁺¹ N. Other steps copy, erase or move whole boxes. No box can supply the abstraction of a redex across its boundary. Avoid capture of a and replace all boxes by a fresh variable b. Inside steps disappear. For an outside step, replacement commutes with substitution by induction on the body, since b is fresh and never bound. Thus the projected path starts at U a b.")
-    p.para("At least one box survives. With no boxes the projection would be exactly aᵏ N, which lacks b regardless of where its N came from. Yet U a b reduces to the normal form aⁿ b. Confluence would force the result to reduce to that form, introducing a fresh free variable. In aᵏ N every subterm of shape aʲ N is a suffix on the same spine. Disjoint boxes therefore leave just one. Replacing it gives a normal form aⁱ b with i ≤ k. Uniqueness gives i = n.")
+    p.para("Mark only the argument N as a box. A step inside it changes aʲ N to aʲ⁺¹ N. Other steps copy, erase or move whole boxes. No box can supply the abstraction of a redex across its boundary. Avoid capture of a and replace all boxes by a fresh variable b. Inside steps disappear. For an outside step, replacement commutes with substitution by induction on the body, since b is fresh and never bound. Thus the projected path starts at U a b.")
+    p.para("At least one box survives. With no boxes the projection would be exactly aᵏ N, which lacks b regardless of where its N came from. Yet U a b reduces to the normal form aⁿ b. Confluence would force the result to reduce to that form, introducing a fresh free variable. In aᵏ N every subterm of shape aʲ N is a suffix on the same spine. These suffixes overlap, so just one disjoint box survives. Replacing it gives a normal form aⁱ b with i ≤ k. Uniqueness gives i = n.")
     p.heading("Diagonalization on closed inputs")
-    p.para("Decode e as a closed term Tₑ, using I for invalid codes. Take B = λa.N and Mₑ = λa.(Tₑ [e]) a N. A total computable selector H would make the following function total recursive, even on inputs that do not convert.")
-    p.math("f(e) = 1 + the syntax size of H(Mₑ, B)")
-    p.para("Choose a closed term representing f on Church numerals and let e be its code. Then Tₑ [e] reduces to [n] for n = f(e). Both inputs reduce to λa.aⁿ N. Every step preserves the outer binder. Removing it from a common reduct leaves aᵏ N reached from (Tₑ [e]) a N. Thus k ≥ n, and the syntax tree has at least n application nodes. But H returns one of size n − 1, a contradiction.")
-    p.para("On promised convertible inputs a search of both reduction trees does halt. Totality on all pairs is the decisive extra requirement.")
-    p.finish([("Proof", [("Box projection and diagonal", claim+"5.md"), ("Numerical representation", SEP)]),
-              ("Prior work", [("Statman, §3", CMU+"7")])])
+    p.para("Use a total computable decoder δ with computable section #, so δ(#t) = t and #t exceeds tree size. In δ(p) replace indices 0, 1 and i+2 by δ(n), [n] and i without shifting. This raw template input (p,n) covers every term by literal encoding. Encode two inputs as (p,n) and (q,m).")
+    p.para("If H is total recursive, Church’s representation theorem (used outside Lean) gives one closed R computing its output code on [p], [q], [m], [n]. Choose p and q for these inputs with m = 0 and n = e.")
+    p.math("Mₑ = λa.(δ(e) [e]) a N          B = λa.N")
+    p.para("Put T = R [p] [q] [0] and e = #T. Then T [e] reduces to [k] for k = #H(Mₑ,B). Thus both closed inputs reduce to λa.aᵏ N. As a reduct of B the answer is λa.aʲ N. Removing the unchanged binder in the reduction from Mₑ gives (T [e]) a N →* aʲ N. Thus j ≥ k. Its size is at least k, contradicting its code k.")
+    p.para("Searching both trees works on promised pairs. Here we needed totality in advance.")
+    p.finish([("Proof", [("Coding and diagonal", claim+"5.md"), ("Numerical representation", SEP)]),
+              ("Prior work", [("Statman, §3", CMU+"7")]),
+              ("Lean", [("Box bound", declaration("Boxes","bound")), ("Computability", declaration("Diagonal","Computable")),
+                        ("Impossibility", declaration("Diagonal","noSelector"))])])
     pdf.save()
     return stream.getvalue(), links
 

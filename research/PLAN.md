@@ -9,3 +9,7 @@
 5. Q004 tests a growing reduct family against a total proposed selector. Prove a lower bound for every reduction order, including computations inside arguments before the head fires.
 
 For each route, stop and record a counterexample if an invariant fails. A proof must cover all terms, include a computability argument and survive independent source and proof review. Check exact theorem dependencies, replay from clean source and link each theorem in the paper. Publish no conclusion from finite tests alone.
+
+## Outcome
+
+C002 implements the certificate search. C004 implements the chain extension. For C003 the final proof uses [A004](approaches/A004.md) to redirect that enumeration at certified centers. C005 uses a single program covering every input pair. [Exact declarations](../formal/FrontierResearch.lean) and [the clean replay](../results/all.json) cover the four targets. The earlier cycle construction is historical. Any future work on reduction-only meetings must state a separate problem.

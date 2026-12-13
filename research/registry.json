@@ -7,7 +7,7 @@
       "path": "research/approaches/A001.md",
       "status": "completed",
       "owner": "Codex TLCA-8 / scope",
-      "next_step": "Check later editions and subsequent developments again at release.",
+      "next_step": "Keep the edition limit visible. Recheck for a full proceedings copy if available.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
@@ -32,9 +32,9 @@
       "id": "Q002",
       "title": "Church-Rosser: connect finite orbit segments by fresh conversion paths",
       "path": "research/questions/Q002.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "Codex TLCA-8 / conversion",
-      "next_step": "Assume conversion steps are permitted. Test whether all intermediate vertices can avoid a finite set, including normal endpoints. Compare the orbit condition to section 5 before claiming transfer. Depends on #1.",
+      "next_step": "See C003 for the proof and limits.",
       "depends_on": [
         "A001"
       ],
@@ -45,9 +45,9 @@
       "id": "Q003",
       "title": "Enumeration: identify the initial state and prove or refute coverage",
       "path": "research/questions/Q003.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "Codex TLCA-8 / enumeration",
-      "next_step": "Separate a fixed seed, one unary orbit from every term, and two-sided orbits. Test a class with infinitely many expansions and suffix collisions. Depends on #1.",
+      "next_step": "See C004 for the proof and limits.",
       "depends_on": [
         "A001"
       ],
@@ -58,9 +58,9 @@
       "id": "Q004",
       "title": "Confluence function: separate totality from promised search",
       "path": "research/questions/Q004.md",
-      "status": "open",
+      "status": "resolved",
       "owner": "Codex TLCA-8 / confluence",
-      "next_step": "Test total output against two disjoint normal forms and nonnormalizing inputs. Check for additional arguments in section 3. Depends on #1.",
+      "next_step": "See C005 for the proof and limits.",
       "depends_on": [
         "A001"
       ],
@@ -73,7 +73,7 @@
       "path": "research/approaches/A002.md",
       "status": "completed",
       "owner": "Codex TLCA-8 / beta",
-      "next_step": "Check against the exact definitions in review.",
+      "next_step": "See C001 for the scope of the residual tests.",
       "depends_on": [
         "A001"
       ],
@@ -81,7 +81,9 @@
         "formal/FrontierResearch/Beta.lean",
         "formal/FrontierResearch/Residual.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/recheck.md"
+      ]
     },
     {
       "id": "C002",
@@ -89,7 +91,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Keep the proof and exact axiom checks pinned when integrating other targets.",
+      "next_step": "Preserve the stated quantifiers and repeat the audit on changes.",
       "depends_on": [
         "Q001"
       ],
@@ -97,74 +99,89 @@
         "output/pdf/one-step.pdf",
         "formal/FrontierResearch/Strategy.lean",
         "formal/FrontierResearch/Cofinal.lean",
-        "results/cofinal.json"
+        "results/cofinal.json",
+        "results/all.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
-        "reviews/source-and-proof.md"
+        "reviews/source-and-proof.md",
+        "reviews/recheck.md"
       ]
     },
     {
       "id": "C003",
       "title": "One-step conversion with genuine common reducts",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Formalize the remaining argument and recheck source correspondence.",
+      "next_step": "Preserve the stated quantifiers and repeat the audit on changes.",
       "depends_on": [
-        "Q002"
+        "Q002",
+        "A004"
       ],
       "evidence": [
-        "output/pdf/one-step.pdf"
+        "output/pdf/one-step.pdf",
+        "formal/FrontierResearch/Joining.lean",
+        "formal/FrontierResearch/RedirectCore.lean",
+        "results/all.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
-        "reviews/source-and-proof.md"
+        "reviews/source-and-proof.md",
+        "reviews/recheck.md"
       ]
     },
     {
       "id": "C004",
       "title": "One computable successor and one seed per conversion class",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Formalize the remaining argument and recheck source correspondence.",
+      "next_step": "Preserve the stated quantifiers and repeat the audit on changes.",
       "depends_on": [
         "Q003"
       ],
       "evidence": [
-        "output/pdf/one-step.pdf"
+        "output/pdf/one-step.pdf",
+        "formal/FrontierResearch/Chains.lean",
+        "formal/FrontierResearch/Enumeration.lean",
+        "results/all.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
-        "reviews/source-and-proof.md"
+        "reviews/source-and-proof.md",
+        "reviews/recheck.md"
       ]
     },
     {
       "id": "C005",
       "title": "A total selector would bound its own diagonal",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C005.md",
       "owner": "Codex TLCA-8",
-      "next_step": "Formalize the remaining argument and recheck source correspondence.",
+      "next_step": "Preserve the stated quantifiers and repeat the audit on changes.",
       "depends_on": [
         "Q004"
       ],
       "evidence": [
-        "output/pdf/one-step.pdf"
+        "output/pdf/one-step.pdf",
+        "formal/FrontierResearch/Boxes.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "results/all.json"
       ],
       "reviews": [
         "reviews/first-reader.md",
-        "reviews/source-and-proof.md"
+        "reviews/source-and-proof.md",
+        "reviews/recheck.md"
       ]
     },
     {
       "id": "A003",
       "title": "Integration and review",
       "path": "research/approaches/A003.md",
-      "status": "active",
+      "status": "completed",
       "owner": "Codex TLCA-8 / paper",
-      "next_step": "Reconstruct all proofs and check source correspondence.",
+      "next_step": "Repeat clean replay on any proof change.",
       "depends_on": [
         "C002",
         "C003",
@@ -173,28 +190,53 @@
       ],
       "evidence": [
         "paper/build.py",
-        "output/pdf/one-step.pdf"
+        "output/pdf/one-step.pdf",
+        "results/all.json",
+        "formal/FrontierResearch.lean"
       ],
       "reviews": [
         "reviews/first-reader.md",
-        "reviews/source-and-proof.md"
+        "reviews/source-and-proof.md",
+        "reviews/recheck.md"
       ]
     },
     {
       "id": "C001",
-      "title": "Full beta steps and the marks on their residuals",
+      "title": "Full beta steps and sound transport of marks",
       "path": "research/claims/C001.md",
-      "status": "supported",
+      "status": "established",
       "owner": "Codex TLCA-8",
-      "next_step": "Independent check of the mark projection.",
+      "next_step": "Limit the claim to projection and the checked examples.",
       "depends_on": [
         "A002"
       ],
       "evidence": [
         "formal/FrontierResearch/Residual.lean",
-        "results/cofinal.json"
+        "results/cofinal.json",
+        "results/all.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/recheck.md"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Redirect the enumeration successor at certified centers",
+      "path": "research/approaches/A004.md",
+      "status": "completed",
+      "owner": "Codex TLCA-8 / conversion",
+      "next_step": "See C003 for the earlier attempt and the replacement.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Joining.lean",
+        "formal/FrontierResearch/RedirectCore.lean",
+        "results/all.json"
+      ],
+      "reviews": [
+        "reviews/recheck.md"
+      ]
     }
   ]
 }

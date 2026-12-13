@@ -22,3 +22,7 @@ The reader did not endorse this response. A separate Lean verification of C003 r
 ## Other two results
 
 The reader found the enumeration argument credible and requested formal checks on chain preservation and wrapper search. They agreed on totality in C005 but wanted a box-survival proof. [The subsequent box argument](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/fa89835/formal/FrontierResearch/Boxes.lean) checks the lower bound for arbitrary actual reductions. The numerical argument is a separate obligation.
+
+## Later disposition
+
+The above is the review of the first construction. The [replacement](../research/approaches/A004.md) separates directional proofs from visits and is checked in [Joining](../formal/FrontierResearch/Joining.lean). The [numerical argument](../research/claims/C005.md) now uses one program on all inputs. See [recheck](recheck.md).
