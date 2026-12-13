@@ -44,6 +44,31 @@ def run : {n : Nat} → Code n → Args n → Nat → Prop
 def TotalRecursive (f : Args n → Nat) : Prop :=
   ∃ p : Code n, ∀ x y, run p x y ↔ y = f x
 
+/-- The rules for search implement the least-defined-zero convention.
+Every earlier computation must have returned a positive number. -/
+theorem search_iff {t : Nat → Nat → Prop} {i y : Nat} :
+    Search t i y ↔ i ≤ y ∧ t y 0 ∧ ∀ j, i ≤ j → j < y → ∃ v, t j (v+1) := by
+  constructor
+  · intro h
+    induction h with
+    | stop h => exact ⟨Nat.le_refl _,h,fun _ _ _ => by omega⟩
+    | @next i y v h _ ih =>
+      refine ⟨by omega,ih.2.1,?_⟩
+      intro j l r
+      by_cases e : i = j
+      · subst j; exact ⟨v,h⟩
+      · exact ih.2.2 j (by omega) r
+  · rintro ⟨le,zero,pos⟩
+    generalize h : y - i = n
+    induction n generalizing i with
+    | zero =>
+      have : i = y := by omega
+      subst i; exact .stop zero
+    | succ n ih =>
+      obtain ⟨v,p⟩ := pos i (Nat.le_refl i) (by omega)
+      exact .next p (ih (i := i+1) (by omega)
+        (fun j l => pos j (by omega)) (by omega))
+
 theorem search_unique {t : Nat → Nat → Prop}
     (det : ∀ i u v, t i u → t i v → u = v) {i u v} (a : Search t i u)
     (b : Search t i v) : u = v := by

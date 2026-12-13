@@ -44,9 +44,11 @@ private theorem constRun (x y : Value) : constV ·ₜ x ·ₜ y ⟶* x := by
 private theorem distRun (f g x : Value) :
     distV ·ₜ f ·ₜ g ·ₜ x ⟶* f ·ₜ x ·ₜ (g ·ₜ x) := by
   let b := app (app (var 2) (var 0)) (app (var 1) (var 0))
-  have e : beta (subst (up (betaSub g.val)) (subst (up (up (betaSub f.val))) b)) x.val = (f ·ₜ x ·ₜ (g ·ₜ x)).val := by
-    simp only [b,beta,subst,up,betaSub,shiftClosed,show shift 1 (var 0) = var 1 from rfl,subClosed,applyV]
-  have r : Multi (distV ·ₜ f ·ₜ g ·ₜ x).val (beta (subst (up (betaSub g.val)) (subst (up (up (betaSub f.val))) b)) x.val) := by
+  let body := subst (up (betaSub g.val)) (subst (up (up (betaSub f.val))) b)
+  have e : beta body x.val = (f ·ₜ x ·ₜ (g ·ₜ x)).val := by
+    simp only [body,b,beta,subst,up,betaSub,shiftClosed,
+      show shift 1 (var 0) = var 1 from rfl,subClosed,applyV]
+  have r : Multi (distV ·ₜ f ·ₜ g ·ₜ x).val (beta body x.val) := by
     exact .tail (.tail (.tail (.refl _) (.appLeft (.appLeft (.root _ _))))
       (.appLeft (.root _ _))) (.root _ _)
   rw [e] at r; exact r
