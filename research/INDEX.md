@@ -60,6 +60,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Check the size bound and constructor operations after any recoding.
 
+- [C010: Uniform total recursive programs for the positive strategies](../research/claims/C010.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
 ## Experiments
 
 No records yet.
