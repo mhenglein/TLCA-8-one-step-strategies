@@ -550,7 +550,8 @@
         "C033",
         "C034",
         "C035",
-        "C036"
+        "C036",
+        "C037"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -589,7 +590,10 @@
         "formal/FrontierResearch/RotorResult.lean",
         "results/fixed.json",
         "results/fixed-paper.json",
-        "results/journal.json"
+        "results/journal.json",
+        "formal/FrontierResearch/RootPair.lean",
+        "results/roots.json",
+        "results/roots-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -602,7 +606,8 @@
         "reviews/projection.md",
         "reviews/peaks.md",
         "reviews/fixed.md",
-        "reviews/journal.md"
+        "reviews/journal.md",
+        "reviews/roots.md"
       ]
     },
     {
@@ -1500,8 +1505,8 @@
       "title": "Compare the parts of a fixed application",
       "path": "research/approaches/A017.md",
       "owner": "Codex TLCA-8 / Q005",
-      "status": "active",
-      "next_step": "Track the two component classes across root steps in a periodic path.",
+      "status": "completed",
+      "next_step": "Use C037 to exclude componentwise comparison. Test access to distant cycles instead.",
       "depends_on": [
         "C025",
         "C029",
@@ -1511,9 +1516,40 @@
       "evidence": [
         "formal/FrontierResearch/BlockInfinite.lean",
         "formal/FrontierResearch/RayOrbit.lean",
-        "research/questions/Q005.md"
+        "research/questions/Q005.md",
+        "formal/FrontierResearch/RootPair.lean",
+        "results/roots.json",
+        "results/roots-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/roots.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "One root contraction can change both component classes",
+      "path": "research/claims/C037.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Compare whole terms or construct a strategy without a comparison test.",
+      "depends_on": [
+        "A017",
+        "C021",
+        "C023",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RootPair.lean",
+        "results/roots.json",
+        "results/roots-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/roots.md"
+      ]
     }
   ]
 }

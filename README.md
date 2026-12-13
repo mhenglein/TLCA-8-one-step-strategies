@@ -25,7 +25,7 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[For each fixed m ≥ 1](research/claims/C032.md), one strategy joins all convertible pairs in every class with at most m cycles.** This includes classes with no periodic terms. Cycle lengths and the number of other reducts are unrestricted. The same program handles all [tagged classes](research/claims/C023.md).
 
-**What remains.** We need one program covering all classes at once, or a proof that none exists. [Theorem 10.1](output/pdf/contractions.pdf#page=14) shows that it would suffice to decide conversion on **closed terms that return after just one complete development**. We can [encode any periodic pair](research/claims/C035.md) this way. We have no [such test](research/claims/C036.md). [Tracking which labels survive](research/claims/C034.md) misses a difference even on two closed examples.
+**What remains.** We need one program covering all classes at once, or a proof that none exists. [Theorem 10.1](output/pdf/contractions.pdf#page=14) shows that it would suffice to decide conversion on **closed terms that return after just one complete development**. We can [encode any periodic pair](research/claims/C035.md) this way. We have no [such test](research/claims/C036.md). [Tracking which labels survive](research/claims/C034.md) misses a difference even on two closed examples. [One contraction](research/claims/C037.md) can also change both component classes while preserving the whole conversion class.
 
 The [closed-term strategy formulation](research/claims/C021.md) is equivalent to the full question. The [search bound](research/claims/C031.md) is equivalent to the test above. Neither [the periods alone](research/claims/C032.md) nor [four simple size limits](research/claims/C033.md) settle the search.
 
@@ -33,6 +33,6 @@ The [closed-term strategy formulation](research/claims/C021.md) is equivalent to
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/fixed.json) · [Paper checks](results/journal.json) · [Independent readings](reviews/journal.md) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/roots.json) · [Paper checks](results/roots-paper.json) · [Article reviews](reviews/journal.md) · [New example review](reviews/roots.md) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

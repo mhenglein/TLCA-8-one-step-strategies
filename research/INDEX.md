@@ -70,9 +70,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test comparison on fixed root redexes.
 
-- [A017: Compare the parts of a fixed application](../research/approaches/A017.md) (active)
+- [A017: Compare the parts of a fixed application](../research/approaches/A017.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Track the two component classes across root steps in a periodic path.
+  - Next: Use C037 to exclude componentwise comparison. Test access to distant cycles instead.
 
 ## Claims
 
@@ -219,6 +219,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C036: Comparison on closed fixed points suffices](../research/claims/C036.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Construct a total test on that domain or bypass this route.
+
+- [C037: One root contraction can change both component classes](../research/claims/C037.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Compare whole terms or construct a strategy without a comparison test.
 
 ## Experiments
 
