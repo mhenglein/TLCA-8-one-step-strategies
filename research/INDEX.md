@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Use Q006 to test finite avoidance in arbitrary beta classes.
 
+- [A019: Reduce finite avoidance to closed periodic root redexes](../research/approaches/A019.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -236,6 +240,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test a root redex with two competing ways to build long delays.
 
+- [C040: Closed periodic root redexes suffice for finite avoidance](../research/claims/C040.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.
+
 ## Experiments
 
 No records yet.
@@ -260,8 +268,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Prove finite avoidance, decide comparison on closed fixed points or rule out all total strategies.
+  - Next: Try finite avoidance for closed periodic root redexes, comparison on closed fixed points or a direct obstruction to all total strategies.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test whether failure must occur in a class with a periodic root redex.
+  - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.

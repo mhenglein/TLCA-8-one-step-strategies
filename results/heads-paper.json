@@ -1,0 +1,63 @@
+{
+  "revision": "229bed7d50e114d11a7b54902d3802f7a077538a",
+  "date": "2026-12-13",
+  "scope": "Working paper Section 13. Theorem 13.1 reduces condition (E) to classes containing a closed periodic root redex. This does not prove (E) or decide Q005.",
+  "baseline": "7f473734bf2b7448c71b3db2682961fea40a62ab",
+  "commands": [
+    "git archive 229bed7d50e114d11a7b54902d3802f7a077538a | tar -x -C <empty-directory>",
+    "python3 paper/build.py --check",
+    "unzip -q output/latex/TLCA-8-sources.zip -d <another-empty-directory>",
+    "cd <another-empty-directory> && python3 paper/build.py",
+    "Compare the two PDFs and source ZIP byte for byte with the checked revision."
+  ],
+  "tectonic": "0.17.0",
+  "python": "3.12.16",
+  "pypdf": "6.12.2",
+  "source_date_epoch": 1797120000,
+  "timezone": "UTC",
+  "papers": {
+    "one-step": {
+      "pages": 13,
+      "old_distinct_urls": 86,
+      "retained": 86,
+      "url_annotations": 133,
+      "distinct_urls": 86,
+      "pinned_declarations": 19,
+      "internal": 44
+    },
+    "contractions": {
+      "pages": 36,
+      "old_distinct_urls": 284,
+      "retained": 284,
+      "url_annotations": 351,
+      "distinct_urls": 306,
+      "pinned_declarations": 209,
+      "internal": 138
+    }
+  },
+  "checks": [
+    "PASS clean source archive and standalone LaTeX package, both PDFs and source ZIP byte-identical",
+    "PASS final TeX and BibTeX logs, A4, metadata, extracted text, annotations and internal destinations",
+    "PASS original paper unchanged. All 36 working paper pages rendered with pdftoppm. Pages 1 and 3 to 19 pixel-identical to the reviewed edition. Pages 2 and 20 to 36 inspected again.",
+    "PASS every previous PDF URL retained. All 13 non-repository document locations returned HTTP 200 on 13 December 2026.",
+    "PASS all 228 pinned Lean declaration lines read back at their revisions. Live appendix links updated."
+  ],
+  "standalone_files": 10,
+  "distinct_pinned_declarations": 228,
+  "review": "reviews/heads.md",
+  "source_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "output/latex/TLCA-8-sources.zip": "f83d32bb59150bb0ea6c212e1aa3aee4db83ce0f314e3fb576673f59f5441b34",
+    "output/pdf/contractions.pdf": "21c1717b2dbea37f45d3c15274423b67d6e392824b09055a296647f4daac89f7",
+    "output/pdf/one-step.pdf": "a42278d111dfec3a655134a4a3675296d6ab9cfb9b514d932910d1ea812a519e",
+    "paper/README.md": "84acd209748b344da14877b14602149bfb4dbf1c54b432dcfedcc7a4bc902bd7",
+    "paper/build.py": "a9bf584d63c32ef2ee89d5d7ae968873fb6346c8edce1207b96d94c63523390b",
+    "paper/contractions-appendix.tex": "a6a778c56f205e19777c491970378aa59439d7479d195ef3a116fc357c34ee17",
+    "paper/contractions.tex": "355852920d2441dec0fe31fafdde50d5e6277580b4bb48eec6f569e762cc35f0",
+    "paper/one-step-appendix.tex": "bb7aeeeac0a6158232b56dd82f3c241f879ba65aee682f9c8b6f83fa1259db30",
+    "paper/one-step.tex": "ccbf74b40941a74ad4ba463018a63581cfd0b9d21d5bb248172b67c59b9e0b9f",
+    "paper/references.bib": "b382f67d60616cbd4da17d35088bb50b00cadce3bfce2be4c5904ff385119de6",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "paper/tlca8.sty": "1ea4e6e42548c0f6d16f35698d14845387188647eeec42e7433faf2ef76a652e"
+  }
+}

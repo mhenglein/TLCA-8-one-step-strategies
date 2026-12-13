@@ -25,7 +25,7 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[For each fixed m ≥ 1](research/claims/C032.md), one strategy joins all convertible pairs in every class with at most m cycles.** This includes classes with no periodic terms. Cycle lengths and the number of other reducts are unrestricted. The same program handles all [tagged classes](research/claims/C023.md).
 
-**A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md). The [general condition](research/questions/Q006.md) remains open.
+**A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md). [It suffices to test classes containing a closed periodic root redex](research/claims/C040.md), a term with no free variables and a contraction at the outermost position. That [case remains open](research/questions/Q006.md).
 
 **What remains.** Prove either this condition or the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
@@ -33,6 +33,6 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/ends.json) · [Paper checks](results/ends-paper.json) · [Article reviews](reviews/journal.md) · [Component example](reviews/roots.md) · [Finite avoidance review](reviews/ends.md) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/heads.json) · [Paper checks](results/heads-paper.json) · [Article reviews](reviews/journal.md) · [Component example](reviews/roots.md) · [Finite avoidance review](reviews/ends.md) · [Closed root review](reviews/heads.md) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

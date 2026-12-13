@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Prove finite avoidance, decide comparison on closed fixed points or rule out all total strategies.",
+      "next_step": "Try finite avoidance for closed periodic root redexes, comparison on closed fixed points or a direct obstruction to all total strategies.",
       "depends_on": [
         "A005",
         "C014",
@@ -553,7 +553,8 @@
         "C036",
         "C037",
         "C038",
-        "C039"
+        "C039",
+        "C040"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -599,7 +600,10 @@
         "results/ends.json",
         "results/ends-paper.json",
         "formal/FrontierResearch/EndProgram.lean",
-        "formal/FrontierResearch/EndControls.lean"
+        "formal/FrontierResearch/EndControls.lean",
+        "results/heads.json",
+        "results/heads-paper.json",
+        "formal/FrontierResearch/EndSealRoot.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -614,7 +618,8 @@
         "reviews/fixed.md",
         "reviews/journal.md",
         "reviews/roots.md",
-        "reviews/ends.md"
+        "reviews/ends.md",
+        "reviews/heads.md"
       ]
     },
     {
@@ -1650,11 +1655,12 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Test whether failure must occur in a class with a periodic root redex.",
+      "next_step": "Test the case in which each term reaches only finitely many periodic targets without a root contraction.",
       "depends_on": [
         "A018",
         "C038",
-        "C039"
+        "C039",
+        "C040"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1662,10 +1668,77 @@
         "results/ends.json",
         "results/ends-paper.json",
         "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/heads.json",
+        "results/heads-paper.json",
+        "formal/FrontierResearch/EndSealRoot.lean"
+      ],
+      "reviews": [
+        "reviews/ends.md",
+        "reviews/heads.md"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "Reduce finite avoidance to closed periodic root redexes",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test the case in which each term reaches only finitely many periodic targets without a root contraction.",
+      "depends_on": [
+        "C025",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndParts.lean",
+        "formal/FrontierResearch/EndProduct.lean",
+        "formal/FrontierResearch/EndRoot.lean",
+        "formal/FrontierResearch/EndSeal.lean",
+        "formal/FrontierResearch/EndSealPath.lean",
+        "formal/FrontierResearch/EndSealRead.lean",
+        "formal/FrontierResearch/EndSealEqual.lean",
+        "formal/FrontierResearch/EndSealEscape.lean",
+        "formal/FrontierResearch/EndSealRoot.lean",
+        "formal/FrontierResearch/EndSealControls.lean",
+        "results/heads.json",
+        "results/heads-paper.json",
+        "paper/contractions.tex",
         "output/pdf/contractions.pdf"
       ],
       "reviews": [
-        "reviews/ends.md"
+        "reviews/heads.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Closed periodic root redexes suffice for finite avoidance",
+      "path": "research/claims/C040.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test the case in which each term reaches only finitely many periodic targets without a root contraction.",
+      "depends_on": [
+        "A019",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndParts.lean",
+        "formal/FrontierResearch/EndProduct.lean",
+        "formal/FrontierResearch/EndRoot.lean",
+        "formal/FrontierResearch/EndSeal.lean",
+        "formal/FrontierResearch/EndSealPath.lean",
+        "formal/FrontierResearch/EndSealRead.lean",
+        "formal/FrontierResearch/EndSealEqual.lean",
+        "formal/FrontierResearch/EndSealEscape.lean",
+        "formal/FrontierResearch/EndSealRoot.lean",
+        "formal/FrontierResearch/EndSealControls.lean",
+        "results/heads.json",
+        "results/heads-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/heads.md"
       ]
     }
   ]
