@@ -5,14 +5,10 @@ import FrontierResearch.Chains
 namespace FrontierResearch.Enumeration
 open Beta Tm Strategy Cofinal Chains Diagonal
 
-def code (x : Tm) : {n // Codes n x} :=
-  Probe.seek Graph.nums (fun n =>
-    (Probe.check (decode n = x)).both (.check (size x < n))) (hasCode x)
-
-def rank (x : Tm) := (code x).val
+def rank (x : Tm) := (number x).val
 
 theorem rank_inj {x y} (e : rank x = rank y) : x = y :=
-  (code x).property.1.symm.trans ((congrArg decode e).trans (code y).property.1)
+  (number x).property.1.symm.trans ((congrArg decode e).trans (number y).property.1)
 
 def Change (x y : Tm) := Step x y ∨ Step y x
 
@@ -44,7 +40,7 @@ theorem wide (n : Nat) (x : Tm) : n < graph.rank (wrap n x) := by
     induction n with
     | zero => exact Nat.zero_le _
     | succ n ih => exact Nat.succ_le_succ ih
-  apply Nat.lt_of_le_of_lt _ (code (wrap n x)).property.2
+  apply Nat.lt_of_le_of_lt _ (number (wrap n x)).property.2
   change n ≤ size (lam (ren Nat.succ x)) + size (pad n) + 1
   omega
 

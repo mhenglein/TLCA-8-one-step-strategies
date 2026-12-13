@@ -94,7 +94,7 @@ theorem infiniteCase {x d} (xd : Multi x d)
   obtain ⟨c,dc,cert⟩ := finiteCase (d := d) ((List.range (n+1)).map decode) (by
     intro v dv
     exact List.mem_map.mpr ⟨rank v,List.mem_range.mpr (Nat.lt_succ_of_le (small v dv)),
-      (code v).property.1⟩)
+      (number v).property.1⟩)
   exact no ⟨c,converted (Strategy.trans xd dc),cert⟩
 
 
