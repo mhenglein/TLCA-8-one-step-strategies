@@ -22,7 +22,7 @@ blocks of accessible iterates prevents the choices from separating two orbits
 on a cycle. A total test for conversion on closed fixed points of complete
 development would suffice to remove the bound on the number of cycles.
 A second sufficient condition asks for paths around finite sets of terms.
-We verify it in one class with infinitely many cycles.
+We verify it in classes with infinitely many cycles.
 We give a separate equivalent formulation of the general question using only
 closed terms and show why a computable deadline for meeting is impossible.
 \end{abstract}
@@ -108,12 +108,12 @@ At most $m-1$ edges then suffice to enter a prescribed cycle.
 closed fixed points. We have no such comparison, and we have no proof
 that every strategy satisfying \eqref{eq:join} must provide one.
 
-There is another route. By \cref{thm:escape}, it would suffice that in
-each class with infinitely many periodic terms, after any finite deletion
-some remaining periodic term can still reach all but finitely many of them.
-We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
-By \cref{thm:heads} it suffices to consider classes containing a
-closed periodic root redex. \Cref{thm:limited} restricts possible failures.
+By \cref{thm:escape}, in each class with infinitely many periodic terms it
+suffices that after any finite deletion one surviving periodic term can
+reach almost all the others. See \cref{prop:chain} for \cref{ex:infinite}.
+Only classes containing a closed periodic root redex need checking
+(\cref{thm:heads}). \Cref{thm:limited} constrains failures.
+\Cref{thm:touch} uses just one weak head path.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -2210,10 +2210,215 @@ is to reach a clear position from some periodic term, or otherwise
 obtain access to almost all periodic targets. The result does not
 exclude other constructions of a strategy.
 
+\section{Distance between development orbits}\label{sec:sync}
+
+It is enough to get from infinitely many periodic terms to a single
+weak head path, provided each route stays close to its own starting
+orbit. We measure closeness in parallel steps. The routes themselves
+can have unbounded ordinary length.
+
+\begin{definition}\label{def:near}
+Write $\delta(s,t)\le m$ if for some $i,j\ge 0$,
+\[
+                        d^i s\Rightarrow^m d^j t .
+\]
+Use the least such $m$ as the distance and infinity if none exists.
+Zero distance means that the two development orbits intersect.
+\end{definition}
+
+The inequality is monotone in $m$ by reflexivity of parallel reduction.
+It is symmetric. Indeed $u\Rightarrow^m v$ implies
+$v\Rightarrow^m d^m u$ by the triangle and induction on $m$.
+For the triangle inequality, shift the witnessing chains forward by
+complete developments until the two middle positions coincide.
+Such shifts preserve parallel steps. Distance zero need not imply
+equality.
+
+\begin{lemma}\label{lem:range}
+For a finite set $F$ and fixed $m$, only finitely many periodic $t$
+satisfy $\delta(t,f)\le m$ for some $f\in F$.
+\end{lemma}
+
+\begin{proof}
+Treat one $f$ at a time. If there is such a $t$, then $f$ is
+convertible to it, so the orbit of $f$ eventually repeats.
+Fix a term $z$ occurring arbitrarily late on that orbit.
+By symmetry we have a chain of length $m$ from some iterate of
+$f$ to some iterate of $t$. Shift the chain until it starts at $z$.
+Only finitely many endpoints are possible by finite branching.
+Each periodic endpoint lies on just one finite cycle, which also
+contains $t$.
+\end{proof}
+
+\begin{theorem}\label{thm:touch}
+Let $x$ be recurrent with a weak head path running forever without
+repetition. Fix any $u\conv x$. Suppose that for some $m$ infinitely
+many distinct $t\in T(x)$ admit a path of ordinary contractions to
+a position on the weak head path of $u$, with
+$\delta(t,v)\le m$ at every vertex $v$ of the chosen path, including
+its endpoint. Then the class of $x$ satisfies \emph{(E)}.
+\end{theorem}
+
+\begin{proof}
+Fix $F$. Since $u\red x$, \cref{prop:transport} gives nonrepetition
+from $u$. Thus only finitely many positions of its path still have
+a visit to $F$ ahead, counting the current position. Adjoin those
+positions to $F$ to form $D$. By \cref{lem:range} choose one of
+the proposed starts $t$ at distance greater than $m$ from every
+member of $D$. Its chosen route misses $D$. The endpoint is a
+reduct of $x$, since $x\red t$, and its weak head path is clear.
+Continue by \cref{thm:uniform}.
+\end{proof}
+
+In particular, if this case fails, for each fixed $u$ and $m$ all but
+finitely many periodic starts must leave their respective balls of
+radius $m$ on \emph{every} route to the weak head path of $u$.
+
+\subsection{When a long reduction has distance zero}
+
+\begin{lemma}\label{lem:selector}
+Suppose $b\red p$ for a free variable $p$. There exists an $N$
+such that for every $n\ge N$ and every simultaneous substitution
+$\sigma$,
+\[
+                      d^n(b[\sigma])=d^n(\sigma(p)).
+\]
+Moreover $b[\sigma]$ reduces to $\sigma(p)$ along a path all of
+whose vertices have distance zero from $b[\sigma]$.
+\end{lemma}
+
+\begin{proof}
+Compare a test term with its filling. At the outset the filling
+is given by $\sigma$. Under binders we lift the substitution,
+fixing the newly bound variable. We relax the comparison at any
+subtree of the test having a free variable at the head applied to
+at least one argument. There we allow \emph{any} filled subtree.
+Elsewhere compare constructors recursively, matching a bare free
+variable with its image and a bound variable with itself.
+
+One round of $d$ preserves this comparison with the images of
+$\sigma$ also developed once. To see this, first observe that a
+subtree at which we allowed an arbitrary filling retains its free
+head and positive number of arguments under development or
+substitution for an enclosing bound variable. In particular the
+comparison survives replacing a bound variable by a pair of
+compared arguments. This follows by induction on the body, lifting
+both arguments under each binder. The images already supplied for
+free variables are lifted past the binder being removed, so that
+removal restores their former indices.
+
+Now induct over the comparison. For a lambda use commutation of $d$
+with renaming. At an application of a lambda, develop body and
+argument and use the substitution observation. At other applications
+the two component inductions suffice unless the filling has a new
+root redex. This can happen only at a free variable used as a function
+or at a function subtree already left arbitrary. The entire test
+application then has a free head and at least one argument, as required.
+
+Complete developments of $b$ reach $p$ by cofinality and normality.
+From that round on the test is the bare variable, where the comparison
+forces equality. For the path assertion, apply $\sigma$ to the
+original reduction of $b$. Every intermediate test still reduces to
+$p$, so all the filled terms have a common late iterate.
+\end{proof}
+
+For example, take $b=(\lambda x y.x)\,p\,(p\,p)$ and substitute $I$
+for $p$. The first round contracts the new $I\,I$ inside the argument
+about to be erased. Substitution after that round would leave it
+uncontracted. Both orders agree by the second round.
+
+\begin{proposition}\label{prop:distortion}
+Applying two terms of distance zero to the same normal argument can
+give any prescribed positive distance. With the notation of
+\cref{prop:chain}, for all $n\ge 0$,
+\[
+       d^{n+1}(A_n\,K)=d^{n+1}K,\qquad
+       \delta(K\,I,(A_n\,K)\,I)=n+1 .
+\]
+\end{proposition}
+
+\begin{proof}
+The chain $A_n$ loses one identity per round until only $I$ remains.
+Throughout these $n+1$ rounds the extra argument in $(A_n\,K)\,I$
+waits, since the function is an application at the start of each
+round. We arrive at $(d^{n+1}K)\,I$. Write $a\,I^r$ for $a$ applied
+successively to $r$ copies of $I$. From
+$K=\lambda a.V\,V\,(a\,I)$ and $d(V\,V)=K$ one obtains
+\[
+                   d^r K=\lambda a.K\,(a\,I^r)
+                   \qquad (r\ge 1)
+\]
+by induction, since $a\,I^r$ is normal. The next development of
+$(d^{n+1}K)\,I$ is therefore $K\,A_{n+2}=P_{n+1}$, whereas $K\,I$
+develops to $P_0$. These fixed points are joined by $n+1$ parallel
+steps by \cref{prop:chain}. Any shorter chain between the orbits
+could be shifted until all its vertices were periodic, as in
+\cref{sec:path}. Each edge then changes the index by at most one,
+which is impossible.
+\end{proof}
+
+\subsection{An infinite sequence of predecessors}
+
+Consider a further family with infinitely many periodic terms. As before $I=\lambda z.z$,
+$A_0=I$ and $A_{n+1}=A_n\,I$. Define
+\[
+\begin{aligned}
+ U&=\lambda x a.a\,(x\,x\,(a\,I)),&
+ J&=\lambda a.a\,(U\,U\,(a\,I)),\\
+ f_n&=J\,A_{n+1},&
+ q_n&=A_0\bigl(A_1(\cdots(A_n\,f_n)\cdots)\bigr).
+\end{aligned}
+\]
+The last expression has one occurrence of each indicated outer
+factor, so $q_0=I\,f_0$.
+
+\begin{theorem}\label{thm:history}
+The term $f_0$ is closed and recurrent. Its weak head path runs
+forever without repetition. Its class contains infinitely many
+fixed points of $d$ and satisfies \emph{(E)}.
+\end{theorem}
+
+\begin{proof}
+We have $d f_n=A_n\,f_n$. In $q_n$ the outer identity disappears
+and every $A_{j+1}$ becomes $A_j$. Thus $d q_n=q_n$. Each $q_n$
+reduces to $f_n$ by removing the outer factors. Furthermore,
+\[
+ f_n\to_h A_{n+1}\,(U\,U\,A_{n+2})
+       \to_h^* U\,U\,A_{n+2}\to_h f_{n+1}.
+\]
+Hence the $q_n$ are all convertible to $f_0$ and have unbounded
+size. The displayed path runs through the $f_n$ of unbounded size,
+so determinism rules out repetition. Since $f_0$ is a reduct of the
+periodic $q_0$, it is recurrent.
+
+Replacing the final $f_n$ in $q_n$ by a fresh variable gives a test
+reducing to that variable. By \cref{lem:selector}, each $q_n$ can
+reach $f_n$ while staying at distance zero from $q_n$.
+Apply \cref{thm:touch} with $u=x=f_0$ and $m=0$.
+\end{proof}
+
+\begin{example}\label{ex:reverse}
+Put $X_0=f_0$ and $X_{j+1}=I\,X_j$. All these distinct terms are
+recurrent. Indeed, by developing only the innermost $f_0$ we have
+$X_j\Rightarrow X_{j+1}$. In the other direction,
+$X_{j+1}\to_h X_j$. For $j>0$ the parallel step is internal.
+Projecting through the outer identity gives exactly the preceding
+parallel step in this sequence. Thus even an infinite sequence of
+compatible weak head predecessors can occur in a recurrent component
+with a nonrepeating path. Yet $d X_j=X_1$ for every $j$, so only
+$X_1$ is periodic. The displayed sequence therefore supplies only one
+\emph{periodic} start passing through $f_0$.
+\end{example}
+
+It remains open whether the hypothesis of \cref{thm:touch} always
+holds in the nonrepeating case with infinitely many periodic terms.
+Failure of this particular test would leave both (E) and the
+strategy question undecided.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the fourteen principal theorems and the indicated examples.
+Lean checks the sixteen principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -2222,7 +2427,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/context.json}{recorded replay} extends the checks for
+The \repo{results/sync.json}{recorded replay} extends the checks for
+\repo{results/context.json}{uniform access},
 \repo{results/detour.json}{detours},
 \repo{results/lift.json}{finite internal families},
 \repo{results/count.json}{weak head paths},
@@ -2231,7 +2437,7 @@ The \repo{results/context.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 995 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1063 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -2277,6 +2483,13 @@ For \cref{thm:limited}, \texttt{Limited} quantifies over all periodic
 targets after fixing the bound for one starting term. The final
 criterion incorporates these necessary conditions into
 \cref{cor:remaining}.
+
+In \cref{sec:sync}, \texttt{Near} expresses an upper bound, so
+\texttt{applied} includes both the achieved bound and its minimality.
+The equations for $J$ and $U$ use the local names \texttt{K} and
+\texttt{V} in \texttt{SyncHistory}. The last example uses an
+internal parallel step under one outer identity. The residual
+description follows directly from that application rule.
 
 Unless otherwise specified, the links below refer to
 \href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
@@ -2672,6 +2885,39 @@ See also
 \lean{ContextControls}{31}{Small copies},
 \lean{ContextControls}{46}{Product} and
 \lean{ContextControls}{54}{Layers}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{d74e6688e95bb03c6e6ecdb6f7f35e2dfe2cdb0d}
+\paragraph{Distance between orbits.}
+For \cref{sec:sync} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{d74e668}}.
+For \cref{def:near,lem:range,thm:touch}, see
+\lean{SyncVariable}{46}{Distance},
+\lean{SyncRange}{30}{Symmetry},
+\lean{SyncRange}{34}{Composition},
+\lean{SyncRange}{64}{Finite range},
+\lean{SyncAccess}{15}{Path condition},
+\lean{SyncAccess}{27}{Obstruction} and
+\lean{SyncAccess}{39}{Sufficiency}.
+For \cref{lem:selector,prop:distortion}, see
+\lean{SyncPattern}{52}{Comparison},
+\lean{SyncSub}{38}{Substitution},
+\lean{SyncSub}{87}{One round},
+\lean{SyncVariable}{32}{Projection},
+\lean{SyncAccess}{50}{Path},
+\lean{SyncControls}{67}{Erasure},
+\lean{SyncDelay}{66}{Fixed point},
+\lean{SyncDistance}{48}{Lower bound} and
+\lean{SyncDistance}{64}{Exact distance}.
+For \cref{thm:history,ex:reverse}, see
+\lean{SyncHistory}{39}{Fixed points},
+\lean{SyncHistory}{57}{Progress},
+\lean{SyncFamily}{58}{Radius zero},
+\lean{SyncFamily}{71}{Whole class},
+\lean{SyncControls}{24}{One development},
+\lean{SyncControls}{29}{Distinct terms} and
+\lean{SyncControls}{49}{Predecessors}.
 \endgroup
 
 \subsection{Supporting records}
