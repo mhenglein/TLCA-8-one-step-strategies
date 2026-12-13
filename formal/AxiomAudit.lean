@@ -1,3 +1,4 @@
+import FrontierResearch.DirectedBeta
 import FrontierResearch.StrictExamples
 import FrontierResearch.StrictProgram
 import FrontierResearch.StrictSchedule
@@ -175,3 +176,14 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.StrictExamples.valid
 #print axioms FrontierResearch.StrictExamples.safe
 #print axioms FrontierResearch.StrictExamples.blocked
+#print axioms FrontierResearch.StrictSchedule.cofinal
+#print axioms FrontierResearch.StrictSchedule.runRule
+#print axioms FrontierResearch.DirectedReturn.recurrent_iff
+#print axioms FrontierResearch.DirectedReturn.simple_iff
+#print axioms FrontierResearch.DirectedReturn.uniform
+#print axioms FrontierResearch.DirectedBeta.certificate
+#print axioms FrontierResearch.DirectedBeta.uniform
+#print axioms FrontierResearch.DirectedBeta.growing
+#print axioms FrontierResearch.DirectedBeta.loop
+#print axioms FrontierResearch.DirectedBeta.exception
+#print axioms FrontierResearch.DirectedBeta.unbounded
