@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Determine how to compare periodic terms using paths projected onto cycles.
 
+- [A013: Project paths and count visits to cycles](../research/approaches/A013.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test whether large intermediate cycles can be removed.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -172,6 +176,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test effective certificates on infinite periodic sets.
 
+- [C030: A path of contractions projects to periodic parallel edges](../research/claims/C030.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Study parallel paths with unboundedly many cycles.
+
+- [C031: A bound on periodic paths is equivalent to exact periodic comparison](../research/claims/C031.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a computable bound using the whole input terms or refute its existence.
+
+- [C032: For each fixed cycle count one strategy joins every class within that count](../research/claims/C032.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Look for a single strategy with no prescribed cycle count.
+
 ## Experiments
 
 No records yet.
@@ -196,4 +212,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Seek a negative semidecision procedure for conversion restricted to periodic pairs, or pursue a strategy without such a comparison.
+  - Next: Seek an effective bound on reaching a target cycle using both periodic terms, or construct a strategy without exact comparison.

@@ -21,14 +21,16 @@ For example, let I be the identity and let Ω reduce to itself. In Ω (I I), con
 
 [Working paper PDF](output/pdf/contractions.pdf) · [Editable LaTeX](paper/contractions.tex) · [Exact open question](research/questions/Q005.md) · [Lean definition](formal/FrontierResearch/ProtectBeta.lean)
 
-[One program](research/claims/C028.md) joins all convertible pairs except possibly in classes that lack [the counter](research/claims/C023.md) and contain two distinct periodic terms. A periodic term returns to itself after one or more rounds of contracting all current redexes in parallel.
+A periodic term returns to itself after one or more rounds of contracting all current redexes in parallel. The terms it visits form one cycle.
 
-[A conversion test on periodic pairs would suffice](research/claims/C027.md). We have no such test. We still need one program covering every class or a proof that none exists. The [closed-term reduction](research/claims/C021.md) and [limits of finite comparisons](research/claims/C022.md) narrow the search.
+**[For each fixed m ≥ 1](research/claims/C032.md), one strategy joins all convertible pairs in every class with at most m cycles.** This includes classes with no periodic terms. Cycle lengths and the number of other reducts are unrestricted. The same program handles all [tagged classes](research/claims/C023.md).
+
+We still need one program covering all classes at once, or a proof that none exists. [A computable bound on a path between cycles would suffice](research/claims/C031.md). [The periods alone cannot give this bound](research/claims/C032.md). See the [closed-term reduction](research/claims/C021.md) for an equivalent form of the full question.
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/blocks.json) · [Paper checks](results/blocks-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/projection.json) · [Paper checks](results/projection-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.
