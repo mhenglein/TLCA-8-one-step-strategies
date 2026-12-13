@@ -68,3 +68,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 ## A counter inside a term
 
 [Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../paper/clock.md) and [combined replay](../results/clock.json).
+
+## Complete developments
+
+[Ray.program](FrontierResearch/RayProgram.lean) gives a total recursive cofinal strategy joining every class with nonrepeating complete developments. [Ray.serialize](FrontierResearch/RaySerial.lean) gives the finite bound and suffix property. [Ray.allLate](FrontierResearch/RayAccess.lean) and [Ray.extend](FrontierResearch/RayExtension.lean) prove the extension theorem. [Ray.uniform](FrontierResearch/RayResult.lean) adds the counter construction and takes changing steps whenever possible. See the [examples](FrontierResearch/RayControls.lean), [pair](FrontierResearch/RayPair.lean), [working paper](../output/pdf/contractions.pdf#page=8) and [combined replay](../results/rays.json).

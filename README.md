@@ -4,7 +4,7 @@
 
 **Contraction-only question** · [Working paper PDF](output/pdf/contractions.pdf) · [LaTeX](paper/contractions.tex) · [Shared style](paper/tlca8.sty) · [Build both papers](paper/README.md#rebuild-or-verify)
 
-**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/clock.json) passed 314 exact axiom checks and fresh kernel replay.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/rays.json) passed 354 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -38,6 +38,8 @@ The [combined theorem](formal/FrontierResearch.lean) uses finite recursive progr
 [One program per computable radius](research/claims/C022.md) joins all classes where these forks have overlapping reduction balls at that radius. Every total computable test of conversion fails on some such forks. This still leaves room for orbits to meet arbitrarily late. A [counterexample on numbers](research/claims/C019.md) rules out an argument using the general graph properties alone.
 
 [A counter inside the term](paper/clock.md) lets one fixed strategy join whole classes even when no computable deadline suffices. These classes encode arbitrary beta conversion. The counter is part of the input or appears after reduction. Arbitrarily late meetings may still be needed [outside this family](research/claims/C024.md).
+
+[One strategy](research/claims/C026.md) now combines the counter with a second test. It also joins every class in which repeatedly contracting all current redexes in parallel never returns to an earlier term. Only classes with repetition and no counter of the specified form lack a guarantee. See [pages 8–9](output/pdf/contractions.pdf#page=8).
 
 ## Check the proof
 

@@ -45,4 +45,6 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [Issue 36](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/36) covers both the original paper and the separate contraction-only working paper. For this and subsequent updates keep editable LaTeX with all required local files, matching PDFs, direct README links and a reproducible build on the public default branch. Inspect a clean build and verify the published files and links. Keep partial results explicit.
 
-[Issue 37](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/37) tests whether a nonrepeating sequence of complete developments gives a route around every finite table of commitments. This is an open investigation.
+## Complete developments
+
+[A011](approaches/A011.md) proves access to all sufficiently late developments on nonrepeating classes under a stronger certificate. [C025](claims/C025.md) gives a uniform strategy and [C026](claims/C026.md) combines it with the counter. [Issue 38](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/38) tests whether certificates covering consecutive iterates can keep routes open until periodicity is detected. Check whether separately detected cycles can be handled together, including cycles with different phases in the same class.

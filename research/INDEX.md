@@ -46,6 +46,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test whether a compulsory part of a recurrent application supports a similar strategy.
 
+- [A011: Follow nonrepeating complete developments](../research/approaches/A011.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Keep routes to periodic phases available before detecting repetition.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -144,6 +148,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Address the untagged recurrent forks that still escape all total comparisons.
 
+- [C025: A single contraction strategy joins every nonrepeating class](../research/claims/C025.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test the stronger consecutive-block condition on repeating classes.
+
+- [C026: Only untagged repeating classes remain exceptional for one strategy](../research/claims/C026.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Investigate how to join untagged periodic terms within the same strategy.
+
 ## Experiments
 
 No records yet.
@@ -168,4 +180,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find or refute a recursive rule meeting the closed-input requirements of C021, allowing the exception of C023 for meetings.
+  - Next: Test whether commitments can preserve access to common periodic phases and remain compatible after later discoveries of conversion.

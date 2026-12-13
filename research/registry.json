@@ -515,7 +515,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find or refute a recursive rule meeting the closed-input requirements of C021, allowing the exception of C023 for meetings.",
+      "next_step": "Test whether commitments can preserve access to common periodic phases and remain compatible after later discoveries of conversion.",
       "depends_on": [
         "A005",
         "C014",
@@ -528,7 +528,9 @@
         "C021",
         "C022",
         "C023",
-        "C024"
+        "C024",
+        "C025",
+        "C026"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -547,14 +549,19 @@
         "results/clock.json",
         "paper/contractions.tex",
         "output/pdf/contractions.pdf",
-        "results/latex.json"
+        "results/latex.json",
+        "formal/FrontierResearch/RayProgram.lean",
+        "formal/FrontierResearch/RayResult.lean",
+        "results/rays.json",
+        "results/rays-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
         "reviews/forks.md",
         "reviews/proper-forks.md",
         "reviews/clock.md",
-        "reviews/latex.md"
+        "reviews/latex.md",
+        "reviews/rays.md"
       ]
     },
     {
@@ -935,6 +942,90 @@
       ],
       "reviews": [
         "reviews/clock.md"
+      ]
+    },
+    {
+      "id": "A011",
+      "title": "Follow nonrepeating complete developments",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Keep routes to periodic phases available before detecting repetition.",
+      "depends_on": [
+        "C002",
+        "C015",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RaySerial.lean",
+        "formal/FrontierResearch/RayOrbit.lean",
+        "formal/FrontierResearch/RayAccess.lean",
+        "formal/FrontierResearch/RayAdvance.lean",
+        "formal/FrontierResearch/RayExtension.lean",
+        "formal/FrontierResearch/RayProgram.lean",
+        "formal/FrontierResearch/RayControls.lean",
+        "formal/FrontierResearch/RayPair.lean",
+        "formal/FrontierResearch/RayResult.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/rays.json",
+        "results/rays-paper.json"
+      ],
+      "reviews": [
+        "reviews/rays.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "A single contraction strategy joins every nonrepeating class",
+      "path": "research/claims/C025.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test the stronger consecutive-block condition on repeating classes.",
+      "depends_on": [
+        "A011",
+        "C002",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RaySerial.lean",
+        "formal/FrontierResearch/RayOrbit.lean",
+        "formal/FrontierResearch/RayAccess.lean",
+        "formal/FrontierResearch/RayAdvance.lean",
+        "formal/FrontierResearch/RayExtension.lean",
+        "formal/FrontierResearch/RayProgram.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/rays.json",
+        "results/rays-paper.json"
+      ],
+      "reviews": [
+        "reviews/rays.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Only untagged repeating classes remain exceptional for one strategy",
+      "path": "research/claims/C026.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Investigate how to join untagged periodic terms within the same strategy.",
+      "depends_on": [
+        "A011",
+        "C023",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RayControls.lean",
+        "formal/FrontierResearch/RayPair.lean",
+        "formal/FrontierResearch/RayResult.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/rays.json",
+        "results/rays-paper.json"
+      ],
+      "reviews": [
+        "reviews/rays.md"
       ]
     }
   ]
