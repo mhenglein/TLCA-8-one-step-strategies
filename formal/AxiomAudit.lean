@@ -1,3 +1,4 @@
+import FrontierResearch.Escape
 import FrontierResearch.Contractions
 import FrontierResearch.AbstractExamples
 import FrontierResearch.Contracts
@@ -155,3 +156,9 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Strict.four
 #print axioms FrontierResearch.Strict.closed
 #print axioms FrontierResearch.Strict.separation
+#print axioms FrontierResearch.Escape.avoid
+#print axioms FrontierResearch.Escape.common
+#print axioms FrontierResearch.Escape.enter
+#print axioms FrontierResearch.Escape.attach
+#print axioms FrontierResearch.Escape.extend
+#print axioms FrontierResearch.Escape.merge
