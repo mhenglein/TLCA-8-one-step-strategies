@@ -1336,17 +1336,28 @@ $\sigma u=u[a:=M]$ with capture avoided. Choose a closed
 nonabstraction $M$ larger than $x$, fixed by $d$, whose only
 contractions reproduce $M$. A sufficiently long left-associated
 application of copies of $\Omega=(\lambda z.z\,z)(\lambda z.z\,z)$
-works. Ordinary steps are preserved by $\sigma$, and
-$d(\sigma u)=\sigma(d u)$. Indeed the substitution exposes no new
-redex across the boundary of a copy. Thus each step out of $\sigma u$
-either leaves it unchanged or lifts to a step from $u$. Induction
-gives path lifting from any chosen preimage, omitting stationary
-steps inside the copies.
+works. Each $\Omega$ has one redex and contracts to itself.
+No application joining these copies has a lambda on the left.
+
+Ordinary steps are preserved by $\sigma$. Conversely, fix a preimage
+$u$ and distinguish the copies inserted by this particular substitution.
+A step inside one of them leaves the image unchanged. Every other step
+comes from a redex in $u$, since an inserted copy cannot supply an
+abstraction at its root. Contract that redex in $u$. Its image is the
+required endpoint by the substitution law, even when copies are erased
+or duplicated. Under a binder $M$ remains unchanged by closedness.
+Iteration lifts any path, omitting steps inside inserted copies.
+The same argument by induction on $u$, using $d(M)=M$ at the replaced
+variable, gives $d(\sigma u)=\sigma(d u)$.
 
 \begin{example}
 The distinct terms $(\lambda z.a)\,M$ and $(\lambda z.a)\,a$
 have the same image. Both contract to $a$. Unrestricted recovery
-from the image is impossible.
+from the image is impossible. Also a redex can create a marker.
+For instance $(\lambda q.q\,q)\,\Omega\to\Omega\,\Omega$.
+When $M=\Omega\,\Omega$, lifting this step from its closed source
+leaves the newly created $M$ intact. Replacing it by a free variable
+at the endpoint would give no such step.
 \end{example}
 
 \begin{lemma}\label{lem:recover}
@@ -1361,13 +1372,19 @@ variable $a$, renaming binders as needed. Then $R(\sigma u)=R(u)$.
 Any newly substituted copy already has size $|M|$, so no strictly
 larger subtree containing it can equal $M$. Existing copies are closed.
 
-Replace the literal copies in $u$ instead by one fresh variable $c$,
-giving $w$. Then $w[c:=M]=u$ and $w[c:=a]=R(u)$. Recurrence gives
-$u\red x$. Lift this path from $w$ to a term $w'$ with $w'[c:=M]=x$.
-Since $|x|<|M|$, we have $w'=x$. Some $d^j w$ is a reduct of $x$.
-Indeed, along $w\red x$ each new edge advances the index by one
-by projection (\cref{sec:tables}). Thus $c$ is absent from $d^n w$
-for all $n\ge j$ because contractions cannot introduce free variables. Both substitutions commute with development, so
+Read the literal copies in $u$ once, before lifting the return path.
+Replace them by a single fresh variable $c$ to obtain $w$. Then
+$w[c:=M]=u$ and $w[c:=a]=R(u)$. Recurrence gives $u\red x$.
+Lift this path from $w$ using $[c:=M]$, obtaining $w'$ with $w'[c:=M]=x$.
+New literal copies stay literal. Since $|x|<|M|$, we have $w'=x$.
+
+Write the lifted path as $w=w_0\to\cdots\to w_j=x$. We claim
+$w_i\red d^i w$ for each $i$. Start with the empty path. Given
+$w_i\red d^i w$, project $w_i\to w_{i+1}$ against this path
+by \cref{sec:tables} to get $w_{i+1}\red d^{i+1}w$. Hence
+$x\red d^j w$. No contraction introduces free variables, so $c$
+is absent from $d^n w$ for $n\ge j$. Both substitutions commute with
+development, so
 \[
     d^n u=d^n w=d^n R(u)\qquad(n\ge j).
 \]
@@ -1403,11 +1420,16 @@ lies on just one finite cycle.
 Lift an avoiding path from $\sigma s$ to $\sigma t$ starting at $s$.
 It avoids $F$ and ends at some $v$ with $\sigma v=\sigma t$. Now
 $x\red s\red v$. By \cref{lem:recover}, $d^n v=t$ for some large
-multiple $n$ of the period of $t$. Serialize these $n$ developments.
-If a segment visited $u\in F$, its endpoint $d^i v$ would belong
-to $B(u)$ by the serialization in \cref{sec:fresh}. But $\sigma(d^i v)=\sigma(d^i t)$
-was excluded from $\sigma B(F)$. The correction therefore avoids
-$F$ as well.
+multiple $n$ of the period of $t$. In the image we already have
+equality at \emph{every} index by commutation,
+\[
+  \sigma(d^i v)=d^i(\sigma v)=d^i(\sigma t)=\sigma(d^i t)
+  \qquad (i\ge 0).
+\]
+Serialize the $n$ developments. If a segment visited $u\in F$,
+its endpoint $d^i v$ would belong to $B(u)$ by the serialization
+in \cref{sec:fresh}. But $\sigma(d^i t)$ was excluded from
+$\sigma B(F)$. The correction therefore avoids $F$ as well.
 \end{proof}
 
 The remaining question concerns closed periodic root redexes of
