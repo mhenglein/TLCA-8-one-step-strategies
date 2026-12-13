@@ -1,3 +1,4 @@
+import FrontierResearch.ClockChecks
 import FrontierResearch.ProperExamples
 import FrontierResearch.TailControls
 import FrontierResearch.BarrierNat
@@ -287,3 +288,44 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Proper.Examples.stationaryOnly
 #print axioms FrontierResearch.Proper.Examples.scopes
 #print axioms FrontierResearch.Proper.Examples.closedRules
+#print axioms FrontierResearch.Clock.components
+#print axioms FrontierResearch.Clock.combine
+#print axioms FrontierResearch.Clock.escape
+#print axioms FrontierResearch.Clock.development
+#print axioms FrontierResearch.Clock.possible
+#print axioms FrontierResearch.Clock.advance
+#print axioms FrontierResearch.Clock.recurrent
+#print axioms FrontierResearch.Clock.recognize
+#print axioms FrontierResearch.Clock.different
+#print axioms FrontierResearch.Clock.tickCode
+#print axioms FrontierResearch.Clock.splitPath
+#print axioms FrontierResearch.Clock.insert
+#print axioms FrontierResearch.Clock.stable
+#print axioms FrontierResearch.Clock.form
+#print axioms FrontierResearch.Clock.shorter
+#print axioms FrontierResearch.Clock.certified
+#print axioms FrontierResearch.Clock.acceptsAll
+#print axioms FrontierResearch.Clock.point
+#print axioms FrontierResearch.Clock.legal
+#print axioms FrontierResearch.Clock.restore
+#print axioms FrontierResearch.Clock.payload
+#print axioms FrontierResearch.Clock.entry
+#print axioms FrontierResearch.Clock.covers
+#print axioms FrontierResearch.Clock.catches
+#print axioms FrontierResearch.Clock.effective
+#print axioms FrontierResearch.Clock.improve
+#print axioms FrontierResearch.Clock.faithful
+#print axioms FrontierResearch.Clock.pair
+#print axioms FrontierResearch.Clock.infinite
+#print axioms FrontierResearch.Clock.against
+#print axioms FrontierResearch.Clock.alsoOutside
+#print axioms FrontierResearch.Clock.boolean
+#print axioms FrontierResearch.Clock.far
+#print axioms FrontierResearch.Clock.stronger
+#print axioms FrontierResearch.Clock.unbounded
+#print axioms FrontierResearch.Clock.inside
+#print axioms FrontierResearch.Clock.offPath
+#print axioms FrontierResearch.Clock.early
+#print axioms FrontierResearch.Clock.mismatch
+#print axioms FrontierResearch.Clock.strict
+#print axioms FrontierResearch.Clock.omegaOutside
