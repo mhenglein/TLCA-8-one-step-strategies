@@ -170,6 +170,24 @@ def Computable (H : Tm → Tm → Tm) :=
 
 def query (e : Nat) := M (app (decode e) (numeral e))
 
+/-- The lower bound requires only one successful computation. There
+is no restriction on the input numeral or the coding of the program. -/
+theorem growsPast {r : Tm} (cr : Closed r) {e k : Nat}
+    (computes : Multi (app r (numeral e)) (numeral k)) :
+    let x := M (app r (numeral e))
+    Closed x ∧ Join x B ∧ ∀ z, Multi x z → Multi B z → k < size z := by
+  let t := app r (numeral e)
+  have run (a : Tm) : Multi (app (app t (var 0)) a) (spine 0 a k) :=
+    Strategy.trans ((computes.app (.refl _)).app (.refl _)) (applyNumeral _ _)
+  refine ⟨closedM ⟨cr,closedNumeral _⟩, ⟨_,(run (N 0)).lam,(tailReach k).lam⟩,?_⟩
+  intro z left right
+  obtain ⟨w,rfl,hw⟩ := unLam right
+  obtain ⟨i,rfl⟩ := Boxes.reduct (i := 0) (k := 0) hw
+  obtain ⟨u,eq,hu⟩ := unLam left
+  have eu := Tm.lam.inj eq
+  subst u
+  exact Nat.lt_succ_of_le (Nat.le_trans (Boxes.bound (run (var 1)) hu) (sizeTail i))
+
 /-- Even a numerical upper bound fails on a fixed family, with the right
 input fixed to B. Only closed, joinable instances are needed. -/
 theorem defeatsSizeBound (g : Nat → Nat) (r : Tm) (cr : Closed r)
@@ -181,18 +199,7 @@ theorem defeatsSizeBound (g : Nat → Nat) (r : Tm) (cr : Closed r)
   have er : decode e = r := decode_number _
   unfold query
   rw [er]
-  let t := app r (numeral e)
-  have run (a : Tm) : Multi (app (app t (var 0)) a) (spine 0 a (g e)) :=
-    Strategy.trans (((computes e).app (.refl _)).app (.refl _)) (applyNumeral _ _)
-  refine ⟨closedM ⟨cr,closedNumeral _⟩, ⟨_,(run (N 0)).lam,(tailReach (g e)).lam⟩,?_⟩
-  intro z left right
-  obtain ⟨w,rfl,hw⟩ := unLam right
-  obtain ⟨i,rfl⟩ := Boxes.reduct (i := 0) (k := 0) hw
-  obtain ⟨u,eq,hu⟩ := unLam left
-  have eu := Tm.lam.inj eq
-  subst u
-  exact Nat.lt_succ_of_le (Nat.le_trans (Boxes.bound (run (var 1)) hu) (sizeTail i))
-
+  exact growsPast cr (computes e)
 
 /-- It suffices to compute the proposed bound along a single template. -/
 def patternCode := (number (lam
