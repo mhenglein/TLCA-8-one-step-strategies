@@ -1,3 +1,4 @@
+import FrontierResearch.SwitchDiagonal
 import FrontierResearch.ProtectBeta
 import FrontierResearch.DirectedBeta
 import FrontierResearch.StrictExamples
@@ -201,3 +202,14 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.ProtectBeta.fourControl
 #print axioms FrontierResearch.ProtectBeta.numerical
 #print axioms FrontierResearch.ProtectBeta.requiredForRefutation
+#print axioms FrontierResearch.Switch.distinct
+#print axioms FrontierResearch.Switch.recurrentFlip
+#print axioms FrontierResearch.Switch.prefixLift
+#print axioms FrontierResearch.Switch.opaqueRun
+#print axioms FrontierResearch.Switch.separate
+#print axioms FrontierResearch.Switch.pair
+#print axioms FrontierResearch.Switch.linked
+#print axioms FrontierResearch.Switch.literal
+#print axioms FrontierResearch.Switch.against
+#print axioms FrontierResearch.Switch.missed
+#print axioms FrontierResearch.Switch.far
