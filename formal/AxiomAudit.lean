@@ -1,3 +1,4 @@
+import FrontierResearch.BarrierNat
 import FrontierResearch.SwitchDiagonal
 import FrontierResearch.ProtectBeta
 import FrontierResearch.DirectedBeta
@@ -213,3 +214,14 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Switch.against
 #print axioms FrontierResearch.Switch.missed
 #print axioms FrontierResearch.Switch.far
+#print axioms FrontierResearch.Barrier.Graph.back_edge
+#print axioms FrontierResearch.Barrier.confluent
+#print axioms FrontierResearch.Barrier.Program.nextCode
+#print axioms FrontierResearch.Barrier.BetaProbe.hasTag_unique
+#print axioms FrontierResearch.Barrier.DiagonalBarrier.fails
+#print axioms FrontierResearch.Barrier.impossible
+#print axioms FrontierResearch.Barrier.Numeric.readCode
+#print axioms FrontierResearch.Barrier.Numeric.development
+#print axioms FrontierResearch.Barrier.Numeric.recurrent
+#print axioms FrontierResearch.Barrier.Numeric.impossible
+#print axioms FrontierResearch.Barrier.Numeric.counterexample
