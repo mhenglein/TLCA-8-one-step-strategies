@@ -14,7 +14,7 @@ cp FrontierResearch/*.lean "$work/FrontierResearch/"
 cp FrontierResearch.lean AxiomAudit.lean audit.json "$work/"
 cd "$work"
 export LEAN_PATH="$PWD"
-for mod in FrontierResearch/{Beta,Residual,Triangle,Cofinal,Strategy,Controls} FrontierResearch AxiomAudit; do
+for mod in FrontierResearch/{Beta,Residual,Triangle,Cofinal,Strategy,Controls,Boxes,Diagonal} FrontierResearch AxiomAudit; do
   "$bin/lean" -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
 done
 python3 - <<'PY'

@@ -20,3 +20,7 @@ import FrontierResearch
 #print axioms FrontierResearch.Controls.badLoop
 #print axioms FrontierResearch.Controls.takesExit
 #print axioms FrontierResearch.Beta.par_star
+#print axioms FrontierResearch.Boxes.simulate
+#print axioms FrontierResearch.Boxes.bound
+#print axioms FrontierResearch.Diagonal.hasCode
+#print axioms FrontierResearch.Diagonal.noSelector

@@ -1,1 +1,2 @@
 import FrontierResearch.Controls
+import FrontierResearch.Diagonal
