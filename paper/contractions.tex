@@ -113,7 +113,7 @@ each class with infinitely many periodic terms, after any finite deletion
 some remaining periodic term can still reach all but finitely many of them.
 We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
 By \cref{thm:heads} it suffices to consider classes containing a
-closed periodic root redex. \Cref{cor:remaining} restricts possible failures.
+closed periodic root redex. \Cref{thm:limited} restricts possible failures.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1930,10 +1930,271 @@ For the last assertion use \cref{thm:escape}.
 It remains open whether such a class can fail (E). Even a failure
 would leave open the possibility of another construction of a strategy.
 
+\section{Uniform access from late positions}\label{sec:context}
+
+In the nonrepeating case we can remove the incidence hypothesis of
+\cref{thm:intercept} for one direction of travel. The source below
+need not be periodic. This distinction is the remaining difficulty.
+
+Write $|s|$ for the number of nodes of $s$. A path includes its initial
+term. Call a weak head path \emph{clear} if it misses the given finite
+set $F$.
+
+\begin{theorem}\label{thm:uniform}
+Suppose $x$ is recurrent and its weak head path runs forever without
+repetition. For every finite $F$ there are a number $N$ and a finite
+set $E$ such that the following holds. For every reduct $s$ of $x$
+whose entire weak head path has sizes at least $N$, every
+$t\in T(x)\setminus E$ is reachable from $s$ by contractions avoiding
+$F$. In particular, every reduct of $x$ with a clear weak head path
+can reach all these targets while avoiding $F$.
+\end{theorem}
+
+The point is that $E$ works for all the sources at once. The proof
+looks for a part of the term in which the difficulty persists. If
+two large parts can change independently, change them in an order
+that always leaves one large. Otherwise the problem passes to one
+proper subterm. We must justify doing weak head steps \emph{inside}
+that subterm while keeping the outer term large.
+
+\subsection{A finite obstruction to a path}
+
+In this proof an accessible term is one reached from a specified
+$s$ by steps whose sources are outside $F$. The last term might be
+in $F$. We exclude such final targets in the theorem. Write
+$\Rightarrow^j$ for $j$ parallel steps, allowing reflexive ones.
+
+\begin{definition}\label{def:distant}
+A term $t$ is \emph{distant at level $n$} from $s$ if whenever
+$t\to_h^i z$ with $0\le i\le n$, we have $|z|\ge n$ and
+there are no accessible $w$ and $0\le j\le n$ with
+$w\Rightarrow^j z$.
+\end{definition}
+
+\begin{lemma}\label{lem:context}
+Fix $F$, a finite set of possible free variables and a number $b$.
+There is a number $n$ with the following property. Suppose $s\red t$,
+the free variables of $s$ are in the given set, and every position on
+its weak head path has size at least $n$. If $t$ is distant at level $n$
+from $s$, its weak head path never visits a term of size at most $b$.
+\end{lemma}
+
+\begin{proof}
+A context here has one hole. We allow it to bind variables in the
+filling. Equivalently a filling is written with de Bruijn indices
+appropriate to its depth. Fix contexts $C,D$ with the hole in the
+same position. From $C$ to $D$ there is a fixed reduction in sibling
+subtrees, so for some $r$ we have $C[q]\Rightarrow^r D[q]$
+for every filling $q$. The variable bound in the hole includes all the
+binders above it. All fillings below respect this bound.
+
+Suppose there are examples for arbitrarily large $n$ with
+\begin{enumerate}
+\item $u\red v$ and $|u|,|v|\ge n$,
+\item $C[u]$ accessible from $s$, with its entire weak head path
+of size at least $n$ at each position, and
+\item $D[v]$ distant at level $n$ from $s$, with a weak head position
+of size at most $b$.
+\end{enumerate}
+Here $s,u,v$ may vary. Initially both contexts are the empty context,
+$u=s$ and $v=t$. We show that we can increase the depth of the hole
+by one, again with a fixed pair of contexts and examples at arbitrarily
+large levels. This is impossible. Once the depth exceeds the size of
+every member of $F$, we can reduce $u$ to $v$ inside $C$ without
+hitting $F$. Then $C[v]\Rightarrow^r D[v]$ contradicts distance for
+$n\ge r$.
+
+\emph{Testing the hole.}
+Put a fresh free variable $p$ in the hole, lifting its index under
+binders. Say that a path exposes $p$ when it reaches $p$ applied
+to zero or more arguments. Until exposure, the weak head steps
+of the test term are also steps of the filled term. Each occurrence
+of $p$ stands for a copy of the filling with a substitution for its
+variables. Substitution cannot reduce the number of nodes. More
+explicitly, at an outer redex the marked occurrences in the argument
+are copied or erased with that argument. At a marked occurrence in
+the body, compose its substitution with the substitution for the
+bound variable. At an application lift the calculation through
+the left child. A filled term can take a different head step only
+when the test has exposed $p$.
+
+The weak head path of $D[p]$ must expose $p$. Otherwise, take an
+example with $n>b$ and follow its path to the small position.
+At that position no occurrence can remain, since each would
+contribute at least $n$ nodes. Hence the test itself reaches a term
+without $p$ after some fixed number of steps. Every filling then
+reaches this same term at that index, contradicting distance at all
+sufficiently large levels. Since $C[p]\red D[p]$, factorization
+(\cref{lem:factor}) gives exposure from $C[p]$ too. Indeed internal
+steps cannot change a weak head into the variable $p$ unless it was
+already $p$ at the head.
+
+\emph{First copy or first exposure.}
+Follow the test from $C[p]$ to first duplication or exposure.
+Erasure before this point would preclude exposure. Say the prefix
+has length $m$. Prior to its endpoint the sole occurrence represents
+the filling with a fixed substitution, independent of that filling.
+At the first duplication the substituted argument contains the
+sole occurrence and the body contains none. Thus the copies at
+that step occupy disjoint subtrees, each with a fixed substitution.
+
+Suppose duplication comes first. Write $J[q]$ for the result of
+following these $m$ steps from $C[q]$. From $J[u]$ change the
+copies one at a time using $u\red v$ under the respective
+substitutions. This is valid by compatibility of contraction with
+substitution. Another copy always has size at least $n$, so for
+large $n$ this gives access to $J[v]$. Now project
+$C[v]\to_h^m J[v]$ through $C[v]\Rightarrow^r D[v]$. Repeated
+use of the zero-or-one-step calculation in \cref{prop:transport}
+gives
+\[
+                  D[v]\to_h^i z,\qquad J[v]\Rightarrow^r z,
+                  \qquad i\le m .
+\]
+For $n\ge\max(m,r)$ this contradicts distance.
+
+There is consequently a single exposed copy. For a fixed substitution
+$\sigma$ and fixed arguments $a_1,\ldots,a_j$ the endpoint is
+\[
+                       J[q]=(\sigma q)\,a_1\cdots a_j .
+\]
+If $u\to_h^* w$, then $J[u]\to_h^* J[w]$, by substitution and
+left compatibility of these particular steps. Hence $|J[w]|\ge n$.
+For any prescribed $M$, choosing $n$ sufficiently large ensures
+$|w|\ge M$ for \emph{every} such $w$. There are only finitely many
+terms of size below $M$ within the variable bound, so the sizes of
+their images under $J$ have a common bound.
+
+\emph{Descending one level.}
+Factor $u\red v$ as $u\to_h^* w\to_i^* v$. We can reach $C[w]$
+by taking the first part in the hole, choosing $M$ larger than the
+sizes in $F$. Every position on the weak head path from $C[w]$
+still has size at least $M$ if $n\ge M$. Up to exposure it contains
+a substituted copy of $w$. From exposure on it follows the path
+from $J[w]$, a suffix of the one from $J[u]$. Thus we have the
+three conditions at arbitrarily large levels with an \emph{internal}
+reduction from $w$ to $v$.
+
+A variable cannot have unbounded size. For an abstraction descend to
+the body, increasing the variable bound by one. For an application
+write $w=w_1\,w_2$ and $v=v_1\,v_2$. Internal reduction preserves
+this application and gives $w_1\red v_1$ and $w_2\red v_2$.
+Choose a fixed $K$ larger than the sizes in $F$. If $|w_1|\ge K$
+and $|v_2|\ge K$, reduce the right side first and the left side
+second. This reaches $C[v]$ while avoiding $F$, contradicting
+distance as before. The other order works if $|w_2|,|v_1|\ge K$.
+For large levels each application has at least one child of size
+at least $K$. Thus the large child must be unique and on the same
+side at both ends. Its size at both ends tends to infinity as the level
+increases. The opposite children range over a finite set. Fix their
+values and the side on an unbounded set of levels. Include these
+children in the two contexts and descend into the large child.
+The two new contexts still admit a fixed comparison, by first
+reducing the newly fixed sibling. This proves the required descent.
+\end{proof}
+
+\begin{example}\label{ex:smallcopies}
+The size condition in the duplication argument is essential. Put
+$I=\lambda z.z$ and $a=I\,I$. Every first step from $a\,a$ goes
+to $I\,a$ or $a\,I$. Deleting these two terms blocks all routes to
+$I$ although $a\,a\red I$.
+\end{example}
+
+\subsection{Returning to the periodic targets}
+
+\begin{proof}[Proof of \cref{thm:uniform}]
+Choose $b$ bounding sizes in $B(F)$. Apply \cref{lem:context}
+with the free variables of $x$ and take $N\ge n$ larger than the
+sizes in $F$. Write $S$ for the finite list of terms of size at most
+$n$ over these variables and $W_n(A)$ for the terms reachable from
+the finite set $A$ by at most $n$ parallel steps. Discard the
+periodic targets whose cycles meet
+\[
+                     B(F)\ \cup\ W_n\bigl(S\cup W_n(F)\bigr).
+\]
+There are only finitely many, since the cycles of a function are
+disjoint. Enlarge the exceptional set by $F$.
+
+Suppose a remaining target $t$ is inaccessible from such an $s$.
+Each phase $a$ of $t$ is then distant at level $n$. Indeed, for
+$a\to_h^i z$ with $i\le n$ the triangle gives
+$z\Rightarrow^i d^i a$. To see this, use induction on the path,
+projecting the first step to the corresponding development at the
+end of the induction. Thus $z\notin S\cup W_n(F)$. Any chain
+$w\Rightarrow^j z$ with $j\le n$ serializes without meeting $F$,
+since each intermediate vertex can still reach $z$ in at most $j$
+parallel steps. The chain from $z$ to $d^i a$ is safe for the
+same reason. From there one can return to $t$ around its cycle,
+since all phases miss $B(F)$. An accessible $w$ would therefore
+give access to $t$.
+
+Every member of this class reaches each periodic term. Applying
+\cref{lem:context} to $s\red a$ shows that the weak head paths of
+all phases miss $B(F)$. By \cref{prop:transport} the path of $t$
+runs without repetition since $t\red x$. Apply that proposition
+to $s\red t$ and then use \cref{lem:headreturn}. This contradicts
+inaccessibility.
+
+Finally every reduct with a clear path reaches a position whose
+entire suffix has sizes at least $N$. Its path runs without
+repetition by transport, and only finitely many terms of smaller
+size are possible. Follow the clear path to that position.
+\end{proof}
+
+\subsection{How a failure would constrain every starting term}
+
+\begin{theorem}\label{thm:limited}
+Suppose a class with infinitely many periodic terms fails \emph{(E)}.
+For each term $u$ in the class there is a number $k(u)$ such that
+every periodic term of the class can be reached from $u$ by at most
+$k(u)$ weak head steps followed by internal steps.
+
+Moreover, if a recurrent member has a weak head path running forever
+without repetition, there is a finite $F$ such that every path avoiding
+$F$ from every periodic start ends at a term whose weak head path
+visits $F$.
+\end{theorem}
+
+\begin{proof}
+Fix a periodic $x$ in the class. If its weak head path runs without
+repetition, take $F$ witnessing failure. No periodic term can reach
+a clear position while avoiding $F$, by \cref{thm:uniform}.
+In particular every phase of every periodic term visits $F$ on its
+weak head path. This also proves the second assertion, since
+\cref{prop:transport} transfers nonrepetition between recurrent terms.
+
+It suffices to find finitely many reducts of $x$ from which internal
+reductions alone cover $T(x)$. If the weak head path of $x$ stops or
+repeats, take all its positions and use \cref{lem:factor}. Otherwise
+apply the crossing argument in the proof of \cref{thm:internal}
+separately to each $t\in T(x)$. This part of the argument uses only
+nonrepetition and the visits to $F$. It gives
+\[
+                 v\in B(F),\qquad v\to_h^* z\to_i^* t ,
+\]
+where $v$ is a reduct of $x$ and the weak head path from $z$ visits
+$F$. Each such $v$ has a nonrepeating weak head path. Only finitely
+many of its positions can still visit $F$. Take these positions
+over the finitely many possible $v$.
+
+Every $u$ in the class reaches $x$ by recurrence. Hence it reaches
+each of the selected reducts. Factor these finitely many paths and
+take the maximum of their weak head prefix lengths, or zero for
+the empty list. Appending the internal paths to the targets proves
+the first assertion.
+\end{proof}
+
+The proof supplies no algorithm for $k(u)$. The class of $L\,P_0$
+already has the finite prefix property by its repeating path, yet
+it satisfies (E). In the nonrepeating case the outstanding direction
+is to reach a clear position from some periodic term, or otherwise
+obtain access to almost all periodic targets. The result does not
+exclude other constructions of a strategy.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twelve principal theorems and the indicated examples.
+Lean checks the fourteen principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -1942,7 +2203,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/detour.json}{recorded replay} extends the checks for
+The \repo{results/context.json}{recorded replay} extends the checks for
+\repo{results/detour.json}{detours},
 \repo{results/lift.json}{finite internal families},
 \repo{results/count.json}{weak head paths},
 \repo{results/heads.json}{closed root redexes},
@@ -1950,7 +2212,7 @@ The \repo{results/detour.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 881 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 995 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1988,6 +2250,14 @@ distinct periodic starts with a weak head path to $f$, regardless
 of its length. If $x\red f$, all these starts belong to $T(x)$.
 The use of \texttt{Avoid} in \cref{lem:headreturn} is sufficient
 because the target itself misses the deletion.
+
+For \cref{thm:uniform}, \texttt{Tall} tests every weak head position.
+The exceptional list in \texttt{uniformAccess} is chosen before the
+source. Add $F$ to it to exclude forbidden destinations.
+For \cref{thm:limited}, \texttt{Limited} quantifies over all periodic
+targets after fixing the bound for one starting term. The final
+criterion incorporates these necessary conditions into
+\cref{cor:remaining}.
 
 Unless otherwise specified, the links below refer to
 \href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
@@ -2347,6 +2617,42 @@ For \cref{ex:headproduct,cor:remaining} see
 \lean{ReturnHeadProduct}{79}{Product},
 \lean{ReturnHeadTest}{32}{Criterion} and
 \lean{ReturnHeadTest}{40}{Necessary obstruction}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{4f75031af330975510da4b9612aa6142c4e65781}
+\paragraph{Uniform access.}
+For \cref{sec:context} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{4f75031}}.
+For \cref{lem:context} the links give
+\lean{ContextExpose}{81}{Observation},
+\lean{ContextExpose}{31}{Exposure},
+\lean{ContextResidual}{56}{Residuals},
+\lean{ContextTest}{44}{First copy or exposure},
+\lean{ContextChallenge}{50}{Excluding a copy},
+\lean{ContextInside}{15}{Internal suffix},
+\lean{ContextUniform}{44}{Finite choices},
+\lean{ContextDescent}{24}{Application},
+\lean{ContextDescent}{47}{Descent} and
+\lean{ContextRemote}{44}{Threshold}.
+For \cref{thm:uniform} see
+\lean{ContextRemote}{22}{Distant phases},
+\lean{ContextAccess}{18}{Uniform access},
+\lean{ContextAccess}{43}{Clear path} and
+\lean{ContextAccess}{51}{Late positions}.
+For \cref{thm:limited} see
+\lean{ContextAccess}{56}{Trap},
+\lean{ContextPrefix}{36}{Finite path},
+\lean{ContextPrefix}{51}{Collecting positions},
+\lean{ContextObstruction}{13}{Finite prefix},
+\lean{ContextObstruction}{47}{Criterion} and
+\lean{ContextObstruction}{55}{Obstruction}.
+See also
+\lean{ContextControls}{14}{Binding},
+\lean{ContextControls}{23}{Duplication},
+\lean{ContextControls}{31}{Small copies},
+\lean{ContextControls}{46}{Product} and
+\lean{ContextControls}{54}{Layers}.
 \endgroup
 
 \subsection{Supporting records}
