@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test whether paths to complete developments preserve future connections.
 
+- [A010: Read an unbounded counter from the current term](../research/approaches/A010.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test whether a compulsory part of a recurrent application supports a similar strategy.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -132,6 +136,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test exact joining on the delayed switch pairs without a Boolean comparison.
 
+- [C023: A recurrent beta counter permits joining on whole conversion classes](../research/claims/C023.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a replacement for the counter on terms lacking this component.
+
+- [C024: Guaranteed meetings beyond every computable radius](../research/claims/C024.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Address the untagged recurrent forks that still escape all total comparisons.
+
 ## Experiments
 
 No records yet.
@@ -156,4 +168,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find or refute one recursive rule for closed inputs satisfying the three conditions of Proper.Restricted.
+  - Next: Find or refute a recursive rule meeting the closed-input requirements of C021, allowing the exception of C023 for meetings.

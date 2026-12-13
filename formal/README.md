@@ -64,3 +64,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 ## Closed terms and changing steps
 
 [Proper.equivalence](FrontierResearch/ProperJoin.lean) proves `ProtectBeta.Goal ↔ Proper.Restricted`. See the [exact input conditions](FrontierResearch/ProperRule.lean), [handling of erasure](FrontierResearch/ProperLift.lean) and [proof](../paper/proper-forks.md). [Proper.numerical](FrontierResearch/ProperBound.lean) sharpens the guarantee in C017. [Proper.against and Proper.far](FrontierResearch/ProperLimits.lean) show that the C018 obstruction survives. The [two-term cycle and scope controls](FrontierResearch/ProperExamples.lean) require no assumed solution. See the [combined replay](../results/proper-forks.json).
+
+## A counter inside a term
+
+[Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../paper/clock.md) and [combined replay](../results/clock.json).

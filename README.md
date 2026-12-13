@@ -2,7 +2,7 @@
 
 [Four-page paper](output/pdf/one-step.pdf) · [Technical appendix](research/appendix.md) · [Combined Lean theorem](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/proper-forks.json) passed 273 exact axiom checks and fresh kernel replay.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/clock.json) passed 314 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -34,6 +34,8 @@ The [combined theorem](formal/FrontierResearch.lean) uses finite recursive progr
 **Can both orbits use contractions alone?** [This stronger question](research/questions/Q005.md) remains open here. We have [reduced it to closed terms](paper/proper-forks.md). The only meetings we need to force are between convertible recurrent terms that each admit two different steps changing the term. A term is recurrent if all its reducts can return to it.
 
 [One program per computable radius](research/claims/C022.md) joins all classes where these forks have overlapping reduction balls at that radius. Every total computable test of conversion fails on some such forks. This still leaves room for orbits to meet arbitrarily late. A [counterexample on numbers](research/claims/C019.md) rules out an argument using the general graph properties alone.
+
+[A counter inside the term](paper/clock.md) lets one fixed strategy join whole classes even when no computable deadline suffices. These classes encode arbitrary beta conversion. The counter is part of the input or appears after reduction. Arbitrarily late meetings may still be needed [outside this family](research/claims/C024.md).
 
 ## Check the proof
 

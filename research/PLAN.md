@@ -37,4 +37,12 @@ The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cove
 
 [A009](approaches/A009.md) removes open inputs from the required behavior and stationary steps from the fork test. [C021](claims/C021.md) gives the new equivalence. [C022](claims/C022.md) improves the guarantee and checks that delayed comparisons still obstruct this approach.
 
+[A010](approaches/A010.md) uses an independent counter already inside the class. [C023](claims/C023.md) proves coverage and [C024](claims/C024.md) verifies that it goes beyond every computable comparison bound. Recurrent applications lack this particular counter.
+
 Next isolate a property of actual beta steps that keeps later connections available after a finite commitment, or build a beta term forcing two permanent, incompatible choices. Conversion steps and bounded comparison tests do not suffice. The original four targets remain unchanged.
+
+## Paper publication
+
+[Issue 36](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/36) covers both the original paper and the separate contraction-only working paper. For this and subsequent updates keep editable LaTeX with all required local files, matching PDFs, direct README links and a reproducible build on the public default branch. Inspect a clean build and verify the published files and links. Keep partial results explicit.
+
+[Issue 37](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/37) tests whether a nonrepeating sequence of complete developments gives a route around every finite table of commitments. This is an open investigation.

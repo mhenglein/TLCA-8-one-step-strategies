@@ -510,7 +510,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find or refute one recursive rule for closed inputs satisfying the three conditions of Proper.Restricted.",
+      "next_step": "Find or refute a recursive rule meeting the closed-input requirements of C021, allowing the exception of C023 for meetings.",
       "depends_on": [
         "A005",
         "C014",
@@ -521,7 +521,9 @@
         "C019",
         "C020",
         "C021",
-        "C022"
+        "C022",
+        "C023",
+        "C024"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -533,12 +535,17 @@
         "formal/FrontierResearch/ProperRule.lean",
         "formal/FrontierResearch/ProperJoin.lean",
         "paper/proper-forks.md",
-        "results/proper-forks.json"
+        "results/proper-forks.json",
+        "formal/FrontierResearch/ClockCode.lean",
+        "formal/FrontierResearch/ClockResult.lean",
+        "paper/clock.md",
+        "results/clock.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
         "reviews/forks.md",
-        "reviews/proper-forks.md"
+        "reviews/proper-forks.md",
+        "reviews/clock.md"
       ]
     },
     {
@@ -821,6 +828,86 @@
       ],
       "reviews": [
         "reviews/proper-forks.md"
+      ]
+    },
+    {
+      "id": "A010",
+      "title": "Read an unbounded counter from the current term",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test whether a compulsory part of a recurrent application supports a similar strategy.",
+      "depends_on": [
+        "C015",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ClockProduct.lean",
+        "formal/FrontierResearch/ClockTerms.lean",
+        "formal/FrontierResearch/ClockReturn.lean",
+        "formal/FrontierResearch/ClockReset.lean",
+        "formal/FrontierResearch/ClockDispatch.lean",
+        "formal/FrontierResearch/ClockCover.lean",
+        "formal/FrontierResearch/ClockCode.lean",
+        "formal/FrontierResearch/ClockRange.lean",
+        "formal/FrontierResearch/ClockResult.lean",
+        "formal/FrontierResearch/ClockChecks.lean",
+        "paper/clock.md",
+        "results/clock.json"
+      ],
+      "reviews": [
+        "reviews/clock.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "A recurrent beta counter permits joining on whole conversion classes",
+      "path": "research/claims/C023.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Find a replacement for the counter on terms lacking this component.",
+      "depends_on": [
+        "A010",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ClockProduct.lean",
+        "formal/FrontierResearch/ClockTerms.lean",
+        "formal/FrontierResearch/ClockReturn.lean",
+        "formal/FrontierResearch/ClockReset.lean",
+        "formal/FrontierResearch/ClockDispatch.lean",
+        "formal/FrontierResearch/ClockCover.lean",
+        "formal/FrontierResearch/ClockCode.lean",
+        "formal/FrontierResearch/ClockChecks.lean",
+        "paper/clock.md",
+        "results/clock.json"
+      ],
+      "reviews": [
+        "reviews/clock.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "Guaranteed meetings beyond every computable radius",
+      "path": "research/claims/C024.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Address the untagged recurrent forks that still escape all total comparisons.",
+      "depends_on": [
+        "A010",
+        "C022",
+        "C023"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ClockRange.lean",
+        "formal/FrontierResearch/ClockResult.lean",
+        "formal/FrontierResearch/ClockChecks.lean",
+        "paper/clock.md",
+        "results/clock.json"
+      ],
+      "reviews": [
+        "reviews/clock.md"
       ]
     }
   ]
