@@ -10,7 +10,9 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 [Three transfer theorems](research/claims/C013.md) apply to abstract rewriting. See [the independent reading](reviews/abstract.md) for the exact assumptions.
 
-[Contraction-only joining](research/questions/Q005.md) remains unresolved here. [A counterexample](research/claims/C014.md) refutes the implication from cofinality. [A sufficient condition](research/claims/C015.md) yields a total recursive strategy. Two safe but incompatible assignments refute that condition for unrestricted beta. The next task would be to control which assignments are admitted before a return route is known. See [the internal review](reviews/directed.md).
+[Contraction-only joining](research/questions/Q005.md) remains unresolved here. [C016](research/claims/C016.md) gives one total program outside nontrivial recurrent components. [C017](research/claims/C017.md) also covers any prescribed terminal size, including the [earlier counterexample](research/claims/C014.md). A single unbounded strategy is missing. [C018](research/claims/C018.md) defeats every total comparison even on closed recurrent forks. [C019](research/claims/C019.md) rules out an abstract extension of the theorem, with a counterexample on numbers.
+
+Read the [separate note](paper/contractions.md), [internal review](reviews/recurrence.md) and [combined verification](results/recurrence.json). Source [4faf07e](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/4faf07eb2d254dab51c4769259ddb0b97c740fc6/formal) passed 213 exact axiom checks and fresh kernel replay. The [old sufficient condition](research/claims/C015.md) is a special case of the new schedule. Its failure on arbitrary safe tables still stands.
 
 ## Scope and review
 
@@ -24,4 +26,4 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 [Issue 14](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/14) integrates the computation layer from issues 15–16. [Issue 20](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/20) combines ranking and lookup, time and seed results from issues 17–19. Internal reviews and evidence accompany both.
 
-[Issue 21](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/21) covers the revised paper. [Issue 22](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/22) covers abstract rewriting. [Issue 25](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/25) integrates issues 17 through 24 and records the limits of the contraction-only investigation. The open question has no active writer.
+[Issue 21](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/21) covers the revised paper. [Issue 22](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/22) covers abstract rewriting. [Issue 25](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/25) integrates issues 17 through 24 and records the limits of the contraction-only investigation. [Issue 32](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/32) records the integration and handoff of issues 26–31. Track further work on the open question in [issue 23](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/23).

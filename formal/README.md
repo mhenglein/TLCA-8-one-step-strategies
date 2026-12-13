@@ -47,3 +47,12 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 [Abstract](FrontierResearch/Abstract.lean) gives the hypotheses for cofinality and enumeration. [AbstractMeeting](FrontierResearch/AbstractMeeting.lean) proves joining from fresh predecessors and Church-Rosser. See [the examples](FrontierResearch/AbstractExamples.lean) for beta, numerical descent and the empty relation.
 
 [Strict.separation](FrontierResearch/Contractions.lean) exhibits an effective cofinal function that keeps two convertible closed terms apart. [Escape.merge](FrontierResearch/Escape.lean) gives two sufficient cases for a permanent meeting. [The schedule](FrontierResearch/StrictSchedule.lean) and [numerical proof](FrontierResearch/StrictProgram.lean) require that every valid safe table be extendible. [StrictExamples.blocked](FrontierResearch/StrictExamples.lean) refutes this premise for beta. None of the four original results depends on this assumption.
+
+## Recurrent components
+
+[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../paper/contractions.md) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
+
+* [DirectedBeta.uniform](FrontierResearch/DirectedBeta.lean) excludes failures in classes with no nontrivial recurrent component. [StrictSchedule.runRule](FrontierResearch/StrictProgram.lean) allows an additional certified condition on tables. The old theorem remains a corollary.
+* [ProtectBeta.numerical](FrontierResearch/ProtectBeta.lean) takes any total recursive binary radius. Its output is a single total recursive cofinal contraction strategy with a precisely bounded guarantee. The theorems `bounded` and `fourControl` give positive controls.
+* [Switch.against and Switch.far](FrontierResearch/SwitchDiagonal.lean) supply closed recurrent forks outside any proposed total correct comparison or computable radius. The [finite unfolding argument](FrontierResearch/SwitchPrefix.lean) covers arbitrary contextual steps.
+* [Barrier.Numeric.counterexample](FrontierResearch/BarrierNat.lean) refutes the general graph claim on numbers. Its one-step relation uses [graph edges](FrontierResearch/Barrier.lean), not the constructors of [Beta.Step](FrontierResearch/Beta.lean).

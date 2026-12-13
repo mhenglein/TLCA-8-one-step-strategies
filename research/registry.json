@@ -510,16 +510,169 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find a checkable invariant strong enough to preserve future mergers, or show no total recursive strategy exists.",
+      "next_step": "Preserve a future meeting without deciding conversion first, or force two disjoint traps under actual beta steps.",
       "depends_on": [
         "A005",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProtectBeta.lean",
+        "paper/contractions.md",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "Protect meetings in recurrent beta components",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Preserve future joinability beyond what a decidable test can certify.",
+      "depends_on": [
+        "C002",
+        "C010",
         "C014",
         "C015"
       ],
       "evidence": [
-        "formal/FrontierResearch/StrictExamples.lean"
+        "formal/FrontierResearch/StrictSchedule.lean",
+        "formal/FrontierResearch/ProtectRule.lean",
+        "formal/FrontierResearch/SwitchDiagonal.lean",
+        "paper/contractions.md",
+        "results/recurrence.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "A007",
+      "title": "Separate the graph obstruction from the beta problem",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Check all contextual reductions before transferring the graph obstruction.",
+      "depends_on": [
+        "C008",
+        "C009",
+        "C013",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Barrier.lean",
+        "formal/FrontierResearch/BarrierCode.lean",
+        "formal/FrontierResearch/BarrierDiagonal.lean",
+        "formal/FrontierResearch/BarrierNat.lean",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "A uniform contraction strategy outside nontrivial recurrent components",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use C017 for the sharper exception.",
+      "depends_on": [
+        "A006",
+        "C011",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/StrictSchedule.lean",
+        "formal/FrontierResearch/StrictProgram.lean",
+        "formal/FrontierResearch/DirectedReturn.lean",
+        "formal/FrontierResearch/DirectedBeta.lean",
+        "paper/contractions.md",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Protect recurrent forks before their return paths are known",
+      "path": "research/claims/C017.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Any unbounded extension must account for C018.",
+      "depends_on": [
+        "C016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProtectReach.lean",
+        "formal/FrontierResearch/ProtectInstall.lean",
+        "formal/FrontierResearch/ProtectExtend.lean",
+        "formal/FrontierResearch/ProtectRule.lean",
+        "formal/FrontierResearch/ProtectCode.lean",
+        "formal/FrontierResearch/ProtectBall.lean",
+        "formal/FrontierResearch/ProtectBeta.lean",
+        "paper/contractions.md",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "Every total comparison fails on some pair of closed recurrent forks",
+      "path": "research/claims/C018.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Distinguish total comparison from following two orbits without a bound.",
+      "depends_on": [
+        "A006",
+        "C008",
+        "C009",
+        "C017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SwitchCore.lean",
+        "formal/FrontierResearch/SwitchPrefix.lean",
+        "formal/FrontierResearch/SwitchPair.lean",
+        "formal/FrontierResearch/SwitchDiagonal.lean",
+        "paper/contractions.md",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "An effective recurrent graph with no recursive directed one-step joining strategy",
+      "path": "research/claims/C019.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test whether lambda-specific properties exclude the two trapped arms.",
+      "depends_on": [
+        "A007",
+        "C013",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Barrier.lean",
+        "formal/FrontierResearch/BarrierCode.lean",
+        "formal/FrontierResearch/BarrierDiagonal.lean",
+        "formal/FrontierResearch/BarrierNat.lean",
+        "results/recurrence.json"
+      ],
+      "reviews": [
+        "reviews/recurrence.md"
+      ]
     }
   ]
 }

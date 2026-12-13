@@ -26,6 +26,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Study a stronger invariant for the non-singleton terminal case.
 
+- [A006: Protect meetings in recurrent beta components](../research/approaches/A006.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Preserve future joinability beyond what a decidable test can certify.
+
+- [A007: Separate the graph obstruction from the beta problem](../research/approaches/A007.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Check all contextual reductions before transferring the graph obstruction.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -88,6 +96,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Recheck after any change to the theorem statements.
 
+- [C016: A uniform contraction strategy outside nontrivial recurrent components](../research/claims/C016.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use C017 for the sharper exception.
+
+- [C017: Protect recurrent forks before their return paths are known](../research/claims/C017.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Any unbounded extension must account for C018.
+
+- [C018: Every total comparison fails on some pair of closed recurrent forks](../research/claims/C018.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Distinguish total comparison from following two orbits without a bound.
+
+- [C019: An effective recurrent graph with no recursive directed one-step joining strategy](../research/claims/C019.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test whether lambda-specific properties exclude the two trapped arms.
+
 ## Experiments
 
 No records yet.
@@ -112,4 +136,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find a checkable invariant strong enough to preserve future mergers, or show no total recursive strategy exists.
+  - Next: Preserve a future meeting without deciding conversion first, or force two disjoint traps under actual beta steps.

@@ -28,3 +28,9 @@ Start at d4411f7. [Uniform effectiveness](claims/C010.md) establishes the numeri
 [The lookup uses the self-request](claims/C010.md). The two follow-up questions have negative answers, with [a nonvacuous meeting](claims/C011.md) and [a finite example with two seeds](claims/C012.md). The standalone verifier checks an independently expanded theorem type. See [issue 20](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/20).
 
 The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cover the four original questions. The [abstract results](claims/C013.md) separate the hypotheses behind the three algorithms. The [contraction-only investigation](approaches/A005.md) rules out one shortcut and proves a conditional theorem. The [remaining question](questions/Q005.md) concerns how to avoid incompatible commitments. It is separate from all four original results.
+
+## Contraction-only investigation
+
+[Q005](questions/Q005.md) has its own target. Starting from 174acb1, [A006](approaches/A006.md) isolates recurrent components, protects witnessed comparisons between keys and tests whether one computable radius could protect all of them. [C018](claims/C018.md) rules that out. [A007](approaches/A007.md) tests whether the remaining problem can be solved from the graph hypotheses alone. [C019](claims/C019.md) gives a counterexample on natural numbers. See [the note](../paper/contractions.md) for the proofs and [the replay](../results/recurrence.json) for the combined sources.
+
+Next isolate a property of actual beta steps that keeps later connections available after a finite commitment, or build a beta term forcing two permanent, incompatible choices. Conversion steps and bounded comparison tests do not suffice. The original four targets remain unchanged.
