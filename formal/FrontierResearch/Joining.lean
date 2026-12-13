@@ -95,10 +95,10 @@ theorem infiniteCase {x d} (xd : Multi x d)
   apply Classical.byContradiction
   intro k
   have small (v) (dv : Multi d v) : rank v ≤ n := Nat.le_of_not_gt fun e => k ⟨v,dv,e⟩
-  obtain ⟨c,dc,cert⟩ := finiteCase (d := d) ((List.range (n+1)).map decode) (by
+  obtain ⟨c,dc,cert⟩ := finiteCase (d := d) ((List.range (n+1)).map TreeCode.inverse) (by
     intro v dv
     exact List.mem_map.mpr ⟨rank v,List.mem_range.mpr (Nat.lt_succ_of_le (small v dv)),
-      (number v).property.1⟩)
+      TreeCode.inverse_encode v⟩)
   exact no ⟨c,converted (Strategy.trans xd dc),cert⟩
 
 

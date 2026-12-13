@@ -387,28 +387,51 @@ theorem covered (room : g.Room) (c : Path g.edge x y) :
   exact ⟨n+1,(g.batch a room n (g.stages a room n) ((a.prod a).atDepth n)).property.2
     (x,y) (h n (Nat.le_max_left _ _)) (t n (Nat.le_max_right _ _))⟩
 
-def nums : Cover Nat :=
-   ⟨fun n => List.range (n+1),fun k => ⟨k,fun _ h => List.mem_range.mpr (by omega)⟩⟩
+/-- The empty walk witnesses the self-request even at depth zero. -/
+theorem selfCheck (n : Nat) (x : α) : g.check a n (x,x) := by
+  have h : [] ∈ a.words n := by cases n <;> simp [Cover.words]
+  unfold check paths
+  apply List.any_eq_true.mpr
+  exact ⟨[],h,@decide_eq_true _ (walkDec g.edge x x []) rfl⟩
 
-def successor (room : g.Room) (x : α) :
-    {y : α // ∃ n, Fixed (g.stages a room n).val x y} :=
-  Probe.seek a (fun y => Probe.someOf (p := fun n => Fixed (g.stages a room n).val x y)
-    nums fun n => .check (Fixed (g.stages a room n).val x y)) (by
-      obtain ⟨n,⟨u,e⟩,_⟩ := g.covered a room (.nil x)
-      exact ⟨u,n,e⟩)
+theorem assigned (room : g.Room) (x : α) :
+    ∃ y, Fixed (g.stages a room ((System.index a x).val+1)).val x y := by
+  let k := (System.index a x).val
+  have h : x ∈ a.atDepth k := (System.index a x).property
+  have m : (x,x) ∈ (a.prod a).atDepth k :=
+    List.mem_flatMap.mpr ⟨x,h,List.mem_map.mpr ⟨x,h,rfl⟩⟩
+  exact ((g.batch a room k (g.stages a room k) ((a.prod a).atDepth k)).property.2
+    (x,x) m (g.selfCheck a k x)).1
 
-def E (room : g.Room) (x : α) := (g.successor a room x).val
+/-- The default is unreachable by assigned. -/
+def E (room : g.Room) (x : α) :=
+  (((g.stages a room ((System.index a x).val+1)).val.find?
+    (fun e => decide (e.1 = x))).getD (x,x)).2
 
-theorem edgeE (room : g.Room) (x : α) : g.edge x (g.E a room x) := by
-  obtain ⟨n,e⟩ := (g.successor a room x).property
-  exact ((g.stages a room n).property.valid _ _ e).1
+theorem entry (room : g.Room) (x : α) :
+    Fixed (g.stages a room ((System.index a x).val+1)).val x (g.E a room x) := by
+  obtain ⟨v,h⟩ := g.assigned a room x
+  unfold E
+  generalize he : List.find? _ _ = z
+  cases z with
+  | none => exact (List.find?_eq_none.mp he (x,v) h (decide_eq_true rfl)).elim
+  | some e =>
+    have eq : e.1 = x := of_decide_eq_true
+      (List.find?_some (p := fun u : α × α => decide (u.1 = x)) he)
+    have m := List.mem_of_find?_eq_some he
+    change Fixed _ x e.2
+    unfold Fixed
+    exact (congrArg (fun s => (s,e.2)) eq) ▸ m
+
+theorem edgeE (room : g.Room) (x : α) : g.edge x (g.E a room x) :=
+  ((g.stages a room _).property.valid _ _ (g.entry a room x)).1
 
 theorem follows (room : g.Room) {n} (e : Fixed (g.stages a room n).val x y) :
     g.E a room x = y := by
-  obtain ⟨m,f⟩ := (g.successor a room x).property
+  let m := (System.index a x).val+1
   have k := (g.stages a room (max n m)).property.valid x y
     (g.grows a (Nat.le_max_left n m) room e)
-  exact k.2.1 _ (g.grows a (Nat.le_max_right n m) room f)
+  exact k.2.1 _ (g.grows a (Nat.le_max_right n m) room (g.entry a room x))
 
 theorem orbit (room : g.Room) {n} (r : Route (g.stages a room n).val x y) :
     ∃ i, System.iterate (g.E a room) x i = y := by

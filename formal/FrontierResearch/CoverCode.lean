@@ -1,6 +1,5 @@
 import FrontierResearch.Compute
 import FrontierResearch.ListCode
-import FrontierResearch.Chains
 
 namespace FrontierResearch.Eff
 open Cofinal Beta Strategy
@@ -68,7 +67,10 @@ theorem termsCover : Covered syntaxCover := by
         ((((C.arg d Tm).carry Tm).pair (C.arg _ Tm)).num.unary TreeCode.triple).succ.succ))
   exact (v.append l).append p
 
-theorem nums : Covered Chains.Graph.nums := by
+def naturals : Cover Nat :=
+  ⟨fun n => List.range (n+1),fun k => ⟨k,fun _ h => List.mem_range.mpr (by omega)⟩⟩
+
+theorem nums : Covered naturals := by
   intro σ a n hn
   exact hn.succ.range
 

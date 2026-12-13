@@ -16,7 +16,7 @@ cd "$work"
 export LEAN_PATH="$PWD"
 modules=(
   FrontierResearch/{Beta,Residual,Triangle,Cofinal,Strategy,Controls,Boxes,Diagonal}
-  FrontierResearch/{Chains,Enumeration,RedirectCore,Joining,Closed,Strengthening}
+  FrontierResearch/{TreeSyntax,Chains,Enumeration,RedirectCore,Joining,Closed,Strengthening}
   FrontierResearch/{Numerals,RecursiveCode,RecursiveTerms,RecursiveCompiler,RecursiveControls,Bounds,Encoding,TreeCode}
   FrontierResearch/{Effective,Compute,ListCode,Below,Binder,SyntaxCode}
   FrontierResearch/{CoverCode,PathCode,CofinalCode,ChainCode,Positive}

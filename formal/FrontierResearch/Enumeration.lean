@@ -1,14 +1,14 @@
-import FrontierResearch.Diagonal
+import FrontierResearch.TreeSyntax
 import FrontierResearch.Chains
 
 /-! The enumeration successor on full lambda terms. -/
 namespace FrontierResearch.Enumeration
 open Beta Tm Strategy Cofinal Chains Diagonal
 
-def rank (x : Tm) := (number x).val
+def rank := TreeCode.encode
 
 theorem rank_inj {x y} (e : rank x = rank y) : x = y :=
-  (number x).property.1.symm.trans ((congrArg decode e).trans (number y).property.1)
+  TreeCode.injective e
 
 def Change (x y : Tm) := Step x y ∨ Step y x
 
@@ -40,8 +40,8 @@ theorem wide (n : Nat) (x : Tm) : n < graph.rank (wrap n x) := by
     induction n with
     | zero => exact Nat.zero_le _
     | succ n ih => exact Nat.succ_le_succ ih
-  apply Nat.lt_of_le_of_lt _ (number (wrap n x)).property.2
-  change n ≤ size (lam (ren Nat.succ x)) + size (pad n) + 1
+  have b := TreeCode.large (wrap n x)
+  change size (ren Nat.succ x) + 1 + size (pad n) + 1 ≤ graph.rank (wrap n x) + 1 at b
   omega
 
 theorem unwrap (n : Nat) (x : Tm) : Step (wrap n x) x := by

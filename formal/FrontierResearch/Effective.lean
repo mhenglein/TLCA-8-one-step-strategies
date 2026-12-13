@@ -49,16 +49,6 @@ instance : Numbered (List α) where
 instance {p : α → Prop} : Numbered (Subtype p) :=
   ⟨fun u => code u.val,fun h => Subtype.ext (Numbered.inj h)⟩
 
-def unpair (n : Nat) := ((Diagonal.unpair n).2,(Diagonal.unpair n).1)
-
-theorem unpair_pair (i j : Nat) : unpair (TreeCode.pair i j) = (i,j) := by
-  have t (k) : Diagonal.unpair (TreeCode.tri k) = (k,0) := by
-    induction k with
-    | zero => rfl
-    | succ k ih => rw [TreeCode.tri,Diagonal.unpair,Diagonal.across ih 0 k (by omega)]
-  unfold unpair TreeCode.pair
-  rw [Diagonal.across (t (i+j)) j i (by omega)]
-
 def C (a : σ → Nat) (f : σ → α) :=
   ∃ p : Code 1, ∀ x, run p (fun _ => a x) (code (f x))
 
@@ -326,39 +316,39 @@ theorem div3 {f : σ → Nat} (hf : C a f) : C a (fun x => f x / 3) :=
 theorem mod3 {f : σ → Nat} (hf : C a f) : C a (fun x => f x % 3) :=
   (hf.sub (hf.div3.unary TreeCode.triple)).congr fun _ => by omega
 
-def diag (i : Nat) := (unpair i).1 + (unpair i).2
+def diag (i : Nat) := (TreeCode.splitPair i).1 + (TreeCode.splitPair i).2
 
 theorem diagRec : Unary diag := by
   apply bucket _ TreeCode.tri TreeCode.triRec
   · intro i; rw [TreeCode.tri]; omega
   · intro i
     obtain ⟨m,n,rfl⟩ := TreeCode.pairOnto i
-    simp only [diag,unpair_pair]
+    simp only [diag,TreeCode.split_pair]
     exact Nat.le_add_right _ _
   · intro i
     obtain ⟨m,n,rfl⟩ := TreeCode.pairOnto i
-    rw [diag,unpair_pair]
+    rw [diag,TreeCode.split_pair]
     change TreeCode.tri (m+n) + m < TreeCode.tri (m+n+1)
     rw [TreeCode.tri]
     omega
 
-theorem unpairL {f : σ → Nat} (hf : C a f) : C a (fun x => (unpair (f x)).1) := by
+theorem unpairL {f : σ → Nat} (hf : C a f) : C a (fun x => (TreeCode.splitPair (f x)).1) := by
   refine (hf.sub ((hf.unary diagRec).unary TreeCode.triRec)).congr ?_
   intro x
   obtain ⟨m,n,e⟩ := TreeCode.pairOnto (f x)
-  rw [← e,diag,unpair_pair]
+  rw [← e,diag,TreeCode.split_pair]
   change TreeCode.tri (m+n) + m - TreeCode.tri (m+n) = m
   omega
 
-theorem unpairR {f : σ → Nat} (hf : C a f) : C a (fun x => (unpair (f x)).2) :=
+theorem unpairR {f : σ → Nat} (hf : C a f) : C a (fun x => (TreeCode.splitPair (f x)).2) :=
   ((hf.unary diagRec).sub hf.unpairL).congr fun x => by unfold diag; omega
 
 
 theorem left {a b : σ → Nat} : C (fun x => TreeCode.pair (a x) (b x)) a :=
-  (input _).unpairL.congr fun _ => by rw [unpair_pair]
+  (input _).unpairL.congr fun _ => by rw [TreeCode.split_pair]
 
 theorem right {a b : σ → Nat} : C (fun x => TreeCode.pair (a x) (b x)) b :=
-  (input _).unpairR.congr fun _ => by rw [unpair_pair]
+  (input _).unpairR.congr fun _ => by rw [TreeCode.split_pair]
 
 theorem fst {f : σ → α × β} (hf : C a f) : C a (fun x => (f x).1) :=
   ofCode _ (left.rebase hf.num)
@@ -372,8 +362,8 @@ theorem head? {f : σ → List α} (hf : C a f) : C a (fun x => (f x).head?) := 
   cases f x with
   | nil => rfl
   | cons y ys =>
-    change (unpair (TreeCode.pair (code y) (code ys))).1 + 1 = code y + 1
-    rw [unpair_pair]
+    change (TreeCode.splitPair (TreeCode.pair (code y) (code ys))).1 + 1 = code y + 1
+    rw [TreeCode.split_pair]
 
 theorem tail {f : σ → List α} (hf : C a f) : C a (fun x => (f x).tail) := by
   apply ofCode
@@ -382,8 +372,8 @@ theorem tail {f : σ → List α} (hf : C a f) : C a (fun x => (f x).tail) := by
   cases f x with
   | nil => rfl
   | cons y ys =>
-    change (unpair (TreeCode.pair (code y) (code ys))).2 = code ys
-    rw [unpair_pair]
+    change (TreeCode.splitPair (TreeCode.pair (code y) (code ys))).2 = code ys
+    rw [TreeCode.split_pair]
 
 end C
 end FrontierResearch.Eff

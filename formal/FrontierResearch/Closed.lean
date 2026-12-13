@@ -29,8 +29,8 @@ theorem openExpansion (x : Tm) (k : Nat) :
       induction k with
       | zero => exact Nat.zero_le _
       | succ n ih => exact Nat.succ_le_succ ih
-    apply Nat.lt_of_le_of_lt _ (number y).property.2
-    change k ≤ size (lam (ren Nat.succ x)) + (1 + size (pad k) + 1) + 1
+    have b := TreeCode.large y
+    change size (lam (ren Nat.succ x)) + (1 + size (pad k) + 1) + 1 ≤ rank y + 1 at b
     omega
   · intro h
     exact (Nat.lt_irrefl 0) h.2.1

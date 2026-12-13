@@ -6,26 +6,14 @@ namespace FrontierResearch.Eff
 open Cofinal Beta Strategy Enumeration Diagonal ClosedVariants
 variable {σ : Type} {a n : σ → Nat} {x y : σ → Tm}
 
-theorem C.decode (hn : C a n) : C a (fun i => Diagonal.decode (n i)) :=
-  ((Covered.termsCover hn.unpairR).item hn.unpairL).getD (C.const _ (Tm.var 0))
-
 structure SyntaxOps : Prop where
   steps : C code Beta.steps
   star : C code Beta.star
-  size : C code Diagonal.size
   closed : C code (fun t => @decide _ (Restricted.closedDec 0 t))
 
 namespace SyntaxOps
 
-theorem rank (d : SyntaxOps) (hx : C a x) : C a (fun i => Enumeration.rank (x i)) := by
-  have j := C.arg (extra a Nat) Nat
-  have t := (hx.carry Nat).carry Nat
-  have lt : C (extra (extra a Nat) Nat)
-      (fun z => decide (Diagonal.size (x z.1.1) < z.2)) :=
-    ((d.size.eval t).succ.le j).truth fun _ => by simp [Nat.succ_le_iff]
-  exact C.findSeek Covered.nums
-    (fun i k => (Probe.check (Diagonal.decode k = x i)).both (.check (Diagonal.size (x i) < k)))
-    (fun i => Diagonal.hasCode (x i)) ((j.decode.eq t).and lt)
+theorem rank (hx : C a x) : C a (fun i => Enumeration.rank (x i)) := hx.num
 
 theorem change (d : SyntaxOps) (hx : C a x) (hy : C a y) :
     C a (fun i => decide (graph.edge (x i) (y i))) := by
@@ -35,10 +23,10 @@ theorem change (d : SyntaxOps) (hx : C a x) (hy : C a y) :
   exact or_congr (mem_steps_iff_step _ _) (mem_steps_iff_step _ _)
 
 theorem allGraph (d : SyntaxOps) : Ranked graph :=
-  ⟨d.rank (C.id Tm),d.change⟩
+  ⟨rank (C.id Tm),d.change⟩
 
 theorem closedGraph (d : SyntaxOps) : Ranked Restricted.g := by
-  refine ⟨d.rank (C.id Tm),?_⟩
+  refine ⟨rank (C.id Tm),?_⟩
   intro δ b x y hx hy
   refine ((d.change hx hy).and ((d.closed.eval hx).eq (d.closed.eval hy))).truth ?_
   intro i
@@ -56,7 +44,7 @@ theorem path (d : SyntaxOps) (hx : C a x) (hy : C a y) (hn : C a n) :
 theorem cert {s : σ → List Tm} (d : SyntaxOps) (hx : C a x) (hs : C a s) (hn : C a n) :
     C a (fun i => (Joining.certTest (x i) (s i)).test (n i)) := by
   have t := C.arg a Tm
-  have k := ((d.rank hx).carry Tm).le (d.rank t)
+  have k := ((rank hx).carry Tm).le (rank t)
   have l := (d.steps.eval t).universal (p := fun (z : σ × Tm) w => w ∈ s z.1)
     ((C.arg _ Tm).memL ((hs.carry Tm).carry Tm))
   exact (hx.memL hs).and (hs.all (g := fun i v =>
@@ -73,7 +61,7 @@ theorem redirect (d : SyntaxOps) {f : Tm → Tm} (hf : C code f) :
     C code (Joining.redirected f) := by
   have t := C.id Tm
   have k := d.steps.find? (g := fun i c => (Joining.test c).test (Enumeration.rank i))
-    (d.test (C.arg code Tm) ((d.rank t).carry Tm))
+    (d.test (C.arg code Tm) ((rank t).carry Tm))
   exact k.getD hf
 
 theorem programs (d : SyntaxOps) :
@@ -88,7 +76,7 @@ theorem programs (d : SyntaxOps) :
 end SyntaxOps
 
 theorem syntaxOps : SyntaxOps :=
-  ⟨(C.id Tm).stepList,(C.id Tm).develop,(C.id Tm).tmSize,C.closedAt (C.const _ 0) (C.id Tm)⟩
+  ⟨(C.id Tm).stepList,(C.id Tm).develop,C.closedAt (C.const _ 0) (C.id Tm)⟩
 
 /-- All five programs terminate on every natural number. The last two
 witness the closed-domain versions, with total extensions to open inputs. -/

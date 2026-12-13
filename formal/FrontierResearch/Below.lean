@@ -13,13 +13,11 @@ def Earlier (a : σ → Nat) (x : σ → α) (F : σ → α → β) :=
     C b (fun i => a (r i)) → C b y → (∀ i, code (y i) < code (x (r i))) →
     C b (fun i => F (r i) (y i))
 
-theorem C.below (onto : ∀ n, ∃ t : α, code t = n) (F : σ → α → β)
+theorem C.below {d : Nat → α} (eq : ∀ n, code (d n) = n) (F : σ → α → β)
     (step : ∀ {δ : Type} {b : δ → Nat} (k : δ → σ) {t : δ → α},
       C b (fun i => a (k i)) → C b t → Earlier b t (fun i => F (k i)) →
       C b (fun i => F (k i) (t i))) {x : σ → α} (hx : C a x) :
     C a (fun i => F i (x i)) := by
-  let d n := Classical.choose (onto n)
-  have eq (n) : code (d n) = n := Classical.choose_spec (onto n)
   let T (i : σ) (n : Nat) := (List.range n).map fun j => F i (d j)
   have entry (i : σ) (n : Nat) (y : α) (h : code y < n) :
       (T i n)[code y]? = Option.some (F i y) := by
@@ -42,10 +40,14 @@ theorem C.below (onto : ∀ n, ∃ t : α, code t = n) (F : σ → α → β)
     exact (l.append (v.cons (C.const _ []))).congr fun z => by simp [T,List.range_succ]
   exact ((aux hx.num.succ).item hx.num).fromSome fun _ => entry _ _ _ (Nat.lt_succ_self _)
 
-theorem pairOnto (n : Nat) : ∃ p : Tm × Nat, code p = n := by
+def readPair (n : Nat) : Tm × Nat :=
+  (TreeCode.inverse (TreeCode.splitPair n).1,(TreeCode.splitPair n).2)
+
+theorem pairOnto (n : Nat) : code (readPair n) = n := by
   obtain ⟨i,j,h⟩ := TreeCode.pairOnto n
-  obtain ⟨x,e⟩ := TreeCode.onto i
-  exact ⟨(x,j),show TreeCode.pair (TreeCode.encode x) j = n by rw [e,h]⟩
+  rw [← h,readPair,TreeCode.split_pair]
+  change TreeCode.pair (TreeCode.encode (TreeCode.inverse i)) j = _
+  rw [TreeCode.encode_inverse]
 
 theorem child {x t : Tm} {i j : Nat} (h : code x < code t) (e : j ≤ i+1) :
     code (x,j) < code (t,i) := by
@@ -59,9 +61,9 @@ theorem child {x t : Tm} {i j : Nat} (h : code x < code t) (e : j ≤ i+1) :
 
 namespace C
 
-private noncomputable def read (n : Nat) := Classical.choose (TreeCode.onto n)
+private abbrev read := TreeCode.inverse
 
-private theorem read_ok (n : Nat) : code (read n) = n := Classical.choose_spec (TreeCode.onto n)
+private theorem read_ok (n : Nat) : code (read n) = n := TreeCode.encode_inverse n
 
 private theorem readTerm {n : σ → Nat} (h : C a n) : C a (fun i => read (n i)) :=
   ofCode _ (h.congr fun _ => (read_ok _).symm)
@@ -100,10 +102,10 @@ theorem casesTm {t : σ → Tm} {f : σ → β} (ht : C a t)
       have z := of_decide_eq_false i.val.property
       apply TreeCode.injective
       let n := code (t i.val.val)
-      change n = 3*TreeCode.pair (code (read (unpair (n/3)).1)) (code (read (unpair (n/3)).2))+2
+      change n = 3*TreeCode.pair (code (read (TreeCode.splitPair (n/3)).1)) (code (read (TreeCode.splitPair (n/3)).2))+2
       rw [read_ok,read_ok]
       obtain ⟨x,y,h⟩ := TreeCode.pairOnto (n/3)
-      rw [← h,unpair_pair]
+      rw [← h,TreeCode.split_pair]
       change n = 3*TreeCode.pair x y + 2
       change n % 3 ≠ 1 at e
       change n % 3 ≠ 0 at z

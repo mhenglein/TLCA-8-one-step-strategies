@@ -48,12 +48,20 @@ theorem first {test : σ → Nat → Option α}
     (h : C (extra a Nat) (fun z => test z.1 z.2))
     (ok : ∀ x, ∃ i, test x i = Option.some (f x) ∧ ∀ j, j < i → test x j = none) :
     C a f := by
-  let v x := Classical.choose (ok x)
-  have spec x := Classical.choose_spec (ok x)
-  have cv : C a v := least (p := fun x n => (test x n).isSome) h.isSome
-    (fun x => by dsimp [v]; rw [(spec x).1]; rfl)
-    (fun x j e => by rw [(spec x).2 j e]; rfl)
-  exact (h.supply (r := fun x => (x,v x)) (input a) cv).fromSome fun x => (spec x).1
+  let D := {z : σ × Nat // test z.1 z.2 = Option.some (f z.1) ∧
+    ∀ j, j < z.2 → test z.1 j = none}
+  let b (z : D) := a z.val.1
+  have hj : C b (fun z => z.val.2) :=
+    least (p := fun (z : D) n => (test z.val.1 n).isSome)
+      (h.isSome.reindex fun z : D × Nat => (z.1.val.1,z.2))
+      (fun z => by rw [z.property.1]; rfl)
+      (fun z j e => by rw [z.property.2 j e]; rfl)
+  have r : C b (fun z => f z.val.1) :=
+    (h.supply (r := fun z : D => z.val) (input b) hj).fromSome fun z => z.property.1
+  obtain ⟨p,hp⟩ := r
+  refine ⟨p,fun x => ?_⟩
+  obtain ⟨i,e⟩ := ok x
+  exact hp ⟨(x,i),e⟩
 
 theorem asUnary {f : Nat → Nat} (h : C (fun x : Nat => x) f) : Unary f := by
   obtain ⟨p,h⟩ := h
@@ -129,8 +137,8 @@ theorem effective_iff {f : Tm → Tm} : EffectiveStrategy f ↔ C code f := by
   · rintro ⟨F,h,e⟩
     exact C.ofCode _ (((C.input code).unary h).congr e)
   · intro h
-    let t n := Classical.choose (TreeCode.onto n)
-    have eq (n) : code (t n) = n := Classical.choose_spec (TreeCode.onto n)
+    let t := TreeCode.inverse
+    have eq (n) : code (t n) = n := TreeCode.encode_inverse n
     have c : C (fun n : Nat => n) (fun n => code (f (t n))) :=
       (h.num.reindex t).rebase ((C.input _).congr fun n => (eq n).symm)
     refine ⟨_,c.asUnary,fun x => ?_⟩

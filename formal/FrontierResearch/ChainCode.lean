@@ -1,3 +1,4 @@
+import FrontierResearch.Chains
 import FrontierResearch.CofinalCode
 
 /-! Chain tests and the conditional table extension. In the false branch
@@ -142,17 +143,10 @@ theorem stages (d : Ranked g) (cov : Covered u) (hn : C a n) :
 
 theorem successor (d : Ranked g) (cov : Covered u) (hx : C a x) :
     C a (fun i => g.E u room (x i)) := by
-  let f (i : σ) (y : α) := Probe.someOf (p := fun j => Fixed (g.stages u room j).val (x i) y)
-    Graph.nums fun _ => .check _
-  have h (i) : ∃ y, ∃ j, Fixed (g.stages u room j).val (x i) y := by
-    obtain ⟨k,⟨t,b⟩,_⟩ := g.covered u room (.nil (x i))
-    exact ⟨t,k,b⟩
-  apply C.findSeek cov f h
-  have n := (C.arg a Nat).carry α
-  exact (Covered.nums n).any (g := fun (z : (σ × Nat) × α) j =>
-    decide (Fixed (g.stages u room j).val (x z.1.1) z.2))
-    ((d.stages room cov (C.arg _ Nat)).val.fixed (((hx.carry Nat).carry α).carry Nat)
-      ((C.arg _ α).carry Nat))
+  have t := (d.stages room cov (Development.index cov hx).succ).val
+  have h := t.find? (g := fun i (e : α × α) => decide (e.1 = x i))
+    ((C.arg a (α × α)).fst.eq (hx.carry _))
+  exact (h.getD (hx.pair hx)).snd
 
 end Ranked
 end FrontierResearch.Eff

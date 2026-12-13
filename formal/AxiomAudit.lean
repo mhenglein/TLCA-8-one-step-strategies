@@ -123,3 +123,8 @@ import FrontierResearch
 #print axioms FrontierResearch.Eff.SyntaxOps.redirect
 #print axioms FrontierResearch.Eff.effectiveStrategies
 #print axioms FrontierResearch.tlcaEight
+#print axioms FrontierResearch.TreeCode.encode_inverse
+#print axioms FrontierResearch.TreeCode.inverse_encode
+#print axioms FrontierResearch.Chains.Graph.selfCheck
+#print axioms FrontierResearch.Chains.Graph.assigned
+#print axioms FrontierResearch.Chains.Graph.entry

@@ -450,7 +450,6 @@
       "module": "FrontierResearch",
       "allowed_axioms": [
         "propext",
-        "Classical.choice",
         "Quot.sound"
       ]
     },
@@ -924,7 +923,6 @@
       "module": "FrontierResearch",
       "allowed_axioms": [
         "propext",
-        "Classical.choice",
         "Quot.sound"
       ]
     },
@@ -1020,6 +1018,49 @@
     },
     {
       "name": "FrontierResearch.tlcaEight",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TreeCode.encode_inverse",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TreeCode.inverse_encode",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Chains.Graph.selfCheck",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Chains.Graph.assigned",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Chains.Graph.entry",
       "module": "FrontierResearch",
       "allowed_axioms": [
         "propext",
