@@ -1,3 +1,4 @@
+import FrontierResearch.ProperExamples
 import FrontierResearch.TailControls
 import FrontierResearch.BarrierNat
 import FrontierResearch.SwitchDiagonal
@@ -250,3 +251,39 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Tail.Controls.two
 #print axioms FrontierResearch.Tail.Controls.contrast
 #print axioms FrontierResearch.Tail.Controls.goodLoop
+#print axioms FrontierResearch.ClosedVariants.scopeStep
+#print axioms FrontierResearch.Switch.againstAt
+#print axioms FrontierResearch.Proper.kept
+#print axioms FrontierResearch.Proper.meetings
+#print axioms FrontierResearch.Proper.moves
+#print axioms FrontierResearch.Proper.forward
+#print axioms FrontierResearch.Proper.least
+#print axioms FrontierResearch.Proper.sameNeed
+#print axioms FrontierResearch.Proper.lowerPath
+#print axioms FrontierResearch.Proper.liftReturn
+#print axioms FrontierResearch.Proper.liftFork
+#print axioms FrontierResearch.Proper.runCode
+#print axioms FrontierResearch.Proper.step
+#print axioms FrontierResearch.Proper.stabilize
+#print axioms FrontierResearch.Proper.commute
+#print axioms FrontierResearch.Proper.closedCatch
+#print axioms FrontierResearch.Proper.catches
+#print axioms FrontierResearch.Proper.forced
+#print axioms FrontierResearch.Proper.share
+#print axioms FrontierResearch.Proper.meet
+#print axioms FrontierResearch.Proper.equivalence
+#print axioms FrontierResearch.Proper.compress
+#print axioms FrontierResearch.Proper.expand
+#print axioms FrontierResearch.Proper.development
+#print axioms FrontierResearch.Proper.impliesOld
+#print axioms FrontierResearch.Proper.numerical
+#print axioms FrontierResearch.Proper.changing
+#print axioms FrontierResearch.Proper.against
+#print axioms FrontierResearch.Proper.far
+#print axioms FrontierResearch.Proper.Examples.graph
+#print axioms FrontierResearch.Proper.Examples.closed
+#print axioms FrontierResearch.Proper.Examples.strict
+#print axioms FrontierResearch.Proper.Examples.inhabited
+#print axioms FrontierResearch.Proper.Examples.stationaryOnly
+#print axioms FrontierResearch.Proper.Examples.scopes
+#print axioms FrontierResearch.Proper.Examples.closedRules

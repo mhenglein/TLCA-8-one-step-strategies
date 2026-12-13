@@ -27,8 +27,9 @@ theorem answerCode {t} (e : Decider t) : C code (answer t) := by
 
 /-- The input is the code of the protected program. This is a
 numerical diagonal, with no test of whether a term is recurrent. -/
-theorem against {t} (e : Decider t) :
-    ∃ x y, Pair x y ∧ (Converts x y ↔ t x y = false) := by
+theorem againstAt {t} (e : Decider t) :
+    ∃ a n, Pair (left a n) (right a n) ∧
+      (Converts (left a n) (right a n) ↔ t (left a n) (right a n) = false) := by
   obtain ⟨r,c,k⟩ := Recursive.unaryProgram (answerCode e).onTrees
   obtain ⟨a,d,s,l⟩ := Switch.literal c
   let n := numeral (TreeCode.encode a)
@@ -38,7 +39,7 @@ theorem against {t} (e : Decider t) :
     Strategy.trans (l.app (.refl _)) m
   have u := closedNumeral (TreeCode.encode a)
   have v := numeralStar (TreeCode.encode a)
-  refine ⟨left a n,right a n,?_⟩
+  refine ⟨a,n,?_⟩
   change Multi _ (numeral (if t (left a n) (right a n) then 0 else 1)) at h
   cases q : t (left a n) (right a n) with
   | true =>
@@ -52,6 +53,11 @@ theorem against {t} (e : Decider t) :
 where
   bothFalse {P Q : Prop} (p : ¬ P) (q : ¬ Q) : P ↔ Q :=
     ⟨fun h => (p h).elim,fun h => (q h).elim⟩
+
+theorem against {t} (e : Decider t) :
+    ∃ x y, Pair x y ∧ (Converts x y ↔ t x y = false) := by
+  obtain ⟨a,n,p⟩ := againstAt e
+  exact ⟨left a n,right a n,p⟩
 
 theorem missed {t} (e : Decider t) (sound : ∀ x y, Pair x y → t x y → Converts x y) :
     ∃ x y, Pair x y ∧ Converts x y ∧ t x y = false := by

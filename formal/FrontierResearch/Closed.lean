@@ -117,7 +117,7 @@ private theorem scopeSub {x : Tm} {j k : Nat} (c : ClosedAt j x) (s : Nat → Tm
       rw [up,shift_eq]
       exact scopeRen (h _ (Nat.lt_of_succ_lt_succ hi)) _ (fun _ h => Nat.succ_lt_succ h)
 
-private theorem scopeStep {x y : Tm} {k : Nat} (e : Step x y)
+theorem scopeStep {x y : Tm} {k : Nat} (e : Step x y)
     (c : ClosedAt k x) : ClosedAt k y := by
   induction e generalizing k with
   | root b a =>
