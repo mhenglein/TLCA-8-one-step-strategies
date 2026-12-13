@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Test finite avoidance on the remaining classes in C045, compare closed fixed points, or give an obstruction against every total strategy.",
+      "next_step": "Test the remaining cases in C047, compare closed fixed points, or rule out every total strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -559,7 +559,9 @@
         "C042",
         "C043",
         "C044",
-        "C045"
+        "C045",
+        "C046",
+        "C047"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -618,7 +620,13 @@
         "results/detour.json",
         "results/detour-paper.json",
         "formal/FrontierResearch/DetourEscape.lean",
-        "formal/FrontierResearch/ReturnHeadTest.lean"
+        "formal/FrontierResearch/ReturnHeadTest.lean",
+        "results/context.json",
+        "results/context-paper.json",
+        "formal/FrontierResearch/ContextAccess.lean",
+        "formal/FrontierResearch/ContextPrefix.lean",
+        "formal/FrontierResearch/ContextObstruction.lean",
+        "formal/FrontierResearch/ContextControls.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -636,7 +644,8 @@
         "reviews/ends.md",
         "reviews/heads.md",
         "reviews/count.md",
-        "reviews/detour.md"
+        "reviews/detour.md",
+        "reviews/context.md"
       ]
     },
     {
@@ -1672,7 +1681,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component. Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.",
+      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.",
       "depends_on": [
         "A018",
         "C038",
@@ -1682,7 +1691,9 @@
         "C042",
         "C043",
         "C044",
-        "C045"
+        "C045",
+        "C046",
+        "C047"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1703,13 +1714,20 @@
         "results/detour.json",
         "results/detour-paper.json",
         "formal/FrontierResearch/DetourEscape.lean",
-        "formal/FrontierResearch/ReturnHeadTest.lean"
+        "formal/FrontierResearch/ReturnHeadTest.lean",
+        "results/context.json",
+        "results/context-paper.json",
+        "formal/FrontierResearch/ContextAccess.lean",
+        "formal/FrontierResearch/ContextPrefix.lean",
+        "formal/FrontierResearch/ContextObstruction.lean",
+        "formal/FrontierResearch/ContextControls.lean"
       ],
       "reviews": [
         "reviews/ends.md",
         "reviews/heads.md",
         "reviews/count.md",
-        "reviews/detour.md"
+        "reviews/detour.md",
+        "reviews/context.md"
       ]
     },
     {
@@ -2042,6 +2060,111 @@
       ],
       "reviews": [
         "reviews/detour.md"
+      ]
+    },
+    {
+      "id": "A024",
+      "title": "Descent through a single large subterm",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?",
+      "depends_on": [
+        "C042",
+        "C043",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextAccess.lean",
+        "formal/FrontierResearch/ContextChallenge.lean",
+        "formal/FrontierResearch/ContextControls.lean",
+        "formal/FrontierResearch/ContextCopies.lean",
+        "formal/FrontierResearch/ContextCover.lean",
+        "formal/FrontierResearch/ContextDescent.lean",
+        "formal/FrontierResearch/ContextExpose.lean",
+        "formal/FrontierResearch/ContextFrame.lean",
+        "formal/FrontierResearch/ContextInside.lean",
+        "formal/FrontierResearch/ContextOne.lean",
+        "formal/FrontierResearch/ContextRemote.lean",
+        "formal/FrontierResearch/ContextResidual.lean",
+        "formal/FrontierResearch/ContextReturn.lean",
+        "formal/FrontierResearch/ContextSize.lean",
+        "formal/FrontierResearch/ContextSpan.lean",
+        "formal/FrontierResearch/ContextTest.lean",
+        "formal/FrontierResearch/ContextUniform.lean",
+        "results/context.json",
+        "results/context-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/context.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Uniform access from late weak head positions",
+      "path": "research/claims/C046.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?",
+      "depends_on": [
+        "A024",
+        "C042",
+        "C045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextAccess.lean",
+        "formal/FrontierResearch/ContextChallenge.lean",
+        "formal/FrontierResearch/ContextControls.lean",
+        "formal/FrontierResearch/ContextCopies.lean",
+        "formal/FrontierResearch/ContextCover.lean",
+        "formal/FrontierResearch/ContextDescent.lean",
+        "formal/FrontierResearch/ContextExpose.lean",
+        "formal/FrontierResearch/ContextFrame.lean",
+        "formal/FrontierResearch/ContextInside.lean",
+        "formal/FrontierResearch/ContextOne.lean",
+        "formal/FrontierResearch/ContextRemote.lean",
+        "formal/FrontierResearch/ContextResidual.lean",
+        "formal/FrontierResearch/ContextReturn.lean",
+        "formal/FrontierResearch/ContextSize.lean",
+        "formal/FrontierResearch/ContextSpan.lean",
+        "formal/FrontierResearch/ContextTest.lean",
+        "formal/FrontierResearch/ContextUniform.lean",
+        "results/context.json",
+        "results/context-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/context.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "A finite prefix at every member of a failing class",
+      "path": "research/claims/C047.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.",
+      "depends_on": [
+        "A024",
+        "C043",
+        "C045",
+        "C046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextAccess.lean",
+        "formal/FrontierResearch/ContextPrefix.lean",
+        "formal/FrontierResearch/ContextObstruction.lean",
+        "formal/FrontierResearch/ContextControls.lean",
+        "results/context.json",
+        "results/context-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/context.md"
       ]
     }
   ]

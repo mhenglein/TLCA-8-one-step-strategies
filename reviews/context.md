@@ -1,0 +1,36 @@
+# Review of uniform access and finite prefixes
+
+13 December 2026 · Internal AI review · [Research issue](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/69) · [Review issue](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/70) · [Lean revision](https://github.com/mhenglein/TLCA-8-one-step-strategies/commit/4f75031af330975510da4b9612aa6142c4e65781) · [Paper for review](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/492d9429b5701158a68f1e3506e85bd15220a45f/paper/contractions.tex) · [Clarifications](https://github.com/mhenglein/TLCA-8-one-step-strategies/commit/b1d46c552ef5d27f2d5fbcea1de2c8b5f5f4fa95)
+
+## Boundaries
+
+The [original problem](https://tlca.di.unito.it/opltlca/problem8.pdf) concerns four results. The [source notes](../sources/README.md) explain why the joining strategy in the second result may expand. [Q005](../research/questions/Q005.md) asks for a total recursive map that only contracts, using a single step at every reducible term and fixing normal forms. The orbits must intersect for every convertible pair. [C038](../research/claims/C038.md) makes [(E)](../research/questions/Q006.md) sufficient. There is no established converse.
+
+This review covers [C046](../research/claims/C046.md) and [C047](../research/claims/C047.md). Independent readers assessed the paper and the formal statements. The integrator ran the builds and compiled the following account. There was no external peer review.
+
+## Paper reading
+
+The paper reader reconstructed Section 16 before opening the new Lean declarations, then compared the formal targets. The argument excludes a finite collection of cycles **before** choosing a source. Missing a target from a sufficiently large source forces every phase to satisfy a bounded obstruction. If a phase can reach a small position along its weak head path, isolate a single varying subterm by testing exposure of a fresh variable. Duplication allows an avoiding path. With one exposed copy, weak head factorization inside the hole permits descent, which must stop beyond the forbidden sizes. If no phase can reach a small position, the return lemma applies. In a failing class the crossing argument then supplies a finite collection of internal sources, giving one prefix bound per starting term.
+
+The reader found no mismatch of quantifiers. The [revised account](../output/pdf/contractions.pdf#page=29) details the invariants at each depth, finite syntax at fixed scope, the final contradiction and the induction from a head prefix to the corresponding development. It also specifies arbitrary positive periods, the role of recurrence when changing representative and avoidance at the final target. The reader checked the revised proof and considered all six points resolved. Two short steps are worth spelling out. If y is recurrent and convertible to x, confluence gives a common reduct z. Then z reduces back to y, so x reaches y. Also, at a clear position, first follow the path to a suffix above the threshold, as in the last paragraph of the proof of Theorem 16.1. The revision preserves Sections 12, 14 and 15 and the original paper.
+
+## Objections and tests
+
+* An adversarial reader challenged unrestricted duplication. With I the identity and a = I I, deleting I a and a I blocks every path from a a to I. [Example 16.4](../output/pdf/contractions.pdf#page=31) and [smallCopies](../formal/FrontierResearch/ContextControls.lean#L31) retain this objection. The actual argument keeps one disjoint copy large while changing another. It uses both endpoint sizes. This is essential for that argument.
+* One cannot assume arbitrary applications reduce independently or freeze an unbounded context. [Factorization in the hole](../formal/FrontierResearch/ContextInside.lean#L15) precedes the application split. [Uniformity over bounded siblings](../formal/FrontierResearch/ContextUniform.lean#L44) then justifies fixing each new context. The depth bound comes from the sizes in F.
+* A separate reading challenged the direction of access. A late position can be nonperiodic. Even a clear path from a transient ancestor does not imply one from a periodic start. [The earlier transient example](../research/claims/C042.md) cannot supply a counterexample with a recurrent source. These limits remain explicit.
+
+## Formal reading
+
+A different reader audited the definitions and dependency chain without building or editing the proof. The audit found no semantic counterexample or reversed quantifier.
+
+* The [one-hole relation](../formal/FrontierResearch/ContextOne.lean#L16) has one **marker in the test**. A substitution at the marked position accounts for surrounding binders. This is not a count of equal literal subtrees after substitution. See [the binder test](../formal/FrontierResearch/ContextControls.lean#L14), [erasure and exposure](../formal/FrontierResearch/ContextExpose.lean#L81) and [the first duplication test](../formal/FrontierResearch/ContextChallenge.lean#L50). The introduction and Appendix A.1 specify the de Bruijn convention and identification of bound renamings.
+* In [the application step](../formal/FrontierResearch/ContextDescent.lean#L24), if the two safe orders fail, the large application forces the same side large at both ends. [Threshold and return](../formal/FrontierResearch/ContextRemote.lean#L44) exclude the entire finite union of target balls. The [uniform theorem](../formal/FrontierResearch/ContextAccess.lean#L18) chooses one threshold and one list of exceptions for all qualifying sources. Add F to the list because the path predicate only tests step sources. Determinism identifies eventual escape from every finite list with infinite nonrepetition.
+* [Limited](../formal/FrontierResearch/ContextPrefix.lean#L16) uses a separate bound at each member, including open ancestors. [The necessary conditions](../formal/FrontierResearch/ContextObstruction.lean#L33) include the trap only in the nonrepeating case. [The final equivalence](../formal/FrontierResearch/ContextObstruction.lean#L47) concerns (E). A negative answer to Q005 implies a failure in the restricted cases. Neither reverse access, global (E) nor Q005 follows. The [infinite product and layer controls](../formal/FrontierResearch/ContextControls.lean#L46) test the distinction.
+
+## Verification
+
+* [Proof receipt](../results/context.json) records Lean 4.33.1, 995 exact axiom checks including 114 new declarations, and fresh kernel replay. The checked formal inputs are unchanged in the paper and records commits.
+* [Publication receipt](../results/context-paper.json) compares the public [previous edition](https://github.com/mhenglein/TLCA-8-one-step-strategies/commit/7f71b73fa0d3d9c9eda0c0ebe12c68e5bdbad713) with the checked paper. The main PDF is unchanged. Both PDFs and the ZIP reproduced byte for byte from a clean archive and the unpacked source bundle. All pages were rendered and inspected. All prior PDF URLs remain. All 306 distinct declaration links identify declarations at their pinned revisions. The live appendix links were updated.
+
+See [issue 70](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/70) for the integration revision, public file checks and CI results.

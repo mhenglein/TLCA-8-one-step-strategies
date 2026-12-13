@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
 
+- [A024: Descent through a single large subterm](../research/approaches/A024.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -280,6 +284,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
 
+- [C046: Uniform access from late weak head positions](../research/claims/C046.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?
+
+- [C047: A finite prefix at every member of a failing class](../research/claims/C047.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.
+
 ## Experiments
 
 No records yet.
@@ -304,8 +316,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Test finite avoidance on the remaining classes in C045, compare closed fixed points, or give an obstruction against every total strategy.
+  - Next: Test the remaining cases in C047, compare closed fixed points, or rule out every total strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component. Check which other classes with repeating trajectories support a detour through arbitrarily many function layers.
+  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.
