@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 \hypersetup{pdftitle={Can two contraction orbits always meet?}}
-\newcommand{\proofrev}{933ceb65ee93b755ba8b2618bd52c0e57012dc0a}
+\newcommand{\proofrev}{ea3adafbb0fe6af597c5328b54959c4c38dcce70}
 \newcommand{\papertype}{working paper}
-\newcommand{\pages}{15}
+\newcommand{\pages}{18}
 \newcommand{\pair}[2]{[#1,#2]}
 \newcommand{\conv}{\simeq_{\beta}}
 \begin{document}
@@ -49,9 +49,9 @@ orbits on every other class. For every total computable radius
 on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
-Pages 8--14 cover nonrepeating developments and classes with a bounded number
-of cycles. Testing conversion on periodic terms would suffice. Page 15 rules out four
-size limits. Lean checks all five theorems. Page 7 ends with an ordinary corollary.
+Pages 8--15 cover nonrepeating developments and bounded cycle counts. Comparing
+closed fixed points would suffice (pages 16--18). Lean checks all six theorems.
+Page 7 ends with an ordinary corollary.
 
 \sources{
 \links{Question}{\repo{research/questions/Q005.md}{Exact scope}\quad
@@ -754,4 +754,148 @@ and 196 in mean. Other computable bounds remain possible.
  \lean{PeakResult}{22}{Maximum}\quad\lean{PeakResult}{43}{Minimum}}
 \links{Copies}{\lean{PeakCarried}{43}{Choices}\quad\lean{PeakCarried}{85}{Sums}\quad
  \lean{PeakCost}{57}{Sum barrier}\quad\lean{PeakCost}{60}{Mean barrier}}}
+\pagehead{Theorem 6\quad /\quad Reduction}{Comparing fixed points would suffice}
+\textbf{Theorem 6.} The search bound in Theorem 5 exists if and only if one total
+recursive Boolean test decides conversion on pairs of closed terms satisfying
+$d(x)=x$. Either condition would give the requested contraction strategy. We
+have no such test. Here $d$ contracts all original redexes in parallel.
+
+The test must halt on every pair, including open terms. It may return either
+answer unless both terms are closed fixed points. Both restrictions are decidable
+from syntax.
+Given the bound, use return times 1 and 1 and the finite search on page 14.
+It halts even on invalid inputs. For the converse, we encode a whole cycle into
+a single fixed point.
+
+\subhead{A rotation with $p\ge1$ slots}
+Use fresh binders throughout. For $p=1$ the list $x_2,\ldots,x_p$ is empty. Put
+\formula{V=\lambda f x_1\ldots x_p.f\,f\,x_2\cdots x_p\,x_1,\qquad
+ K=\lambda x_1\ldots x_p.V\,V\,x_2\cdots x_p\,x_1.}
+Write $P_n(f,a)=\lambda y_1\ldots y_n.f\,y_1\cdots y_n\,a$, so $P_0(f,a)=f\,a$.
+Set $F_0=K$ and $F_j=P_{p-j}(F_{j-1},A_j)$ for $1\le j\le p$. Each $F_j$
+depends on its first $j$ slots. The notation $F_j(A_1,\ldots,A_j)$ names the term
+built from those slots. Only juxtaposition denotes lambda application. Then
+\panel{$d(F_p(A_1,\ldots,A_p))=F_p(dA_p,dA_1,\ldots,dA_{p-1}).$}
+
+Indeed $V$ is normal and $d(V\,V)=K$. For $0\le j<p$ we have
+\formula{d(F_j)=\lambda z.F_{j+1}(z,dA_1,\ldots,dA_j).}
+For $j=0$ this is the displayed definition of $K$ with $V\,V$ developed.
+For the induction step $F_{j-1}$ begins with a lambda. In the body of $F_j$,
+only its application to the first $y$ is a redex along the new spine.
+Development opens $d(F_{j-1})$ with that $y$ in place of $z$. The remaining
+variables and $dA_j$ stay as arguments, exactly the formula above. At $j=p$
+there is no $y$. The argument opening the binder is now $dA_p$, proving
+the rotation. Each substitution avoids capture.
+
+\textbf{Example.} For $p=2$, $F_2(A,B)=(\lambda y.K\,y\,A)\,B$.
+It develops to $(\lambda y.K\,y\,(dB))\,(dA)$. If $A=m\,t$ and $B=m\,(dt)$
+for a variable $m$ and $d^2t=t$, this is the starting term.
+
+\sources{
+\links{Terms}{\lean{RotorTerm}{11}{Add a slot}\quad\lean{RotorTerm}{15}{Rotation}\quad
+ \lean{RotorTerm}{21}{Build}\quad\lean{RotorTerm}{79}{Base}}
+\links{Proof}{\lean{RotorTerm}{65}{Open binder}\quad\lean{RotorFixed}{12}{Induction}\quad
+ \lean{RotorFixed}{26}{Final slot}}
+\links{Phases}{\lean{RotorFixed}{42}{Reverse order}\quad\lean{RotorFixed}{49}{Advance}\quad
+ \lean{RotorFixed}{59}{Fixed point}}}
+
+\pagehead{Theorem 6\quad /\quad Proof}{How the encoding remembers its input}
+Given $x,y$ with proposed positive return times $r,s$, use $p=rs$ slots.
+Let $n$ be the sum of the least closing depths of $x$ and $y$. Each depth is
+zero for a closed term, otherwise one plus the largest free index after subtracting
+the local binder depth. Form $t=\lambda^n x$ and $u=\lambda^n y$ by adding $n$
+lambdas to the de Bruijn trees without changing any index. This binds each free
+index to the same binder on both sides and preserves and reflects conversion. A common reduct under the prefix still has that prefix, which we
+can remove from both reductions. Development commutes with these lambdas.
+
+For a fresh variable $m$ use $A_i=m\,(d^{i-1}t)$ and write $E(t)=F_p(A_1,\ldots,A_p)$.
+Use the same construction for $u$. When the proposed times are correct, both
+terms return after $p$ rounds, so page 16 makes both encodings fixed under $d$.
+The test receives the closed inputs $\lambda m.E(t)$ and $\lambda m.E(u)$.
+
+Using the same prefix matters. Abstracting only the free variables
+of each term separately could turn two distinct variables into the identity. Here indices 0
+and 1 become different bound variables even after the marker is bound.
+
+\subhead{Why conversion is reflected}
+If $t\conv u$, corresponding payloads are convertible, hence so are the encodings
+by congruence. Conversely, remove the marker binder from a common reduct.
+Both open encodings have now reduced to the same $w$. The variable $m$ must
+still occur in $w$. Indeed $E(t)$ contains $m$ in its last slot and is recurrent
+since $d(E(t))=E(t)$, so $w\red E(t)$. A contraction cannot introduce a free variable.
+
+\textbf{Marker lemma.} Under $k$ binders allow indices below $k$, applications,
+abstractions (increasing $k$) and blocks $k\,a$ with $a$ a closed reduct of $t$.
+Index $k$ denotes $m$. Substituting allowed terms for bound variables while
+sending $m$ to the new marker preserves this grammar. Induct on the grammar.
+Under a binder lift the substituted terms and fix the new index zero. In a
+block, closedness leaves $a$ unchanged. Thus root contraction preserves the
+grammar, as does a step inside $a$ by transitivity and preservation of closure.
+A block may be copied or erased. Its head cannot consume an argument.
+
+The open encoding satisfies the grammar at depth zero, so $w$ does too.
+Choose any surviving $m$ in $w$. Its first argument must be a closed reduct
+of $t$. The grammar for $u$ forces that argument to be a reduct of $u$ as well.
+Thus $t\conv u$.
+
+\subhead{Returning to the strategy}
+Prefix length, rotation and testing are total computations on the two terms and
+two proposed times. Enumerate positive pairs of times. Warn only on verified
+returns when the closed test answers no. On periodic pairs some times work,
+and every valid pair gives the right answer. This is the exact warning of
+Theorem 4, equivalent to the bound by Theorem 5.
+
+\sources{
+\links{Reduction}{\lean{RotorMap}{39}{Shared closure}\quad\lean{RotorResult}{25}{Reflection}\quad
+ \lean{RotorResult}{30}{Reduction}\quad\lean{RotorResult}{55}{Equivalence}}
+\links{Markers}{\lean{Slot}{16}{Grammar}\quad\lean{Slot}{90}{Substitution}\quad
+ \lean{Slot}{183}{Reduction}\quad\lean{Slot}{200}{Common payload}}
+\links{Programs}{\lean{RotorCode}{60}{Encoding}\quad\lean{RotorTest}{62}{Test}\quad
+ \lean{RotorTest}{79}{Warning}\quad\lean{RotorResult}{62}{Sufficiency}}}
+
+\pagehead{A limit\quad /\quad Constructor labels}{Which parts of a term survive?}
+Fix a finite palette. Give every application and abstraction a label from it. A contraction
+deletes the two constructors of the redex, copies labels with copied syntax and
+discards them with erased syntax. Variables carry no labels. A mark records
+the constructor kind and label. Ask whether there is a labelling for which
+a given finite set of marks occurs at every round of complete development,
+including round zero. Labels may repeat.
+
+\textbf{Invariant.} Convertible recurrent terms agree on every such question.
+Indeed a parallel reduction lifts to any labelling of its source. The triangle
+proof works with labels, since substitution still commutes with substitution
+and the two deleted constructors contribute no label to the result.
+Write $M(a)$ for the set of marks on a labelled term. For $a\Rightarrow b$,
+the triangle twice gives $da\Rightarrow db$, so at each $i\ge0$ we have
+\formula{d^ia\Rightarrow d^ib\Rightarrow d^{i+1}a,\qquad
+ M(d^{i+1}a)\subseteq M(d^ib)\subseteq M(d^ia).}
+Thus the required marks survive on the lifted target. Follow the path in
+each direction, using recurrence to return from a common reduct.
+
+\textbf{Finite test.} If $d^pt=t$ for $p>0$, enumerate all $N$ labellings of $t$.
+For each, check the required marks after $Np$ rounds. At the $N+1$ multiples
+of $p$ from zero through $Np$, the underlying term is $t$, so some labelling
+has repeated. Determinism puts the last state on the resulting cycle. Marks
+can only disappear, so the last check covers the intervening rounds as well as
+all later ones. If $N=0$, the existential test fails.
+
+\subhead{All those answers together can still miss a difference}
+Let $C=I\,H$ be the fixed point on page 12. Consider
+\formula{C\,(\lambda x.(x\,x)\,x)\qquad\text{and}\qquad C\,(\lambda x.x\,(x\,x)).}
+Both are closed untagged fixed points and proper forks. The two changing
+steps of $C$ lift to each application. Since $C$ is a recurrent application,
+it cannot reach a lambda, which could never reduce back to an application.
+Thus the distinct normal arguments survive unchanged in every reduct.
+The terms are not convertible. Yet the arguments have the same constructor
+list, a lambda followed by two applications. Transfer their labels in order
+and keep those of $C$ and the outer application. The mark lists agree at
+every round. A test using more structure remains possible.
+
+\sources{
+\links{Labels}{\lean{OriginTerm}{8}{Syntax}\quad\lean{OriginMarks}{11}{Marks}\quad
+ \lean{OriginKeep}{39}{Test property}\quad\lean{OriginKeep}{52}{Invariance}}
+\links{Finite test}{\lean{OriginPalette}{24}{Labellings}\quad\lean{OriginPalette}{71}{Cutoff}\quad
+ \lean{OriginPalette}{85}{Correctness}}
+\links{Example}{\lean{OriginLimit}{48}{Same lists}\quad\lean{OriginLimit}{77}{Arguments}\quad
+ \lean{OriginLimit}{106}{Counterexample}}}
 \end{document}
