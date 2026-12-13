@@ -20,6 +20,10 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 Read the [separate note](paper/contractions.md), [internal review](reviews/recurrence.md) and [combined verification](results/recurrence.json). Source [4faf07e](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/4faf07eb2d254dab51c4769259ddb0b97c740fc6/formal) passed 213 exact axiom checks and fresh kernel replay. The [old sufficient condition](research/claims/C015.md) is a special case of the new schedule. Its failure on arbitrary safe tables still stands.
 
+## Editable papers
+
+[Issue 36](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/36) covers the [four original results](paper/one-step.tex) and the [contraction-only working paper](paper/contractions.tex). See the [PDFs and build](paper/README.md), [review](reviews/latex.md) and [verification](results/latex.json). Keep the sources, matching PDFs and public links together on each revision. [Issue 37](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/37) investigates nonrepeating complete developments.
+
 ## Scope and review
 
 * The [one-target condition and finite meetings](research/claims/C006.md) simplify and strengthen the positive results. The [closed-domain proof](research/claims/C007.md) corrects an ambiguity. The original E and C can leave closed terms.
