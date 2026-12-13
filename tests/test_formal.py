@@ -66,12 +66,19 @@ class FormalCheckTests(unittest.TestCase):
         for name in (
             "AxiomAudit.lean",
             "FrontierResearch.lean",
-            "audit.json",
             "lakefile.toml",
             "lake-manifest.json",
             "lean-toolchain",
         ):
             shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        # The fake toolchain below models its own one-theorem project.
+        (root / "formal" / "audit.json").write_text(json.dumps({
+            "version": 1, "declarations": [{
+                "name": "FrontierResearch.infrastructure_smoke",
+                "module": "FrontierResearch",
+                "allowed_axioms": [],
+            }],
+        }), encoding="utf-8")
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"
