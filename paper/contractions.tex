@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 \hypersetup{pdftitle={Can two contraction orbits always meet?}}
-\newcommand{\proofrev}{d31cadf2f66f648626601e81d7b3f6f478f35123}
+\newcommand{\proofrev}{5465aa55c9c59e24c7fffaa5689fc5f4ee2d9896}
 \newcommand{\papertype}{working paper}
-\newcommand{\pages}{7}
+\newcommand{\pages}{9}
 \newcommand{\pair}[2]{[#1,#2]}
 \newcommand{\conv}{\simeq_{\beta}}
 \begin{document}
@@ -50,8 +50,8 @@ on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
 Pages 2--4 prove Theorem 1 and a bound-dependent guarantee. Pages 5--7 prove
-Theorem 2 and identify what remains. Lean checks the two theorems in the numerical program model. The last page's
-narrowing of the remaining task is an ordinary consequence.
+Theorem 2 and identify what remains. Lean checks the three theorems in the numerical program model. The narrowing on page 7 of the remaining task is an ordinary consequence.
+Pages 8--9 add all classes whose complete developments never repeat.
 
 \sources{
 \links{Question}{\repo{research/questions/Q005.md}{Exact scope}\quad
@@ -358,4 +358,113 @@ and all tagged pairs meet. No construction for all remaining pairs is known here
  \lean{ClockResult}{19}{Combined guarantee}\quad\lean{ClockChecks}{37}{Strict gain}}
 \links{Checks}{\repo{reviews/clock.md}{Internal review}\quad\repo{results/clock.json}{Kernel replay}\quad
  \repo{research/questions/Q005.md}{Precise remaining question}}}
+\pagehead{Theorem 3\quad /\quad Complete developments}{When the developments never repeat}
+Write $d(x)=\dev{x}$ and $x_i=d^i(x)$. Call a class \emph{repeating} if $x_i=x_j$ for
+some member and $i<j$. Here repetition concerns complete developments. It says
+nothing about how many different reducts the class contains.
+
+\textbf{Theorem 3.} One total recursive cofinal contraction strategy joins every
+convertible pair except possibly in untagged repeating classes. It takes a changing
+step whenever available. In particular the result applies to recurrent terms whose
+complete developments never repeat.
+
+\subhead{A finite test for a commitment}
+Let $B(u)$ be the finite set of terms reached by at most $\operatorname{size}(u)$
+contractions, counting one node per application, variable or binder. For each
+key $u$ of the finite table on page 2, require a repetition witness for $u$ or
+the following certificate, with allowed steps $P$ as before.
+\panel{$\displaystyle \text{For every }v\in B(u)\text{ there exists }i\ge0
+       \text{ with }u\ P^*\ v_i.$}
+
+The endpoint must be an exact iterate itself. A parallel step $a\Rightarrow b$
+can be serialized so that every intermediate term still reduces in parallel to $b$.
+Develop subtrees first and contract the selected root last. Induction on the
+parallel derivation proves the assertion, since a finished subtree may stay fixed.
+The same induction bounds the number of steps by the size of $a$. Thus at any
+interruption at a key $u$, the remaining endpoint belongs to $B(u)$.
+
+\textbf{Repetition is invariant.} If $a\Rightarrow b$, the triangle gives
+$a_i\Rightarrow b_i\Rightarrow a_{i+1}$. If one sequence repeats, some value
+occurs infinitely often. At those indices the other sequence, shifted by one
+if needed, lies in a fixed finite ball. It too repeats. This propagates along
+every conversion. Each point on a cycle is recurrent, since its development can
+return to it.
+
+\subhead{Reach every sufficiently late iterate}
+Work in a nonrepeating class. For any finite table and any $x$ in the class,
+all sufficiently late $x_i$ avoid the union of $B(u)$ over its keys. Any parallel
+step ending there has an allowed serialization. Starting at $x$, attempt the next
+development. If interrupted, the certificate at the first key leads to an iterate
+of $x_1$. Either way the index advances strictly. Repeating this argument takes
+us arbitrarily far. Beyond the finite obstruction every following development is
+allowed. We can therefore reach every sufficiently late $x_i$.
+
+\textbf{A caution about cycles.} Let $X=\lambda a b c.c\,c\,c\,c$,
+$A=\lambda b c.c\,c\,c\,c$, $B_0=\lambda c.c\,c\,c\,c$. The terms
+$X\,X\,X\,X$, $A\,X\,X$, $B_0\,X$ form a three-cycle under either ordinary
+steps or $d$. Put two copies of this cycle in independent bracket positions.
+Advancing just one position gives a convertible term on a different $d$-cycle,
+since $d$ advances both positions together. This direct calculation rules out
+testing conversion by waiting for the two cycles to overlap.
+
+\sources{
+\links{Steps}{\lean{RaySerial}{22}{Serialization}\quad\lean{RaySerial}{58}{Finite ball}\quad
+ \lean{RayOrbit}{68}{Class invariant}\quad\lean{RayResult}{24}{Recurrent cycle}}
+\links{Paths}{\lean{RayAccess}{46}{Advance}\quad\lean{RayAccess}{62}{Unbounded access}\quad
+ \lean{RayAccess}{78}{All late iterates}}
+\links{Test}{\lean{RayProgram}{32}{Repetition}\quad\lean{RayProgram}{42}{Finite demands}\quad
+ \lean{RayProgram}{53}{Numerical program}}}
+
+\pagehead{Theorem 3\quad /\quad Extension}{Moving past the new choices}
+For $a\Rightarrow b$ we may follow $a_i\Rightarrow b_i$ or
+$b_i\Rightarrow a_{i+1}$ at all sufficiently late indices, since the endpoints
+avoid the finite obstruction. Chain these moves along a finite conversion.
+Each index stays the same or increases. Hence any start in the class can reach
+every sufficiently late $x_i$ by allowed paths.
+
+\subhead{Why installing new paths does not block the route}
+Given a requested pair $x,y$, take $n>0$ so large that both starts and every key
+in their class have allowed paths to $x_n$. Also require all $x_i$ with $i\ge n$
+to avoid the original balls and $B(x)$. Install these paths backwards as on page 2.
+All keys in the class now lead to $x_n$, a reduct of $\dev{x}$. The newly installed
+choices may obstruct later developments.
+
+Pick $c\ge n$ so that all $x_i$ for $i\ge c$ avoid the balls of the enlarged table.
+Starting at $x_n$, walk the serializations of successive developments toward $x_c$.
+Stop at the first current endpoint $w$ with $w\Rightarrow x_j$ for some $j\ge c$.
+This is an existence argument. At latest it stops at $x_c$ by reflexivity.
+
+Before stopping, write the next step at the current endpoint, replacing any temporary
+choice there. No original key is touched, since each intermediate point reduces in
+parallel to the end of its segment. Every fixed path to the old endpoint can stop at
+its first visit and take the new step. Thus every key in this class still leads to
+the current endpoint. Every term on a serialization to $x_j$, $j\ge c$, including
+$w$ at the stop, is unassigned. An initial key would contradict the choice of $c$.
+A key written during the walk would already have passed the stop test. Also $w\ne x$
+by avoidance of $B(x)$. We have served $x$ and fixed a meeting.
+
+From $w$ we can reach $x_j$ and all subsequent iterates. The conversion argument at
+the top of this page works for the final finite table and gives access to late
+iterates of every requested $v$. This restores each certificate. Taking
+$v=\dev{u}\in B(u)$ proves safety. Other classes are unchanged. On a repeating class
+serve $x$ by ordinary safety and permit a repetition witness instead of a meeting.
+The finite search on page 4 now applies. Finally use Theorem 2 and repair stationary
+steps as on page 3.
+
+\textbf{Example.} Put $U=\lambda x a.x\,x\,(a\,I\,I)$, $T=U\,U$ and
+$L=\lambda a.T\,(a\,I\,I)$. The development of $T\,I$ is $L\,I$, which reduces
+back to $T\,I$. Yet from index $n=2$ the development is $L$ applied to a
+left-associated chain of $n+1$ copies of $I$. Each round removes one copy and adds
+two. In contrast, the untagged $G$ of page 6 reaches a fixed development $I\,H$
+but has infinitely many reducts $C_n$. The repeating case remains unresolved.
+The theorem gives a sufficient guarantee for one strategy. Combining it with
+a separately chosen strategy for the missing classes would itself require proof.
+
+\sources{
+\links{Proof}{\lean{RayAdvance}{20}{Stop or move}\quad\lean{RayAdvance}{64}{Destination}\quad
+ \lean{RayExtension}{50}{Extension}\quad\lean{RayProgram}{62}{Strategy}}
+\links{Theorem 3}{\lean{RayResult}{8}{Combined guarantee}\quad\lean{RayResult}{35}{Both families}\quad
+ \lean{RayPair}{9}{Remaining pair}}
+\links{Examples}{\lean{RayControls}{22}{Return}\quad\lean{RayControls}{36}{Growth}\quad
+ \lean{RayControls}{51}{No repetition}\quad\lean{RayControls}{69}{Infinite reducts}}}
 \end{document}

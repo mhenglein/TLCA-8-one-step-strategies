@@ -15,7 +15,7 @@ OUTPUT = ROOT / "output/pdf"
 LOCAL = "https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/"
 PAPERS = {
     "one-step": ("One step at a time", [10, 8, 8, 10]),
-    "contractions": ("Can two contraction orbits always meet?", [9, 8, 9, 7, 8, 10, 11]),
+    "contractions": ("Can two contraction orbits always meet?", [9, 8, 9, 7, 8, 10, 11, 10, 11]),
 }
 
 
