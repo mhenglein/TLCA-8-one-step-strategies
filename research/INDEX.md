@@ -72,6 +72,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Recheck after any change to the theorem statements.
 
+- [C013: Sufficient conditions for three effective strategies](../research/claims/C013.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
 ## Experiments
 
 No records yet.
