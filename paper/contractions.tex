@@ -113,7 +113,7 @@ each class with infinitely many periodic terms, after any finite deletion
 some remaining periodic term can still reach all but finitely many of them.
 We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
 By \cref{thm:heads} it suffices to consider classes containing a
-closed periodic root redex. \Cref{thm:trap} restricts possible failures.
+closed periodic root redex. \Cref{thm:internal} restricts possible failures.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1440,12 +1440,13 @@ arbitrary period. We have no proof of (E) for all their classes.
 \section{Where can a finite set block a reduction?}\label{sec:count}
 
 Consider a path from a periodic term to another periodic term.
-We can put all its weak head steps first. This leaves two ways
-for the path to hit a forbidden term. Either the deterministic
+We can replace it by a weak head prefix and an internal suffix.
+The new path can hit a forbidden term in two ways. Either the
 prefix visits it, or the target can be reached from it by internal
 steps alone. We first make this separation precise. We then show
 why starting far along a weak head path can help, and why that
-starting point matters.
+starting point matters. \Cref{thm:internal} proves (E) when each
+reduct has only finitely many periodic internal descendants.
 
 \subsection{Separating the steps}
 
@@ -1502,8 +1503,9 @@ at the root. After its first step $I\,I$ admits no internal step.
 
 Let
 \[
-  D(u)=\{t\mid u\to_i^*t,\ t\text{ periodic}\}.
+  D_i(u)=\{t\mid u\to_i^*t,\ t\text{ periodic}\}.
 \]
+Here $\to_i^*$ includes zero steps.
 A weak head path below means the entire deterministic trajectory,
 including its start. For a finite set $F$, call a position
 \emph{clear} if the weak head path starting there misses $F$.
@@ -1511,38 +1513,39 @@ including its start. For a finite set $F$, call a position
 \begin{theorem}\label{thm:trap}
 If no strategy satisfies \eqref{eq:join}, there is a closed periodic
 root redex $x$ with infinite $T(x)$ failing \emph{(E)}. Either some
-reduct $u$ of $x$ has infinite $D(u)$, or all these sets are finite
+reduct $u$ of $x$ has infinite $D_i(u)$, or all these sets are finite
 and some finite $F$ has the following properties.
 \begin{enumerate}
 \item Every term reachable from $T(x)$ while avoiding $F$ has a
 weak head path meeting $F$. Even allowing arbitrary contractions,
-the distances from $T(x)$ to $F$ are unbounded.
+the shortest directed path lengths from periodic starts to $F$
+are unbounded.
 \item From every reduct of $x$ the weak head path runs forever
 without repetition. Every sufficiently late position reaches all but
 finitely many members of $T(x)$ while avoiding $F$, yet no member of
 $T(x)$ can reach that position while avoiding $F$.
 \end{enumerate}
-All reducts here are closed and recurrent.
+All reducts of $x$ are closed and recurrent.
 \end{theorem}
 
 \begin{proof}
 Use \cref{thm:escape,thm:heads}. Closure and recurrence pass to
-reducts. Suppose every $D(u)$ for $x\red u$ is finite. Choose $F$
+reducts. Suppose every $D_i(u)$ for $x\red u$ is finite. Choose $F$
 witnessing failure of (E).
 
 Let $v$ be any clear reduct of $x$. It reduces to each $t\in T(x)$
 by recurrence of $t$ and confluence. Apply \cref{lem:factor}.
-The head prefix misses $F$. A hit during the suffix puts $t$ in
+The head prefix misses $F$. A hit on the suffix puts $t$ in the finite set
 \[
-                 \bigcup_{u\in F,\ x\red u}D(u),
+                 \bigcup_{u\in F,\ x\red u}D_i(u).
 \]
-a finite set. Thus $v$ reaches almost every such $t$ outside $F$.
+Thus $v$ reaches almost every such $t$ outside $F$.
 If any $s\in T(x)$ reached $v$ while avoiding $F$, concatenation
 would contradict the choice of $F$. This proves the first assertion
 of part~1 and the direction of travel claimed in part~2.
 
 For any reduct $y$ of $x$, its weak head positions $w$ satisfy
-$T(x)\subseteq\bigcup_w D(w)$, again by factorization. There must be
+$T(x)\subseteq\bigcup_w D_i(w)$, again by factorization. There must be
 infinitely many distinct positions. Determinism excludes a stop or
 repetition. Thus every sufficiently late position is clear.
 
@@ -1558,7 +1561,7 @@ in $F$), the distances are unbounded.
 \end{proof}
 
 \begin{example}\label{ex:inner}
-For $P_0$ of \cref{prop:chain} every reduct $u$ has finite $D(u)$.
+For $P_0$ of \cref{prop:chain} every reduct $u$ has finite $D_i(u)$.
 If $u\to_i^*P_n$, the last argument of $u$ reduces to $A_{n+1}$
 and hence to $I$. Some fixed number $j$ of developments of that
 argument gives $I$ by projection and normality. Since $d$ preserves
@@ -1570,7 +1573,7 @@ another proof of (E).
 
 In contrast, put $W=\lambda f a.f\,f\,a$ and $L=\lambda a.W\,W\,a$.
 Then $d(W\,W)=L$ and $d(L\,u)=L\,(du)$. The closed fixed root redex
-$L\,P_0$ reaches every $L\,P_n$ inside the argument. Its set $D$ is
+$L\,P_0$ reaches every $L\,P_n$ inside the argument. Its set $D_i$ is
 infinite. This establishes the possibility of an infinite internal
 family alone.
 \end{example}
@@ -1633,34 +1636,132 @@ Take $V$ from \cref{ex:infinite}. Let $z$ be free and put
 \]
 Contracting under both copies of $U$ gives $V\,V\,A_1$, which
 contracts to $P_0$. Every recurrent term of this class is a reduct
-of $P_0$, so its weak head path runs without repetition by the
-finite internal sets in \cref{ex:inner} and the covering argument
-of \cref{thm:trap}. But every weak head position from $s$ still
+of $P_0$. Its weak head positions must be infinite in number,
+since their finite internal sets from \cref{ex:inner} cover the
+infinite $T(P_0)$ by \cref{lem:factor}. Determinism therefore
+excludes repetition. But every weak head position from $s$ still
 contains $z$ free. In two steps $U\,U\,b$ becomes
 $U\,U\,(((\lambda q.b)\,z)\,I)$ with $q$ chosen fresh, and even
-the intervening abstraction contains $U$.
+the intervening abstraction contains $U$. The argument grows strictly
+every two steps, so no position repeats.
 
 Suppose a table fixes paths from $s$ and $P_0$ to a common term.
-The path from $s$ must reach a closed term since $P_0$ is closed.
+Each edge on a fixed path uses the table entry at its source.
+The path from $s$ reaches a closed term since $P_0$ is closed.
 Take the last vertex on this finite path that is a weak head
-position of $s$. It is an assigned key. Any allowed path from
-it must follow the fixed steps until the common term, unless it
-ends earlier. Before that meeting no later vertex on the path is
-a weak head position of $s$. At and after the meeting all terms
-are closed. The required route is therefore impossible.
+position of $s$. Write the fixed suffix as $v_0,\ldots,v_k$,
+where $v_k$ is the common term. Since $v_0$ is open, $k>0$.
+For every $j<k$ the table assigns $v_j$ to $v_{j+1}$. By induction
+an allowed path from $v_0$ therefore follows this suffix until it
+stops or reaches $v_k$. No $v_j$ with $j>0$ is a weak head position
+of $s$. All reducts of $v_k$ are closed. Even a zero-length route
+cannot work, since no positive weak head iterate of $v_0$ equals
+$v_0$. Thus the assigned key $v_0$ violates the requirement.
 \end{proof}
 
 For two terms in the same recurrent component, \cref{prop:transport}
 applies in both directions once one weak head path runs without
 repetition. It gives no finite test that preserves this access at every
 assigned key. A key outside the component may have no later weak head
-position in it. We have neither excluded the obstruction of
-\cref{thm:trap} nor proved that such an obstruction rules out a strategy.
+position in it.
+
+\subsection{Going backwards around a cycle}
+
+We can now rule out the second case of \cref{thm:trap}. The
+key is that complete development already includes the first
+weak head step. Moving a prefix back by one development thus
+makes the prefix strictly longer. We keep track of the points
+it passes on the way.
+
+\begin{lemma}\label{lem:longer}
+Let $b$ have a weak head step, let $a=db$ and take a prefix
+$a\to_h^n z$ of length $n$. There is a prefix
+$b\to_h^m z'$ with $m>n$ and $z'\Rightarrow_i z$.
+For each edge source $u$ of the new prefix, some $v$ on the old
+prefix, possibly its endpoint, satisfies $u\Rightarrow v$.
+\end{lemma}
+
+\begin{proof}
+First strengthen the split in \cref{lem:factor}. For $r\Rightarrow s$,
+choose $r\to_h^*r'\Rightarrow_i s$ so every edge source of the
+head prefix also reduces in parallel to $s$. The same induction
+works. In the substitution argument each old parallel edge survives
+by parallel substitution, and any additional prefix at a variable
+has the property by hypothesis on the substituted pair. In an
+application pair each lifted left edge source with the unchanged
+argument, using its parallel step to the target argument. In the
+redex clause the extra first source is $r$ itself.
+
+Now lift the $n$ steps back through any $r\Rightarrow a$.
+Split this parallel step as just described. If $n=0$ this suffices.
+Otherwise, from the internal endpoint $r'$ take the head step
+corresponding to the first step $a\to_h a_1$, leaving a parallel
+edge to $a_1$ by \cref{lem:factor}'s commutation argument.
+The source $r'$ still has a parallel edge to $a$. Continue by
+induction with the remaining $n-1$ steps. Each old step has cost
+at least one head step, and every new source has the required
+parallel edge to an old position.
+
+Finally $b\to_h r$ implies $r\Rightarrow db$. At the root this
+follows by parallel substitution, and on the left spine it follows
+by lifting and developing the argument. Prepend $b\to_h r$ to
+the lift through $r\Rightarrow a$. The source $b$ has its own
+edge to $a$, and the length is now at least $n+1$.
+\end{proof}
+
+\begin{theorem}\label{thm:internal}
+Let $T(x)$ be infinite. If $D_i(u)$ is finite for every reduct
+$u$ of $x$, then the class of $x$ satisfies \emph{(E)}.
+\end{theorem}
+
+\begin{proof}
+Fix a finite $F$. All weak head paths from reducts of $x$ run
+without repetition, by the finite-union argument in the proof
+of \cref{thm:trap}. It suffices to find a clear $s\in T(x)$,
+since then only the finitely many internal targets of reachable
+forbidden terms can be lost.
+
+Suppose every $s\in T(x)$ has a weak head path meeting $F$.
+Fix such an $s$. Start with the empty prefix from $s$ to $s$.
+At each stage we have a prefix from a phase $a$ of $s$ to a
+position $z$ with $z\to_i^*s$. Take the preceding phase $b$
+on the cycle, so $db=a$. Apply \cref{lem:longer}. Since
+$z'\Rightarrow_i z$, the new endpoint still reduces internally
+to $s$. Each prefix is strictly longer than the last. There are
+only finitely many phases, each with a last visit to $F$. Thus
+some prefix ends at a clear position. The bound here may depend
+on $s$.
+
+Take the first such lift. Its old endpoint $z$ can still reach
+$F$ by weak head steps. Its new prefix starts at a phase whose
+path meets $F$, but ends at a clear position. Hence it contains
+an edge source $u\in F$. The lemma gives
+\[
+    u\Rightarrow v,\qquad v\to_h^*z,\qquad
+    z\to_h^* f\quad(f\in F),\qquad z\to_i^*s .
+\]
+Both hits may occur at the starts of the respective paths.
+In particular $v\in B(F)$ and $x\red v$, since $x$ reaches
+every phase and $u$ is on the lifted prefix.
+
+These conditions give a finite list independent of $s$. For each
+reachable $v\in B(F)$ only finitely many positions on its weak
+head path can still reach $F$ by head steps. Thus there are only
+finitely many candidates for $z$. Every $s$ lies in $D_i(z)$
+for one of them, contradicting the infinitude of $T(x)$.
+\end{proof}
+
+Consequently, a negative answer to \eqref{eq:join} would force
+a closed periodic root redex with a reduct having infinitely many
+periodic internal descendants in a class failing (E). The example
+$L\,P_0$ shows why the finiteness hypothesis cannot simply be
+dropped from the proof. We do not know whether (E) always holds
+in the remaining case.
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the nine principal theorems and the indicated examples.
+Lean checks the ten principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper.
@@ -1668,13 +1769,14 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/count.json}{recorded replay} extends the checks for
+The \repo{results/lift.json}{recorded replay} extends the checks for
+\repo{results/count.json}{weak head paths},
 \repo{results/heads.json}{closed root redexes},
 \repo{results/ends.json}{finite avoidance}, the
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 809 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 835 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1693,7 +1795,19 @@ $[A_j,\ldots,A_1]$. The list for $F_0$ is empty.
 
 The Lean path predicate for avoidance checks the source of each edge.
 Excluding the forbidden targets costs only finitely many exceptions.
-This gives exactly \cref{def:escape}.
+This gives exactly \cref{def:escape}. In \cref{prop:transport}
+ask for a position beyond the last forbidden target as well.
+
+For \cref{thm:trap} combine \texttt{Count.obstruction} with
+\texttt{driftAfter}, \texttt{Traps.barrier} and \texttt{farBack}.
+In Lean, drifting means that for each finite list some suffix avoids
+the list. On a deterministic path this is equivalent to running
+forever without repetition. For \cref{thm:internal} the theorem is
+\texttt{LiftHead.escapeAt}. Its hypothesis \texttt{Infinite} concerns
+the periodic terms of the whole class. The other, \texttt{Narrow},
+says that for each reduct $u$ of $x$ the set $D_i(u)$ fits in a finite
+list that may depend on $u$. Formally this is the negation of
+finding a member outside each finite list.
 
 Unless otherwise specified, the links below refer to
 \href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
@@ -1993,6 +2107,27 @@ See also
 \lean{CountExamples}{71}{Finite internal sets},
 \lean{CountExamples}{109}{Chain} and
 \lean{CountControls}{66}{Transient path}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{2cf04d157f835c74b42b412af9144aebe21248bf}
+\paragraph{Lifting around a cycle.}
+For \cref{lem:longer,thm:internal} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{2cf04d1}}.
+The links give the
+\lean{LiftHeadSplit}{41}{Strengthened split},
+\lean{LiftHeadPath}{39}{Prefix lifting},
+\lean{LiftHeadPath}{54}{First head step},
+\lean{LiftHeadPath}{67}{Strict increase},
+\lean{LiftHeadLimit}{34}{Finite cutoffs},
+\lean{LiftHeadLimit}{66}{Forbidden source},
+\lean{LiftHeadCycle}{39}{Crossing},
+\lean{LiftHeadEscape}{16}{Finite exceptions},
+\lean{LiftHeadEscape}{45}{Avoidance} and
+\lean{LiftHeadEscape}{48}{Remaining obstruction}.
+See \lean{LiftHeadControls}{18}{The chain},
+\lean{LiftHeadControls}{21}{The internal family} and
+\lean{LiftHeadControls}{34}{Three phases}.
 \endgroup
 
 \subsection{Supporting records}
