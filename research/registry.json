@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Decide conversion on closed fixed points or bypass the comparison route.",
+      "next_step": "Prove finite avoidance, decide comparison on closed fixed points or rule out all total strategies.",
       "depends_on": [
         "A005",
         "C014",
@@ -551,7 +551,9 @@
         "C034",
         "C035",
         "C036",
-        "C037"
+        "C037",
+        "C038",
+        "C039"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -593,7 +595,11 @@
         "results/journal.json",
         "formal/FrontierResearch/RootPair.lean",
         "results/roots.json",
-        "results/roots-paper.json"
+        "results/roots-paper.json",
+        "results/ends.json",
+        "results/ends-paper.json",
+        "formal/FrontierResearch/EndProgram.lean",
+        "formal/FrontierResearch/EndControls.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -607,7 +613,8 @@
         "reviews/peaks.md",
         "reviews/fixed.md",
         "reviews/journal.md",
-        "reviews/roots.md"
+        "reviews/roots.md",
+        "reviews/ends.md"
       ]
     },
     {
@@ -1556,8 +1563,8 @@
       "title": "Access to all but finitely many periodic terms",
       "path": "research/approaches/A018.md",
       "owner": "Codex TLCA-8 / Q005",
-      "status": "active",
-      "next_step": "Audit the conditional proof and test finite deletion in an arbitrary repeating class.",
+      "status": "completed",
+      "next_step": "Use Q006 to test finite avoidance in arbitrary beta classes.",
       "depends_on": [
         "C025",
         "C029",
@@ -1573,9 +1580,93 @@
         "formal/FrontierResearch/EndMeet.lean",
         "formal/FrontierResearch/EndProbe.lean",
         "formal/FrontierResearch/EndProgram.lean",
-        "formal/FrontierResearch/EndRenew.lean"
+        "formal/FrontierResearch/EndRenew.lean",
+        "results/ends.json",
+        "results/ends-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/ends.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Finite avoidance suffices for contraction-only joining",
+      "path": "research/claims/C038.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test the global premise Q006. The implication alone does not decide Q005.",
+      "depends_on": [
+        "A018",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndAccess.lean",
+        "formal/FrontierResearch/EndMeet.lean",
+        "formal/FrontierResearch/EndAvoid.lean",
+        "formal/FrontierResearch/EndRenew.lean",
+        "formal/FrontierResearch/EndExtend.lean",
+        "formal/FrontierResearch/EndProbe.lean",
+        "formal/FrontierResearch/EndProgram.lean",
+        "formal/FrontierResearch/EndControls.lean",
+        "results/ends.json",
+        "results/ends-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/ends.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "The periodic graph of the identity-chain class is a ray",
+      "path": "research/claims/C039.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test a root redex with two competing ways to build long delays.",
+      "depends_on": [
+        "A018",
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndChain.lean",
+        "formal/FrontierResearch/EndChainTail.lean",
+        "formal/FrontierResearch/EndControls.lean",
+        "results/ends.json",
+        "results/ends-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/ends.md"
+      ]
+    },
+    {
+      "id": "Q006",
+      "title": "Can a periodic start reach almost every periodic target after a finite deletion?",
+      "path": "research/questions/Q006.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "open",
+      "next_step": "Test whether failure must occur in a class with a periodic root redex.",
+      "depends_on": [
+        "A018",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndAvoid.lean",
+        "formal/FrontierResearch/EndControls.lean",
+        "results/ends.json",
+        "results/ends-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/ends.md"
+      ]
     }
   ]
 }

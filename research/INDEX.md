@@ -74,9 +74,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Use C037 to exclude componentwise comparison. Test access to distant cycles instead.
 
-- [A018: Access to all but finitely many periodic terms](../research/approaches/A018.md) (active)
+- [A018: Access to all but finitely many periodic terms](../research/approaches/A018.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Audit the conditional proof and test finite deletion in an arbitrary repeating class.
+  - Next: Use Q006 to test finite avoidance in arbitrary beta classes.
 
 ## Claims
 
@@ -228,6 +228,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Compare whole terms or construct a strategy without a comparison test.
 
+- [C038: Finite avoidance suffices for contraction-only joining](../research/claims/C038.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test the global premise Q006. The implication alone does not decide Q005.
+
+- [C039: The periodic graph of the identity-chain class is a ray](../research/claims/C039.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test a root redex with two competing ways to build long delays.
+
 ## Experiments
 
 No records yet.
@@ -252,4 +260,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Decide conversion on closed fixed points or bypass the comparison route.
+  - Next: Prove finite avoidance, decide comparison on closed fixed points or rule out all total strategies.
+
+- [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test whether failure must occur in a class with a periodic root redex.
