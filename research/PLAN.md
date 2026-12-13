@@ -20,3 +20,7 @@ C002 implements the certificate search. C004 implements the chain extension. For
 2. Use the projection argument in both directions and concatenate pairwise meetings. [C006](claims/C006.md) verifies the one-target condition and simultaneous finite meetings.
 3. Strengthen [C005](claims/C005.md) to defeat even numerical bounds with B fixed. [C008](claims/C008.md) proves the representation direction for all defined recursive runs. [C009](claims/C009.md) removes any reliance on the earlier template input by proving the result directly on bijective arithmetic codes.
 4. Check the [combined proof](../results/strengthened.json), [reader objections](../reviews/strengthening.md) and [paper](../paper/README.md). The [original question](problem.md) is unchanged.
+
+## Further checks and extensions
+
+Start at d4411f7. [Uniform effectiveness](claims/C010.md) establishes the numerical claim for the five executable witnesses. Then replace padded ranks and redundant successor searches. Use the fixed-right diagonal to study the cost of meetings and whether seeds can be found uniformly. Harden the checks, revise the paper, separate the abstract graph arguments and test the contraction-only variant on its own. Keep [the four source statements](problem.md) fixed.

@@ -353,6 +353,31 @@
       "reviews": [
         "reviews/strengthening.md"
       ]
+    },
+    {
+      "id": "C010",
+      "title": "Uniform total recursive programs for the positive strategies",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C004",
+        "C007",
+        "C009"
+      ],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/FrontierResearch/Positive.lean",
+        "formal/FrontierResearch/Effective.lean",
+        "formal/FrontierResearch/SyntaxCode.lean",
+        "formal/FrontierResearch/Binder.lean"
+      ],
+      "reviews": [
+        "reviews/uniform.md"
+      ]
     }
   ]
 }

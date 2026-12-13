@@ -7,7 +7,7 @@ All four statements under [Statman’s definitions](sources/README.md) have ordi
 ## Scope and review
 
 * The [one-target condition and finite meetings](research/claims/C006.md) simplify and strengthen the positive results. The [closed-domain proof](research/claims/C007.md) corrects an ambiguity. The original E and C can leave closed terms.
-* The negative result now rules out even an upper bound on the smallest common reduct when one input is fixed. Lean proves [representation for successful recursive computations](research/claims/C008.md) and the theorem on [bijective syntax codes](research/claims/C009.md). The positive strategies are executable Lean definitions with terminating searches. No general compiler for Lean is claimed.
+* The negative result now rules out even an upper bound on the smallest common reduct when one input is fixed. Lean proves [representation for successful recursive computations](research/claims/C008.md) and the theorem on [bijective syntax codes](research/claims/C009.md). Lean also proves [uniform total recursive programs](research/claims/C010.md) for the actual positive strategies. [Verification at 977ea5c](results/uniform.json) passed 123 exact axiom checks and fresh replay. See the [internal review](reviews/uniform.md).
 * See the [first reconstruction](reviews/first-reader.md), [source comparison](reviews/source-and-proof.md), [first release review](reviews/recheck.md) and [follow-up review](reviews/strengthening.md). These were internal AI reviews. A meeting strategy restricted to contractions is a separate problem. The full 1996 report supplies the definitions. The 1997 proceedings comparison was limited to its abstract, references and metadata. No priority claim.
 
 ## Ownership
