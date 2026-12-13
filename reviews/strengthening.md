@@ -29,3 +29,40 @@ The reader identified three wording issues. Page 2 now specifies a beta step whe
 The integrator rebuilt a clean Git clone of e885f83 without a project cache. All 107 exact inventories, including the original 43, agreed. Fresh kernel replay passed. The direct impossibility theorem and the bijection proofs use only `propext` and `Quot.sound`. The executable strategies also depend on `Classical.choice` in proofs. The [program appendix](../research/claims/C008.md) distinguishes forward correctness on defined computations from divergence reflection. No test of finitely many terms establishes an unbounded claim.
 
 The separate infrastructure run reports `INFRASTRUCTURE_ONLY`. It tests the repository and registered experiments. The mathematical check is [formal/check.sh](../formal/check.sh).
+
+## The two histories of a N
+
+A further paper reader challenged the box proof at [4e8443f](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/4e8443f0f4bf0c7305e45c880bda08702c5a0ec7). We recorded their counterexample in [issue 13](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/13). If one replaced only the literal N after the step N → a N, the zero numeral would require a projection to a b. It can only produce b.
+
+This objection is valid for that replacement rule. The existing [Mark.hole and simPath](../formal/FrontierResearch/Boxes.lean#L48) track the entire residual aʲ N. The reader inspected those declarations, `atLam`, `Mark.replace`, `shape` and `bound`, then withdrew the mathematical objection. We added both histories to [C005](../research/claims/C005.md) and page 4. The paper now states both hypotheses for arbitrary U and links the projection and bound separately. Page 1 writes out the two reduction arrows, the iterate equalities and the order of the seed quantifiers. [TreeCode.onto](../formal/FrontierResearch/TreeCode.lean) excludes malformed codes in the direct argument.
+
+The integrator ran the following four checks against the pinned Lean modules with warnings as errors. The two examples with negation would fail if the proposed projection were possible or a box could expose an abstraction. These checks illustrate the general proof. They are separate from the 107 audited declarations. To repeat after building the library with `lake build` in `formal/`, pass this block to `lake env lean -DwarningAsError=true --stdin`.
+
+```lean
+import FrontierResearch.Diagonal
+
+open FrontierResearch Beta Tm Boxes Diagonal
+
+-- Both computations can end in a N, but the occurrences have different histories.
+example : Multi (app (app (numeral 0) (var 0)) (N 0)) (tail 0 1) ∧
+    Multi (app (app (numeral 0) (var 0)) (var 1)) (var 1) ∧
+    Mark 0 (var 1) (tail 0 1) := by
+  exact ⟨Strategy.trans (applyNumeral 0 _) (tailReach 1), applyNumeral 0 _, .hole⟩
+
+example : Multi (app (app (numeral 1) (var 0)) (N 0)) (tail 0 1) ∧
+    Multi (app (app (numeral 1) (var 0)) (var 1)) (app (var 0) (var 1)) ∧
+    Mark 0 (app (var 0) (var 1)) (tail 0 1) := by
+  exact ⟨applyNumeral 1 _, applyNumeral 1 _, .ap .atom (.hole (i := 0))⟩
+
+-- For [0], a b cannot be reached on the projected side.
+example : ¬ Multi (app (app (numeral 0) (var 0)) (var 1)) (app (var 0) (var 1)) := by
+  intro h
+  have e := normal (i := 1) (unique (applyNumeral 0 _) h)
+  cases e
+
+-- No reduct of a box can supply the abstraction when it is used as a function.
+example (i : Nat) (u : Tm) : ¬ Multi (tail 0 i) (lam u) := by
+  intro h
+  obtain ⟨j,e⟩ := reduct h
+  cases j <;> cases e
+```
