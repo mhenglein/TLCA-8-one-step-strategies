@@ -161,14 +161,14 @@ def compose():
     p.math("u ⇒ v      and      u →* w       imply       v →* w*.", highlight=True)
     p.para("For w = u use the triangle. For each step s → t, two triangles give s* ⇒ t*. This extends the result along the path.")
     p.para("It suffices to reach D(x*) from each x. Suppose v reduces to an iterate w of x and v → t. Projection gives t →* w*. Continue the orbit from w into D(w*). Induct from v = x. Conversely, cofinality includes the target x* because x →* x*.")
-    p.heading("A finite table of promises")
+    p.heading("A finite table of choices")
     p.para("Fix one contraction at finitely many terms. Let R allow only that step there, and all contractions elsewhere. Require an R-path from each assigned u into D(u*). Two paths with the same end certify each requirement.")
     p.para("Every u now has such a path. Follow u →* u* to the first assigned w, if any. Project u ⇒ u* along the prefix to get u* →* w*. Finish by the certificate at w. The same induction as above, concatenating R-paths, reaches D(t) from u for every u →* t.")
     p.heading("Make a route permanent")
     p.para("Choose a shortest R-path from x into D(x*). If nonempty, fix its edges. No vertex repeats. Only the last vertex z belongs to D(x*). Thus all new keys lie outside D(x*), and no reduct of z can be a new key.")
-    p.para("For any u, including each new key, take its old R-path into D(u*). If interrupted at a new key, take the fixed suffix to z. Since u →* z, confluence joins z and u* at some t. From z the preceding induction gives an old R-path into D(t). It avoids every new key, so it still works.")
+    p.para("We must retain a route into D(u*) for every u, even a new key. Follow the old route until it ends or hits the first new key. In the latter case take the fixed suffix to z. Since u →* z, confluence joins z and u* at some t. From z the preceding induction gives an old R-path into D(t). It avoids every new key, so it still works.")
     p.para("If x* →* x, the empty path suffices. Assign any legal step at x if needed. An old path from u hitting x already succeeded there, since projection gives u* →* x* →* x.")
-    p.para("Process terms in an effective order. Search finite extensions and path witnesses together. Verify all edges, old choices, every certificate, assignment at reducible x and a fixed path from x into D(x*). Existence guarantees termination. Replaying through x computes A(x). All fixed paths persist.")
+    p.para("Shortest paths prove existence only. Process terms in order. Search finite tables and paths until one preserves old choices, certifies every key, assigns reducible x and fixes a route into D(x*). Check each edge. Replay through x to compute A(x). All fixed paths persist.")
     p.finish([("Proof", [("Finite extension", claim+"2.md"), ("Parallel reduction", TRI)]),
               ("Prior work", [("Statman, algorithm A", CMU+"4")]),
               ("Lean", [("One target", declaration("Strengthening","oneTarget")), ("One step", declaration("Strategy","oneStep")),
@@ -176,16 +176,16 @@ def compose():
                         ("Triangle", declaration("Triangle","par_star"))])])
 
     p = Page(pdf, 3, "Proofs of 3 and 2", "From enumeration to joining", links)
-    p.para("Schedule all witnessed conversions x,y fairly, including x,x. Use distinct natural codes. Keep disjoint finite simple chains headed by their least codes. A missing endpoint starts as a singleton. Only free tails acquire successors.")
+    p.para("Use de Bruijn terms and bijective tree codes. Schedule witnessed conversions x,y fairly, including x,x. Keep disjoint finite simple chains headed by their least codes. A missing endpoint starts as a singleton. Only free tails acquire successors.")
     p.heading("Join two chains without touching a third")
-    p.para("For distinct chains, connect the tail a of the smaller head to the other head b. The chains and the request give a conversion from a to b. Remove loops. Wrap each term t of this path in W(t) = (λu.t) L, with u fresh. Go from a to W(a), follow the wrapped path, then contract W(b) to b. Take a closed normal form L so large that every wrapper has higher code than all terms in use. The tree code bounds size up to one. The wrappers are distinct.")
+    p.para("For distinct chains, connect the tail a of the smaller head to the other head b. The chains and the request give a conversion from a to b. Remove loops. Wrap each term t of this path in W(t) = (λu.t) L, with u fresh. Go from a to W(a), follow the wrapped path, then contract W(b) to b. Choose L anew each time, adding lambdas to I until every wrapper has higher code than all terms in use. The wrappers are distinct and their codes unbounded.")
     p.para("This preserves disjointness and the least head. Append a fresh larger wrapper to the resulting tail, even if the endpoints already shared a chain. Thus both endpoints have successors. To compute E(x), replay through the stage containing x,x. The empty walk certifies that request. Take the assigned successor.")
     p.para("The least term s of a class heads its chain once present. Every member y joins this chain at the latest when the request s,y is served. Only s can head the resulting chain. Thus E visits y from s. Starting further along this orbit omits at most a finite prefix.")
     p.heading("How to meet at a reduct")
     p.para("A center c has a finite set S containing c, closed under every contraction, whose members all reduce to c and have code at least that of c. Every term convertible to c reduces to c. Indeed, their common reduct lies in S and reduces back to c. Two centers in one class reduce to each other, so their codes agree by closure and minimality.")
     p.para("If D(d) is finite, choose t there minimizing the size of D(t). For each v in D(t), the subset D(v) equals D(t). Its least member is a center.")
-    p.para("Test candidate sets and return paths in growing finite stages, eventually covering every finite witness. At x use its code as the stage. Try each immediate reduct as a center, checking closure by listing all contractions. C takes the first certified step, else E(x).")
-    p.para("With a center c, every E-orbit visits a wrapper W(c) of code large enough to certify c. At that point or earlier C redirects to c by uniqueness. Without a center C follows E. For any common reduct d, D(d) is then infinite. Some member lies outside both omitted prefixes. Both orbits visit it.")
+    p.para("At x test all immediate reducts for center certificates up to stage #x. Enumerate finite sets and return paths by depth, checking closure by listing all contractions. Every certificate is visible at all sufficiently late stages. C takes the first certified step, else E(x).")
+    p.para("If c is a center, infinitely many wrappers W(c) contract to it. Choose one beyond both omitted prefixes and the certificate threshold. Both E-orbits visit it. By then C redirects to c by uniqueness. Without a center C follows E. For any common reduct d, D(d) is then infinite. A member outside both omitted prefixes is visited by both orbits.")
     p.para("For a finite family, join the meeting point with the next input and concatenate paths. For closed inputs use closed conversions. Confluence supplies one through a common reduct, contraction preserves closedness and the wrappers stay closed.")
     p.finish([("Proofs", [("Enumeration", claim+"4.md"), ("Center certificates", LOCAL+"research/approaches/A004.md")]),
               ("Prior work", [("Statman, §§4–5", CMU+"8")]),
@@ -200,14 +200,14 @@ def compose():
     p.heading("Changing reduction order cannot save space")
     p.para("Box the last N in U a N. The box grows with it. Replace each whole box by b. The same result a N projects to b on the left and a b on the right.")
     p.math("[0] a ⟨N⟩ →* ⟨N⟩ → ⟨a N⟩         [1] a ⟨N⟩ →* a ⟨N⟩")
-    p.para("A box contains aʲ N, always an application. Even in function position it cannot supply a λ across its boundary. An inside step increases j and projects to equality. Outside steps can copy, move or erase whole boxes. Avoid capture of a and b. By induction on the body, projection commutes with substitution, so each outside step projects to a β-step.")
-    p.para("Thus U a b reduces to the projection and to the normal form aⁿ b. If no box survives, the projection is aᵏ N, whose reducts all lack b. This contradicts confluence. In aᵏ N all occurrences of aʲ N are nested suffixes. Exactly one disjoint box survives. Replacing it gives a normal form aⁱ b with i ≤ k. Uniqueness gives i = n.")
+    p.para("A box contains aʲ N, always an application. It cannot supply a λ across its boundary. An inside step increases j and projects to equality. Outside steps copy, move or erase whole boxes. Avoid capture of a and b. By induction on the body, projection commutes with substitution. Each outside step thus projects to a β-step.")
+    p.para("Thus U a b reduces to the projection and to the normal form aⁿ b. If no box survives, the projection is aᵏ N, whose reducts all lack b. This contradicts confluence. In aᵏ N all occurrences of aʲ N are nested suffixes. Exactly one disjoint box survives. Replacing it gives a normal form aⁱ b with i ≤ k. Confluence forces n = i ≤ k.")
     p.heading("The diagonal input")
-    p.para("Use bijective codes with recursive constructors and size(t) ≤ #t + 1. To build q(e) = #X, insert e for the code of R and form [e] by iteration.")
+    p.para("Count one node per variable, application or λ. Tree codes give size(t) ≤ #t + 1. To build q(e) = #X, insert e for the code of R and form [e] by iteration.")
     p.math("X = λa.(R [e]) a N          where e = #R")
     p.para("Suppose a total recursive f bounds the minimum size of a common reduct with B on closed joinable inputs. Define g(e) = f(q(e)). Take a closed program R computing g and put e = #R. Then X is closed and R [e] →* [g(e)].")
     p.para("Put U = R [e]. Then U a b →* aᵍ⁽ᵉ⁾ b and both inputs reduce to λa.aᵍ⁽ᵉ⁾ N. Every common reduct is λa.aᵏ N since it comes from B. Under the binder U a N →* aᵏ N. Hence k ≥ g(e). The binder makes the size exceed g(e) = f(#X), a contradiction.")
-    p.para("A selector bounds size by its output code plus one. Path search can diverge elsewhere.")
+    p.para("A selector bounds size by its output code plus one. Path search may diverge elsewhere.")
     p.para("Lean builds R by composition and self-application for recursion and search. Induction on a successful run gives the output numeral.")
     p.finish([("Proof", [("Diagonal", claim+"5.md"), ("Compiler", claim+"8.md"), ("Tree codes", claim+"9.md")]),
               ("Sources", [("Statman, §3", CMU+"7"), ("Church representation", SEP)]),
