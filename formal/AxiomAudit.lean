@@ -1,3 +1,4 @@
+import FrontierResearch.BlockExample
 import FrontierResearch.RayPair
 import FrontierResearch.ClockChecks
 import FrontierResearch.ProperExamples
@@ -370,3 +371,60 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Ray.contrast
 #print axioms FrontierResearch.Ray.examplePair
 #print axioms FrontierResearch.Ray.overlap
+#print axioms FrontierResearch.Block.raiseRun
+#print axioms FrontierResearch.Block.meet
+#print axioms FrontierResearch.Block.recurrent
+#print axioms FrontierResearch.Block.cycle
+#print axioms FrontierResearch.Block.hit
+#print axioms FrontierResearch.Block.Strong.demand
+#print axioms FrontierResearch.Block.step
+#print axioms FrontierResearch.Block.phase
+#print axioms FrontierResearch.Block.periodic
+#print axioms FrontierResearch.Block.jump
+#print axioms FrontierResearch.Block.unmarked
+#print axioms FrontierResearch.Block.Periodic.recurs
+#print axioms FrontierResearch.Block.Periodic.repeats
+#print axioms FrontierResearch.Block.periods
+#print axioms FrontierResearch.Block.transfer
+#print axioms FrontierResearch.Block.Flag.move
+#print axioms FrontierResearch.Block.Flag.repeats
+#print axioms FrontierResearch.Block.separate
+#print axioms FrontierResearch.Block.Camp.anchor
+#print axioms FrontierResearch.Block.ReadyAt.split
+#print axioms FrontierResearch.Block.Sound.good
+#print axioms FrontierResearch.Block.casesFrom
+#print axioms FrontierResearch.Block.oneMarked
+#print axioms FrontierResearch.Block.converge
+#print axioms FrontierResearch.Block.many
+#print axioms FrontierResearch.Block.restore
+#print axioms FrontierResearch.Block.fresh
+#print axioms FrontierResearch.Block.collect
+#print axioms FrontierResearch.Block.extend
+#print axioms FrontierResearch.Block.periodCode
+#print axioms FrontierResearch.Block.flagCode
+#print axioms FrontierResearch.Block.stretchCode
+#print axioms FrontierResearch.Block.strongCode
+#print axioms FrontierResearch.Block.proofCode
+#print axioms FrontierResearch.Block.campCode
+#print axioms FrontierResearch.Block.shareCode
+#print axioms FrontierResearch.Block.compareCode
+#print axioms FrontierResearch.Block.keyCode
+#print axioms FrontierResearch.Block.testCode
+#print axioms FrontierResearch.Block.program
+#print axioms FrontierResearch.Block.uniform
+#print axioms FrontierResearch.Block.sufficient
+#print axioms FrontierResearch.Block.covers
+#print axioms FrontierResearch.Block.distant
+#print axioms FrontierResearch.Block.controlled
+#print axioms FrontierResearch.Block.numerical
+#print axioms FrontierResearch.Block.project
+#print axioms FrontierResearch.Block.exhaustive
+#print axioms FrontierResearch.Block.certify
+#print axioms FrontierResearch.Block.fixed
+#print axioms FrontierResearch.Block.distinct
+#print axioms FrontierResearch.Block.infiniteCore
+#print axioms FrontierResearch.Block.singleton
+#print axioms FrontierResearch.Block.only
+#print axioms FrontierResearch.Block.covered
+#print axioms FrontierResearch.Block.notFinite
+#print axioms FrontierResearch.Block.possible
