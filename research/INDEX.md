@@ -82,6 +82,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.
 
+- [A020: Separate the weak head prefix from the internal suffix](../research/approaches/A020.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: See C043 for the exclusion of the second alternative.
+
+- [A021: Lift a weak head prefix backwards around a development cycle](../research/approaches/A021.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -242,7 +250,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C040: Closed periodic root redexes suffice for finite avoidance](../research/claims/C040.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.
+  - Next: See C041 for the resulting obstruction and C042 for the limit of following a weak head path.
+
+- [C041: A necessary obstruction to finite avoidance](../research/claims/C041.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: See C043 for the exclusion of the second alternative.
+
+- [C042: Transfer between weak head paths and its limit](../research/claims/C042.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a certificate that need not follow the weak head path of a transient ancestor.
+
+- [C043: Finite internal families imply finite avoidance](../research/claims/C043.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.
 
 ## Experiments
 
@@ -272,4 +292,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test the case in which each term reaches only finitely many periodic targets without a root contraction.
+  - Next: Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.

@@ -1,0 +1,63 @@
+{
+  "revision": "71e2b55b17e0a47f1798322d0113ddb745227c7d",
+  "date": "2026-12-13",
+  "scope": "Working paper Section 14. Finite avoidance for infinite periodic classes under internal finiteness at every reduct. A necessary obstruction and transfer between late weak head positions. The counterexample to the table rule in Proposition 14.6 is on paper. Both (E) and Q005 remain open.",
+  "baseline": "947760c2a61d4a5ff7a84c8882741fe4c718193f",
+  "commands": [
+    "git archive 71e2b55b17e0a47f1798322d0113ddb745227c7d | tar -x -C <empty-directory>",
+    "python3 paper/build.py --check",
+    "unzip -q output/latex/TLCA-8-sources.zip -d <another-empty-directory>",
+    "cd <another-empty-directory> && python3 paper/build.py",
+    "Compare the two PDFs and source ZIP byte for byte with the checked revision."
+  ],
+  "tectonic": "0.17.0",
+  "python": "3.12.16",
+  "pypdf": "6.12.2",
+  "source_date_epoch": 1797120000,
+  "timezone": "UTC",
+  "papers": {
+    "one-step": {
+      "pages": 13,
+      "old_distinct_urls": 86,
+      "retained": 86,
+      "url_annotations": 133,
+      "distinct_urls": 86,
+      "pinned_declarations": 19,
+      "internal": 44
+    },
+    "contractions": {
+      "pages": 41,
+      "old_distinct_urls": 306,
+      "retained": 306,
+      "url_annotations": 388,
+      "distinct_urls": 342,
+      "pinned_declarations": 240,
+      "internal": 169
+    }
+  },
+  "checks": [
+    "PASS clean source archive and standalone LaTeX package, both PDFs and source ZIP byte-identical",
+    "PASS final TeX and BibTeX logs, A4, metadata, extracted text, annotations and internal destinations",
+    "PASS all 13 original and 41 working paper pages rendered with pdftoppm and inspected. The primary PDF is unchanged. Working paper pages 4, 5 and 7 to 21 have unchanged renderings.",
+    "PASS every previous PDF URL retained. All 14 non-repository document locations returned HTTP 200 on 13 December 2026.",
+    "PASS all 259 pinned Lean declaration lines read back at their revisions. Live appendix links updated."
+  ],
+  "standalone_files": 10,
+  "distinct_pinned_declarations": 259,
+  "review": "reviews/count.md",
+  "source_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "output/latex/TLCA-8-sources.zip": "a857e9f358939e87c8128412f2a65dfd0578229fabfaaa4482a9f45d487ccec4",
+    "output/pdf/contractions.pdf": "2cc3f08ed442431ab06676116b39cf4e99835a9ea2c02d82e5d8d6bdc30bd1ca",
+    "output/pdf/one-step.pdf": "a42278d111dfec3a655134a4a3675296d6ab9cfb9b514d932910d1ea812a519e",
+    "paper/README.md": "84acd209748b344da14877b14602149bfb4dbf1c54b432dcfedcc7a4bc902bd7",
+    "paper/build.py": "a9bf584d63c32ef2ee89d5d7ae968873fb6346c8edce1207b96d94c63523390b",
+    "paper/contractions-appendix.tex": "a6a778c56f205e19777c491970378aa59439d7479d195ef3a116fc357c34ee17",
+    "paper/contractions.tex": "902db762fab1e5dd9adf0726b93e53170de8c9ea592f732df4903b3e9408ec29",
+    "paper/one-step-appendix.tex": "bb7aeeeac0a6158232b56dd82f3c241f879ba65aee682f9c8b6f83fa1259db30",
+    "paper/one-step.tex": "ccbf74b40941a74ad4ba463018a63581cfd0b9d21d5bb248172b67c59b9e0b9f",
+    "paper/references.bib": "3b73745045d8ec0a9ae4979e92cdbd9a35c04c15705e83adb1bb360d54174649",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "paper/tlca8.sty": "1ea4e6e42548c0f6d16f35698d14845387188647eeec42e7433faf2ef76a652e"
+  }
+}

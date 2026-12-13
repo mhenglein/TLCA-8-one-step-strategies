@@ -554,7 +554,10 @@
         "C037",
         "C038",
         "C039",
-        "C040"
+        "C040",
+        "C041",
+        "C042",
+        "C043"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -603,7 +606,13 @@
         "formal/FrontierResearch/EndControls.lean",
         "results/heads.json",
         "results/heads-paper.json",
-        "formal/FrontierResearch/EndSealRoot.lean"
+        "formal/FrontierResearch/EndSealRoot.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/LiftHeadEscape.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -619,7 +628,8 @@
         "reviews/journal.md",
         "reviews/roots.md",
         "reviews/ends.md",
-        "reviews/heads.md"
+        "reviews/heads.md",
+        "reviews/count.md"
       ]
     },
     {
@@ -1655,12 +1665,15 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Test the case in which each term reaches only finitely many periodic targets without a root contraction.",
+      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
       "depends_on": [
         "A018",
         "C038",
         "C039",
-        "C040"
+        "C040",
+        "C041",
+        "C042",
+        "C043"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1671,11 +1684,18 @@
         "output/pdf/contractions.pdf",
         "results/heads.json",
         "results/heads-paper.json",
-        "formal/FrontierResearch/EndSealRoot.lean"
+        "formal/FrontierResearch/EndSealRoot.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/LiftHeadEscape.lean"
       ],
       "reviews": [
         "reviews/ends.md",
-        "reviews/heads.md"
+        "reviews/heads.md",
+        "reviews/count.md"
       ]
     },
     {
@@ -1716,7 +1736,7 @@
       "path": "research/claims/C040.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Test the case in which each term reaches only finitely many periodic targets without a root contraction.",
+      "next_step": "See C041 for the resulting obstruction and C042 for the limit of following a weak head path.",
       "depends_on": [
         "A019",
         "C038"
@@ -1739,6 +1759,173 @@
       ],
       "reviews": [
         "reviews/heads.md"
+      ]
+    },
+    {
+      "id": "A020",
+      "title": "Separate the weak head prefix from the internal suffix",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "See C043 for the exclusion of the second alternative.",
+      "depends_on": [
+        "C039",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountSplit.lean",
+        "formal/FrontierResearch/CountFactor.lean",
+        "formal/FrontierResearch/CountAvoid.lean",
+        "formal/FrontierResearch/CountRange.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/CountDrift.lean",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountExamples.lean",
+        "formal/FrontierResearch/CountControls.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/count.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "A necessary obstruction to finite avoidance",
+      "path": "research/claims/C041.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "See C043 for the exclusion of the second alternative.",
+      "depends_on": [
+        "A020",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountSplit.lean",
+        "formal/FrontierResearch/CountFactor.lean",
+        "formal/FrontierResearch/CountAvoid.lean",
+        "formal/FrontierResearch/CountRange.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/CountDrift.lean",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountExamples.lean",
+        "formal/FrontierResearch/CountControls.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/count.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "Transfer between weak head paths and its limit",
+      "path": "research/claims/C042.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Find a certificate that need not follow the weak head path of a transient ancestor.",
+      "depends_on": [
+        "A020",
+        "C041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountSplit.lean",
+        "formal/FrontierResearch/CountFactor.lean",
+        "formal/FrontierResearch/CountAvoid.lean",
+        "formal/FrontierResearch/CountRange.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/CountDrift.lean",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountExamples.lean",
+        "formal/FrontierResearch/CountControls.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/count.md"
+      ]
+    },
+    {
+      "id": "A021",
+      "title": "Lift a weak head prefix backwards around a development cycle",
+      "path": "research/approaches/A021.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
+      "depends_on": [
+        "C041",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountSplit.lean",
+        "formal/FrontierResearch/CountFactor.lean",
+        "formal/FrontierResearch/CountAvoid.lean",
+        "formal/FrontierResearch/CountRange.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/CountDrift.lean",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountExamples.lean",
+        "formal/FrontierResearch/CountControls.lean",
+        "formal/FrontierResearch/LiftHeadSplit.lean",
+        "formal/FrontierResearch/LiftHeadPath.lean",
+        "formal/FrontierResearch/LiftHeadLimit.lean",
+        "formal/FrontierResearch/LiftHeadCycle.lean",
+        "formal/FrontierResearch/LiftHeadEscape.lean",
+        "formal/FrontierResearch/LiftHeadControls.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/count.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Finite internal families imply finite avoidance",
+      "path": "research/claims/C043.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test return to periodic targets after finite deletion in classes admitting an infinite family of periodic internal descendants.",
+      "depends_on": [
+        "A021",
+        "C041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountSplit.lean",
+        "formal/FrontierResearch/CountFactor.lean",
+        "formal/FrontierResearch/CountAvoid.lean",
+        "formal/FrontierResearch/CountRange.lean",
+        "formal/FrontierResearch/CountTransport.lean",
+        "formal/FrontierResearch/CountDrift.lean",
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/CountExamples.lean",
+        "formal/FrontierResearch/CountControls.lean",
+        "formal/FrontierResearch/LiftHeadSplit.lean",
+        "formal/FrontierResearch/LiftHeadPath.lean",
+        "formal/FrontierResearch/LiftHeadLimit.lean",
+        "formal/FrontierResearch/LiftHeadCycle.lean",
+        "formal/FrontierResearch/LiftHeadEscape.lean",
+        "formal/FrontierResearch/LiftHeadControls.lean",
+        "results/lift.json",
+        "results/count.json",
+        "results/count-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/count.md"
       ]
     }
   ]
