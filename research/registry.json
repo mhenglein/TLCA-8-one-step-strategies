@@ -515,7 +515,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Seek an effective bound on reaching a target cycle using both periodic terms, or construct a strategy without exact comparison.",
+      "next_step": "Decide conversion on closed fixed points or bypass the comparison route.",
       "depends_on": [
         "A005",
         "C014",
@@ -537,7 +537,10 @@
         "C030",
         "C031",
         "C032",
-        "C033"
+        "C033",
+        "C034",
+        "C035",
+        "C036"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -574,7 +577,11 @@
         "formal/FrontierResearch/PeakResult.lean",
         "formal/FrontierResearch/PeakCost.lean",
         "results/peaks.json",
-        "results/peaks-paper.json"
+        "results/peaks-paper.json",
+        "formal/FrontierResearch/OriginLimit.lean",
+        "formal/FrontierResearch/RotorResult.lean",
+        "results/fixed.json",
+        "results/fixed-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -585,7 +592,8 @@
         "reviews/rays.md",
         "reviews/blocks.md",
         "reviews/projection.md",
-        "reviews/peaks.md"
+        "reviews/peaks.md",
+        "reviews/fixed.md"
       ]
     },
     {
@@ -1332,6 +1340,150 @@
       ],
       "reviews": [
         "reviews/peaks.md"
+      ]
+    },
+    {
+      "id": "A015",
+      "title": "Track labels that survive every development",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test invariants that retain binding and position.",
+      "depends_on": [
+        "C030",
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginTerm.lean",
+        "formal/FrontierResearch/OriginTriangle.lean",
+        "formal/FrontierResearch/OriginMarks.lean",
+        "formal/FrontierResearch/OriginKeep.lean",
+        "formal/FrontierResearch/OriginPalette.lean",
+        "formal/FrontierResearch/OriginLimit.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/fixed.json",
+        "results/fixed-paper.json"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Persistent constructor labels give an incomplete invariant",
+      "path": "research/claims/C034.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Separate surviving origins from the structure in which they occur.",
+      "depends_on": [
+        "A015",
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginTerm.lean",
+        "formal/FrontierResearch/OriginTriangle.lean",
+        "formal/FrontierResearch/OriginMarks.lean",
+        "formal/FrontierResearch/OriginKeep.lean",
+        "formal/FrontierResearch/OriginPalette.lean",
+        "formal/FrontierResearch/OriginLimit.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/fixed.json",
+        "results/fixed-paper.json"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "A016",
+      "title": "Rotate all phases into one closed fixed point",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test comparison on fixed root redexes.",
+      "depends_on": [
+        "C027",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RotorTerm.lean",
+        "formal/FrontierResearch/RotorFixed.lean",
+        "formal/FrontierResearch/RotorMap.lean",
+        "formal/FrontierResearch/RotorCode.lean",
+        "formal/FrontierResearch/RotorScope.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/RotorTest.lean",
+        "formal/FrontierResearch/RotorResult.lean",
+        "formal/FrontierResearch/RotorControls.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/fixed.json",
+        "results/fixed-paper.json"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "Encode periodic pairs by closed fixed points",
+      "path": "research/claims/C035.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use the closed fixed domain to test candidate algorithms.",
+      "depends_on": [
+        "A016"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RotorTerm.lean",
+        "formal/FrontierResearch/RotorFixed.lean",
+        "formal/FrontierResearch/RotorMap.lean",
+        "formal/FrontierResearch/RotorCode.lean",
+        "formal/FrontierResearch/RotorScope.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/RotorTest.lean",
+        "formal/FrontierResearch/RotorResult.lean",
+        "formal/FrontierResearch/RotorControls.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/fixed.json",
+        "results/fixed-paper.json"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Comparison on closed fixed points suffices",
+      "path": "research/claims/C036.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Construct a total test on that domain or bypass this route.",
+      "depends_on": [
+        "C035",
+        "C031",
+        "C027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RotorTerm.lean",
+        "formal/FrontierResearch/RotorFixed.lean",
+        "formal/FrontierResearch/RotorMap.lean",
+        "formal/FrontierResearch/RotorCode.lean",
+        "formal/FrontierResearch/RotorScope.lean",
+        "formal/FrontierResearch/Slot.lean",
+        "formal/FrontierResearch/RotorTest.lean",
+        "formal/FrontierResearch/RotorResult.lean",
+        "formal/FrontierResearch/RotorControls.lean",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/fixed.json",
+        "results/fixed-paper.json"
+      ],
+      "reviews": [
+        "reviews/fixed.md"
       ]
     }
   ]

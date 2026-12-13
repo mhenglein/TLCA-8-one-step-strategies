@@ -62,6 +62,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Check whether constructor origins control peak sizes.
 
+- [A015: Track labels that survive every development](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test invariants that retain binding and position.
+
+- [A016: Rotate all phases into one closed fixed point](../research/approaches/A016.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test comparison on fixed root redexes.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -196,6 +204,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Find an estimate allowing larger intermediate cycles.
 
+- [C034: Persistent constructor labels give an incomplete invariant](../research/claims/C034.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Separate surviving origins from the structure in which they occur.
+
+- [C035: Encode periodic pairs by closed fixed points](../research/claims/C035.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use the closed fixed domain to test candidate algorithms.
+
+- [C036: Comparison on closed fixed points suffices](../research/claims/C036.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Construct a total test on that domain or bypass this route.
+
 ## Experiments
 
 No records yet.
@@ -220,4 +240,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Seek an effective bound on reaching a target cycle using both periodic terms, or construct a strategy without exact comparison.
+  - Next: Decide conversion on closed fixed points or bypass the comparison route.

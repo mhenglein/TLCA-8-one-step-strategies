@@ -84,3 +84,9 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 ## Counterexamples to four size limits
 
 [Peak.Cut.separates](FrontierResearch/PeakCut.lean) checks every departure from a cycle by shifting to a chosen phase. [Peak.covers and Peak.exactList](FrontierResearch/PeakList.lean) characterize the list of parallel outcomes. [Peak.maxFailure and Peak.minFailure](FrontierResearch/PeakResult.lean) give examples with two independent copies. [Peak.sumFailure and Peak.meanFailure](FrontierResearch/PeakCost.lean) use a temporary extra argument, with [explicit size sums](FrontierResearch/PeakCarried.lean). These results concern paths through periodic terms. They do not refute the strategy. See [page 15](../output/pdf/contractions.pdf#page=15) and [the audit](../results/peaks.json).
+
+## Comparing closed fixed points
+
+[Rotor.Comparison](FrontierResearch/RotorTest.lean) requires totality on all pairs. Correctness is restricted to closed terms fixed by complete development. [Rotor.reduction, equivalence and sufficient](FrontierResearch/RotorResult.lean) give the exact encoding, equivalence to the periodic search bound, and the conditional implication to Q005. See [rotation](FrontierResearch/RotorFixed.lean), [numerical construction](FrontierResearch/RotorCode.lean), [reflection](FrontierResearch/Slot.lean) and [controls](FrontierResearch/RotorControls.lean). No unconditional test is supplied.
+
+[Origin.invariant](FrontierResearch/OriginKeep.lean) concerns constructor labels surviving all complete developments. [Origin.exactTest](FrontierResearch/OriginPalette.lean) uses a finite palette and a supplied positive return time. [Origin.limit](FrontierResearch/OriginLimit.lean) separates the test from conversion even on closed untagged fixed forks. See [Theorem 6 and the counterexample](../output/pdf/contractions.pdf#page=16) and [combined replay](../results/fixed.json).

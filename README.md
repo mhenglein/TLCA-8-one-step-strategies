@@ -25,12 +25,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[For each fixed m ≥ 1](research/claims/C032.md), one strategy joins all convertible pairs in every class with at most m cycles.** This includes classes with no periodic terms. Cycle lengths and the number of other reducts are unrestricted. The same program handles all [tagged classes](research/claims/C023.md).
 
-We still need one program covering all classes at once, or a proof that none exists. [A computable bound on a path between cycles would suffice](research/claims/C031.md). Neither [the periods alone](research/claims/C032.md) nor [four simple size limits](research/claims/C033.md) settle this search. See the [closed-term reduction](research/claims/C021.md) for an equivalent form of the full question.
+**What remains.** We need one program covering all classes at once, or a proof that none exists. [Theorem 6](output/pdf/contractions.pdf#page=16) shows that it would suffice to decide conversion on **closed terms that return after just one complete development**. We can [encode any periodic pair](research/claims/C035.md) this way. We have no [such test](research/claims/C036.md). [Tracking which labels survive](research/claims/C034.md) misses a difference even on two closed examples.
+
+The [closed-term strategy formulation](research/claims/C021.md) is equivalent to the full question. The [search bound](research/claims/C031.md) is equivalent to the test above. Neither [the periods alone](research/claims/C032.md) nor [four simple size limits](research/claims/C033.md) settle the search.
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/peaks.json) · [Paper checks](results/peaks-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/fixed.json) · [Paper checks](results/fixed-paper.json) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

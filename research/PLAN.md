@@ -53,4 +53,6 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [A014](approaches/A014.md) tests paths bounded by the larger endpoint score. [C033](claims/C033.md) gives explicit counterexamples for minimum, maximum, sum and mean syntax sizes on a cycle. This leaves the general criterion of C031 open.
 
-[Issue 42](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/42) traces surviving syntax constructors through duplication and erasure. Determine what comparison can recover from these origins and test the converse on actual periodic terms.
+[A015](approaches/A015.md) tests survival of constructor labels. [C034](claims/C034.md) gives a finite test for each palette and an example defeating all such tests. [A016](approaches/A016.md) rotates all phases into a single fixed point. [C035](claims/C035.md) proves fidelity and [C036](claims/C036.md) gives the equivalent comparison criterion on closed fixed points.
+
+[Issue 45](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/45) asks whether two convertible fixed root redexes always have convertible immediate components. Test the obstruction from contractions at the outer application, and check separately whether any resulting subproblems stay in the comparison domain.
