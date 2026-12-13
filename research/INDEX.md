@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?
 
+- [A025: Paths near a development orbit](../research/approaches/A025.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -292,6 +296,22 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.
 
+- [C048: Access to one weak head path at bounded orbit distance](../research/claims/C048.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?
+
+- [C049: Projection to a variable synchronizes all substitutions](../research/claims/C049.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Which other reductions preserve the development orbit from some round on?
+
+- [C050: Application can increase orbit distance from zero to any positive integer](../research/claims/C050.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the same distortion occur when both functions are recurrent?
+
+- [C051: A recurrent sequence of predecessors and a class satisfying finite avoidance](../research/claims/C051.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use periodicity of the starting terms to test the remaining obstruction in issue 71.
+
 ## Experiments
 
 No records yet.
@@ -316,8 +336,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Test the remaining cases in C047, compare closed fixed points, or rule out every total strategy.
+  - Next: Test the criterion in C048, compare closed fixed points or rule out every total strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.
+  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance? Check whether nonperiodic terms provide detours in the remaining repeating classes.

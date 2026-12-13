@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Test the remaining cases in C047, compare closed fixed points, or rule out every total strategy.",
+      "next_step": "Test the criterion in C048, compare closed fixed points or rule out every total strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -561,7 +561,11 @@
         "C044",
         "C045",
         "C046",
-        "C047"
+        "C047",
+        "C048",
+        "C049",
+        "C050",
+        "C051"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -626,7 +630,14 @@
         "formal/FrontierResearch/ContextAccess.lean",
         "formal/FrontierResearch/ContextPrefix.lean",
         "formal/FrontierResearch/ContextObstruction.lean",
-        "formal/FrontierResearch/ContextControls.lean"
+        "formal/FrontierResearch/ContextControls.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "formal/FrontierResearch/SyncVariable.lean",
+        "formal/FrontierResearch/SyncAccess.lean",
+        "formal/FrontierResearch/SyncDistance.lean",
+        "formal/FrontierResearch/SyncFamily.lean",
+        "formal/FrontierResearch/SyncControls.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -645,7 +656,8 @@
         "reviews/heads.md",
         "reviews/count.md",
         "reviews/detour.md",
-        "reviews/context.md"
+        "reviews/context.md",
+        "reviews/sync.md"
       ]
     },
     {
@@ -1681,7 +1693,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.",
+      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance? Check whether nonperiodic terms provide detours in the remaining repeating classes.",
       "depends_on": [
         "A018",
         "C038",
@@ -1693,7 +1705,11 @@
         "C044",
         "C045",
         "C046",
-        "C047"
+        "C047",
+        "C048",
+        "C049",
+        "C050",
+        "C051"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1720,14 +1736,22 @@
         "formal/FrontierResearch/ContextAccess.lean",
         "formal/FrontierResearch/ContextPrefix.lean",
         "formal/FrontierResearch/ContextObstruction.lean",
-        "formal/FrontierResearch/ContextControls.lean"
+        "formal/FrontierResearch/ContextControls.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "formal/FrontierResearch/SyncVariable.lean",
+        "formal/FrontierResearch/SyncAccess.lean",
+        "formal/FrontierResearch/SyncDistance.lean",
+        "formal/FrontierResearch/SyncFamily.lean",
+        "formal/FrontierResearch/SyncControls.lean"
       ],
       "reviews": [
         "reviews/ends.md",
         "reviews/heads.md",
         "reviews/count.md",
         "reviews/detour.md",
-        "reviews/context.md"
+        "reviews/context.md",
+        "reviews/sync.md"
       ]
     },
     {
@@ -2165,6 +2189,137 @@
       ],
       "reviews": [
         "reviews/context.md"
+      ]
+    },
+    {
+      "id": "A025",
+      "title": "Paths near a development orbit",
+      "path": "research/approaches/A025.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?",
+      "depends_on": [
+        "C039",
+        "C045",
+        "C046",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SyncAccess.lean",
+        "formal/FrontierResearch/SyncControls.lean",
+        "formal/FrontierResearch/SyncDelay.lean",
+        "formal/FrontierResearch/SyncDistance.lean",
+        "formal/FrontierResearch/SyncFamily.lean",
+        "formal/FrontierResearch/SyncHistory.lean",
+        "formal/FrontierResearch/SyncPattern.lean",
+        "formal/FrontierResearch/SyncRange.lean",
+        "formal/FrontierResearch/SyncSub.lean",
+        "formal/FrontierResearch/SyncVariable.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sync.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "Access to one weak head path at bounded orbit distance",
+      "path": "research/claims/C048.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?",
+      "depends_on": [
+        "A025",
+        "C046",
+        "C047"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SyncVariable.lean",
+        "formal/FrontierResearch/SyncRange.lean",
+        "formal/FrontierResearch/SyncAccess.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sync.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "Projection to a variable synchronizes all substitutions",
+      "path": "research/claims/C049.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Which other reductions preserve the development orbit from some round on?",
+      "depends_on": [
+        "A025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SyncPattern.lean",
+        "formal/FrontierResearch/SyncSub.lean",
+        "formal/FrontierResearch/SyncVariable.lean",
+        "formal/FrontierResearch/SyncAccess.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sync.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "Application can increase orbit distance from zero to any positive integer",
+      "path": "research/claims/C050.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can the same distortion occur when both functions are recurrent?",
+      "depends_on": [
+        "A025",
+        "C039",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SyncDelay.lean",
+        "formal/FrontierResearch/SyncDistance.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sync.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "A recurrent sequence of predecessors and a class satisfying finite avoidance",
+      "path": "research/claims/C051.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use periodicity of the starting terms to test the remaining obstruction in issue 71.",
+      "depends_on": [
+        "A025",
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SyncHistory.lean",
+        "formal/FrontierResearch/SyncFamily.lean",
+        "formal/FrontierResearch/SyncControls.lean",
+        "results/sync.json",
+        "results/sync-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sync.md"
       ]
     }
   ]

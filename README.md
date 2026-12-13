@@ -29,14 +29,16 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 [It suffices to test closed periodic root redexes](research/claims/C040.md). These have no free variables and allow a contraction at the outermost position. [Sections 14 and 15](output/pdf/contractions.pdf#page=22) prove the condition for several families.
 
-**[Section 16](output/pdf/contractions.pdf#page=28) proves one direction in the nonrepeating case.** Follow the weak head path by contracting at the root or continuing down the left side. If this path runs forever without repetition in the recurrent part of the class, then every sufficiently late position can reach almost all periodic targets while avoiding the forbidden set. [The gap](research/claims/C047.md) is getting to such a position from a periodic start. Repeating paths also need a general argument.
+[Section 16](output/pdf/contractions.pdf#page=28) handles one direction when the weak head path runs forever without repetition. This path contracts at the root when possible and otherwise follows the left side. Every sufficiently late position in a recurrent component can reach almost all periodic targets after the deletion.
 
-**What remains.** Prove either this condition or the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
+**[Section 17](output/pdf/contractions.pdf#page=32) tests the other direction.** In the nonrepeating case [it suffices](research/claims/C048.md) for infinitely many periodic starts to reach a single weak head path while staying within a fixed distance of their own development orbits. [A new example](research/claims/C051.md) works at distance zero. We do not know if the test always succeeds. Repeating paths also need a general argument.
+
+**What remains.** Prove the [finite deletion condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/context.json) · [Paper checks](results/context-paper.json) · [Section 16 review](reviews/context.md) · [Weak head review](reviews/count.md) · [Article reviews](reviews/journal.md) · [Component example](reviews/roots.md) · [Finite avoidance review](reviews/ends.md) · [Closed root review](reviews/heads.md) · [Research state and reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/sync.json) · [Paper checks](results/sync-paper.json) · [Section 17 review](reviews/sync.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.
