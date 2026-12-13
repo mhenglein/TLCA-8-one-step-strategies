@@ -1,3 +1,4 @@
+import FrontierResearch.AbstractExamples
 import FrontierResearch.Contracts
 import FrontierResearch.Legacy
 import FrontierResearch.Strengthening
@@ -141,3 +142,11 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Seed.restricted
 #print axioms FrontierResearch.Seed.finiteControl
 #print axioms FrontierResearch.Contracts.four
+#print axioms FrontierResearch.Rewriting.cofinal
+#print axioms FrontierResearch.Rewriting.Space.enumeration
+#print axioms FrontierResearch.Rewriting.Space.joining
+#print axioms FrontierResearch.Rewriting.lambdaMeeting
+#print axioms FrontierResearch.Rewriting.descentCofinal
+#print axioms FrontierResearch.Rewriting.descentEnumeration
+#print axioms FrontierResearch.Rewriting.descentMeeting
+#print axioms FrontierResearch.Rewriting.noEdge
