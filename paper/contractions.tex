@@ -791,6 +791,13 @@ the rotation. Each substitution avoids capture.
 It develops to $(\lambda y.K\,y\,(dB))\,(dA)$. If $A=m\,t$ and $B=m\,(dt)$
 for a variable $m$ and $d^2t=t$, this is the starting term.
 
+\subhead{Reading the Lean construction}
+Lean indexes a positive return time $p$ by $p-1$. Thus the product $rs$ on
+page 17 uses parameter $rs-1$ and exactly $rs$ slots. The term $K$ is
+\texttt{base} at this parameter. To obtain $F_j$, \texttt{build} takes that base,
+the remaining binder count $p-j$ and the reversed list $[A_j,\ldots,A_1]$.
+The list for $F_0$ is empty.
+
 \sources{
 \links{Terms}{\lean{RotorTerm}{11}{Add a slot}\quad\lean{RotorTerm}{15}{Rotation}\quad
  \lean{RotorTerm}{21}{Build}\quad\lean{RotorTerm}{79}{Base}}
@@ -808,7 +815,7 @@ lambdas to the de Bruijn trees without changing any index. This binds each free
 index to the same binder on both sides and preserves and reflects conversion. A common reduct under the prefix still has that prefix, which we
 can remove from both reductions. Development commutes with these lambdas.
 
-For a fresh variable $m$ use $A_i=m\,(d^{i-1}t)$ and write $E(t)=F_p(A_1,\ldots,A_p)$.
+After closure, index zero is fresh. Use it as $m$. Put $A_i=m\,(d^{i-1}t)$ and write $E(t)=F_p(A_1,\ldots,A_p)$.
 Use the same construction for $u$. When the proposed times are correct, both
 terms return after $p$ rounds, so page 16 makes both encodings fixed under $d$.
 The test receives the closed inputs $\lambda m.E(t)$ and $\lambda m.E(u)$.
@@ -854,12 +861,14 @@ Theorem 4, equivalent to the bound by Theorem 5.
  \lean{RotorTest}{79}{Warning}\quad\lean{RotorResult}{62}{Sufficiency}}}
 
 \pagehead{A limit\quad /\quad Constructor labels}{Which parts of a term survive?}
-Fix a finite palette. Give every application and abstraction a label from it. A contraction
+Fix a finite list of natural numbers as a palette. Label every application and
+abstraction from it. A contraction
 deletes the two constructors of the redex, copies labels with copied syntax and
 discards them with erased syntax. Variables carry no labels. A mark records
 the constructor kind and label. Ask whether there is a labelling for which
 a given finite set of marks occurs at every round of complete development,
-including round zero. Labels may repeat.
+including round zero. Labels may repeat. The test checks membership only,
+so repeated requirements have no extra effect.
 
 \textbf{Invariant.} Convertible recurrent terms agree on every such question.
 Indeed a parallel reduction lifts to any labelling of its source. The triangle
