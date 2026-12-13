@@ -2223,7 +2223,8 @@ Write $\delta(s,t)\le m$ if for some $i,j\ge 0$,
                         d^i s\Rightarrow^m d^j t .
 \]
 Use the least such $m$ as the distance and infinity if none exists.
-Zero distance means that the two development orbits intersect.
+The offsets $i,j$ may differ. Zero distance means that the two
+development orbits intersect.
 \end{definition}
 
 The inequality is monotone in $m$ by reflexivity of parallel reduction.
@@ -2242,21 +2243,21 @@ satisfy $\delta(t,f)\le m$ for some $f\in F$.
 \begin{proof}
 Treat one $f$ at a time. If there is such a $t$, then $f$ is
 convertible to it, so the orbit of $f$ eventually repeats.
-Fix a term $z$ occurring arbitrarily late on that orbit.
-By symmetry we have a chain of length $m$ from some iterate of
-$f$ to some iterate of $t$. Shift the chain until it starts at $z$.
-Only finitely many endpoints are possible by finite branching.
-Each periodic endpoint lies on just one finite cycle, which also
-contains $t$.
+Choose one periodic phase $z$ on that orbit. By symmetry we have
+a chain of length $m$ from some iterate of $f$ to an iterate of $t$.
+Develop the entire chain until it starts at $z$, which recurs
+arbitrarily late. Its endpoint is still an iterate of $t$.
+Finite branching gives only finitely many endpoints in $m$ parallel
+steps from $z$. Each lies on a single finite cycle containing $t$.
 \end{proof}
 
 \begin{theorem}\label{thm:touch}
 Let $x$ be recurrent with a weak head path running forever without
 repetition. Fix any $u\conv x$. Suppose that for some $m$ infinitely
-many distinct $t\in T(x)$ admit a path of ordinary contractions to
-a position on the weak head path of $u$, with
-$\delta(t,v)\le m$ at every vertex $v$ of the chosen path, including
-its endpoint. Then the class of $x$ satisfies \emph{(E)}.
+many distinct $t\in T(x)$ admit ordinary paths $t\red y$ ending on
+the weak head path of $u$. Require $\delta(t,v)\le m$ at every
+vertex $v$ of the chosen route from $t$, including $y$. Then the
+class of $x$ satisfies \emph{(E)}.
 \end{theorem}
 
 \begin{proof}
@@ -2270,15 +2271,17 @@ reduct of $x$, since $x\red t$, and its weak head path is clear.
 Continue by \cref{thm:uniform}.
 \end{proof}
 
-In particular, if this case fails, for each fixed $u$ and $m$ all but
-finitely many periodic starts must leave their respective balls of
-radius $m$ on \emph{every} route to the weak head path of $u$.
+If \emph{(E)} fails under the same recurrence and nonrepetition
+assumptions, fix any $u\conv x$ and $m$. For all but finitely many
+$t\in T(x)$, no route from $t$ to the weak head path of $u$ stays
+entirely within distance $m$ of $t$.
 
 \subsection{When a long reduction has distance zero}
 
 \begin{lemma}\label{lem:selector}
-Suppose $b\red p$ for a free variable $p$. There exists an $N$
-such that for every $n\ge N$ and every simultaneous substitution
+Suppose $b\red p$ for a free variable $p$. The following equality
+uses the same round on both sides. There exists an $N$ such that
+for every $n\ge N$ and every simultaneous substitution
 $\sigma$,
 \[
                       d^n(b[\sigma])=d^n(\sigma(p)).
@@ -2318,8 +2321,10 @@ application then has a free head and at least one argument, as required.
 Complete developments of $b$ reach $p$ by cofinality and normality.
 From that round on the test is the bare variable, where the comparison
 forces equality. For the path assertion, apply $\sigma$ to the
-original reduction of $b$. Every intermediate test still reduces to
-$p$, so all the filled terms have a common late iterate.
+original reduction of $b$. For each vertex $c$, including $p$,
+we have $c\red p$. Hence for sufficiently large $n$,
+$d^n(c[\sigma])=d^n(\sigma(p))=d^n(b[\sigma])$. Thus every
+substituted vertex has distance zero from the substituted start.
 \end{proof}
 
 For example, take $b=(\lambda x y.x)\,p\,(p\,p)$ and substitute $I$
@@ -2351,10 +2356,15 @@ $K=\lambda a.V\,V\,(a\,I)$ and $d(V\,V)=K$ one obtains
 by induction, since $a\,I^r$ is normal. The next development of
 $(d^{n+1}K)\,I$ is therefore $K\,A_{n+2}=P_{n+1}$, whereas $K\,I$
 develops to $P_0$. These fixed points are joined by $n+1$ parallel
-steps by \cref{prop:chain}. Any shorter chain between the orbits
-could be shifted until all its vertices were periodic, as in
-\cref{sec:path}. Each edge then changes the index by at most one,
-which is impossible.
+steps by \cref{prop:chain}. Conversely, take any parallel chain
+between the two orbits. Its intermediate terms need not be periodic.
+All are convertible to $P_0$, so each eventually becomes periodic
+under $d$. Develop the whole finite chain a common number of rounds
+past all these thresholds and past both endpoint delays. The edges
+survive by \cref{sec:path}. We now have a chain of the same length
+from $P_0$ to $P_{n+1}$ through periodic terms. By
+\cref{prop:chain} each edge changes the index by at most one, so
+there are at least $n+1$ edges.
 \end{proof}
 
 \subsection{An infinite sequence of predecessors}
@@ -2388,8 +2398,9 @@ reduces to $f_n$ by removing the outer factors. Furthermore,
 \]
 Hence the $q_n$ are all convertible to $f_0$ and have unbounded
 size. The displayed path runs through the $f_n$ of unbounded size,
-so determinism rules out repetition. Since $f_0$ is a reduct of the
-periodic $q_0$, it is recurrent.
+so determinism rules out repetition. The periodic term $q_0$ is
+recurrent. Each reduct of $f_0$ is also a reduct of $q_0$, so it
+returns to $q_0$ and thence to $f_0$.
 
 Replacing the final $f_n$ in $q_n$ by a fresh variable gives a test
 reducing to that variable. By \cref{lem:selector}, each $q_n$ can
@@ -2399,9 +2410,10 @@ Apply \cref{thm:touch} with $u=x=f_0$ and $m=0$.
 
 \begin{example}\label{ex:reverse}
 Put $X_0=f_0$ and $X_{j+1}=I\,X_j$. All these distinct terms are
-recurrent. Indeed, by developing only the innermost $f_0$ we have
-$X_j\Rightarrow X_{j+1}$. In the other direction,
-$X_{j+1}\to_h X_j$. For $j>0$ the parallel step is internal.
+recurrent. Indeed, developing only the innermost $f_0$ gives a
+parallel reduction $X_j\Rightarrow X_{j+1}$. Each $X_j$ is thus a
+reduct of $f_0$. One ordinary step takes $X_{j+1}\to_h X_j$.
+For $j>0$ the parallel step is internal.
 Projecting through the outer identity gives exactly the preceding
 parallel step in this sequence. Thus even an infinite sequence of
 compatible weak head predecessors can occur in a recurrent component
@@ -2486,8 +2498,13 @@ criterion incorporates these necessary conditions into
 
 In \cref{sec:sync}, \texttt{Near} expresses an upper bound, so
 \texttt{applied} includes both the achieved bound and its minimality.
-The equations for $J$ and $U$ use the local names \texttt{K} and
-\texttt{V} in \texttt{SyncHistory}. The last example uses an
+In \texttt{SyncHistory}, \texttt{V} denotes $U$, \texttt{K} denotes $J$,
+and \texttt{base n} denotes $f_n$. The term $q_n$ is \texttt{peak n},
+namely \texttt{stack (n+1) (base n)}. The theorem \texttt{family}
+gives closedness for $f_0$ and infinitude for periodic terms. The
+stronger conclusion about infinitely many fixed points follows
+from \texttt{stable}, \texttt{join}, \texttt{large} and \texttt{height}.
+The last example uses an
 internal parallel step under one outer identity. The residual
 description follows directly from that application rule.
 
@@ -2908,12 +2925,19 @@ For \cref{lem:selector,prop:distortion}, see
 \lean{SyncAccess}{50}{Path},
 \lean{SyncControls}{67}{Erasure},
 \lean{SyncDelay}{66}{Fixed point},
+\lean{SyncDistance}{17}{Common shift},
+\lean{SyncDistance}{29}{Index change},
 \lean{SyncDistance}{48}{Lower bound} and
 \lean{SyncDistance}{64}{Exact distance}.
 For \cref{thm:history,ex:reverse}, see
 \lean{SyncHistory}{39}{Fixed points},
 \lean{SyncHistory}{57}{Progress},
+\lean{SyncFamily}{21}{Membership},
+\lean{SyncFamily}{25}{Recurrence},
+\lean{SyncFamily}{30}{Size},
+\lean{SyncFamily}{34}{Stack size},
 \lean{SyncFamily}{58}{Radius zero},
+\lean{SyncFamily}{64}{Unbounded family},
 \lean{SyncFamily}{71}{Whole class},
 \lean{SyncControls}{24}{One development},
 \lean{SyncControls}{29}{Distinct terms} and
