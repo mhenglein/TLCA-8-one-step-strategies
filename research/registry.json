@@ -440,6 +440,86 @@
       "reviews": [
         "reviews/abstract.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Join orbits by contraction alone",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-8",
+      "status": "completed",
+      "next_step": "Study a stronger invariant for the non-singleton terminal case.",
+      "depends_on": [
+        "C010",
+        "C013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Contractions.lean",
+        "formal/FrontierResearch/Escape.lean",
+        "formal/FrontierResearch/StrictProgram.lean",
+        "formal/FrontierResearch/StrictExamples.lean",
+        "results/extensions.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C014",
+      "title": "Cofinality does not imply contraction-only joining",
+      "path": "research/claims/C014.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "A005",
+        "C002",
+        "C010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Contractions.lean",
+        "results/extensions.json"
+      ],
+      "reviews": [
+        "reviews/directed.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Compute directed meetings from a finite extension property",
+      "path": "research/claims/C015.md",
+      "owner": "Codex TLCA-8",
+      "status": "established",
+      "next_step": "Recheck after any change to the theorem statements.",
+      "depends_on": [
+        "A005",
+        "C013",
+        "C014"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Escape.lean",
+        "formal/FrontierResearch/StrictSchedule.lean",
+        "formal/FrontierResearch/StrictProgram.lean",
+        "formal/FrontierResearch/StrictExamples.lean",
+        "results/extensions.json"
+      ],
+      "reviews": [
+        "reviews/directed.md"
+      ]
+    },
+    {
+      "id": "Q005",
+      "title": "Can a total contraction strategy join every convertible pair?",
+      "path": "research/questions/Q005.md",
+      "owner": "Codex TLCA-8",
+      "status": "open",
+      "next_step": "Find a checkable invariant strong enough to preserve future mergers, or show no total recursive strategy exists.",
+      "depends_on": [
+        "A005",
+        "C014",
+        "C015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/StrictExamples.lean"
+      ],
+      "reviews": []
     }
   ]
 }

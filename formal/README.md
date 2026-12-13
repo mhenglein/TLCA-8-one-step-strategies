@@ -35,9 +35,15 @@ Start with [noTotalSelector](FrontierResearch.lean). The algorithm is one finite
 3. [RecursiveCompiler](FrontierResearch/RecursiveCompiler.lean) proves that every defined run reduces to the correct numeral after translation. No reflection of divergence is claimed. See [the proof](../research/claims/C008.md) and [controls](FrontierResearch/RecursiveControls.lean).
 4. [Bounds](FrontierResearch/Bounds.lean) independently specializes the earlier template interface via the same representation theorem. It includes the [closed-subtype result](../research/claims/C007.md). The direct arithmetic proof does not depend on that specialization.
 
-The [receipt](../results/limits.json) records the proof revision, checked file hashes and 139 exact inventories. The arithmetic impossibility theorem `noTotalSelector` uses `propext` and `Quot.sound`. Other proofs, including the positive search results, also use `Classical.choice`. Its role is in proofs. It supplies no runtime output. We give no automatic translation of arbitrary Lean programs into recursive codes.
+The [receipt](../results/extensions.json) records the proof revision, checked file hashes and 167 exact inventories. The arithmetic impossibility theorem `noTotalSelector` uses `propext` and `Quot.sound`. Other proofs, including the positive search results, also use `Classical.choice`. Its role is in proofs. It supplies no runtime output. We give no automatic translation of arbitrary Lean programs into recursive codes.
 
 
 ## Additional limits
 
 [MeetingTime](FrontierResearch/MeetingTime.lean) defeats every total recursive limit on either index of a genuine meeting. [Seed](FrontierResearch/Seed.lean) shows why selecting the start of a covering orbit would decide conversion to a fixed B. These results and the [historical template statements](FrontierResearch/Legacy.lean) are checked separately from the main proof. The program model is specified directly, with no assertion about the efficiency of enumerating finite tables.
+
+## Abstract and contraction-only results
+
+[Abstract](FrontierResearch/Abstract.lean) gives the hypotheses for cofinality and enumeration. [AbstractMeeting](FrontierResearch/AbstractMeeting.lean) proves joining from fresh predecessors and Church-Rosser. See [the examples](FrontierResearch/AbstractExamples.lean) for beta, numerical descent and the empty relation.
+
+[Strict.separation](FrontierResearch/Contractions.lean) exhibits an effective cofinal function that keeps two convertible closed terms apart. [Escape.merge](FrontierResearch/Escape.lean) gives two sufficient cases for a permanent meeting. [The schedule](FrontierResearch/StrictSchedule.lean) and [numerical proof](FrontierResearch/StrictProgram.lean) require that every valid safe table be extendible. [StrictExamples.blocked](FrontierResearch/StrictExamples.lean) refutes this premise for beta. None of the four original results depends on this assumption.

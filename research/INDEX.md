@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / conversion
   - Next: See C003 for the earlier attempt and the replacement.
 
+- [A005: Join orbits by contraction alone](../research/approaches/A005.md) (completed)
+  - Owner: Codex TLCA-8
+  - Next: Study a stronger invariant for the non-singleton terminal case.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -76,6 +80,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8
   - Next: Recheck after any change to the theorem statements.
 
+- [C014: Cofinality does not imply contraction-only joining](../research/claims/C014.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
+- [C015: Compute directed meetings from a finite extension property](../research/claims/C015.md) (established)
+  - Owner: Codex TLCA-8
+  - Next: Recheck after any change to the theorem statements.
+
 ## Experiments
 
 No records yet.
@@ -97,3 +109,7 @@ No records yet.
 - [Q004: Confluence function: separate totality from promised search](../research/questions/Q004.md) (resolved)
   - Owner: Codex TLCA-8 / confluence
   - Next: See C005 for the proof and limits.
+
+- [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
+  - Owner: Codex TLCA-8
+  - Next: Find a checkable invariant strong enough to preserve future mergers, or show no total recursive strategy exists.

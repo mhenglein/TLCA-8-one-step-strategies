@@ -1,8 +1,8 @@
 # TLCA 8 · Effective one-step strategies
 
-[Four-page paper](output/pdf/one-step.pdf) · [Four Lean theorems](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
+[Four-page paper](output/pdf/one-step.pdf) · [Technical appendix](research/appendix.md) · [Combined Lean theorem](formal/FrontierResearch.lean) · [Original question](https://tlca.di.unito.it/opltlca/problem8.pdf) · [Source guide](sources/README.md)
 
-**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. The [clean verification](results/limits.json) passed 139 exact axiom checks and fresh kernel replay.
+**All four results transfer under Statman’s definitions.** The first three give algorithms. The fourth proves that no algorithm can always return a common reduct on convertible inputs and still halt on every pair. Lean checks one total recursive program for each positive result. The [clean verification](results/extensions.json) passed 167 exact axiom checks and fresh kernel replay.
 
 Take M = Ω (I I), where Ω reduces to itself and I is the identity. Contracting Ω leaves M unchanged. A function that sees only M will make that same choice forever. To catch up with the alternative reduction to Ω I, it must contract I I instead.
 
@@ -21,15 +21,20 @@ The [precise statements](research/problem.md) matter. Church-Rosser here permits
 
 * No total algorithm can give a [deadline for either meeting index](research/claims/C011.md), even with the other input fixed.
 * A covering seed exists for each class. [No total algorithm can select it](research/claims/C012.md), even with correctness required only on closed inputs.
-
 * The same joining algorithm works for any [nonempty finite family](research/claims/C006.md) of mutually convertible terms. Members can take different numbers of steps.
 * The unrestricted enumeration and joining algorithms can introduce free variables. The [closed-only constructions](research/claims/C007.md) keep every intermediate term closed.
 * Even fixing one closed input, no total algorithm can bound the size of the smallest common reduct on joinable closed pairs. Lean [translates recursive programs](research/claims/C008.md) and checks the argument on a [bijective numbering of terms](research/claims/C009.md).
 
 The [combined theorem](formal/FrontierResearch.lean) uses finite recursive programs on arithmetic tree codes for all four statements. The [effectiveness proof](research/claims/C010.md) covers the original strategies and their closed-term versions. See the [formal scope](formal/README.md) and [independent AI review](reviews/uniform.md). No priority or external peer review claim is made.
 
+## Where the results extend
+
+[Three abstract theorems](research/claims/C013.md) separate the assumptions that give cofinality, enumeration and joining. The proofs apply beyond lambda calculus.
+
+**Can both orbits use contractions alone?** [This stronger question](research/questions/Q005.md) remains open here. A [four-term counterexample](research/claims/C014.md) shows why a cofinal strategy can still miss a meeting. A [conditional theorem](research/claims/C015.md) constructs a recursive meeting strategy whenever finite choices can always be extended. The example also explains why the current choice rule cannot guarantee this for all beta terms.
+
 ## Check the proof
 
-With Lean 4.33.1 and Python 3, run `./formal/check.sh`. This compiles from scratch, compares the exact axiom sets and replays the kernel. See the [paper build](paper/README.md), [reader objections](reviews/first-reader.md), [research state](STATE.md), [index](research/INDEX.md) and [contribution guide](CONTRIBUTING.md).
+With Lean 4.33.1 and Python 3, run `./formal/check.sh`. This compiles from scratch, compares the exact axiom sets and replays the kernel. See the [paper build](paper/README.md), [paper review](reviews/exposition.md), [formal review](reviews/limits.md), [research state](STATE.md), [index](research/INDEX.md) and [contribution guide](CONTRIBUTING.md).
 
 AI-assisted project based on the [frontier research template](https://github.com/mhenglein/frontier-research-template).
