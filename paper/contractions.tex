@@ -21,6 +21,8 @@ We build the function by extending finite tables. A constraint on consecutive
 blocks of accessible iterates prevents the choices from separating two orbits
 on a cycle. A total test for conversion on closed fixed points of complete
 development would suffice to remove the bound on the number of cycles.
+A second sufficient condition asks for paths around finite sets of terms.
+We verify it in one class with infinitely many cycles.
 We give a separate equivalent formulation of the general question using only
 closed terms and show why a computable deadline for meeting is impossible.
 \end{abstract}
@@ -105,6 +107,12 @@ At most $m-1$ edges then suffice to enter a prescribed cycle.
 \Cref{thm:fixed} replaces the search for a general bound by comparison of
 closed fixed points. We have no such comparison, and we have no proof
 that every strategy satisfying \eqref{eq:join} must provide one.
+
+There is another route. By \cref{thm:escape}, it would suffice that in
+each class with infinitely many periodic terms, after any finite deletion
+some remaining periodic term can still reach all but finitely many of them.
+We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
+The general case remains open.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1031,19 +1039,238 @@ conversion of every pair of closed fixed points. A negative answer to that
 comparison problem would leave \eqref{eq:join} unresolved. The exact
 equivalence in \cref{thm:restricted} applies independently of that approach.
 
+\section{Paths around a finite set}\label{sec:ends}
+
+Can we avoid the comparison of periodic terms altogether? The following
+condition asks only for existence of paths in the original reduction graph.
+It makes no effectiveness assumption.
+
+\begin{definition}\label{def:escape}
+A class satisfies \emph{(E)} if for every finite set $F$ of terms there is
+a periodic $s$ in the class outside $F$ from which all but finitely many
+periodic terms of the class can be reached by contractions avoiding $F$.
+Avoidance includes both endpoints. The exceptions may depend on $F$ and $s$.
+\end{definition}
+
+\begin{theorem}\label{thm:escape}
+Suppose every class with infinitely many periodic terms satisfies \emph{(E)}.
+Then there is a single total recursive cofinal strategy satisfying
+\eqref{eq:join}.
+\end{theorem}
+
+A choice at one key can obstruct a path through it. We allow that choice to
+lose access to a finite set of periodic points, provided it can still join
+each of them. This trade makes finite evidence sufficient. We first show
+how to recover both guarantees from the evidence. We use (E) only when
+extending the table.
+
+\subsection{The finite evidence}
+
+Use a safe table as in \cref{def:safe}. Say $u$ and $t$ \emph{share}
+if $u\,P^*w$ and $t\,P^*w$ for some $w$. Sharing need not be transitive.
+Write $S_b(u)$ for the ball of reducts within $b$ contractions and recall
+$B(t)=S_{\operatorname{size}(t)}(t)$. A table is \emph{ready} if at each
+key $u$ it has witnesses to the following two requirements.
+\begin{enumerate}
+\item Either $u$ has an allowed path to a periodic point, or for every
+$v\in B(u)$ there is an $i\ge0$ with $u\,P^*v_i$.
+\item For some $b\ge0$ every $t\in S_b(u)$ shares with $u$. For each such
+$t$ and every $v\in B(t)$ exhibit $k\ge0$ such that
+\[
+    v_k\in S_b(u) \quad\text{or}\quad u\,P^*v_k .
+\]
+Each skipped term $v_i$ with $0\le i<k$ must share with $u$.
+\end{enumerate}
+The radius can vary with the key. A return time certifies periodicity.
+There is no test of whether two given keys are convertible.
+
+\begin{lemma}\label{lem:almost}
+For a ready table every start $x$ shares with each periodic point in
+its class. There is one finite set $L$ for the table such that $x$
+has an allowed path to every such point outside $L$.
+\end{lemma}
+
+\begin{proof}
+Choose one set of witnesses per key. Let $L$ include their balls $S_b(u)$
+and all skipped terms. Call $t$ available from $x$ if $x\,P^*t$ or if
+$t\in S_b(u)$ for some key $u$ with $x\,P^*u$.
+
+Given an available $t$ and $t\Rightarrow v$, some $v_k$ is available,
+and every $v_i$ for $i<k$ lies in $L$ and shares with $x$.
+For a ball member this follows from requirement 2, prefixing the allowed
+path to $u$ on one side of each meeting. Otherwise serialize the parallel
+step from $t$. If no key intervenes, use $k=0$. At the first key $u$
+the target $v$ belongs to $B(u)$ by \cref{sec:fresh}. Apply requirement 2
+at $u\in S_b(u)$.
+
+For a periodic $z$ convertible to $x$, recurrence gives $x\red z$.
+Some $z_i$ is available. Indeed, induct along this reduction, starting
+at index zero. From an available $a_i$ and an edge $a\to b$, use
+$a_i\Rightarrow b_i$ and the preceding observation to obtain an available
+$b_{i+k}$. Choose $j\ge i$ with $z_j=z$. Apply the observation to
+successive developments $z_h\Rightarrow z_{h+1}$ starting at $h=i$.
+The index increases by at least one. If we pass $j$, the skipped term
+$z_j$ lies in $L$ and shares with $x$. If we reach $j$, availability
+gives either actual access or membership in a ball whose key is
+reachable from $x$. The latter again gives sharing and membership in $L$.
+\end{proof}
+
+\begin{lemma}\label{lem:ready}
+In a ready table any finite family of convertible terms has a common
+destination by allowed paths.
+\end{lemma}
+\begin{proof}
+In a nonrepeating class every key must use the iterate option in
+requirement 1. Apply \cref{sec:access}. In a repeating class each $x$
+can reach some periodic point $z$ by allowed paths. If a reachable key
+supplies such a path, use it. Otherwise attempt successive developments
+from $x$. At an interruption the iterate option advances the index by
+at least one. All sufficiently late iterates are periodic. Now $z$ shares
+with any other start by \cref{lem:almost}. Prefix the path from $x$ to $z$.
+For a finite family, repeat this pair argument at the current common
+destination, extending all paths already obtained.
+\end{proof}
+
+\subsection{Moving the common destination}
+
+\begin{proof}[Proof of \cref{thm:escape}]
+For a requested convertible pair $x,y$, we extend the table to serve
+$x$ and fix paths from both to a common destination. Change only their
+class, and include all its old keys among the starts. Install allowed
+paths backwards, preserving prior choices and using any installed suffix
+already leading to the common destination. Each new key then has a fixed
+path to that destination too.
+
+In a nonrepeating class use the extension of \cref{thm:fresh}.
+It restores requirement 1. The late-iterate argument then gives sharing
+and witnesses for requirement 2 with $b=0$.
+
+If there are finitely many periodic terms and at least one, use
+\cref{lem:ready} and continue to an accessible periodic point $w$.
+Install the paths to $w$. If a reducible $x$ still has no assignment,
+then $x=w$. Give it any contraction. The fixed paths can still stop there.
+
+Suppose there are infinitely many periodic terms. Write $K$ for the old
+keys. Apply (E) to $K\cup L$, with $L$ from \cref{lem:almost}.
+This gives a periodic $s_0$ accessible from all starts, with paths to
+all but finitely many periodic terms avoiding $K$. Install the paths to
+$s_0$ temporarily. Let $F_1$ contain exactly $x$ and the current keys.
+A point is \emph{good} if it lies outside $F_1$ and reaches all but
+finitely many periodic terms of the class while avoiding $F_1$.
+
+Enlarge $F_1$ by the finite exceptions for $s_0$ and apply (E) again.
+We obtain a good point reachable from $s_0$ by a path avoiding $K$.
+Move the common destination along this path to its first good point $w$.
+At each step assign the outgoing edge at the current destination,
+possibly replacing a temporary choice. Any fixed path to it can stop
+at its first visit and then take the new edge. Thus all starts and keys
+in the class still have fixed paths to the current destination.
+All good points remain unassigned, since we stop before writing at $w$.
+Also $w\ne x$, so $x$ has received a step.
+
+The newly written prefix might appear to obstruct the paths promised
+at $w$. Apply (E) once more, forbidding $F_1$, all final keys and the
+finite exceptions for $w$. The selected periodic $s$ can be reached
+from $w$ while avoiding $F_1$. Every vertex on this last path is good,
+since it can continue to $s$ and use the paths from $s$ avoiding $F_1$.
+The path is therefore allowed. The paths from $s$ avoiding all final keys
+show that $w$ still has allowed access to all but finitely many periodic
+terms in the class.
+
+In either repeating case $w$ is a reduct of a periodic term and hence
+recurrent. Every class member reduces to $w$. In particular $w\in D(\dev{x})$.
+Every member also has an allowed path to $w$. Follow an ordinary reduction
+until meeting a key, then use its fixed path. This gives safety and sharing.
+There is an accessible periodic point from $w$, and only finitely many
+periodic exceptions. At each key take $b$ large enough to include all
+exceptions, possible since each is recurrent. For every required $v$
+take a periodic $v_k$. It lies in the ball or is accessible through $w$.
+All skipped terms share at $w$. Thus the table is ready again. Paths in
+other classes never encounter a changed entry.
+
+Finally start with the empty table and use the schedule in
+\cref{app:commitments}. At stage $n$ consider every pair in the growing
+finite syntax cover at depth $n$. Request its meeting if a common reduct
+has been witnessed by that depth. Otherwise pair the first term with
+itself. Every convertible pair eventually has a witness. Search for a finite extension with the certificates,
+service and fixed meeting just proved possible. The program enumerates
+finite witnesses only. It never decides which case applies or asks for
+a witness to (E). Each assignment is permanent after its request.
+Replaying through the first stage covering the input gives the required
+total function.
+\end{proof}
+
+\subsection{An infinite class where the condition holds}
+
+\begin{proposition}\label{prop:chain}
+In the class of \cref{ex:infinite}, put $A_0=I$, $A_{n+1}=A_n\,I$
+and $P_n=K\,A_{n+1}$. The periodic points are exactly the $P_n$.
+Moreover $P_n\Rightarrow P_j$ exactly when \({\lvert n-j\rvert\le 1}\).
+The class satisfies \emph{(E)}.
+\end{proposition}
+\begin{proof}
+Every $P_n$ is fixed. A parallel step on $A_{n+1}$ keeps it or shortens it
+to $A_n$, since only the first $I\,I$ can contract. Put
+$J=V\,V$ and $H=\lambda a.K\,(a\,I)$. A parallel step on $P_n$
+can contract $J$ under the binder, or the outer redex, or both or neither.
+Its possible results, for $r=n,n+1$, are
+\[
+       K\,A_r,\qquad H\,A_r,\qquad J\,A_{r+1},\qquad K\,A_{r+1}.
+\]
+The boundary term $K\,I$ develops to $P_0$. Also
+$d(H\,A_r)=P_{\max(1,r)}$ and $d(J\,A_{r+1})=K\,A_r$.
+Thus the middle two terms and $K\,I$ eventually reach
+fixed points distinct from their starting terms and cannot be periodic. Only the asserted indices remain.
+All are attained. By \cref{sec:path} every periodic point in this class
+is connected to $P_0$ through periodic parallel successors, proving
+exhaustiveness.
+
+Ordinary steps give
+\[
+    P_{n+1}\to P_n,\qquad P_n\to J\,A_{n+2}\to P_{n+1}.
+\]
+Both sequences $P_n$ and $J\,A_{n+2}$ are injectively indexed.
+Beyond a finite prefix the two paths therefore avoid any given finite
+set of terms. This proves (E).
+\end{proof}
+
+\begin{remark}\label{rem:ends}
+A sufficient graph condition can be stated on the cycles of
+\cref{sec:path}. Join two cycles if a parallel edge connects phases.
+The triangle makes adjacency symmetric. Simultaneous development
+allows departure from any phase. This graph is connected and locally
+finite. Suppose that deleting any finite set of cycles leaves exactly
+one infinite component. Given forbidden terms $F$, delete the cycles
+meeting $\bigcup_{u\in F}B(u)$. Only finitely many components remain,
+since each touches the deleted set when it is nonempty. All but finitely
+many phases therefore lie in the infinite component. They communicate
+by parallel paths within it, using $d$ to move between phases.
+Each such edge serializes without visiting $F$, since its endpoint
+would otherwise belong to a deleted cycle. This gives (E).
+\end{remark}
+
+We do not know whether (E) always holds in infinite periodic classes.
+By \cref{thm:escape}, a negative answer to \eqref{eq:join} would require
+one such class and a finite set $F$ for which every remaining periodic
+start misses infinitely many periodic targets when avoiding $F$.
+Finding this obstruction alone would leave the strategy question open.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the six principal theorems and the counterexamples above.
-\Cref{cor:untagged} is an ordinary deduction from the checked results.
+Lean checks the seven principal theorems and the counterexamples above.
+\Cref{thm:escape} has an explicit unproved premise.
+The graph criterion of \cref{rem:ends} and \cref{cor:untagged}
+are ordinary deductions on paper.
 The historical attributions come from the \repo{sources/README.md}{source notes}.
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/roots.json}{recorded replay} adds the component
-counterexample to the \repo{results/fixed.json}{earlier audit}, which includes
-the original four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 615 declarations and
+The \repo{results/ends.json}{recorded replay} extends the
+\repo{results/roots.json}{component counterexample} and the
+\repo{results/fixed.json}{earlier audit}, which includes the original
+four answers. It checks the
+\repo{formal/audit.json}{exact axiom inventories} of 678 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1060,7 +1287,11 @@ $[A_j,\ldots,A_1]$. The list for $F_0$ is empty.
 
 \subsection{Declaration index}
 
-Except for the final group, the links below refer to
+The Lean path predicate for avoidance checks the source of each edge.
+Excluding the forbidden targets costs only finitely many exceptions.
+This gives exactly \cref{def:escape}.
+
+Unless otherwise specified, the links below refer to
 \href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
 The links follow the mathematical argument, including the auxiliary examples.
 
@@ -1269,6 +1500,41 @@ In \href{\project/tree/\proofrev/formal}{revision \texttt{af40adb}} see
 \lean{RootPair}{40}{Functions},
 \lean{RootPair}{58}{Arguments} and
 \lean{RootPair}{66}{Counterexample}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{238458f57600c6bfef63e4e176433f48b7f73b06}
+\paragraph{Paths around a finite set.}
+In \href{\project/tree/\proofrev/formal}{revision \texttt{238458f}} see
+\lean{EndAccess}{13}{First requirement},
+\lean{EndAccess}{20}{Finite balls},
+\lean{EndAccess}{83}{Access},
+\lean{EndMeet}{42}{Finite exceptions},
+\lean{EndMeet}{52}{Sharing},
+\lean{EndMeet}{70}{Periodic destination} and
+\lean{EndMeet}{101}{Meeting}.
+For the extension see
+\lean{EndAvoid}{26}{Condition (E)},
+\lean{EndAvoid}{46}{First good point},
+\lean{EndAvoid}{75}{Access after installation},
+\lean{EndRenew}{71}{Renewal},
+\lean{EndExtend}{30}{Finite case},
+\lean{EndExtend}{45}{Infinite case},
+\lean{EndExtend}{59}{All cases},
+\lean{EndProbe}{51}{Search rule},
+\lean{EndProgram}{39}{Computability} and
+\lean{EndProgram}{44}{Conditional theorem}.
+
+\paragraph{Identity chains and controls.}
+\lean{EndChain}{66}{Neighbours},
+\lean{EndChain}{87}{Exhaustion},
+\lean{EndChainTail}{24}{Exact edges},
+\lean{EndChainTail}{56}{Avoidance},
+\lean{EndChainTail}{69}{Infinitude},
+\lean{EndChainTail}{74}{Condition in this class},
+\lean{EndControls}{20}{Nonempty table},
+\lean{EndControls}{29}{Rejected loops} and
+\lean{EndControls}{43}{Necessary obstruction}.
 \endgroup
 
 \subsection{Supporting records}
