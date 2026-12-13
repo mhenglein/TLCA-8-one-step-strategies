@@ -35,4 +35,6 @@ The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cove
 
 [A008](approaches/A008.md) reduces Q005 exactly to finding [one cofinal strategy that joins recurrent forks](claims/C020.md). This leaves a question about ordinary beta steps in recurrent components.
 
+[A009](approaches/A009.md) removes open inputs from the required behavior and stationary steps from the fork test. [C021](claims/C021.md) gives the new equivalence. [C022](claims/C022.md) improves the guarantee and checks that delayed comparisons still obstruct this approach.
+
 Next isolate a property of actual beta steps that keeps later connections available after a finite commitment, or build a beta term forcing two permanent, incompatible choices. Conversion steps and bounded comparison tests do not suffice. The original four targets remain unchanged.

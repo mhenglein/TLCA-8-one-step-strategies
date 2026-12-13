@@ -510,7 +510,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Construct or refute a single total recursive cofinal contraction strategy joining all convertible recurrent forks.",
+      "next_step": "Find or refute one recursive rule for closed inputs satisfying the three conditions of Proper.Restricted.",
       "depends_on": [
         "A005",
         "C014",
@@ -519,7 +519,9 @@
         "C017",
         "C018",
         "C019",
-        "C020"
+        "C020",
+        "C021",
+        "C022"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -527,11 +529,16 @@
         "results/recurrence.json",
         "formal/FrontierResearch/TailProgram.lean",
         "paper/recurrent-forks.md",
-        "results/forks.json"
+        "results/forks.json",
+        "formal/FrontierResearch/ProperRule.lean",
+        "formal/FrontierResearch/ProperJoin.lean",
+        "paper/proper-forks.md",
+        "results/proper-forks.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
-        "reviews/forks.md"
+        "reviews/forks.md",
+        "reviews/proper-forks.md"
       ]
     },
     {
@@ -734,6 +741,86 @@
       ],
       "reviews": [
         "reviews/forks.md"
+      ]
+    },
+    {
+      "id": "A009",
+      "title": "Separate changing contractions and close the inputs",
+      "path": "research/approaches/A009.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Test whether paths to complete developments preserve future connections.",
+      "depends_on": [
+        "C017",
+        "C018",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Closed.lean",
+        "formal/FrontierResearch/ProperRule.lean",
+        "formal/FrontierResearch/ProperScope.lean",
+        "formal/FrontierResearch/ProperLift.lean",
+        "formal/FrontierResearch/ProperJoin.lean",
+        "formal/FrontierResearch/ProperSystem.lean",
+        "formal/FrontierResearch/ProperBound.lean",
+        "formal/FrontierResearch/SwitchDiagonal.lean",
+        "formal/FrontierResearch/ProperLimits.lean",
+        "formal/FrontierResearch/ProperExamples.lean",
+        "paper/proper-forks.md",
+        "results/proper-forks.json"
+      ],
+      "reviews": [
+        "reviews/proper-forks.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "It suffices to join closed recurrent forks with two changing steps",
+      "path": "research/claims/C021.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Construct or rule out a map satisfying the three closed-input requirements.",
+      "depends_on": [
+        "A009",
+        "C020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Closed.lean",
+        "formal/FrontierResearch/ProperRule.lean",
+        "formal/FrontierResearch/ProperScope.lean",
+        "formal/FrontierResearch/ProperLift.lean",
+        "formal/FrontierResearch/ProperJoin.lean",
+        "formal/FrontierResearch/ProperExamples.lean",
+        "paper/proper-forks.md",
+        "results/proper-forks.json"
+      ],
+      "reviews": [
+        "reviews/proper-forks.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Only distant proper forks need remain exceptional",
+      "path": "research/claims/C022.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test exact joining on the delayed switch pairs without a Boolean comparison.",
+      "depends_on": [
+        "A009",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProperSystem.lean",
+        "formal/FrontierResearch/ProperBound.lean",
+        "formal/FrontierResearch/SwitchDiagonal.lean",
+        "formal/FrontierResearch/ProperLimits.lean",
+        "formal/FrontierResearch/ProperExamples.lean",
+        "paper/proper-forks.md",
+        "results/proper-forks.json"
+      ],
+      "reviews": [
+        "reviews/proper-forks.md"
       ]
     }
   ]

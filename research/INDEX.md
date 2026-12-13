@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Find a cofinal guide on beta with the recurrent meeting property.
 
+- [A009: Separate changing contractions and close the inputs](../research/approaches/A009.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test whether paths to complete developments preserve future connections.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -120,6 +124,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Apply the reduction to the remaining beta-specific question.
 
+- [C021: It suffices to join closed recurrent forks with two changing steps](../research/claims/C021.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Construct or rule out a map satisfying the three closed-input requirements.
+
+- [C022: Only distant proper forks need remain exceptional](../research/claims/C022.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test exact joining on the delayed switch pairs without a Boolean comparison.
+
 ## Experiments
 
 No records yet.
@@ -144,4 +156,4 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Construct or refute a single total recursive cofinal contraction strategy joining all convertible recurrent forks.
+  - Next: Find or refute one recursive rule for closed inputs satisfying the three conditions of Proper.Restricted.
