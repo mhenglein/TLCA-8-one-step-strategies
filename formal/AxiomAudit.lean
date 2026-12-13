@@ -1,3 +1,4 @@
+import FrontierResearch.PeakCost
 import FrontierResearch.PhaseExamples
 import FrontierResearch.BlockExample
 import FrontierResearch.RayPair
@@ -485,3 +486,50 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Phase.adjacent
 #print axioms FrontierResearch.Phase.transient
 #print axioms FrontierResearch.Phase.noFirst
+#print axioms FrontierResearch.Peak.smallStable
+#print axioms FrontierResearch.Peak.boundedStable
+#print axioms FrontierResearch.Peak.Cut.edge
+#print axioms FrontierResearch.Peak.Cut.separates
+#print axioms FrontierResearch.Peak.neverSmall
+#print axioms FrontierResearch.Peak.allBounded
+#print axioms FrontierResearch.Peak.outside
+#print axioms FrontierResearch.Peak.covers
+#print axioms FrontierResearch.Peak.exactList
+#print axioms FrontierResearch.Peak.connected
+#print axioms FrontierResearch.Peak.fixedSix
+#print axioms FrontierResearch.Peak.fixedEight
+#print axioms FrontierResearch.Peak.sixList
+#print axioms FrontierResearch.Peak.eightList
+#print axioms FrontierResearch.Peak.maxCut
+#print axioms FrontierResearch.Peak.maxFailure
+#print axioms FrontierResearch.Peak.minCut
+#print axioms FrontierResearch.Peak.minFailure
+#print axioms FrontierResearch.Peak.rotate
+#print axioms FrontierResearch.Peak.Least.unique
+#print axioms FrontierResearch.Peak.Least.move
+#print axioms FrontierResearch.Peak.costStable
+#print axioms FrontierResearch.Peak.cost
+#print axioms FrontierResearch.Peak.afterCut
+#print axioms FrontierResearch.Peak.connect
+#print axioms FrontierResearch.Peak.leastSix
+#print axioms FrontierResearch.Peak.leastZero
+#print axioms FrontierResearch.Peak.leastThree
+#print axioms FrontierResearch.Peak.leastFour
+#print axioms FrontierResearch.Peak.leastFive
+#print axioms FrontierResearch.Peak.allEight
+#print axioms FrontierResearch.Peak.closedStar
+#print axioms FrontierResearch.Peak.closeA
+#print axioms FrontierResearch.Peak.advance
+#print axioms FrontierResearch.Peak.discard
+#print axioms FrontierResearch.Peak.stayStep
+#print axioms FrontierResearch.Peak.moveA
+#print axioms FrontierResearch.Peak.moveD
+#print axioms FrontierResearch.Peak.sums
+#print axioms FrontierResearch.Peak.stays
+#print axioms FrontierResearch.Peak.shifts
+#print axioms FrontierResearch.Peak.advances
+#print axioms FrontierResearch.Peak.both
+#print axioms FrontierResearch.Peak.costCut
+#print axioms FrontierResearch.Peak.failure
+#print axioms FrontierResearch.Peak.sumFailure
+#print axioms FrontierResearch.Peak.meanFailure
