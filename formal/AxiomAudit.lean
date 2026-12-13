@@ -1,3 +1,4 @@
+import FrontierResearch.RayPair
 import FrontierResearch.ClockChecks
 import FrontierResearch.ProperExamples
 import FrontierResearch.TailControls
@@ -329,3 +330,43 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Clock.mismatch
 #print axioms FrontierResearch.Clock.strict
 #print axioms FrontierResearch.Clock.omegaOutside
+#print axioms FrontierResearch.Ray.serialize
+#print axioms FrontierResearch.Ray.finite
+#print axioms FrontierResearch.Ray.tracks
+#print axioms FrontierResearch.Ray.leaves
+#print axioms FrontierResearch.Ray.invariant
+#print axioms FrontierResearch.Ray.clear
+#print axioms FrontierResearch.Ray.permitted
+#print axioms FrontierResearch.Ray.bothWays
+#print axioms FrontierResearch.Ray.late
+#print axioms FrontierResearch.Ray.jump
+#print axioms FrontierResearch.Ray.access
+#print axioms FrontierResearch.Ray.beyond
+#print axioms FrontierResearch.Ray.allLate
+#print axioms FrontierResearch.Ray.travel
+#print axioms FrontierResearch.Ray.advance
+#print axioms FrontierResearch.Ray.routes
+#print axioms FrontierResearch.Ray.destination
+#print axioms FrontierResearch.Ray.resume
+#print axioms FrontierResearch.Ray.preserve
+#print axioms FrontierResearch.Ray.safe
+#print axioms FrontierResearch.Ray.extend
+#print axioms FrontierResearch.Ray.repeatCode
+#print axioms FrontierResearch.Ray.demandCode
+#print axioms FrontierResearch.Ray.testCode
+#print axioms FrontierResearch.Ray.program
+#print axioms FrontierResearch.Ray.closedStart
+#print axioms FrontierResearch.Ray.returnStart
+#print axioms FrontierResearch.Ray.shrink
+#print axioms FrontierResearch.Ray.grow
+#print axioms FrontierResearch.Ray.count
+#print axioms FrontierResearch.Ray.growing
+#print axioms FrontierResearch.Ray.untagged
+#print axioms FrontierResearch.Ray.member
+#print axioms FrontierResearch.Ray.repeats
+#print axioms FrontierResearch.Ray.infinite
+#print axioms FrontierResearch.Ray.uniform
+#print axioms FrontierResearch.Ray.periodicCore
+#print axioms FrontierResearch.Ray.contrast
+#print axioms FrontierResearch.Ray.examplePair
+#print axioms FrontierResearch.Ray.overlap
