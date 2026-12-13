@@ -1,3 +1,6 @@
+import FrontierResearch.StrictExamples
+import FrontierResearch.StrictProgram
+import FrontierResearch.StrictSchedule
 import FrontierResearch.Escape
 import FrontierResearch.Contractions
 import FrontierResearch.AbstractExamples
@@ -162,3 +165,13 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Escape.attach
 #print axioms FrontierResearch.Escape.extend
 #print axioms FrontierResearch.Escape.merge
+#print axioms FrontierResearch.StrictSchedule.served
+#print axioms FrontierResearch.StrictSchedule.legal
+#print axioms FrontierResearch.StrictSchedule.pickCode
+#print axioms FrontierResearch.StrictSchedule.strategy
+#print axioms FrontierResearch.StrictSchedule.simple
+#print axioms FrontierResearch.StrictExamples.downward
+#print axioms FrontierResearch.StrictExamples.escapesB
+#print axioms FrontierResearch.StrictExamples.valid
+#print axioms FrontierResearch.StrictExamples.safe
+#print axioms FrontierResearch.StrictExamples.blocked
