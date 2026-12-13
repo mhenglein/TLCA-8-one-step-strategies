@@ -3,7 +3,7 @@
 | Paper | Scope | Reading copy | Editable source |
 |---|---|---|---|
 | One step at a time | The four original TLCA 8 clauses under Statman’s definitions | [PDF, 4 pages](../output/pdf/one-step.pdf) | [LaTeX](one-step.tex) |
-| Can two contraction orbits always meet? | [Q005](../research/questions/Q005.md), working paper on partial results | [PDF, 12 pages](../output/pdf/contractions.pdf) | [LaTeX](contractions.tex) |
+| Can two contraction orbits always meet? | [Q005](../research/questions/Q005.md), working paper on partial results | [PDF, 14 pages](../output/pdf/contractions.pdf) | [LaTeX](contractions.tex) |
 
 Edit the LaTeX sources to change the papers. The Markdown notes below supply additional proofs and are independent of the build.
 
@@ -32,5 +32,5 @@ mkdir -p output/pdf
 ## Supporting proofs
 
 * The original paper covers [cofinality](../research/claims/C002.md), [joining](../research/claims/C003.md), [enumeration](../research/claims/C004.md) and [nonexistence of a total selector](../research/claims/C005.md). Its [technical appendix](../research/appendix.md) explains the programming model and two additional impossibility results.
-* The working paper covers the [finite comparisons](contractions.md), [recurrent case](recurrent-forks.md), [closed-input equivalence](proper-forks.md), [counter construction](clock.md), [nonrepeating developments](../research/claims/C025.md) and [periodic comparison](../research/claims/C027.md). Pages 10–12 explain the new sufficient condition and its limits. Original item 2 permits expansion.
-* The original paper pins its proof links to [70ce1e4](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/70ce1e48a663bd2157737add945fba1f14c28f79/formal). The working paper uses [c38469f](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/c38469f0a167e4fd132ea2d8d5a195908ffb7ddf/formal). The [Lean check](../formal/README.md) runs separately.
+* The working paper covers the [finite comparisons](contractions.md), [recurrent case](recurrent-forks.md), [closed-input equivalence](proper-forks.md), [counter construction](clock.md), [nonrepeating developments](../research/claims/C025.md) and [periodic comparison](../research/claims/C027.md). Pages 13–14 prove the cycle bound and explain the remaining search problem. Original item 2 permits expansion.
+* The original paper pins its proof links to [70ce1e4](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/70ce1e48a663bd2157737add945fba1f14c28f79/formal). The working paper uses [0c83ec8](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/0c83ec886127c54ff65bbd86ff851a3d18a72f73/formal). The [Lean check](../formal/README.md) runs separately.

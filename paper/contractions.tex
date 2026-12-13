@@ -1,9 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 \hypersetup{pdftitle={Can two contraction orbits always meet?}}
-\newcommand{\proofrev}{c38469f0a167e4fd132ea2d8d5a195908ffb7ddf}
+\newcommand{\proofrev}{0c83ec886127c54ff65bbd86ff851a3d18a72f73}
 \newcommand{\papertype}{working paper}
-\newcommand{\pages}{12}
+\newcommand{\pages}{14}
 \newcommand{\pair}[2]{[#1,#2]}
 \newcommand{\conv}{\simeq_{\beta}}
 \begin{document}
@@ -49,9 +49,9 @@ orbits on every other class. For every total computable radius
 on pairs of codes, some tagged pair of closed recurrent proper forks meets only
 beyond that radius on at least one side.
 
-Pages 8--9 add nonrepeating complete developments. Pages 10--12 show that a
-conversion test on periodic terms alone would suffice. Lean checks the four theorems.
-The further reduction on page 7 is an ordinary consequence.
+Pages 8--14 cover nonrepeating developments and classes with a bounded number
+of cycles. A conversion test on periodic terms would suffice. Lean checks all five
+theorems. The further reduction on page 7 is an ordinary consequence.
 
 \sources{
 \links{Question}{\repo{research/questions/Q005.md}{Exact scope}\quad
@@ -478,9 +478,9 @@ There is one total recursive cofinal contraction strategy taking a changing step
 whenever possible and joining every convertible pair, unless the following holds.
 \panel{The class is untagged and contains periodic $u,v$ with $W(u,v)$.}
 
-Thus it would suffice to recognize nonconversion on periodic pairs, with no behavior
-required off that domain. This is a sufficient condition. A warning $W$ may also
-give false alarms. Page 12 gives unconditional applications.
+Only a false alarm within an untagged class allows a missed meeting.
+So it suffices to recognize nonconversion on periodic pairs. There is no
+condition on other inputs. Page 12 gives unconditional applications.
 
 Here $W$ has a total recursive test on two term codes and a depth. It never
 accepts a pair outside $W$ and eventually accepts at every greater depth on $W$.
@@ -529,9 +529,9 @@ marks the entire interval
 Suppose the two sets are disjoint. Take a longest consecutive run from either set,
 of length $L$. It exists since neither set can contain $p$ consecutive indices.
 Shift this run by a multiple of $p$ so that the other set has a last index $i$
-before the run. The next block forced from $i$ must start after the run, so
-$n\ge L$. That block has length $n+1>L$, a contradiction. A shared index gives
-a common destination.
+before the run. The next block forced from $i$ cannot start before the run by
+maximality of $i$, or inside it by disjointness. Thus $n\ge L$ and the block has
+length $n+1>L$, impossible. A shared index gives a common destination.
 
 If only one start can reach a key that is not strong, that key has a fixed meeting
 with a cycle by the key test, since $F$ fails inside the class. The other start
@@ -539,7 +539,7 @@ can reach a phase of that cycle. If both reach such
 keys, use the pair test. In each case the two starts have a common $P$-destination.
 
 \subhead{Install a meeting and retain the tests}
-Given $x,y$ in this class, include $d(x)$, all keys of this class and all phases of
+Given $x,y$ in this class, include $d(x)$, the class's current keys and all phases of
 one chosen periodic term. Join these finitely many starts successively by the argument
 above. The endpoint $w$ is below $d(x)$ and recurrent, since a cycle point reduces
 to it. Install paths backwards, retaining old choices and reusing installed suffixes.
@@ -613,4 +613,94 @@ fails in general. We have no exact periodic comparison or unrestricted strategy.
  \lean{BlockExample}{14}{Singleton}\quad\lean{BlockExample}{29}{Counter class}}
 \links{Limit}{\lean{BlockInfinite}{29}{Infinite family}\quad\lean{BlockExample}{34}{No finite set}\quad
  \lean{BlockExample}{54}{Radius zero}}}
+
+\pagehead{Theorem 5\quad /\quad Projection}{Counting cycles instead of terms}
+A \emph{cycle} here is an orbit of a periodic point under $d$. Its distinct terms
+are its phases. Two cycles that share a phase coincide.
+
+\textbf{Theorem 5.} Fix $m\ge1$. One total recursive cofinal contraction strategy
+joins every convertible pair in every class with at most $m$ cycles. It also joins
+all tagged pairs and takes a changing step whenever possible. The lengths of the
+cycles and the number of other reducts are unrestricted.
+
+\subhead{A graph on periodic terms}
+Draw an edge $u\Rightarrow v$ for a parallel reduction with both endpoints periodic.
+A path of $n$ ordinary contractions between periodic terms gives a path of at most
+$n$ edges with the same endpoints. Indeed every intermediate term eventually
+becomes periodic under $d$, by repetition invariance. Apply $d$ to the entire
+finite path a common number of times past these finitely many thresholds,
+choosing a multiple of both endpoint periods. This fixes the endpoints.
+The triangle preserves parallel steps. Conversely each edge serializes. Thus graph
+reachability between periodic terms is exactly conversion, by recurrence.
+
+\textbf{Local search.} Suppose $u_p=u$ with $p>0$. For a periodic parallel
+successor $v$, all $v_{ip}$ belong to the ball $B(u)$ of reducts reached within
+$\operatorname{size}(u)$ ordinary steps. Indeed $u_{ip}\Rightarrow v_{ip}$, so the serialization
+bound on page 8 applies. Two coincide for $0\le i<j\le |B(u)|$. Since $d$ permutes the phases of $v$, cancel $ip$ shifts to get $v_{(j-i)p}=v$.
+Thus testing $w_h=w$ for $1\le h\le p\,|B(u)|$ finds all periodic parallel
+successors $w$. Lean
+filters the whole ball, giving a finite list of periodic reducts containing
+these neighbors. The test for a parallel edge itself is finite by syntax.
+
+\subhead{Removing a repeated visit}
+For convertible periodic $u,v$, take a shortest graph path from $u$ to any
+phase of $v$. If two vertices $a,b$ along it, in that order, are on the same
+cycle, choose $s$ with $b_s=a$. Delete the segment from $a$ to $b$ and replace
+every vertex $t$ of the suffix starting at $b$ by $t_s$. The edges survive and
+the endpoint stays on the target cycle. This contradicts minimality.
+\panel{With at most $m$ cycles, $m-1$ parallel edges suffice to enter the target cycle.}
+The algorithm on the next page uses this bound only for comparisons. Each call
+of the resulting strategy still takes one ordinary contraction on a reducible input.
+
+\sources{
+\links{Paths}{\lean{PhasePath}{58}{Projection}\quad\lean{PhasePath}{83}{Same endpoints}\quad
+ \lean{PhasePath}{101}{Conversion}\quad\lean{PhaseNeighbors}{43}{Return bound}}
+\links{Neighbors}{\lean{PhaseNeighbors}{62}{Inclusion}\quad\lean{PhaseNeighbors}{67}{Soundness}\quad
+ \lean{PhaseDistance}{14}{Last visit}\quad\lean{PhaseDistance}{29}{Shift}}
+\links{Bound}{\lean{PhaseDistance}{70}{Distance}\quad\lean{PhaseResult}{24}{Theorem 5}\quad
+ \lean{PhaseResult}{35}{No cycles}\quad\lean{PhaseResult}{39}{Finite set}}}
+
+\pagehead{Theorem 5\quad /\quad Search}{How far must a search go?}
+Set $L_0(u)=\{u\}$ and $L_{n+1}(u)=\bigcup_{t\in L_n(u)}B(t)$. These finite
+lists contain only reducts. Since $t\in B(t)$, $L_n(u)$ contains every endpoint
+of at most $n$ parallel steps, possibly with extra terms.
+
+\textbf{The comparison.} Fix any total recursive $r(u,v,p,q)$ on terms and
+positive integers. Warn if there exist $p,q$ with $u_p=u$, $v_q=v$ and
+\formula{L_{r(u,v,p,q)}(u)\cap \{v_0,\ldots,v_{q-1}\}=\varnothing.}
+At depth $n$ test all $1\le p,q\le n$. Every test terminates. The
+warning always occurs on nonconvertible periodic pairs, since an intersection
+gives a common reduct. For $r=m-1$, page 13 excludes every false warning within
+a class with at most $m$ cycles. This proves Theorem 5 by Theorem 4.
+
+\textbf{Example.} The bare three-cycle on page 8 has no other periodic terms in
+its class. Each phase has just one redex, which goes to the next phase. Every
+periodic member is reachable by recurrence. So $m=1$ works, although the
+radius-zero balls of distinct phases are disjoint. The program depends on $m$.
+
+\subhead{An equivalent form of the comparison problem}
+Does some total recursive $r$ bound the number of periodic graph edges needed to
+reach a phase of $v$ from $u$ on all convertible pairs with the indicated returns?
+Such a bound makes the warning exact on periodic pairs. Conversely, given an
+exact detector, first check the two return equations. Return zero if either fails.
+Otherwise increase $n$ until the detector accepts at depth $n$ or $v$ occurs
+within $n$ ordinary steps of $u$. Nonconversion guarantees the first outcome.
+Conversion guarantees the second by recurrence and excludes the first.
+Page 13 turns $n$ into the required bound. Lean codes periods as $p-1,q-1$.
+
+\textbf{Limit.} Periods alone cannot bound this search. From the shortest
+$K\,A$ of page 12, every $L_n$ misses some longer member of that infinite family
+of fixed points. Even the parallel edge to the next member needs care. Contract
+the root and the inner $V\,V$ together. Each possible single contraction gives
+a nonperiodic term, sent by $d$ to one of the two fixed points. The existence
+of a bound using the input terms remains open here. Its failure alone would
+leave the strategy question open.
+
+\sources{
+\links{Programs}{\lean{PhaseWave}{48}{Lists}\quad\lean{PhaseWarning}{18}{Codes}\quad
+ \lean{PhaseWarning}{68}{Test}\quad\lean{PhaseResult}{15}{Strategy}}
+\links{Equivalence}{\lean{PhaseSearch}{33}{Halting}\quad\lean{PhaseSearch}{53}{Computation}\quad
+ \lean{PhaseSearch}{75}{Both ways}\quad\lean{PhaseSearch}{83}{Sufficiency}}
+\links{Examples}{\lean{PhaseExamples}{23}{Three-cycle}\quad\lean{PhaseResult}{68}{Periods alone}\quad
+ \lean{PhaseExamples}{48}{Edge}\quad\lean{PhaseExamples}{63}{First steps}}}
 \end{document}
