@@ -1374,7 +1374,7 @@ Any newly substituted copy already has size $|M|$, so no strictly
 larger subtree containing it can equal $M$. Existing copies are closed.
 
 Read the literal copies in $u$ once, before lifting the return path.
-Replace them by a single fresh variable $c$ to obtain $w$. Then
+Replace them by one variable $c$ fresh for $x$ and $u$, giving $w$. Then
 $w[c:=M]=u$ and $w[c:=a]=R(u)$. Recurrence gives $u\red x$.
 Lift this path from $w$ using $[c:=M]$, obtaining $w'$ with $w'[c:=M]=x$.
 New literal copies stay literal. Since $|x|<|M|$, we have $w'=x$.
@@ -1823,7 +1823,7 @@ gives $M_j\,b'=L\,c$. Hence $b'=c$ in this case as well.
 Now delete a finite set $F$. Exclude from $T(a)$ the finitely many
 arguments that occur as right children of applications in $F$.
 Choose any remaining $b$ and any remaining target $c$.
-Choose $n>1$ with $M_n$ outside the finite set of left children.
+Choose $n\ge1$ with $M_n$ outside the finite set of left children.
 There is a path $b\red c$ by recurrence. Use it in the middle of
 \[
                  L\,b\red M_n\,b\red M_n\,c\red L\,c .
@@ -1884,9 +1884,10 @@ of each such start. This still excludes only finitely many terms,
 and every remaining term satisfies \cref{lem:headreturn}.
 
 Choose any remaining $s$ and take any remaining target $t$.
-Then $s\red t$. Also $t\red x$ since $x$ is recurrent, so
-\cref{prop:transport} gives nonrepetition from $t$. Apply the same
-proposition to $s\red t$ with the initial position of $t$ as request.
+Every term in the class reduces to each recurrent member by confluence
+and return. Thus $s\red t$ and $t\red x$. By \cref{prop:transport}
+the path from $t$ runs without repetition. Apply the proposition
+to $s\red t$ with the initial position of $t$ as request.
 Follow the weak head path of $s$ far enough to use the resulting
 path to a weak head position of $t$. This whole route avoids $F$
 since $F\subseteq B(F)$. Return to $t$ by \cref{lem:headreturn}.
