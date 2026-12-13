@@ -74,6 +74,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Use C037 to exclude componentwise comparison. Test access to distant cycles instead.
 
+- [A018: Access to all but finitely many periodic terms](../research/approaches/A018.md) (active)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Audit the conditional proof and test finite deletion in an arbitrary repeating class.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)

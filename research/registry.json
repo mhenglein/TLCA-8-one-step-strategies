@@ -1550,6 +1550,32 @@
       "reviews": [
         "reviews/roots.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Access to all but finitely many periodic terms",
+      "path": "research/approaches/A018.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "active",
+      "next_step": "Audit the conditional proof and test finite deletion in an arbitrary repeating class.",
+      "depends_on": [
+        "C025",
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndAccess.lean",
+        "formal/FrontierResearch/EndAvoid.lean",
+        "formal/FrontierResearch/EndChain.lean",
+        "formal/FrontierResearch/EndChainTail.lean",
+        "formal/FrontierResearch/EndControls.lean",
+        "formal/FrontierResearch/EndExtend.lean",
+        "formal/FrontierResearch/EndMeet.lean",
+        "formal/FrontierResearch/EndProbe.lean",
+        "formal/FrontierResearch/EndProgram.lean",
+        "formal/FrontierResearch/EndRenew.lean"
+      ],
+      "reviews": []
     }
   ]
 }

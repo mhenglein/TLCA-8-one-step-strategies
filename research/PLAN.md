@@ -55,7 +55,7 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [A015](approaches/A015.md) tests survival of constructor labels. [C034](claims/C034.md) gives a finite test for each palette and an example defeating all such tests. [A016](approaches/A016.md) rotates all phases into a single fixed point. [C035](claims/C035.md) proves fidelity and [C036](claims/C036.md) gives the equivalent comparison criterion on closed fixed points.
 
-[A017](approaches/A017.md) tested componentwise comparison. [C037](claims/C037.md) refutes both implications in a single closed example. [Issue 52](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/52) asks whether a positive finite test can preserve access to almost every cycle in an infinite class. [Issue 53](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/53) tests the graph hypothesis for beta reduction. Keep a conditional construction separate from a proof of that hypothesis.
+[A017](approaches/A017.md) tested componentwise comparison. [C037](claims/C037.md) refutes both implications in a single closed example. [Issue 52](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/52) asks whether a positive finite test can preserve access to almost every cycle in an infinite class. [Issue 53](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/53) tests the graph hypothesis for beta reduction. Keep a conditional construction separate from a proof of that hypothesis. [A018](approaches/A018.md) tests whether finite balls and sharing on skipped terms suffice. Check the full infinite class of C029 in [issue 55](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/55).
 
 ## Article and working paper editions
 
