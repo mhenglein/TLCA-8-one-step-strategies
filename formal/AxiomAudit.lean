@@ -1,3 +1,4 @@
+import FrontierResearch.DetourEscape
 import FrontierResearch.LiftHeadControls
 import FrontierResearch.CountControls
 import FrontierResearch.EndSealControls
@@ -861,3 +862,24 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.LiftHead.families
 #print axioms FrontierResearch.LiftHead.finite
 #print axioms FrontierResearch.LiftHead.triple
+#print axioms FrontierResearch.Detour.closed
+#print axioms FrontierResearch.Detour.applyLayer
+#print axioms FrontierResearch.Detour.taller
+#print axioms FrontierResearch.Detour.lower
+#print axioms FrontierResearch.Detour.height
+#print axioms FrontierResearch.Detour.unique
+#print axioms FrontierResearch.Detour.step
+#print axioms FrontierResearch.Detour.reduct
+#print axioms FrontierResearch.Detour.reset
+#print axioms FrontierResearch.Detour.phases
+#print axioms FrontierResearch.Detour.period
+#print axioms FrontierResearch.Detour.periodic
+#print axioms FrontierResearch.Detour.member
+#print axioms FrontierResearch.Detour.parallel
+#print axioms FrontierResearch.Detour.infinite
+#print axioms FrontierResearch.Detour.high
+#print axioms FrontierResearch.Detour.stretch
+#print axioms FrontierResearch.Detour.route
+#print axioms FrontierResearch.Detour.escapeAt
+#print axioms FrontierResearch.Detour.family
+#print axioms FrontierResearch.Detour.outside
