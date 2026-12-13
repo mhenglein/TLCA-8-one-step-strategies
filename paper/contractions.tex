@@ -113,7 +113,7 @@ each class with infinitely many periodic terms, after any finite deletion
 some remaining periodic term can still reach all but finitely many of them.
 We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
 By \cref{thm:heads} it suffices to consider classes containing a
-closed periodic root redex. \Cref{thm:internal} restricts possible failures.
+closed periodic root redex. \Cref{cor:remaining} restricts possible failures.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1758,25 +1758,198 @@ $L\,P_0$ shows why the finiteness hypothesis cannot simply be
 dropped from the proof. We do not know whether (E) always holds
 in the remaining case.
 
+\section{Detours through nonperiodic terms}\label{sec:detours}
+
+There are two ways to recover access when an internal family is
+infinite. The first uses extra reductions in the function part of
+an application. It settles the example at the end of
+\cref{sec:count}. The second uses a path back from a late weak
+head position. Neither argument needs an upper bound on the period.
+
+\subsection{Changing the function while fixing the argument}
+
+Use $W=\lambda f a.f\,f\,a$ and $L=\lambda a.W\,W\,a$ as in
+\cref{ex:inner}. Put
+\[
+  M_0=W\,W,\qquad M_{n+1}=\lambda z.M_n\,z.
+\]
+Each $M_n$ is closed, and $M_1=L$. Call $n$ the height of $M_n\,b$
+in this representation. The height is unique since each layer
+adds three syntax nodes to the function.
+
+\begin{theorem}\label{thm:detour}
+For every term $a$, the map $b\mapsto L\,b$ is a bijection
+from $T(a)$ to $T(L\,a)$. It commutes with complete development
+and preserves and reflects parallel reduction. If $T(L\,a)$ is
+infinite, the class of $L\,a$ satisfies \emph{(E)}, independently of
+whether the class of $a$ does.
+\end{theorem}
+
+\begin{proof}
+The ordinary steps are exactly
+\begin{align*}
+  M_n\,b &\to M_{n+1}\,b, &
+  M_{n+1}\,b &\to M_n\,b, &
+  M_n\,b &\to M_n\,c \quad (b\to c).
+\end{align*}
+For the first step contract $W\,W$ under the intervening binders.
+The second contracts the outer redex. To see that the list is
+exhaustive, induct on $n$. At height zero both copies of $W$ are
+normal. At positive height a step in the function is in the body
+$M_{n-1}\,z$. Apply the induction hypothesis with the variable $z$,
+which has no step. Closedness of the functions makes the outer
+substitution valid for open arguments too.
+
+In contrast to these individual steps, one development gives
+\[
+                       d(M_n\,b)=L\,(db).
+\]
+At height zero use $d(W\,W)=L$. At the next height apply the
+induction hypothesis to the body with argument $z$, then substitute
+$db$ for $z$. Thus a periodic reduct of $L\,a$ has height one
+and its argument is a periodic reduct of $a$. Every periodic
+term convertible to $L\,a$ is such a reduct by recurrence.
+Conversely, every $b\in T(a)$ is reachable from $a$ and lifts to
+$L\,b$ with exactly the same return times. Injectivity is syntactic.
+
+A parallel step on arguments lifts by reflexivity on $L$.
+For reflection, consider $L\,b\Rightarrow L\,c$. If the derivation
+uses the application clause, it includes $b\Rightarrow c$.
+If it contracts the root, it first reduces $M_0\,z$ in parallel.
+By serialization and the step list above the result is $M_j\,z$
+for some $j$. Substitution of the parallel argument reduct $b'$
+gives $M_j\,b'=L\,c$. Hence $b'=c$ in this case as well.
+
+Now delete a finite set $F$. Exclude from $T(a)$ the finitely many
+arguments that occur as right children of applications in $F$.
+Choose any remaining $b$ and any remaining target $c$.
+Choose $n>1$ with $M_n$ outside the finite set of left children.
+There is a path $b\red c$ by recurrence. Use it in the middle of
+\[
+                 L\,b\red M_n\,b\red M_n\,c\red L\,c .
+\]
+The first and last parts avoid $F$ by their arguments, the middle
+part by its function. This proves (E).
+\end{proof}
+
+For example, on deleting $L\,P_1$, one can still go from $L\,P_2$
+to $L\,P_0$ by passing through $M_2\,P_1$ at height two.
+By \cref{prop:chain,thm:detour}, a parallel path staying on periodic
+terms would have to visit $L\,P_1$. Thus deleting a vertex of the
+periodic graph can lose a particular route that survives in the
+ordinary reduction graph. This example leaves the sufficient
+condition of \cref{rem:ends} intact.
+
+\subsection{Returning along a development cycle}
+
+Let $B(F)=\bigcup_{u\in F}B(u)$ as before. Any parallel step to
+a term outside $B(F)$ serializes along a path avoiding $F$,
+since every source in that serialization has a parallel step to
+the endpoint.
+
+\begin{lemma}\label{lem:headreturn}
+Suppose $t$ is periodic and the weak head path from every phase
+$d^i t$ misses $B(F)$. Then every position on the weak head path
+from $t$ can reach $t$ by ordinary contractions avoiding $F$.
+\end{lemma}
+
+\begin{proof}
+More generally, return to $t$ after a prefix of length $n$ from
+any phase $a$. Induct on $n$. At length zero follow the development
+cycle to $t$. The targets of the parallel steps all miss $B(F)$.
+Otherwise the first step $a\to_h b$ leaves $b\Rightarrow da$,
+as in \cref{lem:longer}. Project the remaining $n-1$ steps through
+this edge. By the single-step calculation in \cref{prop:transport}
+each costs zero or one weak head step from the target side. Thus
+for the original endpoint $z$ we have
+\[
+              z\Rightarrow v,\qquad da\to_h^j v,\qquad j<n.
+\]
+The hypothesis on the next phase gives $v\notin B(F)$. Serialize the edge
+to $v$ and apply induction to the shorter prefix from $da$.
+\end{proof}
+
+\begin{theorem}\label{thm:intercept}
+Let $x$ be recurrent with infinite $T(x)$. Suppose its weak head
+path runs forever without repetition, and each reduct $f$ of $x$
+lies on the weak head paths of only finitely many distinct
+$t\in T(x)$. Then the class of $x$ satisfies \emph{(E)}.
+\end{theorem}
+
+\begin{proof}
+Fix $F$. Only finitely many starts in $T(x)$ have a weak head
+path hitting $B(F)$. Indeed, all their positions are reducts of
+$x$ and $B(F)$ is finite. Exclude the whole development cycle
+of each such start. This still excludes only finitely many terms,
+and every remaining term satisfies \cref{lem:headreturn}.
+
+Choose any remaining $s$ and take any remaining target $t$.
+Then $s\red t$. Also $t\red x$ since $x$ is recurrent, so
+\cref{prop:transport} gives nonrepetition from $t$. Apply the same
+proposition to $s\red t$ with the initial position of $t$ as request.
+Follow the weak head path of $s$ far enough to use the resulting
+path to a weak head position of $t$. This whole route avoids $F$
+since $F\subseteq B(F)$. Return to $t$ by \cref{lem:headreturn}.
+\end{proof}
+
+\begin{example}\label{ex:headproduct}
+The hypotheses hold for $x=P_0\,P_0$ even though $D_i(x)$ is
+infinite. The recurrent application $P_0$ cannot reach a lambda,
+which could never reduce back to an application. The product argument in the proof of
+\cref{lem:parts} and the classification in \cref{prop:chain} give
+precisely the periodic terms
+$P_n\,P_m$. All $P_0\,P_m$ are reachable internally.
+On a weak head path the right argument stays fixed. On the left,
+every two steps take $P_j$ through $J\,A_{j+2}$ to $P_{j+1}$.
+These paths run without repetition. A prescribed position fixes
+the right argument and bounds the starting index on the left.
+Thus only finitely many periodic starts can visit it.
+\end{example}
+
+\begin{corollary}\label{cor:remaining}
+It suffices to test \emph{(E)} on classes with a closed periodic
+root redex $x$, infinite $T(x)$ and all three of the following
+properties.
+\begin{enumerate}
+\item Some reduct $u$ of $x$ has infinite $D_i(u)$.
+\item If the weak head path from $x$ runs forever without repetition,
+some reduct $f$ lies on the weak head paths from infinitely many
+distinct periodic terms.
+\item The class contains no term $L\,a$.
+\end{enumerate}
+A negative answer to \eqref{eq:join} would require a failure of
+\emph{(E)} in such a class.
+\end{corollary}
+
+\begin{proof}
+Combine \cref{thm:heads,thm:internal,thm:detour,thm:intercept}.
+For the last assertion use \cref{thm:escape}.
+\end{proof}
+
+It remains open whether such a class can fail (E). Even a failure
+would leave open the possibility of another construction of a strategy.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the ten principal theorems and the indicated examples.
+Lean checks the twelve principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
-are ordinary deductions on paper.
+are ordinary deductions on paper. The individual detour via
+$M_2\,P_1$ illustrates the checked general proof.
 The historical attributions come from the \repo{sources/README.md}{source notes}.
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/lift.json}{recorded replay} extends the checks for
+The \repo{results/detour.json}{recorded replay} extends the checks for
+\repo{results/lift.json}{finite internal families},
 \repo{results/count.json}{weak head paths},
 \repo{results/heads.json}{closed root redexes},
 \repo{results/ends.json}{finite avoidance}, the
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 835 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 881 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1808,6 +1981,12 @@ the periodic terms of the whole class. The other, \texttt{Narrow},
 says that for each reduct $u$ of $x$ the set $D_i(u)$ fits in a finite
 list that may depend on $u$. Formally this is the negation of
 finding a member outside each finite list.
+
+In \cref{thm:intercept}, \texttt{ReturnHead.Many} at $f$ counts
+distinct periodic starts with a weak head path to $f$, regardless
+of its length. If $x\red f$, all these starts belong to $T(x)$.
+The use of \texttt{Avoid} in \cref{lem:headreturn} is sufficient
+because the target itself misses the deletion.
 
 Unless otherwise specified, the links below refer to
 \href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
@@ -2128,6 +2307,45 @@ The links give the
 See \lean{LiftHeadControls}{18}{The chain},
 \lean{LiftHeadControls}{21}{The internal family} and
 \lean{LiftHeadControls}{34}{Three phases}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{8be20fa3ef08a1fcf068b6ba41727dc22a4d24fc}
+\paragraph{Changing the height.}
+For \cref{thm:detour} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{8be20fa}}.
+The links give
+\lean{DetourStep}{45}{Uniqueness},
+\lean{DetourStep}{51}{Exact steps},
+\lean{DetourGraph}{14}{All reducts},
+\lean{DetourGraph}{24}{One development},
+\lean{DetourGraph}{40}{Return times},
+\lean{DetourGraph}{58}{Periodic terms},
+\lean{DetourGraph}{69}{Parallel edges},
+\lean{DetourEscape}{47}{Detour},
+\lean{DetourEscape}{54}{Avoidance},
+\lean{DetourEscape}{64}{The infinite internal family} and
+\lean{DetourEscape}{68}{Nonperiodic heights}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{2341e1fc0be2f961edf95008766151158c3b9a68}
+\paragraph{Return from a weak head path.}
+For \cref{lem:headreturn,thm:intercept} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{2341e1f}}.
+The links give
+\lean{ReturnHeadPath}{14}{Zero or one step},
+\lean{ReturnHeadPath}{41}{Length bound},
+\lean{ReturnHeadPath}{68}{Shorter prefix},
+\lean{ReturnHeadEscape}{20}{Return},
+\lean{ReturnHeadEscape}{25}{Access},
+\lean{ReturnHeadEscape}{70}{Finite exceptions} and
+\lean{ReturnHeadEscape}{81}{Avoidance}.
+For \cref{ex:headproduct,cor:remaining} see
+\lean{ReturnHeadProduct}{41}{Finite sets of starts},
+\lean{ReturnHeadProduct}{79}{Product},
+\lean{ReturnHeadTest}{32}{Criterion} and
+\lean{ReturnHeadTest}{40}{Necessary obstruction}.
 \endgroup
 
 \subsection{Supporting records}
