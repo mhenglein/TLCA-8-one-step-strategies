@@ -1,3 +1,4 @@
+import FrontierResearch.Contractions
 import FrontierResearch.AbstractExamples
 import FrontierResearch.Contracts
 import FrontierResearch.Legacy
@@ -150,3 +151,7 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Rewriting.descentEnumeration
 #print axioms FrontierResearch.Rewriting.descentMeeting
 #print axioms FrontierResearch.Rewriting.noEdge
+#print axioms FrontierResearch.Strict.necessary
+#print axioms FrontierResearch.Strict.four
+#print axioms FrontierResearch.Strict.closed
+#print axioms FrontierResearch.Strict.separation
