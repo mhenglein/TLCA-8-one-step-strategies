@@ -6,7 +6,7 @@ The full proofs now appear in the paper. These links preserve the earlier sectio
 
 ## 1. Protect the choices already made
 
-[Read Section A.1](../output/pdf/contractions.pdf#page=18)
+[Read Section A.1](../output/pdf/contractions.pdf#page=19)
 
 ## 2. No computable radius suffices
 
@@ -14,4 +14,4 @@ The full proofs now appear in the paper. These links preserve the earlier sectio
 
 ## 3. Where a general argument fails
 
-[Read Section A.3](../output/pdf/contractions.pdf#page=20)
+[Read Section A.3](../output/pdf/contractions.pdf#page=21)

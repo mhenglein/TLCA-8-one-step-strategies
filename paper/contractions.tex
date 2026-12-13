@@ -975,7 +975,57 @@ and keep those of $C$ and the outer application. The mark lists agree at
 every round.
 \end{example}
 
-The example leaves room for a test using more structure. To obtain a general
+\subsection{What can change in one contraction}\label{sec:roots}
+
+For an application fixed by $d$ whose function is not a lambda, $d$
+fixes both parts. The function is recurrent and cannot reduce to a
+lambda, since a lambda could never reduce back to it. Every reduction
+therefore preserves the two positions. A common reduct of two such
+applications gives common reducts of their respective parts.
+
+\begin{proposition}\label{prop:roots}
+There are closed untagged proper forks $X=F\,A$ and $Y=I\,B$ fixed by $d$
+such that $X$ contracts to $Y$ at the root, yet
+$F\not\conv I$ and $A\not\conv B$.
+\end{proposition}
+
+\begin{proof}
+We delay the appearance of the identity just long enough to restore
+the whole term. Put $D_0=I$ and $D_{n+1}=\lambda u.D_n$ with $u$ unused.
+Take
+\begin{align*}
+ V&=\lambda a b x.(a\,I\,I\,I)\bigl(x\,(b\,a\,b)\bigr),&
+ T&=V\,D_3\,V,\\
+ Z&=\lambda x.(D_2\,I\,I)(x\,T),& A&=dZ,\\
+ F&=\lambda x.I\,(x\,Z),& B&=A\,Z.
+\end{align*}
+All these terms are closed. The two rounds on $T$ are
+\[
+ T \xrightarrow{d}
+  \bigl(\lambda b x.(D_3\,I\,I\,I)\bigl(x\,(b\,D_3\,b)\bigr)\bigr)\,V
+ \xrightarrow{d} Z .
+\]
+In the second round $D_3\,I$ contracts under the binders. The head $b$
+is still a variable there, so substitution restores $T$ without a
+further contraction. Now $A=\lambda x.(D_1\,I)\bigl(x\,(dT)\bigr)$, whence
+\[
+ dA=F,\qquad dF=\lambda x.x\,A,\qquad dB=I\,(A\,Z)=Y .
+\]
+Thus $dX=F\,A=X$ and $dY=dB=Y$. The ordinary root contraction
+$F\,A\to I\,(A\,Z)$ gives the promised edge. In $X$ we could instead
+contract $I\,(x\,Z)$ under the binder. In $Y$ we can contract either the
+outer identity or $A\,Z$. In each case the two targets differ from one
+another and from the source. Both terms are recurrent applications,
+hence untagged.
+
+Every reduct of $dF$ has a body headed by $x$ applied to an argument.
+Confluence therefore separates $F$ from the normal term $I$.
+Also $B$ reduces to $Y$. By recurrence,
+every term convertible to $Y$ reduces to $Y$. The lambda $A$ cannot do so.
+These two separations prove the claim.
+\end{proof}
+
+Thus conversion of the whole does not require conversion in either position. To obtain a general
 strategy by \cref{thm:fixed} we still need one total program that decides
 conversion of every pair of closed fixed points. A negative answer to that
 comparison problem would leave \eqref{eq:join} unresolved. The exact
@@ -990,9 +1040,10 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/fixed.json}{recorded replay} covers the full development,
-including the original four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 609 declarations and
+The \repo{results/roots.json}{recorded replay} adds the component
+counterexample to the \repo{results/fixed.json}{earlier audit}, which includes
+the original four answers. It checks the
+\repo{formal/audit.json}{exact axiom inventories} of 615 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1009,8 +1060,8 @@ $[A_j,\ldots,A_1]$. The list for $F_0$ is empty.
 
 \subsection{Declaration index}
 
-Each entry links to a declaration in the
-\href{\project/tree/\proofrev/formal}{verified revision \texttt{ea3adaf}}.
+Except for the final group, the links below refer to
+\href{\project/tree/\proofrev/formal}{revision \texttt{ea3adaf}}.
 The links follow the mathematical argument, including the auxiliary examples.
 
 \paragraph{Statement and first reductions.}
@@ -1207,6 +1258,18 @@ The links follow the mathematical argument, including the auxiliary examples.
 \lean{OriginLimit}{48}{Same lists},
 \lean{OriginLimit}{77}{Arguments},
 \lean{OriginLimit}{106}{Counterexample}.
+
+\begingroup
+\renewcommand{\proofrev}{af40adbf1fa66ad49554b279791119e655360b1f}
+\paragraph{Components of a fixed redex.}
+In \href{\project/tree/\proofrev/formal}{revision \texttt{af40adb}} see
+\lean{RootPair}{25}{Delay},
+\lean{RootPair}{30}{Root contraction},
+\lean{RootPair}{32}{Forks},
+\lean{RootPair}{40}{Functions},
+\lean{RootPair}{58}{Arguments} and
+\lean{RootPair}{66}{Counterexample}.
+\endgroup
 
 \subsection{Supporting records}
 
