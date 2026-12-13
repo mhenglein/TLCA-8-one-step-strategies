@@ -1,12 +1,10 @@
 import FrontierResearch.Controls
-import FrontierResearch.Joining
+import FrontierResearch.Strengthening
 
 /-! The four statements in TLCA order. Iteration starts at zero.
 Conversion is the reflexive transitive closure of a single step either way. -/
 namespace FrontierResearch
 open Beta Cofinal Enumeration
-
-abbrev Converts := Path graph.edge
 
 theorem cofinalReduction :
     (∀ x, ((∀ y, ¬ Step x y) ∧ Strategy.A x = x) ∨ Step x (Strategy.A x)) ∧

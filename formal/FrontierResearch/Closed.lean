@@ -6,16 +6,12 @@ import FrontierResearch.Joining
   The unrestricted enumeration and joining functions can leave the closed
   terms: an erasing expansion has a free argument.  This file proves that
   fact for the published functions and supplies a second construction whose
-  graph contains only conversion edges between closed terms.
+  graph never crosses between open and closed terms.
 -/
 
 namespace FrontierResearch.ClosedVariants
 
 open Beta Tm Strategy Cofinal Enumeration Diagonal
-
-/- The root release defines this abbreviation in its aggregate module.  Keep
-   this supplement importable without creating an aggregate-module cycle. -/
-abbrev Converts (x y : Tm) := Path graph.edge x y
 
 /-! An erasing expansion can contain a free variable even when its reduct is
 closed.  Arbitrarily large expansions of this kind occur on every
@@ -40,7 +36,7 @@ theorem openExpansion (x : Tm) (k : Nat) :
     exact (Nat.lt_irrefl 0) h.2.1
 
 theorem visitsOpen (x : Tm) : ∃ n, ¬ Closed (System.iterate E x n) := by
-  obtain ⟨b,h⟩ := Joining.suffixes x
+  obtain ⟨b,h⟩ := RedirectCore.suffix E rank byJoin x
   obtain ⟨y,r,k,o⟩ := openExpansion x b
   obtain ⟨n,e⟩ := h y ⟨x,.refl _,.tail (.refl _) r⟩ k
   exact ⟨n, e.symm ▸ o⟩
@@ -85,7 +81,7 @@ theorem noCenterB {c} (p : Converts B c) : ¬ Center c := by
 theorem notClosedMapC : ¬ ∀ t, Closed t → Closed (C t) := by
   intro preserve
   obtain ⟨n,bad⟩ := visitsOpen B
-  rcases (progress (x := B) (y := System.iterate E B n) ⟨n,rfl⟩).2 with ⟨m,e⟩ | ⟨c,hc,p,_⟩
+  rcases (progress (x := B) (y := System.iterate E B n) Enumeration.oneStep ⟨n,rfl⟩).2 with ⟨m,e⟩ | ⟨c,hc,p,_⟩
   · have all (k : Nat) : Closed (System.iterate C B k) := by
       induction k with
       | zero => exact closedB
@@ -222,70 +218,23 @@ theorem enumeration :
   exact cover y ((closedPath cx cy h).map
     (fun _ _ e => ⟨e.2.2,fun _ => e.2.1,fun _ => e.1⟩))
 
-open RedirectCore
+def joinStep := redirected enumStep
 
-theorem suffixClosed {x} (cx : Closed x) :
-    ∃ b, ∀ y, Closed y → Converts x y → b < rank y → Visits enumStep x y := by
-  obtain ⟨s,_,_,reach⟩ := enumeration.2 x cx
-  obtain ⟨k,hk⟩ := reach x cx (.nil _)
-  refine ⟨prefixBound rank enumStep s k,?_⟩
-  intro y cy xy high
-  obtain ⟨n,hn⟩ := reach y cy xy
-  have le : k ≤ n := by
-    apply Nat.le_of_not_gt
-    intro lt
-    have t := prefixBound_spec rank enumStep s lt
-    rw [hn] at t
-    exact Nat.not_lt_of_ge t high
-  exact ⟨n-k,by rw [← hk, ← iterate_add, Nat.add_sub_of_le le, hn]⟩
-
-def joinStep (x : Tm) := (redirect x).getD (enumStep x)
+theorem domain : Domain enumStep Closed where
+  edge x := (edge x).1
+  reduce c h := (inside h c).1
+  wrapping k x := (closedWrap k x).mpr
+  cover x cx := by
+    obtain ⟨s,_,_,h⟩ := enumeration.2 x cx
+    exact ⟨s,fun y r => h y r.1 r.2⟩
 
 theorem legal (x : Tm) (cx : Closed x) : Closed (joinStep x) ∧ Change x (joinStep x) := by
-  unfold joinStep
+  unfold joinStep redirected
   cases e : redirect x with
   | none => exact enumeration.1 x cx
   | some d =>
     have s := (redirect_ok e).1
     exact ⟨scopeStep s cx,.inl s⟩
-
-theorem follow {x y} (v : Visits enumStep x y) :
-    Converts x y ∧ (Visits joinStep x y ∨ ∃ d, Center d ∧ Converts x d ∧ Visits joinStep x d) := by
-  obtain ⟨n,rfl⟩ := v
-  induction n with
-  | zero => exact ⟨.nil _,.inl ⟨0,rfl⟩⟩
-  | succ n ih =>
-    let w := System.iterate enumStep x n
-    refine ⟨ih.1.trans (.one (edge w).1),?_⟩
-    rcases ih.2 with ⟨k,hk⟩ | reached
-    · change System.iterate joinStep x k = w at hk
-      cases e : redirect w with
-      | none =>
-        exact .inl ⟨k+1,by rw [System.iterate,hk]; change joinStep w = enumStep w; simp [joinStep,e]⟩
-      | some d =>
-        obtain ⟨s,cert⟩ := redirect_ok e
-        exact .inr ⟨d,cert,ih.1.trans (.one (.inl s)),k+1,by rw [System.iterate,hk]; simp [joinStep,e]⟩
-    · exact .inr reached
-
-theorem reachesCenter {x c} (cx : Closed x) (p : Converts x c) (hc : Center c) :
-    Visits joinStep x c := by
-  obtain ⟨b,suf⟩ := suffixClosed cx
-  obtain ⟨k,ok⟩ := (test c).full hc
-  let w := wrap (max k b) c
-  have cw : Closed w := (closedWrap _ _).mpr (inside (reaches hc p) cx).1
-  have high : max k b < rank w := wide _ _
-  have wc : Step w c := unwrap _ _
-  have path := p.trans (.one (.inr wc))
-  rcases (follow (suf w cw path (by omega))).2 with ⟨m,hit⟩ | ⟨d,hd,pd,q⟩
-  · cases e : redirect w with
-    | none =>
-      exact (List.find?_eq_none.mp e c ((mem_steps_iff_step _ _).mpr wc)
-        (ok (rank w) (by omega))).elim
-    | some d =>
-      obtain ⟨wd,hd⟩ := redirect_ok e
-      have eq := Joining.unique hd hc (.cons (.inr wd) (.one (.inl wc)))
-      exact ⟨m+1,by rw [System.iterate,hit]; simp [joinStep,e,eq]⟩
-  · exact Joining.unique hd hc ((graph.reverse pd).trans p) ▸ q
 
 theorem meeting :
     (∀ x, Closed x → Closed (joinStep x) ∧ Change x (joinStep x)) ∧
@@ -294,24 +243,8 @@ theorem meeting :
           System.iterate joinStep y n = z ∧ Multi x z ∧ Multi y z) := by
   refine ⟨legal,?_⟩
   intro x y cx cy p
-  by_cases has : ∃ c, Converts x c ∧ Center c
-  · obtain ⟨c,xc,hc⟩ := has
-    have yc := (graph.reverse p).trans xc
-    obtain ⟨m,u⟩ := reachesCenter cx xc hc
-    obtain ⟨n,v⟩ := reachesCenter cy yc hc
-    exact ⟨m,n,c,(inside (reaches hc xc) cx).1,u,v,reaches hc xc,reaches hc yc⟩
-  · obtain ⟨d,xd,yd⟩ := joined p
-    obtain ⟨k,u⟩ := suffixClosed cx
-    obtain ⟨l,v⟩ := suffixClosed cy
-    obtain ⟨z,dz,high⟩ := infiniteCase xd has (max k l)
-    have xz := Strategy.trans xd dz
-    have yz := Strategy.trans yd dz
-    have cz := (inside xz cx).1
-    obtain ⟨m,h⟩ := (follow (u z cz (converted xz) (by omega))).2.resolve_right
-      (fun ⟨c,hc,xc,_⟩ => has ⟨c,xc,hc⟩)
-    obtain ⟨n,i⟩ := (follow (v z cz (converted yz) (by omega))).2.resolve_right
-      (fun ⟨c,hc,yc,_⟩ => has ⟨c,p.trans yc,hc⟩)
-    exact ⟨m,n,z,cz,h,i,xz,yz⟩
+  obtain ⟨z,⟨m,u⟩,⟨n,v⟩,a,b⟩ := Joining.meet domain cx cy p
+  exact ⟨m,n,z,(inside a cx).1,u,v,a,b⟩
 
 end Restricted
 end FrontierResearch.ClosedVariants

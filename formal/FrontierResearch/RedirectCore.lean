@@ -46,12 +46,13 @@ theorem iterate_add (e : Tm → Tm) (s : Tm) (m n : Nat) :
   | succ n ih =>
       simp [System.iterate, ih]
 
-theorem suffix (e : Tm → Tm) (rank : Tm → Nat)
-    (enum : Enumerates e) (x : Tm) :
-    ∃ b, ∀ y, Conv x y → b < rank y → Orbit e x y := by
-  obtain ⟨s, hs, hreach⟩ := enum x
-  have hxx : Conv x x := ⟨x, .refl _, .refl _⟩
-  obtain ⟨k, hk⟩ := hreach x hxx
+/-- Once x occurs at index k, every member missed by its orbit occurs
+strictly before k. The predicate can describe a whole class or a closed part. -/
+theorem suffixFor (e : Tm → Tm) (rank : Tm → Nat) {x : Tm} {P : Tm → Prop}
+    (hx : P x) (enum : ∃ s, ∀ y, P y → Orbit e s y) :
+    ∃ b, ∀ y, P y → b < rank y → Orbit e x y := by
+  obtain ⟨s,hreach⟩ := enum
+  obtain ⟨k,hk⟩ := hreach x hx
   refine ⟨prefixBound rank e s k, ?_⟩
   intro y hxy hy
   obtain ⟨n, hn⟩ := hreach y hxy
@@ -63,5 +64,11 @@ theorem suffix (e : Tm → Tm) (rank : Tm → Nat)
     exact (Nat.not_lt_of_ge hbound) hy
   refine ⟨n - k, ?_⟩
   rw [← hk, ← iterate_add, Nat.add_sub_of_le hkn, hn]
+
+theorem suffix (e : Tm → Tm) (rank : Tm → Nat)
+    (enum : Enumerates e) (x : Tm) :
+    ∃ b, ∀ y, Conv x y → b < rank y → Orbit e x y := by
+  obtain ⟨s,_,h⟩ := enum x
+  exact suffixFor e rank (P := Conv x) ⟨x,.refl _,.refl _⟩ ⟨s,h⟩
 
 end FrontierResearch.RedirectCore

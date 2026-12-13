@@ -3,7 +3,9 @@ import FrontierResearch.RedirectCore
 
 /-! Redirect the enumeration successor only when a bounded check proves
 that an immediate reduct is the least point of a finite terminal component. -/
-namespace FrontierResearch.Joining
+namespace FrontierResearch
+abbrev Converts := Cofinal.Path Enumeration.graph.edge
+namespace Joining
 open Beta Strategy Enumeration Cofinal Diagonal
 
 def Cert (c : Tm) (s : List Tm) :=
@@ -23,14 +25,16 @@ def test (c : Tm) : Probe (Center c) :=
 
 def redirect (x : Tm) := (steps x).find? fun c => (test c).test (rank x)
 
-def C (x : Tm) := (redirect x).getD (E x)
+def redirected (e : Tm → Tm) (x : Tm) := (redirect x).getD (e x)
+
+def C := redirected E
 
 theorem redirect_ok {x c} (e : redirect x = some c) : Step x c ∧ Center c :=
   ⟨(mem_steps_iff_step _ _).mp (List.mem_of_find?_eq_some e),
    (test c).sound _ (List.find?_some (p := fun v => (test v).test (rank x)) e)⟩
 
 theorem oneStep (x : Tm) : Step x (C x) ∨ Step (C x) x := by
-  unfold C
+  unfold C redirected
   cases h : redirect x with
   | none => exact Enumeration.oneStep x
   | some c => exact .inl (redirect_ok h).1
@@ -100,39 +104,51 @@ theorem infiniteCase {x d} (xd : Multi x d)
 
 abbrev Visits (f : Tm → Tm) (x y : Tm) := ∃ n, System.iterate f x n = y
 
-theorem progress {x y} (r : Visits E x y) :
-    Path graph.edge x y ∧ (Visits C x y ∨
-      ∃ c, Center c ∧ Path graph.edge x c ∧ Visits C x c) := by
+theorem progress {f : Tm → Tm} (edge : ∀ v, Change v (f v)) {x y} (r : Visits f x y) :
+    Path graph.edge x y ∧ (Visits (redirected f) x y ∨
+      ∃ c, Center c ∧ Path graph.edge x c ∧ Visits (redirected f) x c) := by
   obtain ⟨n,rfl⟩ := r
   induction n with
   | zero => exact ⟨.nil _,.inl ⟨0,rfl⟩⟩
   | succ n ih =>
-    let v := System.iterate E x n
+    let v := System.iterate f x n
     have path := ih.1
-    refine ⟨path.trans (.one (Enumeration.oneStep v)),?_⟩
+    refine ⟨path.trans (.one (edge v)),?_⟩
     rcases ih.2 with ⟨k,h⟩ | reached
-    · change System.iterate C x k = v at h
+    · change System.iterate (redirected f) x k = v at h
       cases e : redirect v with
       | none =>
         left
-        exact ⟨k+1,by rw [System.iterate,h]; change C v = E v; simp [C,e]⟩
+        exact ⟨k+1,by rw [System.iterate,h]; change redirected f v = f v; simp [redirected,e]⟩
       | some c =>
         obtain ⟨vc,hc⟩ := redirect_ok e
-        exact .inr ⟨c,hc,path.trans (.one (.inl vc)),k+1,by rw [System.iterate,h]; simp [C,e]⟩
+        exact .inr ⟨c,hc,path.trans (.one (.inl vc)),k+1,by rw [System.iterate,h]; simp [redirected,e]⟩
     · exact .inr reached
 
-def Suffixes := ∀ x, ∃ b, ∀ y, Join x y → b < rank y → Visits E x y
+/-- Both versions use the same proof. The domain is stable under reduction
+and supplies arbitrarily large wrappers. -/
+structure Domain (f : Tm → Tm) (P : Tm → Prop) : Prop where
+  edge : ∀ x, Change x (f x)
+  reduce : ∀ {x y}, P x → Multi x y → P y
+  wrapping : ∀ k x, P x → P (wrap k x)
+  cover : ∀ x, P x → ∃ s, ∀ y, P y ∧ Converts x y → Visits f s y
 
-theorem hits (suffixes : Suffixes) {x c} (p : Path graph.edge x c) (hc : Center c) :
-    Visits C x c := by
-  obtain ⟨b,suf⟩ := suffixes x
+variable {f : Tm → Tm} {P : Tm → Prop}
+
+theorem Domain.enough (d : Domain f P) {x} (hx : P x) :
+    ∃ b, ∀ y, P y ∧ Converts x y → b < rank y → Visits f x y :=
+  RedirectCore.suffixFor f rank (P := fun y => P y ∧ Converts x y) ⟨hx,.nil x⟩ (d.cover x hx)
+
+theorem hits (D : Domain f P) {x c} (hx : P x) (p : Path graph.edge x c) (hc : Center c) :
+    Visits (redirected f) x c := by
+  obtain ⟨b,suf⟩ := D.enough hx
   obtain ⟨k,ok⟩ := (test c).full hc
   let w := wrap (max k b) c
   have wc : Step w c := unwrap _ _
   have high : max k b < rank w := wide _ _
   have cls : Path graph.edge x w := p.trans (.one (.inr wc))
-  have r := suf w (joined cls) (by omega)
-  rcases (progress r).2 with ⟨m,hit⟩ | ⟨d,hd,pd,q⟩
+  have r := suf w ⟨D.wrapping _ _ (D.reduce hx (reaches hc p)),cls⟩ (by omega)
+  rcases (progress D.edge r).2 with ⟨m,hit⟩ | ⟨d,hd,pd,q⟩
   · cases e : redirect w with
     | none =>
       exact (List.find?_eq_none.mp e c ((mem_steps_iff_step _ _).mpr wc)
@@ -140,33 +156,40 @@ theorem hits (suffixes : Suffixes) {x c} (p : Path graph.edge x c) (hc : Center 
     | some d =>
       obtain ⟨wd,hd⟩ := redirect_ok e
       have eq := unique hd hc (.cons (.inr wd) (.one (.inl wc)))
-      exact ⟨m+1,by rw [System.iterate,hit]; simp [C,e,eq]⟩
+      exact ⟨m+1,by rw [System.iterate,hit]; simp [redirected,e,eq]⟩
   · exact unique hd hc ((graph.reverse pd).trans p) ▸ q
 
-theorem meet (suffixes : Suffixes) {x y} (p : Path graph.edge x y) :
-    ∃ z, Visits C x z ∧ Visits C y z ∧ Multi x z ∧ Multi y z := by
+theorem meet (D : Domain f P) {x y} (hx : P x) (hy : P y) (p : Path graph.edge x y) :
+    ∃ z, Visits (redirected f) x z ∧ Visits (redirected f) y z ∧ Multi x z ∧ Multi y z := by
   by_cases existsCenter : ∃ c, Path graph.edge x c ∧ Center c
   · obtain ⟨c,xc,hc⟩ := existsCenter
     have yc := (graph.reverse p).trans xc
-    exact ⟨c,hits suffixes xc hc,hits suffixes yc hc,reaches hc xc,reaches hc yc⟩
+    exact ⟨c,hits D hx xc hc,hits D hy yc hc,reaches hc xc,reaches hc yc⟩
   · obtain ⟨d,xd,yd⟩ := joined p
-    obtain ⟨k,u⟩ := suffixes x
-    obtain ⟨l,v⟩ := suffixes y
+    obtain ⟨k,u⟩ := D.enough hx
+    obtain ⟨l,v⟩ := D.enough hy
     obtain ⟨z,dz,high⟩ := infiniteCase xd existsCenter (max k l)
     have xz := Strategy.trans xd dz
     have yz := Strategy.trans yd dz
-    have r := u z ⟨z,xz,.refl _⟩ (by omega)
-    have s := v z ⟨z,yz,.refl _⟩ (by omega)
+    have r := u z ⟨D.reduce hx xz,converted xz⟩ (by omega)
+    have s := v z ⟨D.reduce hy yz,converted yz⟩ (by omega)
     refine ⟨z,?_,?_,xz,yz⟩
-    · exact (progress r).2.resolve_right fun ⟨c,hc,xc,_⟩ => existsCenter ⟨c,xc,hc⟩
-    · exact (progress s).2.resolve_right fun ⟨c,hc,yc,_⟩ => existsCenter ⟨c,p.trans yc,hc⟩
+    · exact (progress D.edge r).2.resolve_right fun ⟨c,hc,xc,_⟩ => existsCenter ⟨c,xc,hc⟩
+    · exact (progress D.edge s).2.resolve_right fun ⟨c,hc,yc,_⟩ => existsCenter ⟨c,p.trans yc,hc⟩
 
-theorem suffixes : Suffixes := RedirectCore.suffix E rank byJoin
+theorem allTerms : Domain E (fun _ => True) where
+  edge := Enumeration.oneStep
+  reduce := fun _ _ => trivial
+  wrapping := fun _ _ _ => trivial
+  cover x _ := by
+    obtain ⟨s,_,h⟩ := enumerates x
+    exact ⟨s,fun y k => h y k.2⟩
 
 theorem churchRosser {x y} (h : Path graph.edge x y) :
     ∃ m n z, System.iterate C x m = z ∧ System.iterate C y n = z ∧
       Multi x z ∧ Multi y z := by
-  obtain ⟨z,⟨m,a⟩,⟨n,b⟩,u,v⟩ := meet suffixes h
+  obtain ⟨z,⟨m,a⟩,⟨n,b⟩,u,v⟩ := meet allTerms trivial trivial h
   exact ⟨m,n,z,a,b,u,v⟩
 
-end FrontierResearch.Joining
+end Joining
+end FrontierResearch
