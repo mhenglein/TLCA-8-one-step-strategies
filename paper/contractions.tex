@@ -113,7 +113,7 @@ each class with infinitely many periodic terms, after any finite deletion
 some remaining periodic term can still reach all but finitely many of them.
 We verify this for the whole class of \cref{ex:infinite} in \cref{prop:chain}.
 By \cref{thm:heads} it suffices to consider classes containing a
-closed periodic root redex. This case remains open.
+closed periodic root redex. \Cref{thm:trap} restricts possible failures.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -1437,23 +1437,244 @@ $\sigma B(F)$. The correction therefore avoids $F$ as well.
 The remaining question concerns closed periodic root redexes of
 arbitrary period. We have no proof of (E) for all their classes.
 
+\section{Where can a finite set block a reduction?}\label{sec:count}
+
+Consider a path from a periodic term to another periodic term.
+We can put all its weak head steps first. This leaves two ways
+for the path to hit a forbidden term. Either the deterministic
+prefix visits it, or the target can be reached from it by internal
+steps alone. We first make this separation precise. We then show
+why starting far along a weak head path can help, and why that
+starting point matters.
+
+\subsection{Separating the steps}
+
+Write $\to_h$ for the weak head step. Contract at the root if
+possible, otherwise follow the left child of an application.
+Stop at a variable or an unapplied abstraction. Write $\to_i$ for
+an internal step. It contracts in an argument on the left spine
+or in the body of the abstraction at its head. More precisely,
+allow any one contraction under a lambda or in the right child
+of an application, and lift internal steps through left children.
+The ambient reduction is full $\beta$ throughout.
+
+\begin{lemma}\label{lem:factor}
+If $u\red v$, there is a $z$ with $u\to_h^* z\to_i^*v$.
+\end{lemma}
+
+\begin{proof}
+We adapt Takahashi's substitution argument for head factorization
+\cite{takahashi95,afg19}. Here the selected step stops at a lambda.
+Let $\Rightarrow_i$ preserve variables, use ordinary parallel
+reduction on abstraction bodies, and use $\Rightarrow_i$ on the
+left and $\Rightarrow$ on the right of applications. It is contained
+in both $\Rightarrow$ and $\to_i^*$, by induction and serialization.
+
+Call a pair \emph{split} if $u\to_h^* z\Rightarrow_i v$ for some $z$.
+Suppose two substitutions take each variable to a pair that is both
+split and parallel related. Applying them to the two sides of a split
+pair gives a split pair. Indeed, the first substitution preserves the
+head prefix. Induct on the remaining $\Rightarrow_i$ step. A variable
+uses the assumption. Under a binder use ordinary parallel substitution
+with the lifted substitutions. In an application lift the left head
+prefix, then use ordinary parallel substitution on the argument.
+
+Every $u\Rightarrow v$ is split, by induction on the derivation.
+The structural clauses follow as above. For the redex clause, take
+the root step first and use the substitution assertion on the split
+body pair with the parallel and split argument pair.
+
+If $z\Rightarrow_i v\to_h w$, then $z\to_h z'\Rightarrow w$
+for some $z'$. At the root this is parallel substitution. Otherwise
+lift the assertion on the left. Thus a parallel step followed by
+any head prefix is split, by induction on the length of the prefix.
+Working backwards through the ordinary steps gives a head prefix
+followed by a sequence of $\Rightarrow_i$ steps. Serialize these
+last steps internally.
+\end{proof}
+
+Counting root contractions would give a false strengthening.
+In $(\lambda x.I\,I)\,I$ one can contract in the body and then at
+the root to reach $I$. The weak head path to $I$ contracts twice
+at the root. After its first step $I\,I$ admits no internal step.
+
+\subsection{A necessary obstruction}
+
+Let
+\[
+  D(u)=\{t\mid u\to_i^*t,\ t\text{ periodic}\}.
+\]
+A weak head path below means the entire deterministic trajectory,
+including its start. For a finite set $F$, call a position
+\emph{clear} if the weak head path starting there misses $F$.
+
+\begin{theorem}\label{thm:trap}
+If no strategy satisfies \eqref{eq:join}, there is a closed periodic
+root redex $x$ with infinite $T(x)$ failing \emph{(E)}. Either some
+reduct $u$ of $x$ has infinite $D(u)$, or all these sets are finite
+and some finite $F$ has the following properties.
+\begin{enumerate}
+\item Every term reachable from $T(x)$ while avoiding $F$ has a
+weak head path meeting $F$. Even allowing arbitrary contractions,
+the distances from $T(x)$ to $F$ are unbounded.
+\item From every reduct of $x$ the weak head path runs forever
+without repetition. Every sufficiently late position reaches all but
+finitely many members of $T(x)$ while avoiding $F$, yet no member of
+$T(x)$ can reach that position while avoiding $F$.
+\end{enumerate}
+All reducts here are closed and recurrent.
+\end{theorem}
+
+\begin{proof}
+Use \cref{thm:escape,thm:heads}. Closure and recurrence pass to
+reducts. Suppose every $D(u)$ for $x\red u$ is finite. Choose $F$
+witnessing failure of (E).
+
+Let $v$ be any clear reduct of $x$. It reduces to each $t\in T(x)$
+by recurrence of $t$ and confluence. Apply \cref{lem:factor}.
+The head prefix misses $F$. A hit during the suffix puts $t$ in
+\[
+                 \bigcup_{u\in F,\ x\red u}D(u),
+\]
+a finite set. Thus $v$ reaches almost every such $t$ outside $F$.
+If any $s\in T(x)$ reached $v$ while avoiding $F$, concatenation
+would contradict the choice of $F$. This proves the first assertion
+of part~1 and the direction of travel claimed in part~2.
+
+For any reduct $y$ of $x$, its weak head positions $w$ satisfy
+$T(x)\subseteq\bigcup_w D(w)$, again by factorization. There must be
+infinitely many distinct positions. Determinism excludes a stop or
+repetition. Thus every sufficiently late position is clear.
+
+Finally fix $n$. Only finitely many periodic $t$ can reach $F$ in
+at most $n$ steps. Indeed, if $t$ reaches $f\in F$ in that distance,
+then $f$ reaches $d^n t$ in at most $n$ parallel steps. Induct on $n$.
+For a first step $t\to a$, use the induction hypothesis from $a$,
+then $d^{n-1}a\Rightarrow d^nt$ by the triangle. A path of length
+zero uses $n$ developments. Parallel branching is finite, and
+each $d^n t$ determines the finite cycle containing $t$. Since
+every periodic start reaches $F$ by part~1 (immediately if already
+in $F$), the distances are unbounded.
+\end{proof}
+
+\begin{example}\label{ex:inner}
+For $P_0$ of \cref{prop:chain} every reduct $u$ has finite $D(u)$.
+If $u\to_i^*P_n$, the last argument of $u$ reduces to $A_{n+1}$
+and hence to $I$. Some fixed number $j$ of developments of that
+argument gives $I$ by projection and normality. Since $d$ preserves
+reduction, $I\red d^j A_{n+1}$, so $j\ge n+1$. This bounds every
+possible $n$ for the same $u$. With $J=V\,V$ as in \cref{prop:chain}, the path
+$P_n\to_h J\,A_{n+2}\to_h P_{n+1}$ misses a given finite set
+from some $n$ onwards. Thus a periodic clear start exists, giving
+another proof of (E).
+
+In contrast, put $W=\lambda f a.f\,f\,a$ and $L=\lambda a.W\,W\,a$.
+Then $d(W\,W)=L$ and $d(L\,u)=L\,(du)$. The closed fixed root redex
+$L\,P_0$ reaches every $L\,P_n$ inside the argument. Its set $D$ is
+infinite. This establishes the possibility of an infinite internal
+family alone.
+\end{example}
+
+\subsection{Moving between weak head paths}
+
+\begin{proposition}\label{prop:transport}
+Suppose $u\red v$ and the weak head path of $v$ is infinite without
+repetition. The same holds for $u$. Given a finite $F$ and any
+position $z$ on the path of $v$, every sufficiently late position
+on the path of $u$ reaches some position at or after $z$ by ordinary
+contractions avoiding $F$.
+\end{proposition}
+
+\begin{proof}
+First let $u\Rightarrow v$. Choose $w$ at or after $z$ so that its
+entire remaining path misses $B(F)=\bigcup_{f\in F}B(f)$. Factor
+$u\Rightarrow v\to_h^*w$ as $u\to_h^*a\Rightarrow_i w$ as in
+\cref{lem:factor}.
+
+Given $b\Rightarrow c$ and $b\to_h b'$, there is $c'$ with
+$b'\Rightarrow c'$ where $c'=c$ or $c\to_h c'$. At a root redex
+use parallel substitution, taking zero steps if the parallel
+derivation contracts the root and one otherwise. Lift through left
+children in the remaining case. Starting with $a\Rightarrow w$,
+every position from $a$ onwards therefore has a parallel step to
+some position from $w$ onwards. All such targets miss $B(F)$, so
+serialization avoids $F$ by \cref{sec:fresh}. In particular the
+entire weak head suffix from $a$ misses $F$. As $F$ was arbitrary,
+the source path cannot stop or repeat.
+
+For several ordinary steps, work backwards. For the last step
+obtain a threshold on the preceding path. Use that threshold as
+the requested position for the earlier steps, then concatenate.
+\end{proof}
+
+\begin{example}\label{ex:transient}
+The converse fails even in a class with infinite $T(x)$. Use
+$W,L$ from \cref{ex:inner}, and put $R=\lambda f a.f\,f\,(I\,a)$.
+Reducing in both copies of $R$ gives
+$R\,R\,P_0\red W\,W\,P_0\to L\,P_0$. The last two terms alternate
+under weak head reduction. But in two weak head steps $R\,R\,a$
+becomes $R\,R\,(I\,a)$, so the original path grows without bound.
+No position there is recurrent. Otherwise $L\,P_0$ could reach
+that position, contradicting \cref{prop:transport}.
+\end{example}
+
+\begin{proposition}\label{prop:keyhead}
+Requiring an allowed route from each assigned key $v$ to some
+$w$ with $v\to_h^+w$ can prevent a fixed meeting. This happens
+even when every recurrent term in the class has an infinite
+weak head path without repetition.
+\end{proposition}
+
+\begin{proof}
+Take $V$ from \cref{ex:infinite}. Let $z$ be free and put
+\[
+  U=\lambda f a.f\,f\,\bigl(((\lambda q.a)\,z)\,I\bigr),
+  \qquad s=U\,U\,A_1 .
+\]
+Contracting under both copies of $U$ gives $V\,V\,A_1$, which
+contracts to $P_0$. Every recurrent term of this class is a reduct
+of $P_0$, so its weak head path runs without repetition by the
+finite internal sets in \cref{ex:inner} and the covering argument
+of \cref{thm:trap}. But every weak head position from $s$ still
+contains $z$ free. In two steps $U\,U\,b$ becomes
+$U\,U\,(((\lambda q.b)\,z)\,I)$ with $q$ chosen fresh, and even
+the intervening abstraction contains $U$.
+
+Suppose a table fixes paths from $s$ and $P_0$ to a common term.
+The path from $s$ must reach a closed term since $P_0$ is closed.
+Take the last vertex on this finite path that is a weak head
+position of $s$. It is an assigned key. Any allowed path from
+it must follow the fixed steps until the common term, unless it
+ends earlier. Before that meeting no later vertex on the path is
+a weak head position of $s$. At and after the meeting all terms
+are closed. The required route is therefore impossible.
+\end{proof}
+
+For two terms in the same recurrent component, \cref{prop:transport}
+applies in both directions once one weak head path runs without
+repetition. It gives no finite test that preserves this access at every
+assigned key. A key outside the component may have no later weak head
+position in it. We have neither excluded the obstruction of
+\cref{thm:trap} nor proved that such an obstruction rules out a strategy.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the eight principal theorems and the counterexamples above.
+Lean checks the nine principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
-The graph criterion of \cref{rem:ends} and \cref{cor:untagged}
+The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper.
 The historical attributions come from the \repo{sources/README.md}{source notes}.
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/heads.json}{recorded replay} extends the checks for
+The \repo{results/count.json}{recorded replay} extends the checks for
+\repo{results/heads.json}{closed root redexes},
 \repo{results/ends.json}{finite avoidance}, the
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 747 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 809 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -1746,6 +1967,32 @@ For the last step see
 \lean{EndSealRoot}{34}{Obstruction},
 \lean{EndSealControls}{42}{Collision} and
 \lean{EndSealControls}{51}{Examples}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{e525e6336a659e286188e74c041f0cff9738be46}
+\paragraph{Weak head paths.}
+In \href{\project/tree/\proofrev/formal}{revision \texttt{e525e63}} see
+\lean{CountSplit}{11}{Head step},
+\lean{CountFactor}{44}{Internal step},
+\lean{CountSplit}{54}{Substitution},
+\lean{CountSplit}{71}{Split},
+\lean{CountFactor}{27}{Lifting a prefix} and
+\lean{CountFactor}{72}{Factorization}.
+For \cref{thm:trap} see
+\lean{CountAvoid}{63}{Clear start},
+\lean{CountRange}{56}{Backward bound},
+\lean{CountDrift}{79}{Infinite paths},
+\lean{CountTrap}{18}{Interception},
+\lean{CountTrap}{41}{Direction of access} and
+\lean{CountTrap}{53}{Obstruction}.
+See also
+\lean{CountTransport}{19}{Projection},
+\lean{CountTransport}{106}{Transfer},
+\lean{CountExamples}{28}{Infinite internal family},
+\lean{CountExamples}{71}{Finite internal sets},
+\lean{CountExamples}{109}{Chain} and
+\lean{CountControls}{66}{Transient path}.
 \endgroup
 
 \subsection{Supporting records}
