@@ -1,27 +1,29 @@
-# Two papers on effective one-step strategies
+# Effective one-step strategies
 
-| Paper | Scope | Reading copy | Editable source |
+| Paper | PDF | Main source | Appendices |
 |---|---|---|---|
-| One step at a time | The four original TLCA 8 clauses under Statman’s definitions | [PDF, 4 pages](../output/pdf/one-step.pdf) | [LaTeX](one-step.tex) |
-| Can two contraction orbits always meet? | [Q005](../research/questions/Q005.md), working paper on partial results | [PDF, 18 pages](../output/pdf/contractions.pdf) | [LaTeX](contractions.tex) |
+| One step at a time | [Four answers to TLCA 8](../output/pdf/one-step.pdf) | [one-step.tex](one-step.tex) | [Coding, proofs and limits](one-step-appendix.tex) |
+| Can two contraction orbits always meet? | [Working paper on the stronger open question](../output/pdf/contractions.pdf) | [contractions.tex](contractions.tex) | [Finite choices, proper forks, guides and counters](contractions-appendix.tex) |
 
-Edit the LaTeX sources to change the papers. The Markdown notes below supply additional proofs and are independent of the build.
+Both articles use the [same style](tlca8.sty) and [BibTeX database](references.bib). Edit the LaTeX sources. The articles include the technical appendices. Neither manuscript needs external figures or the Lean sources to compile. Both credit the TLCA 8 project and disclose AI assistance.
 
-The [shared style](tlca8.sty) implements the same page layout for both papers. Each source contains its mathematics, examples and references. There are no separate figures, bibliography files or generated text to fetch. The PDFs link the [sources](../sources/README.md), proof records and specific Lean declarations. The project wrote both papers with AI assistance. The [original review](../reviews/exposition.md) predates the LaTeX edition.
+[Download all sources](https://raw.githubusercontent.com/mhenglein/TLCA-8-one-step-strategies/main/output/latex/TLCA-8-sources.zip). The archive includes the build script and license. Unpack into an empty directory. Start at the directory containing `paper/`.
 
 ## Rebuild or verify
 
-Use Tectonic 0.17.0 on the command path, Python 3.12 and the pinned PDF reader. From the repository root run
+With Tectonic 0.17.0 on the command path and Python 3.12 installed, run
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r paper/requirements.txt
-.venv/bin/python paper/build.py --check
+.venv/bin/python paper/build.py
 ```
 
-To regenerate after editing, run `.venv/bin/python paper/build.py`. The script builds serially in a new temporary directory, checks page counts, text, references and footers, and rejects missing glyphs or overflowing boxes. Check mode compares both PDFs byte for byte. Tectonic may fetch standard packages on its first run. The distributed bytes use a fixed build date and UTC. A different engine or bundle may produce different bytes.
+The last command builds both PDFs and the standalone source archive in `output/`. Tectonic may fetch standard TeX packages on first use. The build runs serially, with a fresh temporary directory and a three-minute limit per article. It checks the final TeX and BibTeX logs, PDF text, A4 format, internal destinations and link formats. In a full checkout it also checks local targets.
 
-To compile just the LaTeX without Python, run these commands in the repository root.
+In a checkout with published outputs, use `.venv/bin/python paper/build.py --check` to compare the PDFs and archive byte for byte without updating them. The release uses UTC and a fixed build date. Different TeX bundles or engines may produce different bytes.
+
+To compile only the PDFs with Tectonic, run
 
 ```sh
 mkdir -p output/pdf
@@ -29,8 +31,8 @@ mkdir -p output/pdf
 (cd paper && SOURCE_DATE_EPOCH=1797120000 TZ=UTC tectonic --untrusted -o ../output/pdf contractions.tex)
 ```
 
-## Supporting proofs
+## Proofs and evidence
 
-* The original paper covers [cofinality](../research/claims/C002.md), [joining](../research/claims/C003.md), [enumeration](../research/claims/C004.md) and [nonexistence of a total selector](../research/claims/C005.md). Its [technical appendix](../research/appendix.md) explains the programming model and two additional impossibility results.
-* The working paper covers the [finite comparisons](contractions.md), [recurrent case](recurrent-forks.md), [closed-input equivalence](proper-forks.md), [counter construction](clock.md), [nonrepeating developments](../research/claims/C025.md) and [periodic comparison](../research/claims/C027.md). Pages 13–15 prove the cycle bound, explain the search problem and rule out four size limits. Pages 16–18 reduce comparison to closed fixed points and test a proposed invariant. Original item 2 permits expansion.
-* The original paper pins its proof links to [70ce1e4](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/70ce1e48a663bd2157737add945fba1f14c28f79/formal). The working paper uses [ea3adaf](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/ea3adafbb0fe6af597c5328b54959c4c38dcce70/formal). The [Lean check](../formal/README.md) runs separately.
+* The first paper covers [cofinality](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/research/claims/C002.md), [joining](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/research/claims/C003.md), [enumeration](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/research/claims/C004.md) and [the impossibility of a total selector](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/research/claims/C005.md). Its declaration links use [70ce1e4](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/70ce1e48a663bd2157737add945fba1f14c28f79/formal).
+* The [stronger question](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/research/questions/Q005.md) requires contraction on every reducible input. Sections 6–8 give the nonrepeating, periodic and bounded cycle results. Sections 9–11 give four size counterexamples, reduce comparison to closed fixed points and test a proposed invariant. The paper pins its declarations to [ea3adaf](https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/ea3adafbb0fe6af597c5328b54959c4c38dcce70/formal).
+* Run `./formal/check.sh` in the full repository with Lean 4.33.1 and Python 3. See the [formal check](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/formal/README.md), [source guide](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/sources/README.md), [initial review](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/reviews/exposition.md) and [journal edition review](https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/main/reviews/journal.md).

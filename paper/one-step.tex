@@ -1,7 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{tlca8}
 
-\hypersetup{pdftitle={Effective one-step strategies in the untyped lambda calculus},
+\hypersetup{pdftitle={One step at a time},
+  pdfsubject={Effective strategies in the untyped lambda calculus},
   pdfauthor={TLCA 8 project}}
 \newcommand{\proofrev}{70ce1e48a663bd2157737add945fba1f14c28f79}
 \newcommand{\size}[1]{\lvert #1\rvert}
@@ -12,66 +13,49 @@
 \newcommand{\biconv}{\mathrel{\leftrightarrow}}
 \newcommand{\codeof}[1]{\ulcorner #1\urcorner}
 
-\title{One step at a time\\
-  \large Effective one-step strategies in the untyped lambda calculus}
-\author{TLCA 8 project}
+\title{One step at a time\\Effective strategies in the untyped lambda calculus}
+\author{TLCA 8 project\thanks{AI-assisted research paper.}}
 \date{13 December 2026}
 
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Statman's eighth TLCA problem asks which four effective one-step results for
-combinatory logic transfer to the untyped lambda calculus.  We work with finite
-terms modulo alpha-equivalence, full beta reduction, and total recursive
-functions on term codes.  The first result has a cofinal contraction strategy,
-the second has a conversion strategy whose orbits meet at common reducts, and
-the third has a conversion strategy with one existential covering seed in each
-class.  The fourth result remains negative.  No total recursive function on all
-pairs can return a common reduct on every convertible pair.  The proofs separate
-the one-step and multi-step quantifiers, the existence of a seed and its uniform
-selection, and promised searches from total algorithms.  A detailed appendix
-records the coding, the recursive programs, the diagonal argument, and the
-formal verification links.
+All four results in Statman's eighth TLCA problem transfer to the
+untyped lambda calculus under the step conditions of his 1996 report.
+One computable choice of a single contraction at each reducible term
+gives cofinal orbits. Allowing a single contraction or expansion per
+call gives a strategy joining convertible inputs at a common reduct and
+another strategy enumerating each conversion class from a suitable seed.
+We certify finite commitments by parallel reduction and join orbits by
+redirecting an enumeration. No total recursive function on
+pairs can return a common reduct whenever one exists. A diagonal argument
+excludes even a size bound with one input fixed. Lean checks all four results.
 \end{abstract}
 
 \section{Introduction}
 
-Richard Statman's TLCA 8 sheet asks whether four results proved for combinators
-survive in the lambda calculus \cite{tlca8}.  The source sheet dates from 1993
-and the accompanying report gives the definitions and algorithms in detail
-\cite{statman96}.  The proceedings abstract identifies the same four clauses
-\cite{statman97}.  The question is delicate because a strategy is allowed only
-one contraction or expansion at a time.  It receives the current term and no
-step counter, original input, conversion proof, or private state.
+Let \(I=\lambda x.x\) and \(\Omega=(\lambda x.x\,x)(\lambda x.x\,x)\).
+A deterministic strategy sees just its current term. At \(M=\Omega\,(I\,I)\)
+there are two possible contractions,
+\[
+   M\step M \qquad\text{and}\qquad M\step\Omega\,I.
+\]
+Choosing the first once means choosing it forever. Yet \(\Omega\,I\)
+has no other reduct. A strategy that catches up with every reduct
+must therefore contract the right argument. How can one make a safe
+choice at every term, including divergent terms?
 
-This paper gives a resolution under those definitions.  Items 1, 2, and 3 are
-positive for full beta reduction.  Item 4 is negative on the unrestricted
-domain of pairs.  The positive constructions are effective in the strong sense
-of total recursiveness after coding.  Their proofs use finite extension searches
-and never put an undecidable promise into the strategy.  The negative proof is
-a closed diagonal argument based on a growing beta tail.
+Statman~\cite{tlca8} asks whether his four results for combinators hold
+in the lambda calculus. We use his \statman{3}{definitions} and
+\statman{10}{common-reduct requirement} in the 1996 report~\cite{statman96}.
+The comparison with the proceedings version~\cite{statman97} is limited to
+its abstract, references and metadata. See also \survey~\cite{klop07}.
 
-The result for item 2 uses conversion steps, so an expansion is legal.  It
-produces genuine common reducts rather than merely intersections of conversion
-orbits.  Item 3 asserts that a covering seed exists in each conversion class.
-It does not assert that a total algorithm can choose that seed from an input.
-The contraction-only meeting problem is a separate question.  It remains open
-in this project and is not silently identified with item 2.  The survey of
-reduction strategies gives the corresponding distinction for effective
-Church--Rosser strategies and records the later open question
-\cite{klop07}.
-
-Our source comparison is bounded by the available scans.  The 1996 report was
-read through its sixth section.  The 1997 comparison uses its abstract,
-references, and metadata.  We make no priority claim.  The source guide and
-the exact problem statement are maintained with the paper
-\cite{tlca8,statman96,statman97}.
-
-The paper is an AI-assisted research and verification artifact of the TLCA 8
-project.  The mathematical claims below are stated independently of that
-process, and the appendix identifies the machine-checked declarations and
-their assumptions.
+The first proof replaces infinitely many possible targets by the complete
+development of one term. The second and third constructions use expansions.
+An expansion can take a normal term to a reducible one, as in \(I\biconv I\,I\).
+Whether contractions alone suffice for joining is a stronger question.
+It remains open here. We make no priority claim.
 
 \section{Terms, reductions, and effective strategies}
 \label{sec:definitions}
@@ -81,20 +65,20 @@ identify terms modulo alpha-equivalence and include open terms.  Write
 \(x\step y\) for one capture-avoiding beta contraction at any position,
 including under a binder.  Let \(\desc\) be its reflexive transitive closure,
 let \(x\biconv y\) mean one step in either direction, and let \(x\conv y\)
-mean the equivalence generated by conversion.  The set
+mean that a finite path of such steps connects the terms.  The set
 \[
   D(x) = \{y \mid x\desc y\}
 \]
-contains \(x\).  A term is normal when it has no contraction.  A self-
-contraction is still one beta step.
+contains \(x\).  A term is normal when it has no contraction.  A contraction can reproduce its source.
 
-We use a computable bijective coding of finite de Bruijn syntax.  An effective
+We use the computable bijective coding of finite de Bruijn syntax in \cref{app:coding}. An effective
 strategy is a total recursive function on all natural-number codes of terms,
 read as a function on terms.  A unary strategy sees only its current term.  In
 particular, its next value cannot depend on the original input or on an
 unrecorded history.  Iteration starts at exponent zero, so \(F^0(x)=x\).
 
-The four clauses are the following.
+A call has no access to a conversion proof, a step number or the other
+orbit. The four assertions are as follows.
 
 \begin{enumerate}
   \item There is a total recursive \(A\) such that \(A(x)\) is one beta
@@ -126,19 +110,23 @@ reduction.  Clause 4 holds in its negative form.  The witnesses in clauses 1,
 the common points in clause 2 are common beta reducts.
 \end{theorem}
 
-The proof is divided by the quantifiers in the four clauses.  Cofinality uses
-parallel reduction.  Enumeration uses a finite chain construction with fresh
-conversion paths.  Joining uses certified centers and a redirecting successor.
-The impossibility result uses one fixed closed right input and a diagonal bound
-on the size of every common reduct.
+We prove clause 1 by parallel reduction, then clause 3 by joining finite
+chains. Redirecting the resulting enumeration proves clause 2. A diagonal
+argument proves clause 4 even with the right input fixed.
 
 \section{A cofinal one-step contraction strategy}
 \label{sec:cofinal}
 
-Write \(x\Rightarrow y\) for parallel beta reduction, including the identity,
-and write \(x^{\star}\) for the complete development of the original redexes
-of \(x\).  Every ordinary beta step is a parallel step, and every parallel
-step is a finite ordinary reduction.  Takahashi's triangle property says
+Write \(x\Rightarrow y\) for the parallel reduction of Tait and Martin-L\"of.
+It fixes variables, acts componentwise on abstractions and applications,
+and also permits the rule
+\[
+ \frac{b\Rightarrow b'\qquad a\Rightarrow a'}
+      {(\lambda x.b)\,a\Rightarrow b'[x:=a']}.
+\]
+Taking this rule at every original redex gives the complete development
+\(x^\star\). Each contraction is parallel and each parallel step serializes
+to a finite reduction. Takahashi's triangle property says
 \[
   x\Rightarrow y \quad\Longrightarrow\quad y\Rightarrow x^{\star}.
 \]
@@ -158,19 +146,18 @@ Induction along the path therefore gives the general form of
 residuals.
 
 \begin{definition}[Relative safety]
-Let \(P\) be a finite table assigning at most one legal contraction to each
-of finitely many reducible terms.  Let \(R_P\) be the beta relation that keeps
+A finite table \(P\) assigns one contraction at each of finitely many
+reducible terms, its keys. The relation \(R_P\) keeps
 the assigned edge at a key and allows every beta step elsewhere.  The table is
 safe when every assigned \(u\) has an \(R_P\)-path into \(D(u^{\star})\).
 \end{definition}
 
 Safety has finite certificates.  For each key one records a path and a common
-endpoint with a descendant of \(u^{\star}\).  The projection rule yields two
-facts.
+endpoint with a descendant of \(u^{\star}\).  Projection yields the next two lemmas.
 
 \begin{lemma}[Relative cofinality]
 \label{lem:relative-cofinality}
-If \(P\) is safe, then every term has an \(R_P\)-path into
+If \(P\) is safe, then every term \(u\) has an \(R_P\)-path into
 \(D(u^{\star})\).  More generally, if \(u\desc t\), then an \(R_P\)-path
 from \(u\) reaches a descendant of \(t\).
 \end{lemma}
@@ -202,12 +189,13 @@ If the path is nonempty, it has no repeated vertex.  Its final vertex \(z\)
 belongs to \(D(x^{\star})\), while every earlier vertex is outside that set.
 Thus no reduct of \(z\) can be a new key on this path.
 
-To check an old key \(u\), follow its old certificate until it ends or reaches
+For any key \(u\), including a new one, take the path guaranteed by
+\cref{lem:relative-cofinality} in the old table. Follow it until it ends or reaches
 the first new key \(v\).  In the latter case follow the fixed suffix from
 \(v\) to \(z\).  Since \(u\desc z\), confluence joins \(z\) and
 \(u^{\star}\).  Lemma~\ref{lem:relative-cofinality}, applied at \(z\),
-provides an old respecting path to a descendant of that join.  The new path
-therefore preserves the certificate.
+provides an old respecting path to a descendant of that join.  The path stays below \(z\), so it misses
+every new key. It is legal in the extended table as well.
 
 If the shortest path is empty, then \(x^{\star}\desc x\).  Assign a legal
 step at \(x\) when one is still required.  An old certificate that reaches
@@ -223,30 +211,26 @@ test is decidable, and Lemma~\ref{lem:finite-extension} proves that the search
 eventually succeeds.  Process terms by code and replay the finite construction
 through the first stage containing the input.  All assigned edges are
 permanent, so this computes one total recursive function \(A\).  Normal forms
-are fixed, and Lemma~\ref{lem:relative-cofinality} applied to the limiting
-table gives
-\[
-  x\desc y \quad\Longrightarrow\quad
-  \exists n\, y\desc A^n(x).
-\]
+are fixed.
 
-\begin{proposition}[Cofinality]
-\label{prop:cofinality}
-The function \(A\) constructed above satisfies clause 1.  The same proof works
-when the input and all assigned terms are restricted to closed terms.
+\begin{proposition}[Cofinality]\label{prop:cofinality}
+The function \(A\) satisfies clause 1. The same argument works on closed terms.
 \end{proposition}
 
-The construction does not require every path respecting the table to be
-cofinal.  It needs one finite respecting path for each finite request.  For
-example, the loop choice \(\Omega\step\Omega\) in
-\(\Omega((\lambda u.u)I)\) fails the development test because the development
-has the reduct \(\Omega I\), whose only reduct is itself.  Repetition alone is
-not a certificate of cofinality.
+\begin{proof}
+Every term \(x\) has a permanent orbit path into \(D(x^\star)\).
+For a normal term the empty path suffices. Suppose \(v\) reduces to
+an orbit point \(w\) and \(v\step t\). By \eqref{eq:projection},
+\(t\desc w^\star\). Continue the orbit from \(w\) into \(D(w^\star)\).
+Induction from \(v=x\) proves cofinality. Conversely, cofinality entails
+the single target condition since \(x\desc x^\star\). A contraction
+preserves closedness, so the same argument applies to closed starts.
+\end{proof}
 
 \section{A conversion strategy with one covering seed}
 \label{sec:enumeration}
 
-Use an injective de Bruijn coding with decidable image and inverse.  Enumerate
+Use the bijection of \cref{app:coding}.  Enumerate
 all finite conversion paths in a fixed computable order, including reflexive
 paths.  Maintain finitely many disjoint nonempty simple chains.  The first
 term of each chain is its least coded member, and already assigned edges never
@@ -256,22 +240,26 @@ Suppose the next path connects endpoints \(x\) and \(y\).  Insert an absent
 endpoint as a singleton.  If the endpoints lie in different chains, order the
 chains by their heads.  Let \(a\) be the tail of the smaller-headed chain and
 let \(b\) be the head of the other.  The chain edges and the requested path
-give a conversion from \(a\) to \(b\).  Delete loops from it.  For every term
-\(t\) on the resulting simple path choose a fresh variable \(u\) and a closed
-normal term \(L\), and put
+give a conversion from \(a\) to \(b\).  Delete loops from it.  Choose one variable \(u\) fresh for the entire simple path and
+one closed normal term \(L\). For each vertex \(t\) put
 \[
   W(t)=(\lambda u.t)\,L.
 \]
-The wrapper is conversion-equivalent to \(t\), and each conversion edge lifts
-under the wrapper.  Expand \(a\) to \(W(a)\), follow the lifted path, and
-contract \(W(b)\) to \(b\).  Choose \(L\) from an unbounded computable family
-of closed normal terms so that all wrappers are larger than every term in the
-finite table.  The wrapper vertices are then fresh and distinct.  Append one
-further fresh wrapper to the resulting tail, even for a reflexive request.
+The wrapper contracts to \(t\), and each conversion edge lifts under
+the same wrapper. Expand \(a\) to \(W(a)\), follow the lifted path and
+contract \(W(b)\) to \(b\). Use a sufficiently long string of vacuous
+abstractions over \(I\) for \(L\). The node count alone can force every
+wrapper code above every code in the current finite table, including
+new singletons, by \(\size t\leq\codeof t+1\). The wrappers are fresh
+and distinct. Whether or not a merge was needed, append one further
+fresh wrapper of the final tail, choosing its code above all codes used
+so far. This includes the case of a reflexive request.
 
 This finite construction preserves disjointness, the least head, and the
 existence of successors at both requested endpoints.  At stage \(n\), act on
-all pairs in a finite cover of terms at that stage.  To compute \(E(x)\), replay
+all pairs in a finite cover for which a path is witnessed at that depth.
+Increase the cover and path bounds so that every finite witness eventually
+appears (\cref{app:searches}).  To compute \(E(x)\), replay
 the construction through the reflexive request \((x,x)\) and read the
 successor assigned there.  Later stages agree with it.  Thus \(E\) is total
 recursive and satisfies \(x\biconv E(x)\).
@@ -291,20 +279,12 @@ connected to \(s\), because the reflexive and finite conversion requests are
 enumerated.  The chain then contains a finite \(E\)-path from \(s\) to \(y\),
 and all its edges persist.  Every term visited by the chain is in the same
 class because each inserted edge is a conversion step.  Starting at any later
-point omits only a finite prefix.
+point omits at most a finite prefix.
 \end{proof}
 
-The theorem is existential in the seed.  No seed finder is part of the
-construction.  A fixed deterministic orbit map cannot have a total recursive
-selector for covering seeds even on closed inputs.  If two distinct seeds
-covered the same closed class, the orbit from either one would reach the other
-and return to the first, putting that orbit in a finite prefix.  The class also
-contains closed erasing wrappers of unbounded code, a contradiction.  A total
-seed selector would therefore decide conversion to a fixed closed term.  On a
-positive answer one could search for two contraction paths to a common reduct,
-and the resulting total output-size bound contradicts the diagonal argument in
-Section~\ref{sec:impossibility}.  A finite two-seed control does not refute the
-claim because the contradiction requires an unbounded class.
+The seed is existential. Even for closed inputs, no total recursive
+function can select covering seeds for \(E\). The obstruction holds
+for every fixed orbit map (\cref{app:consequences}).
 
 \section{A conversion strategy with common reducts}
 \label{sec:joining}
@@ -316,7 +296,7 @@ is visible.
 \begin{definition}[Center]
 \label{def:center}
 A center is a term \(c\) with a finite set \(S\) such that \(c\in S\),
-every beta reduct of every member of \(S\) belongs to \(S\), every member of
+every immediate beta reduct of every member of \(S\) belongs to \(S\), every member of
 \(S\) reduces to \(c\), and each member of \(S\) has code at least that of
 \(c\).
 \end{definition}
@@ -330,99 +310,105 @@ there is at most one certified center in a conversion class.
 
 At input \(x\), enumerate finite center certificates for immediate reducts
 through a depth bounded by \(\codeof{x}\).  Every certificate is finite and
-decidable.  If the first visible certificate gives a center, take a legal step
-towards it.  Otherwise use the enumeration successor \(E(x)\).  The search is
+decidable. Check closure by listing all immediate contractions, and
+include all return paths in the certificate. At all sufficiently large
+depths any fixed valid certificate is visible. If one is visible for
+an immediate reduct, contract to the first such reduct.  Otherwise use the enumeration successor \(E(x)\).  The search is
 total because the fallback is total.
 
 \begin{lemma}[Unbounded descendants without a center]
 \label{lem:unbounded-descendants}
-If a common reduct \(d\) has no center in its conversion class, then
+If the class of \(d\) contains no center, then
 \(D(d)\) has unbounded codes.
 \end{lemma}
 
 \begin{proof}
-If the descendants had bounded codes, repeatedly choose a descendant that
-cannot return to the current one.  The finite bounded set loses one member at
-each move.  At the last member every descendant returns, and its least coded
-member is a center, contrary to assumption.
+Bounded codes would make \(D(d)\) finite by injectivity. Choose \(t\in D(d)\)
+minimizing the cardinality of \(D(t)\). For every \(v\in D(t)\),
+\(D(v)\subseteq D(t)\), so minimality gives equality. Thus every member
+of \(D(t)\) reaches its least coded term, and \(D(t)\) is closed under
+immediate contractions. It certifies this least term as a center.
 \end{proof}
 
 \begin{theorem}[Joining]
 \label{thm:joining}
 There is a total recursive conversion strategy \(C\) such that every pair of
 convertible terms has iterates that meet at a common beta reduct.  The same
-strategy joins every nonempty finite family at one common beta reduct, with
-possibly different iteration counts.
+strategy joins every nonempty finite family of mutually convertible terms at one common beta reduct, with
+possibly different iteration counts. A separate strategy preserves
+closedness and satisfies the analogous assertion on closed inputs.
 \end{theorem}
 
 \begin{proof}
 Fix a convertible pair \(x,y\), and let \(d\) be a common beta reduct.
 The two \(E\)-orbits omit only finite prefixes.  If the class has a center,
 choose a fresh wrapper of the center beyond both prefixes and the certificate
-threshold.  Both orbits visit the wrapper, after which the strategy redirects
-to the unique center.  If there is no center, Lemma~\ref{lem:unbounded-descendants}
-gives a descendant of \(d\) beyond both prefixes.  Neither orbit redirects
-before reaching this descendant, so both visit it.  In either case the meeting
-point is a beta descendant of both inputs.
+threshold. Each \(C\)-orbit either redirects earlier or follows \(E\)
+to this wrapper and redirects there. Every redirect in the class reaches
+the same center, a reduct of both inputs. In the absence of a center neither
+orbit redirects. By \cref{lem:unbounded-descendants}, a descendant of \(d\)
+lies outside both omitted prefixes. Both orbits visit it.
 
-The finite construction also covers the case in which one orbit has already
-entered a certified center.  A new request is served by a fresh conversion path
-and all earlier edges remain fixed.  For a nonempty finite family, join the
-first two inputs, then join the resulting meeting point to the next input and
-concatenate the finite orbit paths.  Closed inputs can use closed conversion
-paths and closed wrappers, so the closed-domain variant preserves closedness.
+For a nonempty finite family, start with one input. Join the current meeting
+point to the next input and concatenate the orbit paths. The new meeting
+point is a reduct of every earlier input by transitivity. Closed convertible
+terms have a conversion through a common reduct using only closed terms.
+In the closed variant keep edges between terms of the same closedness
+status and use closed wrappers. The construction then preserves closedness.
+
 \end{proof}
 
 The strategy uses conversion steps.  This is exactly the scope of Statman's
-second clause.  A strategy taking only contractions would need a stronger
-condition and is the separate open problem discussed in the source survey
-\cite{statman96,klop07}.
+second clause.  The question for contractions alone is discussed in
+\cite[\S5]{statman96} and \cite[\S6]{klop07}.
 
 \section{The nonexistence of a total common-reduct function}
 \label{sec:impossibility}
 
-We now prove clause 4.  The argument gives a stronger size obstruction.  Let
-\(a\) be a variable and put
+We adapt \statman{7}{Statman's growing tail}~\cite[\S3]{statman96}.
+For a variable \(a\) put
 \[
-  D_0 = \lambda x. a\,(x\,x), \qquad N=D_0D_0, \qquad B=\lambda a.N.
+  D_0 = \lambda x.a\,(x\,x), \qquad N=D_0\,D_0,\qquad B=\lambda a.N .
 \]
-The outer binder in \(B\) binds the occurrences of \(a\) in \(N\).  The term
-\(D_0\) is normal, and the descendants of \(N\) are exactly
-\(a^kN\) for \(k\geq 0\), where the notation means \(k\) nested applications
-with head \(a\).
+The binder in \(B\) binds both free occurrences of \(a\) in \(N\).
+Since \(D_0\) is normal, the reducts of \(N\) are exactly \(a^kN\)
+for \(k\geq 0\), where \(a^0 t=t\) and \(a^{k+1}t=a\,(a^kt)\).
+Write \([n]=\lambda f.\lambda x.f^n x\) for the Church numeral.
 
-For a natural number \(n\), let \([n]\) be the Church numeral.  For distinct
-variables \(a\) and \(b\), the box lemma states
-\begin{equation}
-\label{eq:box-bound}
-  Uab\desc [n]ab \quad\land\quad UaN\desc a^kN
+\begin{lemma}[Box bound]\label{lem:box}
+For every term \(U\), distinct variables \(a,b\) and \(n,k\in\mathbb N\),
+\begin{equation}\label{eq:box-bound}
+  U\,a\,b\desc a^n b \quad\land\quad U\,a\,N\desc a^k N
   \quad\Longrightarrow\quad k\geq n.
 \end{equation}
+\end{lemma}
 
-Mark the final occurrence of \(N\) in \(UaN\) as a box.  A box always contains
-some \(a^jN\).  An inside contraction increases \(j\), while an outside
-contraction copies, moves, or erases whole boxes.  No beta redex crosses the
-boundary because a box never exposes an abstraction at its root.  Replace each
-surviving box by \(b\), renaming bound variables away from \(a\) and \(b\).
-Every outside step projects to a beta step, and inside steps disappear.  The
-two relevant histories are therefore
+\begin{proof}
+Mark the final argument \(N\) in \(U\,a\,N\) as a box. A box always
+contains some \(a^jN\). A step inside it increases \(j\). An outside step
+copies, moves or erases whole boxes. A box cannot supply an abstraction
+in function position, so no redex crosses its boundary. Replace every
+surviving box by \(b\), avoiding capture of \(a\) and \(b\). Induction
+on the body shows that this projection commutes with substitution.
+Under a binder shift the distinguished variables together. Duplication
+then copies the mark and erasure removes it with its subtree.
+Every outside step therefore projects to a contraction and every inside
+step to equality. For example, the same unmarked result \(a\,N\) has two
+histories with different projections,
 \[
-\begin{array}{rclcrcl}
- [0]a\langle N\rangle&\desc&\langle N\rangle\step\langle aN\rangle,
- &\qquad& [0]ab&\desc&b,\\
- {[1]}a\langle N\rangle&\desc&a\langle N\rangle,
- && {[1]}ab&\desc&ab.
-\end{array}
+\begin{aligned}
+  {[0]}\,a\,\langle N\rangle&\desc\langle N\rangle\step\langle a\,N\rangle,
+  & [0]\,a\,b &\desc b,\\
+  {[1]}\,a\,\langle N\rangle&\desc a\,\langle N\rangle,
+  & [1]\,a\,b &\desc a\,b .
+\end{aligned}
 \]
-The box is not replaced merely by the literal symbol at the start of the
-path.  Its internal history is what records the lower bound.
-
-At least one box survives.  If none survived, the final projection would lack
-the fresh variable \(b\), while \(Uab\) reduces to the normal form \([n]ab\).
-Confluence would then force a term without \(b\) to reduce to a term with \(b\),
-which is impossible.  In \(a^kN\), all subterms of the form \(a^jN\) are
-nested suffixes, so at most one disjoint box survives.  Replacing it gives
-\([n]ab\) only when \(n\leq k\), proving \eqref{eq:box-bound}.
+If no box survived, the final projection would be \(a^kN\), all of whose
+reducts lack \(b\). This contradicts confluence with the normal form \(a^n b\)
+of \(U\,a\,b\). In \(a^kN\) the copies of \(a^jN\) are nested suffixes, so
+exactly one disjoint box survives. Projection gives a normal form \(a^i b\)
+with \(i\le k\). Confluence forces \(n=i\).
+\end{proof}
 
 \begin{theorem}[No recursive common-reduct selector]
 \label{thm:no-selector}
@@ -432,41 +418,38 @@ There is no total recursive function \(H\) on all pairs of terms such that
   x\desc H(x,y) \quad\land\quad y\desc H(x,y).
 \]
 More strongly, for the fixed closed term \(B\) above there is no total
-recursive function bounding the size of a smallest common reduct of closed
-terms \(x\) convertible to \(B\).
+recursive function of \(\codeof x\) giving an upper bound on the minimum
+size of a common reduct of \(x\) and \(B\) for every closed \(x\conv B\).
 \end{theorem}
 
 \begin{proof}
-Assume a total recursive bound \(f(x)\) on the minimum size of a common
-reduct of \(x\) and \(B\) for closed convertible \(x\).  Use the bijective tree
-coding from the appendix.  For a code \(e\), form the code of
+Suppose a total recursive \(f\) bounds the minimum size for each
+closed \(x\) convertible to \(B\), on input \(\codeof x\).
+For every number \(e\), let \(T_e\) be the syntax tree of code \(e\).
+Use the constructor operations in \cref{app:coding} to compute
 \[
-  X_e=\lambda a.\bigl(R\,[e]\bigr)aN,
+ X_e=\lambda a.(T_e\,[e])\,a\,N,\qquad q(e)=\codeof{X_e}.
 \]
-where \(R\) is a closed program that represents
-\(g(e)=f(\codeof{X_e})\) by the standard representation theorem
-\cite{recfunctions}.  The syntax builder first inserts the number \(e\)
-as data.  Only afterwards is \(e\) chosen to be the code of the program \(R\),
-so this is an ordinary recursion-theoretic diagonal and not a circular term
-definition.
+Here the de Bruijn tree of \(T_e\) is inserted literally. No closedness
+of \(X_e\) is required for this computation. Now represent the total
+recursive function \(g(e)=f(q(e))\) by a closed term \(R\) on Church
+numerals~\cite{recfunctions}. Take \(e=\codeof R\). Then \(T_e=R\),
+\(X_e\) is closed and \(R\,[e]\desc[g(e)]\). Hence
+\((R\,[e])\,a\,b\desc a^{g(e)}b\) and both \(X_e\) and \(B\) reduce to
+\(\lambda a.a^{g(e)}N\).
 
-For this self-code, \(R[e]\desc[g(e)]\), and both \(X_e\) and \(B\) reduce to
-\[
-  \lambda a.a^{g(e)}N.
-\]
 Every common reduct is a descendant of \(B\), hence has the form
 \(\lambda a.a^kN\).  Applying \eqref{eq:box-bound} under the outer binder gives
 \(k\geq g(e)\).  Counting syntax nodes makes its size strictly larger than
 \(g(e)=f(\codeof{X_e})\), a contradiction.
 
-If \(H\) existed, the function \(x\mapsto\size{H(x,B)}\) would be such a
-bound on closed convertible inputs.  Thus \(H\) cannot exist.
+A selector \(H\) would give such a bound, namely the code of \(H(x,B)\)
+plus one, by \cref{app:coding}. This proves the negative assertion even
+when correctness is required only for closed \(x\) convertible to \(B\).
 \end{proof}
 
-The diagonal does not search for conversion before constructing its input.  It
-uses a single closed program representing a total recursive bound.  It also
-shows that a promised search which halts only on convertible inputs is not a
-total selector on all pairs.
+A search through pairs of reduction paths succeeds on all convertible
+inputs. On a nonconvertible pair that search runs forever.
 
 \begin{corollary}[No recursive meeting deadline]
 \label{cor:deadline}
@@ -480,48 +463,35 @@ satisfies \(b(\codeof{x})<m\) and \(b(\codeof{x})<n\).
 \end{corollary}
 
 \begin{proof}
-For a candidate \(x\), list the first \(b(\codeof{x})\) iterates of each
-orbit.  The sum of the largest syntax sizes in the two finite lists is a total
-recursive bound.  Theorem~\ref{thm:no-selector} supplies a closed \(x\) whose
-common reducts all exceed that bound.  A meeting with either index within the
-deadline would be one of the listed terms, which is impossible.
+For a candidate \(x\), list the iterates of both orbits at indices
+\(0,\ldots,b(\codeof x)\), inclusive. The sum of the largest syntax
+sizes in these two finite lists is a total recursive bound.
+\Cref{thm:no-selector} supplies a closed \(x\) convertible to \(B\)
+whose common reducts all exceed that bound. A meeting at a common
+reduct with either index within the deadline would occur in one of
+the lists, a contradiction. For \(f=g=C\), \cref{thm:joining} also
+guarantees the existence of such a meeting beyond the deadline.
 \end{proof}
 
-\section{Formal verification and reproducibility}
-\label{sec:verification}
+\section{Scope and formal verification}\label{sec:verification}
 
-The paper is independently readable, but the finite coding and recursive
-program layer is machine checked.  The original four-result proof snapshot is
-pinned by \(\proofrev\).  The current combined project at
-\href{https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/ea3adafbb0fe6af597c5328b54959c4c38dcce70/formal}{ea3adaf}
-contains 609 exact axiom inventories and a fresh kernel replay for the total
-combined project.  The reproducible command is
-\begin{verbatim}
-./formal/check.sh
-\end{verbatim}
-with Lean 4.33.1.  The check uses the repository's pinned environment and does
-not treat an axiom inventory as a proof of an unformalized claim.
+The positive constructions search for finite witnesses. The proofs of
+existence establish termination without giving the programs any oracle.
+The computational cost of these searches is unrestricted. Expansions are
+essential to the enumeration argument. For joining we have used the
+step condition of \cref{thm:main}. The question with contractions alone
+is the subject of the companion
+\repo{output/pdf/contractions.pdf}{\emph{Can two contraction orbits always meet?}}
 
-The declarations for the four original results, their programs, and the
-strengthened consequences are collected in Appendix~\ref{app:formal}.  That
-inventory includes every original pinned declaration and the later combined
-replay.  The formal development proves existence of finite recursive program
-codes.  It does not print external machine indices, assert an efficiency bound,
-or use a proof-level choice instruction in the programming model.
-
-\section{Conclusion and limits}
-\label{sec:conclusion}
-
-Under Statman's original effective one-step definitions, all three positive
-transfers hold for full beta reduction and the total common-reduct function in
-item 4 does not exist.  The distinctions that matter are the use of finite
-extension certificates, the existence rather than selection of a seed, and the
-difference between conversion steps and contraction-only steps.
-
-The contraction-only joining question remains open here.  Cofinality is
-necessary for a contraction strategy that joins every convertible pair, but it
-is not sufficient in the unrestricted beta graph.  This separate problem is
-not needed for the four clauses resolved in Theorem~\ref{thm:main}.
+The \href{\proofbase/FrontierResearch.lean\#L48}{combined Lean theorem}
+proves all four assertions. \Cref{app:formal,app:reproduction} give the
+declaration map and the independent checks. Run \texttt{./formal/check.sh}
+with Lean 4.33.1 and Python 3 from a source checkout. The \repo{results/fixed.json}{combined check}
+at \href{\project/tree/ea3adafbb0fe6af597c5328b54959c4c38dcce70/formal}{\texttt{ea3adaf}}
+replays all proofs in a fresh kernel and checks 609 exact axiom
+inventories, including the later work on contractions. Each inventory uses only axioms from \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The formal programs use the recursive schemes
+of \cref{app:coding}.
 
 \appendix
 \input{one-step-appendix}

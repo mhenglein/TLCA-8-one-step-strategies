@@ -1,14 +1,10 @@
 \section{Coding and the programming model}
 \label{app:coding}
 
-This appendix gives the implementation details that are suppressed in the main
-argument.  The starting point is the exact [problem statement]
-\repo{research/problem.md}{research/problem.md}, the [four-page paper]
-\repo{output/pdf/one-step.pdf}{reading copy}, and the [source guide]
-\repo{sources/README.md}{source and edition notes}.  The original Markdown
-technical appendix remains at \repo{research/appendix.md}{research/appendix.md}.
-The appendix here is a mathematical account of the construction, not a
-replacement for the approved quantifiers in the problem statement.
+These details connect the proofs to the \repo{research/problem.md}{problem
+statement} and the \repo{sources/README.md}{source and edition notes}.
+The \repo{research/appendix.md}{earlier appendix} is incorporated here.
+Count one node for a variable, an application or an abstraction.
 
 \subsection{De Bruijn syntax and tree codes}
 
@@ -46,8 +42,8 @@ required only on convertible pairs.
 The formal programming language in
 \repo{formal/FrontierResearch/RecursiveCode.lean}{RecursiveCode} contains
 zero, successor, projections, composition, primitive recursion, and strict
-minimization.  Strict minimization returns the first index at which a test
-terminates with zero and returns a positive result at every smaller index.  A
+minimization. The last operation returns an index if the test terminates
+there with zero and returns a positive value at every smaller index.  A
 total program for \(F\) has a run with output \(y\) exactly when
 \(y=F(\text{input})\).  The public contracts are expanded independently in
 \repo{formal/FrontierResearch/Contracts.lean}{Contracts}.
@@ -66,8 +62,8 @@ could diverge.  For each branch instead use primitive recursion for zero or one
 iteration according to its guard.  Zero iterations return a dummy zero without
 calling that branch.  Exactly one branch runs, and adding the two numeric
 outputs gives the required answer.  The two branch premises need only hold on
-their corresponding subdomains.  This is the `mask` construction and the
-`C.casesBool` contract in \repo{formal/FrontierResearch/Effective.lean}{effective
+their corresponding subdomains.  This is the \texttt{mask} construction and the
+\texttt{C.casesBool} contract in \repo{formal/FrontierResearch/Effective.lean}{effective
 program development}.  It matters when an unverified pair has no
 connecting path.
 
@@ -87,7 +83,10 @@ recursive call.  At an application, \(d\) stays fixed and the term code drops.
 At a lambda, the first coordinate drops by at least one while the second rises
 by one.  If their sum stays equal, the smaller first coordinate breaks the tie.
 At the smallest abstraction \(\lambda v_0\), the sum is exactly equal, so the
-sum alone would be insufficient.  The course-of-values argument is in
+sum alone would be insufficient. Build the values in increasing order of
+the measure up to the input. Decoding recovers the next state, and each
+recursive call becomes a lookup in the prefix already computed.
+The course-of-values argument is in
 \repo{formal/FrontierResearch/Below.lean}{Below} and its binder rule is in
 \repo{formal/FrontierResearch/Binder.lean}{Binder}.
 
@@ -176,7 +175,7 @@ mechanically translate the code to an external machine model.
 
 \subsection{Box projection}
 
-Only the final \(N\) in \(UaN\) starts marked.  Its argument is the whole box.
+Only the final \(N\) in \(UaN\) starts marked.  This entire subtree forms the box.
 If an enclosing redex duplicates it, each surviving copy is tracked separately.
 A substitution cannot enter a box through an external bound variable.  The only
 free variable of a box is the distinguished \(a\), shifted as needed.  The
@@ -192,20 +191,15 @@ and \texttt{simPath} declarations.  The bound itself is recorded at the
 \lean{Boxes}{238}{box-bound} declaration in the original pinned source.
 In \(a^kN\), subterms of the form \(a^jN\) are nested suffixes, so at most one
 disjoint box survives.  If no box survived, the result would lack \(b\), which
-contradicts confluence with the normal form \([n]ab\).
+contradicts confluence with the normal form \(a^n b\).
 
 \subsection{The arithmetic diagonal}
 
-The syntax builder computes the code of
-\[
-  X_e=\lambda a.\bigl(R\,[e]\bigr)aN
-\]
-by inserting the number \(e\) as data under the fixed outer lambda.  It does
-not evaluate or inspect the term represented by \(e\).  The code of the
-builder is the function \(q(e)=\codeof{X_e}\).  A closed program \(R\) is
-chosen only after the total recursive function \(g(e)=f(q(e))\) has been
-defined.  Finally set \(e=\codeof{R}\).  This avoids a circular program
-definition.
+To compute \(q(e)\), form the code of the body of \(X_e\) by inserting
+the code \(e\) of \(T_e\) and the numeral code \(\codeof{[e]}\) as data.
+Then add the abstraction tag. Nothing here requires running \(T_e\).
+The function \(g=f\circ q\) therefore precedes the choice of its closed
+representative \(R\). Closedness of \(X_e\) is used only at \(e=\codeof R\).
 
 The representation direction is proved by induction on a successful run in
 \repo{formal/FrontierResearch/RecursiveCompiler.lean}{RecursiveCompiler}.
@@ -215,31 +209,27 @@ size and selector lemmas are in
 pinned size declaration at \lean{TreeCode}{40}{tree-code size} and the
 selector declaration at \lean{TreeCode}{44}{no selector}.  The same
 argument applies to any numbering satisfying the constructor and size
-hypotheses in \(\claim{009}{C009 tree-code claim}\).
+hypotheses in \claim{009}{the tree-code argument}.
 
-An earlier interface used a total decoder from numbers onto raw de Bruijn
-terms.  Enumerate pairs of depth and index by diagonals, read an indexed term
-from the finite syntax list at that depth, and default to variable zero.  Each
-term occurs at every sufficiently large depth.  Search for the first number
-whose decoding is the term and which exceeds its node count.  That search
-halts, and decoding is a left inverse.  The historical implementation is in
-\repo{formal/FrontierResearch/Diagonal.lean}{Diagonal}.
+The earlier \repo{formal/FrontierResearch/Diagonal.lean}{template proof}
+used a different decoding \(\delta\). Enumerate pairs of depth and
+index by diagonals, take the indexed term from that finite syntax list,
+and default to variable zero. As each term occurs at every sufficiently
+large depth, search for the first number exceeding its node count and
+decoding to it. This terminates and gives a right inverse to \(\delta\).
 
-For the template interface, read \((p,n)\) by traversing the template once.
-Replace raw leaves zero and one by \(\delta(n)\) and \([n]\), and replace
-\(i+2\) by variable \(i\).  This builds a syntax tree even under binders and
-does not walk into inserted trees.  Adding two to each variable label gives a
-literal template.  Its code with data \(n\) presents the original term through
-\texttt{input\_literal}, and one fixed template gives \(X_e\) through
-\texttt{input\_query}.
-
-For a term bound, `RecursiveBound f` uses one total recursive program for
-\((p,n)\mapsto f(\text{input}(p,n))\).  Fixing the template for \(X_e\) in its
-compiled term gives the diagonal contradiction.  The compiler and bounds
-proofs are linked from \repo{research/claims/C008.md}{C008},
-\repo{research/claims/C009.md}{C009},
-\repo{research/claims/C010.md}{C010}, and
-\repo{research/claims/C011.md}{C011}.
+For input \((p,n)\), traverse the decoded template of index \(p\).
+Replace raw leaves zero and one by \(\delta(n)\) and \([n]\), and
+replace \(i+2\) by variable \(i\). Work under binders without traversing
+inserted trees. Adding two to every index of a given term therefore
+produces a literal template for it (\texttt{input\_literal}). One fixed
+template builds \(\lambda a.(\delta(n)\,[n])\,a\,N\)
+(\texttt{input\_query}). The historical condition
+\texttt{RecursiveBound} uses one total recursive program for
+\((p,n)\mapsto f(\mathrm{input}(p,n))\). Specializing to that fixed
+template gives the numerical function for the diagonal. See the records
+for the \claim{008}{compiler}, \claim{009}{tree coding},
+\claim{010}{lookup} and \claim{011}{deadlines}.
 
 \section{Further consequences and limits}
 \label{app:consequences}
@@ -256,7 +246,7 @@ recursive numerical function.  For a candidate \(x\), put
 The sum of the largest syntax sizes in these two finite lists is total
 recursive.  Apply the diagonal theorem to this bound.  The resulting closed
 \(x\) is convertible to \(B\), but every common reduct is larger than the sum,
-so neither orbit can meet by index \(k\).  This gives
+so a meeting at a common reduct cannot use either prefix.  This gives
 \[
   b(\codeof{x})<m \quad\text{and}\quad b(\codeof{x})<n
 \]
@@ -270,13 +260,13 @@ expansions is irrelevant unless it is a reduct of both inputs.
 \subsection{No uniform covering seed}
 
 Fix a deterministic map \(F\) and a predicate containing every closed term.
-A covering seed for a closed \(x\) belongs to the conversion class of \(x\),
+A covering seed for a closed \(x\) satisfies the predicate, belongs to the conversion class of \(x\),
 and its forward orbit visits every member of the selected predicate in that
 class.  If two distinct seeds \(s\) and \(t\) served one class, the orbit from
 \(s\) would reach \(t\) and return to \(s\).  Its positive return time would
 confine it to a finite prefix.  Closed erasing wrappers of \(x\) are
 convertible to \(x\) and have unbounded rank, contradiction.  This uses only
-determinism, not legality or effectiveness of \(F\).
+determinism. No legality or effectiveness assumption on \(F\) is required.
 
 If a total recursive selector \(S\) returned a seed on closed inputs, then two
 closed terms \(x\) and \(B\) would have equal selected seeds exactly when they
@@ -290,8 +280,7 @@ Filtering open inputs before launching a search is essential.  The full claim
 and the two-domain variants are in \repo{research/claims/C012.md}{C012},
 with the original pinned declaration at \lean{Seed}{86}{Seed}.
 
-The finite control \repo{formal/FrontierResearch/Seed.lean}{Seed finite
-control}\) exhibits two different seeds for the finite set \(\{I,I I\}\).
+The \repo{formal/FrontierResearch/Seed.lean}{finite example} exhibits two different seeds for the finite set \(\{I,I I\}\).
 It does not refute the theorem because the contradiction uses an unbounded
 conversion class.  The existence theorem remains existential and does not
 require an effective seed finder.
@@ -303,8 +292,10 @@ introduce a free variable, for example
 \[
   I\biconv (\lambda u.I)\,v.
 \]
-For closed variants, enumerate only closed paths and use closed wrappers.  The
-closed wrappers preserve the fresh-code argument and every path remains closed.
+Both unrestricted strategies \(E,C\) can leave the closed terms.
+The separate closed variants use only edges preserving closedness status.
+The closed wrappers preserve the fresh-code argument and every path
+from a closed start remains closed.
 The total programs still have values on all term codes.  Only the promised
 strategy laws are restricted to closed starts.  This distinction is recorded in
 \repo{formal/FrontierResearch/Closed.lean}{Closed} and in the source
@@ -314,9 +305,8 @@ comparison \repo{reviews/source-and-proof.md}{source-and-proof review}.
 \label{app:formal}
 
 This section collects the formal links that appeared in the first paper and in
-the technical appendix.  The original public theorem is
-\href{https://github.com/mhenglein/TLCA-8-one-step-strategies/blob/70ce1e48a663bd2157737add945fba1f14c28f79/formal/FrontierResearch.lean#L48}{FrontierResearch.lean at line 48}.
-The original four-result source snapshot is pinned at
+the technical appendix.
+The original proofs are pinned at
 \href{https://github.com/mhenglein/TLCA-8-one-step-strategies/tree/70ce1e48a663bd2157737add945fba1f14c28f79/formal}{70ce1e4}.
 The claim records used by the original paper are
 \repo{research/claims/C002.md}{C002 finite extension},
@@ -333,7 +323,7 @@ The project check is \texttt{./formal/check.sh} with Lean 4.33.1.
 \item[Cofinality and parallel reduction] \lean{Strategy}{83}{one-step}
   and \lean{Strategy}{92}{cofinality},
   \lean{Cofinal}{196}{finite extension}, and
-  \lean{Triangle}{126}{triangle}.  The latest source is also in
+  \lean{Triangle}{126}{triangle}. See also the \lean{Strengthening}{8}{one-target equivalence}.  See also
   \repo{formal/FrontierResearch/Cofinal.lean}{Cofinal} and
   \repo{formal/FrontierResearch/Strategy.lean}{Strategy}.
 
@@ -372,114 +362,53 @@ The project check is \texttt{./formal/check.sh} with Lean 4.33.1.
   \repo{formal/FrontierResearch/Effective.lean}{Effective}.
 \end{description}
 
-The latest combined replay reports 609 exact axiom inventories and fresh kernel
-replay for the full combined project.  The inventory is an audit of exact
-dependencies.  It is not a substitute for reading the mathematical hypotheses
-of an imported declaration.  The clean source checkout and repository results
-are recorded in \repo{results/fixed.json}{fixed replay},
+For the exact source hashes and audit results see the \repo{results/fixed.json}{combined replay},
 \repo{results/all.json}{four-result replay}, and
 \repo{results/strengthened.json}{strengthened replay}.
+
+\subsection{Reproducing the checks}
+\label{app:reproduction}
+
+In a source checkout run \texttt{./formal/check.sh} to replay the Lean
+proofs. With Tectonic 0.17.0 and Python 3.12 installed, follow the
+\repo{paper/README.md}{build instructions} to compare
+\repo{output/pdf/one-step.pdf}{the PDF} with a clean build from
+\repo{paper/one-step.tex}{the main source} and
+\repo{paper/one-step-appendix.tex}{the appendices}. The PDF check is
+\texttt{python3 paper/build.py --check}.
 
 \section{Source notes, attribution, and search limits}
 \label{app:sources}
 
-The original problem sheet is [TLCA 8]
-\href{https://tlca.di.unito.it/opltlca/problem8.pdf}{the question PDF}, with
-the [anthology]
-\href{https://tlca.di.unito.it/opltlca/opltlcase2.html}{online collection}.
-The sheet was submitted in 1993 and updated on 4 February 2014.  It gives four
-transfers and warns about disjoint residuals.  It does not specify a closed-term
-restriction.  The full definitions used here are in Statman's report
-\href{https://kilthub.cmu.edu/articles/journal_contribution/Effective_reduction_and_conversion_strategies_for_combinators/6477296}{CMU report 96-195}
-and its \href{https://ndownloader.figshare.com/files/11909192}{full scan}.
-The original page-specific links are \statman{3}{definitions},
-\statman{4}{algorithm A}, \statman{7}{the diagonal},
-\statman{8}{enumeration and joining}, and
-\statman{10}{the conversion condition}.
+The \href{https://tlca.di.unito.it/opltlca/problem8.pdf}{problem sheet}~\cite{tlca8},
+revised on 4 February 2014, warns about disjoint residuals. It leaves
+the step convention in item 2 implicit and specifies no closed-term
+restriction. See also the
+\href{https://tlca.di.unito.it/opltlca/opltlcase2.html}{anthology}.
+The \href{https://ndownloader.figshare.com/files/11909192}{1996 report}~\cite{statman96}
+is the full source used here. Its first section treats weak \(S,K\)
+reduction and defines effectiveness as total recursiveness on codes.
+\statman{4}{Algorithm A} uses residual priorities and disjointness. The
+\statman{7}{negative argument} dates to 1987 according to Statman.
+It concerns a function of two terms without a proof of conversion as
+input. His \statman{8}{enumeration construction} uses an existential
+seed. In \statman{10}{Section 5, formula (2)}, both arrows to the
+meeting point are reductions. The orbits may use expansions. Statman
+separately mentions the restriction to contractions.
 
-The report's first section uses weak S,K reduction and defines effectivity as
-total recursiveness after coding.  Its second section gives algorithm A and the
-residual-priority construction.  Its third section defines a two-input
-function without a conversion proof and makes correctness conditional on
-convertibility.  Its fourth section gives one unary successor and one
-existential seed per class.  Its fifth section checks both reduction arrows in
-the common-reduct condition and explicitly sets aside reduction-only
-Church--Rosser.  Statman's RTA 1997 record is available through
-\href{https://doi.org/10.1007/3-540-62950-5_79}{LNCS 1232, pages 299--307}.
-Only its abstract, references, and metadata were available for the proceedings
-comparison.
+For parallel reduction and the triangle property see
+\cite{takahashi95,setzer,kaiser19}. For the earlier many-step strategies
+see Barendregt~\cite[\S13]{barendregt84} and the survey~\cite[\S6]{klop07},
+which reports the result of Bergstra and Klop~\cite{bergstra79}.
+Our representation argument only needs successful numerical
+computations~\cite{recfunctions}. \Cref{app:coding} sets out the
+specific recursion and minimization conventions.
 
-For beta confluence and parallel reduction, see Barendregt's revised book
-\href{https://pages.jh.edu/rrynasi1/FoundationsOFMath/Literature/LambdaCalculus/Barendregt1984TheLambdaCalculus.ItsSyntax%2BSemantics.RevisedEdition.pdf#page=173}{Sections 13.1--13.3}
-and exercise 13.6.6, Setzer's
-\href{https://csetzer.github.io/articles/constrmath.pdf#page=34}{Theorem 2.1.15},
-and Kaiser's \href{https://www.ps.uni-saarland.de/static/kaiser-diss/files/thesis-publication.pdf#page=34}{triangle formulation}.
-The many-step Church--Rosser result is attributed to Bergstra and Klop
-\cite{bergstra79}.  The survey by Klop, van Oostrom, and van Raamsdonk is
-available as the \href{https://doi.org/10.1007/978-3-540-73147-4_5}{Springer
-chapter} and \href{https://www.cs.vu.nl/~femke/ps/jpj60.pdf#page=16}{author
-copy}.  The paper link used by the project is \survey.  Its Definition 6 and
-Sections 6--7 distinguish an effective
-many-step strategy from the one-contraction question.
-
-The representation of total recursive numerical functions by closed lambda
-terms uses the Stanford Encyclopedia's
-\href{https://plato.stanford.edu/archives/sum2024/entries/lambda-calculus/recursive-functions.html}{recursive-functions appendix}
-and the current \href{https://plato.stanford.edu/entries/recursive-functions/}{entry}.
-Composition, primitive recursion, and unbounded minimization generate the
-partial recursive functions, while a recursive function here is total.  Every
-test preceding a least zero terminates.  The formal `RecursiveCode` development
-puts the counter first and checks the minimization rule in both directions.
-
-The release search checked the
-\href{https://openalex.org/W1500208768}{OpenAlex record}, the
-\href{https://www.opentcs.cc/problems/one-step-strategies-in-lambda-calculus/}{OpenTCS problem page},
-GitHub README matches, available TLCA collections, and the
-\href{https://api.openalex.org/works?filter=cites:W1777396002}{indexed citations}
-to the 2007 survey.  It also rechecked the
-\href{https://link.springer.com/book/10.1007/3-540-62950-5?page=2}{RTA table
-of contents}.  These searches did not identify a verified full settlement of
-the four clauses.  Indexing is incomplete, so this is not a priority claim.
-
-The contraction-only question has different hypotheses.  Ivanov's
-\href{https://wrla2026.github.io/preproceedings/preproceedings.pdf#page=10}{WRLA
-2026 preproceedings}, Definitions 1--3 and Proposition 2, gives an existence
-result for countable confluent systems without a recursive choice requirement.
-Sekimoto and Hirokawa's \cite{sekimoto86}
-\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/0591-13.pdf#page=4}{1986 paper}
-separates return from every immediate successor from return from every
-descendant.  Their Lemma 1.4 gives the complete-development criterion used in
-the later contraction-only investigation.  The attribution goes to Böhm and
-Micali, whose paper is indexed at
-\href{https://doi.org/10.2307/2273363}{Journal of Symbolic Logic 45}.  The
-full 1980 text was not inspected here.
-
-The local source records preserve the consulted-file hashes and dates in
-\repo{sources/README.md}{sources/README.md}.  The research claims and
-reviews retain the detailed limits and failed approaches, including
-\repo{reviews/strengthening.md}{the box-history review},
-\repo{reviews/limits.md}{the limits review}, and
-\repo{reviews/exposition.md}{the exposition review}.  These are internal
-AI reviews and are not external peer review.
-
-\section{Reproduction checklist}
-\label{app:reproduction}
-
-A fresh checkout can reproduce the formal result with
-\begin{verbatim}
-LEAN_NUM_THREADS=2 bash formal/check.sh
-\end{verbatim}
-using Lean 4.33.1.  The paper build is documented in
-\repo{paper/README.md}{paper/README.md}.  The editable source is
-\repo{paper/one-step.tex}{one-step.tex}, this appendix is
-\repo{paper/one-step-appendix.tex}{one-step-appendix.tex}, and the
-matching reading copy is \repo{output/pdf/one-step.pdf}{one-step.pdf}.
-The build uses Tectonic 0.17.0 and Python 3.12 according to the repository
-instructions.  The project keeps the generated PDF and source together and
-uses a fixed build date for distributed bytes.
-
-The formal check and the paper build answer different questions.  The former
-replays Lean declarations and records exact axiom inventories.  The latter
-checks the editable manuscript, references, links, and rendered pages.  A
-successful command does not by itself establish the mathematical claims, and a
-skipped check is not a pass.
+The \repo{sources/README.md}{source guide} records editions, dates,
+checksums, the scope of the proceedings comparison and the search limits.
+It distinguishes the related work on recurrence and on strategies without
+a computability requirement. The index searches of 13 December 2026
+cannot exclude prior solutions or unpublished work. Internal reviews
+cover the \repo{reviews/strengthening.md}{history of the boxes},
+\repo{reviews/limits.md}{additional consequences} and
+\repo{reviews/exposition.md}{earlier exposition}.

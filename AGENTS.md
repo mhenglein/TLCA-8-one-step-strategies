@@ -95,3 +95,13 @@ Record commands, inputs, seeds, limits, tool versions, source hashes, and the
 commit used. Run the repository checks after organizational changes and the
 experiment commands relevant to changed files. Run `scripts/reproduce.py` from
 a clean committed checkout before calling a result reproducible.
+
+## Publication standard
+
+Apply this to both papers, their technical appendices and future updates. Edit the authoritative LaTeX under `paper/`. Publish the matching PDFs at the existing `output/pdf/one-step.pdf` and `output/pdf/contractions.pdf` paths, the complete standalone source package and direct README links. Keep existing public links working. Preserve unique content before retiring an alternative format. Treat page numbers in old evidence as historical and point live readers to current sections.
+
+Use a conventional single-column 11pt A4 article with Latin Modern text and matching mathematics, black on white, roughly 3 cm margins, justified indented paragraphs, a title, authorship, date, abstract, numbered sections and simple page numbers. Use real theorem and proof environments, mathematical notation, automatic labels and references, and a maintained bibliography. Let LaTeX paginate. Avoid decorative headings, boxes, banners, forced page counts, manual page composition and repeated footers. Make hyperlinks discreet.
+
+State the main contribution and its central idea early. Keep the mathematics readable independently of Lean. Preserve every definition, hypothesis, quantifier, step convention, dependency, counterexample, credit, qualification, authorship and required AI disclosure. Keep open questions and conditional results distinct. Collect implementation details and pinned declaration links in verification sections or appendices. Give the toolchain, assumptions and reproduction commands. Never change proof inventories to suit an editorial change.
+
+Before release, compare both articles and their appendices with the previous edition. Obtain independent readings for clarity and mathematical fidelity. Check declarations against the source, all references, links, significant warnings and every rendered page. Build the package from clean source, verify byte equality of the PDFs, run the relevant repository checks, and verify public main after integration. Record revision, evidence and limitations. Coordinate with active proof writers first. External submission, correspondence and changes of authorship require separate authorization.

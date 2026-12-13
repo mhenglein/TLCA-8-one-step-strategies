@@ -1,18 +1,30 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{tlca8}[2026/12/13 TLCA 8 research notes]
-\RequirePackage[a4paper,left=49bp,right=49bp,top=30bp,bottom=28bp]{geometry}
-\RequirePackage{amsmath,amssymb,lmodern,xcolor,hyperref}
-\definecolor{ink}{HTML}{172943}
-\definecolor{sea}{HTML}{006960}
-\definecolor{grey}{HTML}{40576A}
-\definecolor{faint}{HTML}{BFCFD3}
-\definecolor{tint}{HTML}{EEF6F4}
-\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdfauthor={TLCA 8 project},
-  pdfsubject={Full beta reduction on untyped lambda terms},pdfdisplaydoctitle=true}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{7bp}
-\setlength{\emergencystretch}{1.2em}
+\ProvidesPackage{tlca8}[2026/12/13 Mathematical articles on effective strategies]
+\RequirePackage[a4paper,margin=30mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{microtype,booktabs}
+\RequirePackage[hidelinks,unicode]{hyperref}
+\RequirePackage[capitalise,noabbrev]{cleveref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{example}{Example}{Examples}
+\crefname{remark}{Remark}{Remarks}
+
+\newcommand{\red}{\to^{*}}
+\newcommand{\dev}[1]{#1^{\star}}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+
 \newcommand{\project}{https://github.com/mhenglein/TLCA-8-one-step-strategies}
 \newcommand{\repo}[2]{\href{\project/blob/main/#1}{#2}}
 \newcommand{\claim}[2]{\repo{research/claims/C#1.md}{#2}}
@@ -20,28 +32,3 @@
 \newcommand{\lean}[3]{\href{\proofbase/FrontierResearch/#1.lean\#L#2}{#3}}
 \newcommand{\statman}[2]{\href{https://ndownloader.figshare.com/files/11909192\#page=#1}{#2}}
 \newcommand{\survey}{\href{https://www.cs.vu.nl/~femke/ps/jpj60.pdf\#page=16}{Klop, van Oostrom and van Raamsdonk, \S6}}
-\newcommand{\ruleline}{\par\nointerlineskip{\color{faint}\hrule height .65bp}}
-\newcommand{\pagehead}[2]{\begingroup\parskip=0pt
-  {\sffamily\bfseries\fontsize{9bp}{11bp}\selectfont
-  \textcolor{sea}{TLCA\enspace /\enspace 8\qquad\textbullet\qquad LAMBDA CALCULUS}\hfill
-  \textcolor{grey}{\MakeUppercase{#1}}\par}
-  \vspace{10bp}\ruleline\vspace{15bp}
-  {\bfseries\fontsize{22bp}{26bp}\selectfont #2\par}
-  \vspace{4bp}\endgroup\ignorespaces}
-\newcommand{\subhead}[1]{\par\vspace{3bp}{\sffamily\bfseries\fontsize{12.3bp}{14.4bp}\selectfont
-  \color{sea}#1\par}\nopagebreak\ignorespaces}
-\newcommand{\lead}[1]{{\sffamily\fontsize{12.25bp}{17.2bp}\selectfont #1\par}}
-\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9bp}%
-  \colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering
-  \color{sea}\fontsize{13bp}{18bp}\selectfont #1}}\par\endgroup}
-\newcommand{\formula}[1]{\par{\centering\fontsize{12.5bp}{17bp}\selectfont $#1$\par}}
-\newcommand{\links}[2]{\noindent\makebox[63bp][l]{\bfseries\textcolor{grey}{#1}}#2\par}
-\newcommand{\sources}[1]{\par\vfill\begingroup\parskip=0pt\ruleline\vspace{6bp}
-  \sffamily\fontsize{9.4bp}{16bp}\selectfont #1
-  \vspace{7bp}{\fontsize{8.7bp}{10bp}\selectfont\color{grey}13 December 2026\quad /\quad
-  TLCA 8 project\quad /\quad AI-assisted \papertype\hfill
-  \textcolor{ink}{\bfseries\thepage\enspace /\enspace \pages}\par}\endgroup\newpage}
-\newcommand{\red}{\to^{*}}
-\newcommand{\dev}[1]{#1^{\star}}
-\newcommand{\code}[1]{\ulcorner #1\urcorner}
-\AtBeginDocument{\color{ink}\fontsize{12.2bp}{16.7bp}\selectfont}
