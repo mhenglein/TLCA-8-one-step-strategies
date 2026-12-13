@@ -1,5 +1,6 @@
 import FrontierResearch.Controls
 import FrontierResearch.Strengthening
+import FrontierResearch.Bounds
 
 /-! The four statements in TLCA order. Iteration starts at zero.
 Conversion is the reflexive transitive closure of a single step either way. -/
@@ -30,5 +31,13 @@ theorem noConfluenceFunction :
   apply Diagonal.noSelector H eff
   rintro x y _ _ ⟨z,xz,yz⟩
   exact sel x y ((converted xz).trans (graph.reverse (converted yz)))
+
+/-- Statement 4 with total recursive programs on codes. The earlier
+realizer formulation above is a lemma, proved independently of the compiler. -/
+theorem noRecursiveConfluenceFunction :
+    ¬ ∃ H, Recursive.OnPairs H ∧
+      ∀ x y, Converts x y → Multi x (H x y) ∧ Multi y (H x y) := by
+  rintro ⟨H,eff,sel⟩
+  exact noConfluenceFunction ⟨H,Recursive.pairProgram eff,sel⟩
 
 end FrontierResearch
