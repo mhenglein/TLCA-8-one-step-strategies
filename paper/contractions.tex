@@ -4284,8 +4284,9 @@ need not be periodic. These paths automatically avoid the steps in $D$.
 \end{definition}
 
 \begin{theorem}\label{thm:separator}
-Global \emph{(E)} is equivalent to the following test. For every
-$n,D$ as in \cref{def:separator}, every $(a,b)\in D$ and every
+The assertion that every conversion class with infinitely many
+periodic terms satisfies \emph{(E)} is equivalent to the following
+test. For every $n,D$ as in \cref{def:separator}, every $(a,b)\in D$ and every
 $s,t$ large at $n$, suppose
 \begin{equation}\label{eq:separator}
      s\leadsto a,\qquad b\leadsto t,\qquad a\not\leadsto b .
@@ -4320,9 +4321,11 @@ paths. For $n=0$ and $D=\varnothing$ this follows from recurrence
 and confluence. Every periodic term in the class can reach both targets.
 
 \emph{Remove one more step.}
-First consider large $s,t$ with a permitted path from $s$ to $t$
-before deleting $a\to b$. In what follows $\leadsto$ refers to
-paths \emph{after} deletion. If $s\leadsto t$, infinitely many
+Suppose the assertion holds with deletion set $D$. Enlarge it to
+$D'=D\cup\{(a,b)\}$ by adding one new pair at level $n$.
+Call paths permitted for $D$ old paths and write $\leadsto$ for
+paths permitted for $D'$. First consider large $s,t$ with an old
+path from $s$ to $t$. If $s\leadsto t$, infinitely many
 periodic terms reach $s$ strictly above $n$ and hence reach both.
 Otherwise split the old path just before the first use of the step
 and just after the last. This gives $s\leadsto a$ and $b\leadsto t$.
@@ -4343,8 +4346,11 @@ There are finitely many closed terms of size $n$, each with
 finitely many steps. Delete all their steps to larger terms.
 A permitted path from a closed term to a target above $n$ can
 no longer touch size $n$, since it could never leave that size
-upwards. Largeness at $n+1$ implies largeness at $n$. We therefore
-have the assertion at $n+1$ with no steps deleted.
+upwards. Largeness at $n+1$ implies largeness at $n$. For any two
+targets large at $n+1$ we thus retain infinitely many common periodic
+predecessors with paths at level $n+1$ and no steps deleted. We may
+even require these predecessors to be large at $n+1$ by discarding
+the finite exception set for that level.
 
 Finally fix any finite $F$ and two active origins for $F$. Choose
 $n$ larger than the sizes of all terms in $F$. Each origin serves
@@ -4365,48 +4371,69 @@ missing step duplicates an argument of at least two nodes. A loss
 of more than three nodes forces an \emph{erasure}, a contraction
 with $k=0$.
 
-\begin{corollary}\label{cor:entry}
-The equivalence in \cref{thm:separator} still holds if the test
-is restricted to instances satisfying this further condition.
-For every $s\leadsto u$ with $u\to a$, at least one of the following
-holds.
-\begin{enumerate}
-\item $|u|\le n+3$ and no erasure takes $u$ to $a$.
-\item The triple $u,a,b$ has the following form in a common
-one-hole context $C$, where $q$ is fresh.
+Write $u\to_e a$ for one erasure. We first separate a fact about
+two ordinary contractions from the size argument.
+
+\begin{lemma}\label{lem:erase-transport}
+Suppose $u\to_e a\to b$. Then $u\to v\to_e^* b$ for some $v$,
+or the triple has the following form in a common one-hole context
+$C$, where $q$ is fresh.
 \begin{equation}\label{eq:exposed}
  C[((\lambda q.\lambda x.M)\,W)\,A]
    \to C[(\lambda x.M)\,A]\to C[M[A/x]] .
 \end{equation}
-\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write the erased redex as $(\lambda q.Z)\,W$, with $q$ fresh.
+Rename binders throughout to prevent capture. We use two facts
+about a single erasure $P\to_e Q$. For every $N$ we have
+\begin{align*}
+           P[N/x]&\to_e Q[N/x],\\
+           N[P/x]&\to_e^* N[Q/x].
+\end{align*}
+For the first, substitution preserves the displayed redex and the
+absence of $q$ from its body. It also preserves the surrounding
+context, with substitution in its other subterms. For the second,
+induct on $N$. At $x$ take the given erasure and at any other
+variable take no step. In an application follow the paths in the
+two children successively. Under an abstraction use a fresh binder
+and follow the path in its body. This accounts for every copy,
+including the case of no copies.
+
+Strip any common outer context, including binders. Disjoint steps
+commute. If the second step contracts in the surviving $Z$, first
+make that contraction under $\lambda q$ and then erase $W$.
+Otherwise the second redex surrounds the position of the erasure.
+Its application node was already present. If its function was
+already an abstraction, the possible detours are
+\begin{align*}
+  (\lambda x.P)\,N &\to P[N/x]\to_e Q[N/x],\\
+  (\lambda x.N)\,P &\to N[P/x]\to_e^* N[Q/x].
+\end{align*}
+These cover erasure in the body and in the argument respectively.
+If the function was not an abstraction, the erasure must have
+exposed it at the function position itself. This is \eqref{eq:exposed}.
+\end{proof}
+
+\begin{corollary}\label{cor:entry}
+The equivalence in \cref{thm:separator} still holds if the test
+is restricted to instances satisfying this further condition.
+For every $s\leadsto u$ with $u\to a$, either $|u|\le n+3$ and
+no erasure takes $u$ to $a$, or the triple $u,a,b$ has the form
+\eqref{eq:exposed}.
 \end{corollary}
 
 \begin{proof}
-Suppose an erasure takes $u$ to $a$. Unless \eqref{eq:exposed}
-holds we can perform one contraction first and then only erasures,
-\[
-                   u\to v\to_{\rm erase}^{*} b .
-\]
-To see this, write the erased redex as $(\lambda q.Z)\,W$ with
-$q$ fresh. Strip the common outer context of the two steps, allowing
-abstractions. Disjoint steps commute. A contraction in the surviving
-$Z$ can be done under $\lambda q$ before the erasure, renaming
-bound variables as needed. If the second contraction surrounds the
-erasure, consider its application. An erasure in the body of the
-function remains an erasure after substitution, by freshness.
-For an erasure in the argument, erase the residual in every copy
-after substitution, possibly none. This follows by induction on the
-body, renaming under binders and treating both children of each
-application in turn. The remaining case is that the erasure itself
-reveals the function abstraction. This gives \eqref{eq:exposed}.
-
-Now $|u|>n$ and the erasures starting at $v$ strictly decrease size
-down to $|b|>n$. Thus the whole detour is permitted. If the further
-condition fails, the size formula guarantees such an erasure without
-\eqref{eq:exposed}. We obtain $s\leadsto u\leadsto b\leadsto t$,
-so largeness of $s$ supplies infinitely many common predecessors.
-In all other cases use the restricted test. The forward implication
-follows by restriction.
+The forward implication follows by restriction. For the converse
+assume the restricted test and consider an instance that fails its
+extra condition. The size formula gives an erasure $u\to_e a$
+with $s\leadsto u$ and without \eqref{eq:exposed}.
+By \cref{lem:erase-transport} take $u\to v\to_e^* b$.
+Now $|u|>n$ and the erasures starting at $v$ decrease size strictly
+down to $|b|>n$. The whole detour is permitted. Thus
+$s\leadsto u\leadsto b\leadsto t$ and largeness of $s$ supplies
+infinitely many common predecessors.
 \end{proof}
 
 \begin{example}\label{ex:two-copies}
@@ -5397,10 +5424,12 @@ See \lean{SeparatorStep}{27}{Largeness},
 \lean{SeparatorLevel}{23}{No exit},
 \lean{SeparatorLevel}{40}{Induction on size} and
 \lean{SeparatorCriterion}{40}{Equivalence}.
-For \cref{cor:entry} see
+For \cref{lem:erase-transport,cor:entry} see
 \lean{SeparatorSize}{34}{Size change},
 \lean{SeparatorSize}{50}{Duplication},
 \lean{SeparatorErase}{56}{Forced erasure},
+\lean{SeparatorErase}{77}{Substitution},
+\lean{SeparatorLift}{40}{Copies of an erasure},
 \lean{SeparatorLift}{47}{Exposure},
 \lean{SeparatorLift}{62}{Transport},
 \lean{SeparatorEntry}{24}{Detour},
