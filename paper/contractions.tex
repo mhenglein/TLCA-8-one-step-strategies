@@ -4490,6 +4490,116 @@ kinds of final steps in \cref{ex:separator}. A proof of the test
 would give \eqref{eq:join} by \cref{thm:escape}. Failure would
 refute global (E) alone.
 
+\subsection{A forced sequence of linear contractions}\label{sec:linear}
+
+Call a contraction \emph{linear} if the bound variable occurs
+exactly once in the body. Even if the missing redex was present
+before a long sequence of linear contractions, moving it earlier
+can lead straight back to the same forbidden step.
+
+\begin{proposition}\label{prop:linear}
+For every $r\ge2$ there is an instance of \cref{cor:entry} with
+$D=\{(a,b)\}$ and distinct large targets $s,t$ in which
+\[
+        s\leadsto U_r\to U_{r-1}\to\cdots\to U_0=a,
+        \qquad b=t .
+\]
+The whole displayed path is permitted. Each of the last $r$ steps
+can be taken linearly. A single redex already present in $U_r$
+survives these choices and gives the step $a\to b$. Nevertheless
+$U_r\not\leadsto b$. In fact every contraction at $U_i$, for
+$1\le i\le r$, gives $U_{i-1}$. There are infinitely many common
+periodic predecessors of $s,t$ by permitted paths.
+\end{proposition}
+
+\begin{proof}
+Use the layer $e(X)=\lambda z.z\,z\,X$ and the selector
+$K=\lambda s v.v\,s$ from \cref{prop:forced} with $h=3$.
+For a term $f$ put $f^0(X)=X$, $f^{i+1}(X)=f\,(f^i(X))$.
+With fresh binders set
+\[
+\begin{aligned}
+ H&=\lambda g y.g\,y, & G_h&=\lambda x.e(x\,h\,x), & G&=G_H,\\
+ A&=\lambda h.h^r(G_h), & B&=A\,H\,A, & T_j&=e^j(B)\,K \quad(j\ge1),\\
+ L_0&=G, & L_{i+1}&=\lambda y.L_i\,y, & U_i&=L_i\,A\,K .
+\end{aligned}
+\]
+Here $G_h$ uses $h$ as a variable in the body of $A$.
+The four terms $H,G,A,K$ are closed and normal.
+Delete the single step
+\[
+       a=G\,A\,K\to e(B)\,K=b,
+       \qquad n=|a|=34+2r,\qquad |b|=42+4r .
+\]
+It is the only contraction out of $a$. Take $s=T_2$ and $t=T_1=b$.
+
+\emph{The forced steps.}
+Each $L_i$ is a closed abstraction. In $L_{i+1}=\lambda y.L_i\,y$
+contracting $L_i\,y$ returns $L_i$ up to renaming. This uses beta
+contraction under the binder. Any step inside $L_i$ gives $L_{i-1}$
+by induction when $i>0$, hence again leaves $L_i$ as the whole
+term. At $i=0$ normality of $G$ starts the induction.
+Consequently a reduction inside the function of $L_{i+1}\,A$ and
+the linear contraction of that application give the same result
+$L_i\,A$. This proves the assertion about all successors of $U_{i+1}$.
+
+Mark the innermost $G\,y$ in $L_r$. Contract only the applications
+$L_i\,A$ from the outside. Each substitutes $A$ once, preserving
+the marked application inside $L_{i-1}$ when $i>1$ and changing
+the marked $G\,y$ into $G\,A$ when $i=1$. Thus the forbidden redex is a
+residual. Contracting the mark first would also give $U_{r-1}$.
+All $U_i$ differ from $b$ since the function of their outer
+application is itself an application. As $a$ has no permitted
+successor, no detour from $U_r$ to $b$ exists.
+
+\emph{Periodic returns.}
+Complete development gives
+\[
+   B\xmapsto{d} H^r(G)\,A \xmapsto{d} L_r\,A
+        \xmapsto{d} e(B).
+\]
+The second equality uses $r>0$ and $d(H^i(G))=L_i$ by induction.
+For the last, $d(L_i)=G$ for every $i$. Indeed $L_i$ is an
+abstraction, so developing $L_i\,y$ substitutes $y$ into the
+developed body. Abstracting over $y$ returns $d(L_i)$.
+Likewise $d(L_i\,A)$ substitutes $A$ into the body of $G$.
+Since development commutes with $e$, the three outer steps of
+\cref{prop:forced} give $d^3(T_j)=e^{j-1}(d^3 B)\,K=T_j$.
+
+For ordinary contractions start with
+\[
+  B\to H^r(G)\,A\red L_r\,A\red G\,A\to e(B) .
+\]
+In the first multi-step path contract the $H$ applications from
+the inside out. In the second use the chosen linear steps. Here
+$|G|=15$, $|A|=12+2r$, $|B|=31+4r$ and $|L_i|=15+3i$.
+All terms on this path have at least $n-6$ nodes. Indeed each
+$H$ application removed above loses three nodes and each linear
+step does likewise. Application to $K$ adds six nodes, and the
+only term of size $n$ after this addition is $a$.
+
+Inside an existing layer, the five extra nodes of that layer
+therefore allow $T_j$ to reach $T_{j+1}$ strictly above $n$.
+For the reverse path peel one layer, retaining $B$ throughout.
+Since $r\ge2$, even $|B|>n$. Thus every $T_j$ is large at $n$,
+and these distinct stacks reach both targets. Peeling both layers
+of $s$ and taking the ordinary path up to $L_r\,A$ with $K$ still
+applied gives the required approach to $U_r$.
+
+Finally every binder in $s$ is used. This property persists under
+contraction. Substitution preserves occurrences bound inside the
+body, and a used parameter leaves at least one copy of the argument.
+Hence no free occurrence needed by an outer binder disappears.
+No reduct of $s$ admits an erasure. The size formula now gives
+the first alternative in \cref{cor:entry} for every final approach.
+\end{proof}
+
+For $r=2$, the last two steps have sizes $44,41,38$ and the
+forbidden step goes from $38$ to $50$. The path from $s$ to $b$ need only
+peel one layer and stop. Continuing past $b$ can leave no way back.
+Thus no fixed number of final steps always suffices for this repair.
+It leaves the restricted test and \eqref{eq:join} open.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
@@ -4502,7 +4612,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/separator.json}{recorded replay} extends the checks for
+The \repo{results/linear.json}{recorded replay} extends the checks for
+\repo{results/separator.json}{size and erasure},
 \repo{results/sources.json}{periodic predecessors},
 \repo{results/balls.json}{parallel balls},
 \repo{results/components.json}{recurrent components},
@@ -4524,7 +4635,7 @@ The \repo{results/separator.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1750 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1818 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5440,6 +5551,30 @@ The examples use \lean{SeparatorAccess}{87}{Two copies},
 \lean{SeparatorAccess}{61}{Possible last steps},
 \lean{SeparatorFinite}{60}{Six phases} and
 \lean{SeparatorAccess}{100}{Final approach}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{514a1145f07b04f7e3003feb513608c38ed19c6b}
+\paragraph{Linear contractions.}
+For \cref{prop:linear} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{514a114}}.
+The \lean{LinearBase}{31}{stack} of index $i$ represents $T_{i+1}$.
+See \lean{LinearBase}{84}{Sizes},
+\lean{LinearDevelop}{64}{Three rounds},
+\lean{LinearDevelop}{68}{Periodic stacks},
+\lean{LinearSuffix}{43}{All positions},
+\lean{LinearSuffix}{57}{No local detour},
+\lean{LinearStacks}{66}{Infinitely many returns} and
+\lean{LinearStacks}{81}{Approach}.
+The \lean{LinearMark}{52}{marked terms} carry
+\lean{LinearMark}{86}{one mark}.
+The \lean{LinearMark}{91}{linear choice}
+\lean{LinearMark}{99}{transports the mark} to the
+\lean{LinearMark}{107}{deleted contraction}.
+For the last condition and the combined statement see
+\lean{LinearRelevant}{103}{Used binders},
+\lean{LinearExample}{50}{Every approach} and
+\lean{LinearExample}{60}{The family}.
 \endgroup
 
 \subsection{Supporting records}
