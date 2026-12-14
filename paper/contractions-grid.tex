@@ -1,0 +1,642 @@
+\section{Why a finite deletion cannot separate two tails}\label{sec:grid}
+
+\begin{theorem}[Finite avoidance]\label{thm:avoidance}
+Every conversion class with infinitely many periodic terms satisfies
+\emph{(E)}. For each finite deletion $F$, one periodic survivor reaches
+all but finitely many periodic terms of the class by ordinary contractions
+avoiding $F$ throughout.
+\end{theorem}
+
+The proof compares two ways of counting rows in a square of parallel
+steps. A separation forces many different rows, even if all we can see
+of a term is its size up to a fixed cutoff. We shall build a square in
+which the syntax at one corner bounds the number of different rows.
+
+Write $|u|$ for the number of nodes of $u$, counting each variable
+occurrence, abstraction and application once. Put $[u]_K=\min(K,|u|)$.
+
+\begin{lemma}[Grid lemma]\label{lem:grid}
+There is a function $B(z,K)$ of a term and a natural number with the
+following property. Suppose $x,a,b$ are periodic and
+$x\Rightarrow^n a$, $x\Rightarrow^n b$. For any $K\ge0$ there are
+terms $w(i,j)$ for $i,j\ge0$ such that
+\begin{enumerate}
+\item Increasing either index by one gives a parallel step.
+\item $w(n,0)=a$, $w(0,n)=b$, and $w(i,0)$ is periodic for $0\le i\le n$.
+\item With $z=w(0,0)$, there are at most $B(z,K)$ distinct functions
+$j\mapsto[w(i,j)]_K$ as $i$ varies.
+\end{enumerate}
+\end{lemma}
+
+The corner $z$ may differ from $x$. The bound is uniform in $n$, the
+two paths and their endpoints. We draw the row index downwards. Each
+arrow in the diagram abbreviates a path of parallel steps.
+\[
+\begin{array}{ccccc}
+ z &\Longrightarrow^{j}& w(0,j)&\Longrightarrow^{n-j}& b\\
+ \big\Downarrow{\scriptstyle i} &&\big\Downarrow{\scriptstyle i}
+       &&\big\Downarrow{\scriptstyle i}\\
+ w(i,0)&\Longrightarrow^{j}& w(i,j)&\Longrightarrow^{n-j}&w(i,n)\\
+ \big\Downarrow{\scriptstyle n-i} &&\big\Downarrow{\scriptstyle n-i}
+       &&\big\Downarrow{\scriptstyle n-i}\\
+ a&\Longrightarrow^{j}& w(n,j)&\Longrightarrow^{n-j}&w(n,n)
+\end{array}
+\]
+We first prove \cref{thm:avoidance} assuming the lemma.
+The construction of the array occupies \cref{sec:marking,sec:colours,sec:keys}.
+
+\begin{proof}[Proof of \cref{thm:avoidance} from \cref{lem:grid}]
+Suppose (E) fails. By assertion 3 of \cref{thm:boundary} there are
+a finite $F$ and periodic $s,t$ in the class, each with infinitely
+many periodic predecessors outside $F$, with none in common. Here a
+predecessor of $v$ means a term $u$ with $u\leadsto_F v$.
+Put $J=J(F)$. Recall that a parallel edge with endpoint outside $J$
+serializes into contractions avoiding $F$ by \cref{lem:boundaryserial}.
+
+Use the symmetric distance $\delta$ of \cref{def:near}, which permits
+both ends of a parallel path to be shifted along their development
+orbits. Choose $K$ strictly greater than the size of every term in $J$.
+Choose $c$ bounding the distance from $s$ to every term of the class
+in $J$ and to every term of the class of size at most $K$ with free
+variables among those of $s$. These lists are finite, also for open
+$s$, since the number of available indices under a binder is then
+bounded by the depth plus the free variable bound. The distances are
+finite by recurrence of $s$ and symmetry.
+
+\paragraph{Two endpoints at the same distance.}
+For every $n>c$ we can choose a periodic predecessor $a$ of $s$ and
+a periodic predecessor $b$ of $t$ with
+\[
+ \delta(s,a)=\delta(s,b)=n,\qquad
+ s\Rightarrow^n a,\qquad s\Rightarrow^n b .
+\]
+Indeed, for either target choose a periodic predecessor beyond distance
+$n-1$ from $s$, using \cref{lem:range}. Take a parallel path to it
+from $s$ through periodic terms by \cref{sec:path}. At the last exit
+from distance at most $n-1$ the next vertex $v$ has distance exactly
+$n$, since each edge changes distance by at most one. The suffix from
+$v$ stays outside $J$ and serializes safely. Thus $v$ is still a
+predecessor. A witness to $\delta(s,v)=n$ may start at a phase of $s$.
+Develop the entire witness until it starts at $s$ itself. Its endpoint
+is a phase of $v$. All phases are at distance $n$, so the return along
+the cycle to $v$ is safe too. Use this endpoint. A common periodic
+predecessor of $a,b$ would now serve $s,t$.
+
+\paragraph{Where a small term can occur.}
+Apply \cref{lem:grid} with $x=s$. Since $z$ is periodic and reduces
+to $a$, it is convertible to $s$ and $s\red z$ by recurrence.
+Every cell is therefore a reduct of $s$ and uses only its free variables.
+If $i,j\le n$ and $w(i,j)$ belongs to $J$ or has size less than $K$,
+its distance from $s$ is at most $c$. The route via $w(i,0)$ puts it
+within $n-i+j$ of $a$, and that via $w(0,j)$ within $n-j+i$ of $b$.
+Thus
+\begin{equation}\label{eq:band}
+ n\le c+n-i+j,\qquad n\le c+n-j+i,
+ \qquad\text{so}\qquad |i-j|\le c .
+\end{equation}
+
+If both axes to $a,b$ missed $J$, their periodic corner would be a
+common predecessor. By \eqref{eq:band} any hit on an axis is within
+$c$ steps of the corner. By \cref{lem:range} there are only finitely
+many possible periodic corners within distance $c$ of $J$. Take $D$
+bounding $B(z,K)$ over this finite set, independently of $n$.
+
+\paragraph{Each middle row must meet the deletion's image.}
+Let $c<i<n-c$. Suppose the row from $w(i,0)$ to $w(i,n)$ misses $J$.
+From its periodic start we can go down to $a$ in $n-i$ steps.
+We can also cross the row and then use the triangle to turn the
+$i$ steps from $b$ to $w(i,n)$ into $i$ steps from $w(i,n)$ to $d^i b$.
+Both short paths miss $J$, since each has length less than $n-c$
+and ends at distance $n$ from $s$. The cycle back to $b$ also misses
+$J$. Serializing gives a common periodic predecessor, a contradiction.
+
+Finally take $i_r=c+1+r(2c+1)$ for $0\le r\le D$ and $n>i_D+c$.
+Two of these $D+1$ rows agree in all capped sizes. Where the first
+hits $J$, its size is strictly below $K$. The other row must also
+have size below $K$ in that column. By \eqref{eq:band} the two row
+indices differ by at most $2c$, contrary to their spacing.
+\end{proof}
+
+\section{Preparing the two axes}\label{sec:marking}
+
+We want two independent operations on one term. Each should reach
+its prescribed endpoint in $n$ rounds from a common, possibly different,
+start. The original paths can use the very same redex. We first perform the work shared by the paths. To decide how
+much to do, we put numbers on links in the syntax tree. The use of
+link labels to track the creation of redexes follows
+L\'evy~\cite[\S2]{levy13}. We give the numerical rules and their
+proofs here.
+
+\subsection{One budget per link}
+
+Give each node a natural number on its incoming link, including a
+link at the root. Write $h\cdot M$ for taking the minimum with $h$
+at the root alone. Substitution at an occurrence $x^h$ inserts
+$h\cdot N$ for $x$. All substitutions avoid capture. Write $\pi$
+for erasure of the numbers. The contraction rule is
+\[
+ @^e(\lambda^q x.M,N)\longrightarrow
+ \min(e,q-1)\cdot\bigl(M[x:=(q-1)\cdot N]\bigr)
+ \qquad(q>0).
+\]
+Only the abstraction number $q$ decides permission. A parallel step
+may use any of the permitted original redexes. The greedy round $Q$
+uses them all. Say the redex bound is $k$ if every current redex has
+$q\le k$. Other links may have arbitrarily large numbers.
+
+\begin{lemma}\label{lem:budget}
+Permitted parallel reduction is confluent. It preserves a redex bound
+$k$, and $Q$ lowers a positive bound $k$ to $k-1$. Thus $Q^k$ gives
+the unique permitted normal form of a term of redex bound $k$.
+\end{lemma}
+\begin{proof}
+The triangle for a parallel step from $T$ has apex $QT$.
+Indeed parallel steps respect root lowering and substitution.
+Writing $\Rightarrow_p$ for a permitted parallel step, we need
+\[
+ M\Rightarrow_p M',\quad N\Rightarrow_p N'
+ \quad\Longrightarrow\quad
+ M[x:=N]\Rightarrow_p M'[x:=N'] .
+\]
+For lowering, an application that contracts takes the minimum with
+the extra number on the result. For substitution, induct on the step.
+At a variable use the step of the inserted term with its root lowered.
+At a binder rename first. At a contracting application commute the
+two substitutions by freshness, using associativity and commutativity
+of minimum at the inserted roots. The structural application case just
+keeps the two steps. Now induct on the step from $T$. A skipped
+permitted root can still fire, using the body and argument triangles.
+At a contracted root use these triangles through substitution.
+Other roots are structural. This proves the triangle and hence the
+diamond property, which gives confluence.
+
+Any redex surviving from the original tree has its abstraction number
+unchanged or lowered. A new redex requires a function exposed by
+substitution or by a contraction result. Its incoming number is at most
+$q-1$ for the creating contraction, by the two occurrences of this
+bound in the rule. This argument also applies inside every copy.
+The greedy round leaves no old positive redex uncontracted. The claimed
+bounds follow, and at bound zero no contraction is permitted.
+\end{proof}
+
+Let $T^\uparrow$ increment all numbers. A permitted reduction lifts
+under this operation, since successor preserves minimum and commutes
+with taking the predecessor of a positive number. If we lift a path
+to a permitted normal form, every redex at its new endpoint has
+number one. One further greedy round finishes, applying $d$ on erasure.
+
+\begin{lemma}\label{lem:axis}
+If $x\Rightarrow^n a$, there is a marking $T$ of $d^n x$ of redex
+bound $n$ with $\pi Q^n T=d^n a$.
+\end{lemma}
+\begin{proof}
+For $n=0$ mark everything zero. For a path of length $n+1$ starting
+with $x\Rightarrow y$, take the marking of $d^n y$ supplied by the
+tail and increment it. Its normal form erases to $d^{n+1}a$ by the
+extra round just described. By the triangle and preservation of
+parallel steps under $d$, we have $d^n y\Rightarrow d^{n+1}x$.
+Every redex is now permitted, so lift this edge to the incremented
+marking. The result has bound $n+1$ and the same normal form by
+\cref{lem:budget}.
+\end{proof}
+
+\subsection{Separating the budgets and aligning the phases}
+
+Use \cref{lem:axis} for both paths, padding with identities where
+necessary. Pair the two numbers on each link of $d^n x$. Apply the
+rule coordinatewise, taking the predecessor of zero to be zero.
+For $n$ rounds select a redex exactly when the minimum of its two
+abstraction numbers is positive. This projects to permitted steps in
+both coordinates and to greedy steps on their minimum, since minimum
+commutes with the truncated predecessor. Both normal forms are
+preserved. The resulting marking is \emph{split}, meaning that every
+redex has at least one zero abstraction number.
+
+From this split marking, $n$ greedy rounds in the first coordinate erase
+to $d^n a$, and $n$ in the second erase to $d^n b$. We also need periodic starts
+for the rows. The next identity lets us move the whole construction
+forward along development orbits without changing the length of an axis.
+
+\begin{lemma}\label{lem:shift}
+Put $AT=Q(T^\uparrow)$. For every marking $T$ and every $k\ge0$,
+\[
+                      \pi Q^k AT=d(\pi Q^k T).
+\]
+\end{lemma}
+\begin{proof}
+At redex bound $k$ both ways of finishing $T^\uparrow$ give its unique
+normal form, by the extra round and \cref{lem:budget}. For arbitrary
+$T$ let $C_k$ clip each number at $k$. The rule gives
+\[
+ C_k Q C_{k+1}=C_k Q,\qquad C_k A C_k=C_k A .
+\]
+Indeed clipping at $k+1$ preserves positivity and
+$\min(k+1,q)-1=\min(k,q-1)$ for $q>0$. Clipping commutes
+with minimum and hence with marked substitution. The second identity
+uses $(C_k T)^\uparrow=C_{k+1}(T^\uparrow)$ in the first. Iterating the first gives
+$\pi Q^k C_k=\pi Q^k$, since clipping at zero preserves erasure.
+Apply the bounded case to $C_k T$ and use both identities.
+\end{proof}
+
+Increment both coordinates and perform one full round. This acts
+as $A$ on each and on their minimum. It preserves the bound zero on
+the minimum and hence preserves splitting. After $r$ repetitions
+every erased prefix on either axis has been developed $r$ times by
+\cref{lem:shift}. Each of the first $n+1$ terms of the first axis is
+convertible to a periodic term, so its development orbit eventually
+repeats by \cref{lem:invariant}. Choose $r$ large enough for all those
+terms to become periodic, with $n+r$ a multiple of the two endpoint
+periods. The split marking now gives exactly $a,b$ after $n$ greedy
+rounds in the respective coordinates. This also works at $n=0$.
+
+\section{Two commuting rounds and a size calculation}\label{sec:colours}
+
+Call the two coordinates red and blue. Write $R,S$ for their greedy
+rounds. Give each link an additional time, initially zero. A mark $q$
+now consists of two budgets and a time $\tau(q)$. Write $p\wedge q$
+for taking minima of the budgets and the maximum of the times. Write
+$q^+$ for lowering both budgets by one with floor zero and increasing
+the time by one. The two-colour rule, with $\cdot$ now combining root
+marks by $\wedge$, is
+\[
+ @^e(\lambda^q x.M,N)\longrightarrow
+ (e\wedge q^+)\cdot\bigl(M[x:=q^+\cdot N]\bigr).
+\]
+The red round selects positive red abstraction budgets and the blue
+round selects positive blue ones. Each erases to a parallel step.
+
+\begin{lemma}\label{lem:colours}
+On split markings $R$ and $S$ preserve splitting and commute, including
+all the times.
+\end{lemma}
+\begin{proof}
+In a red contraction the blue budget of $q$ is zero. Both the inserted
+argument and the result have blue budget zero on their incoming link.
+Thus if either exposes a lambda in function position, the new redex
+is split and cannot fire in blue. All redexes carried over from the
+subtrees are still split. The same argument with colours exchanged
+proves preservation for both rounds.
+
+For commutation, first observe that $S$ commutes with changing the
+root by $\cdot$. The root of an application does not decide whether
+it fires, and root changes combine associatively. If an inserted term
+$V$ has blue budget zero on its root, then
+\[
+             S(M[x:=V])=(SM)[x:=SV].
+\]
+Induct on $M$. At a variable this is the root observation. At a binder
+use freshness. At an application substitution can expose a new function
+only at an occurrence of $x$, and the inserted root blocks a blue step.
+An existing blue step passes through the substitution by composition
+of substitutions, as in \cref{lem:budget}.
+
+Now induct on the tree. If red fires at the root, blue acts through
+the resulting substitution by the displayed identity and through the
+root changes by the observation. In the other order blue develops the
+body and argument, leaving the red step available. The induction
+hypotheses identify the results. The blue case is symmetric. If neither
+fires at an application, a lambda newly exposed by a round is blocked
+for the other colour by the first paragraph. The two orders therefore
+agree on both children and at the root. Variables and binders are
+immediate.
+\end{proof}
+
+For the split marking $T$ constructed in \cref{sec:marking} put
+\[
+                         w(i,j)=\pi S^jR^iT.
+\]
+Commutation gives both directions of the grid. To bound its rows we
+will calculate $[w(i,j)]_K$ at $T$, using $i$ only on the red side
+and $j$ only on the blue side.
+
+\subsection{Reading the round number on a link}
+
+For fixed cutoffs $i,j$, allow an individual contraction of a colour
+if its abstraction mark has positive budget in that colour, zero in
+the other, and time strictly below the corresponding cutoff. A term
+is \emph{finished} when it admits no such step, anywhere.
+
+\begin{lemma}\label{lem:finished}
+There is a path of these individual contractions from $T$ to
+$S^jR^iT$, and the latter is finished.
+\end{lemma}
+\begin{proof}
+After any whole rounds, for each colour with $k$ completed rounds,
+every link positive in that colour has time at most $k$. At an
+abstraction link of a redex positive in that colour the time is
+exactly $k$ and the opposite budget is zero.
+
+This holds initially by splitting and zero times. In the next round,
+say red, each fired mark has time equal to the old red count. Its
+successor mark has the new red count and zero blue budget. Combining
+marks respects the upper bounds, since a surviving positive budget
+was positive in both marks. At any newly exposed redex the incoming
+abstraction mark has been combined with such a successor mark, either
+at an inserted argument or at a contraction result. A positive budget
+therefore forces the new red count exactly. All old positive red
+redexes were selected. Surviving blue redexes keep their link times,
+including in copies. Induction over the body and argument of each
+selected application proves the invariant throughout the result.
+
+Serialize each round inside out. A selected abstraction link remains
+in place while the children are processed. Its time is the previous
+count, below the cutoff. Thus all these steps are allowed. When both
+counts reach their cutoffs the equality part of the invariant excludes
+any further allowed step.
+\end{proof}
+
+\subsection{How to calculate a size without building the final tree}
+
+All sizes in the calculation are capped at $K$, including the constant
+one. A value has a shared size and two records, one per colour.
+A \emph{plain} value has both records blank. A \emph{local part}
+consists of the size and one record. Each colour uses its own cutoff
+$H$, equal to $i$ for red and $j$ for blue. We specify the operations
+on one side before constructing the records.
+
+A mark acts on a local part by changing only the record. Actions
+compose by $\wedge$, preserve a blank record and give a blank record
+when the local budget is zero. An abstraction record $A(q,f)$ takes
+a mark $q$ and a function $f$ from local parts to local parts. Acting
+by $p$ changes it to $A(p\wedge q,f)$. If the local budget is zero
+the abstraction record is blank. A blank never fires. The test for
+$A(q,f)$ to fire is precisely the test on $q$ in
+\cref{lem:finished}. When it fires, the required call is
+\begin{equation}\label{eq:record}
+       \operatorname{call}(A(q,f),v)=q^+\cdot f(q^+\cdot v).
+\end{equation}
+
+Interpret a marked term in an environment assigning values to variables.
+\begin{enumerate}
+\item A variable takes its environment value with the occurrence mark
+acting on both sides.
+\item A lambda has size one plus the body's size with the bound variable
+plain of size one. On each side form $A(q,f)$ using its link mark and
+the following function. Supply the bound variable with the given local
+part and a blank opposite record. Return the local part of the body
+in this environment.
+\item At an application, if the red record of the function fires, call
+it on the red part of the argument and return the resulting part with
+blue blank. Otherwise do the same for blue if it fires. If neither
+fires, take a plain value of size one plus the two sizes. Finally apply
+the application mark on both sides.
+\end{enumerate}
+
+\begin{lemma}\label{lem:records}
+The records with these operations exist for every $K,H$.
+\end{lemma}
+\begin{proof}
+We must avoid defining a record by a function on the very set of
+records being defined. Construct levels downwards from $H$ to zero.
+At level $h$ require the test and \eqref{eq:record} for marks of time
+at least $h$. The action laws hold at every time. At $H$ just use a
+blank record, always failing the test, since no such time is below $H$.
+
+Given the old level $h+1$, include all its records and adjoin pairs
+$(q,F)$ where $F$ is a function on \emph{old} local parts. Let $\iota$
+be inclusion and $\rho$ the projection sending an included record back
+to itself and $(q,F)$ to $A_{\rm old}(q,F)$. Extend both maps to local
+parts by preserving size. For a function $f$ on new local parts take
+$F=\rho f\iota$. Define
+\[
+ M(q,F)=
+ \begin{cases}
+ \iota A_{\rm old}(q,F)&\text{if }\tau(q)>h\text{ or the local budget is zero},\\
+ (q,F)&\text{otherwise}.
+ \end{cases}
+\]
+Then set $A(q,f)=M(q,\rho f\iota)$. A pair with both budgets positive may be needed because a later action
+can zero the opposite budget.
+
+On included records a mark acts at the old level. On $(q,F)$ it acts
+by $p\cdot(q,F)=M(p\wedge q,F)$. The first case of $M$ persists under
+mixing, so $p\cdot M(q,F)=M(p\wedge q,F)$ in both cases. This proves
+the action laws, using associativity and the old laws. In particular
+for $\tau(p)>h$ we have
+\begin{equation}\label{eq:project}
+               p\cdot v=\iota\bigl(p\cdot_{\rm old}\rho v\bigr)
+\end{equation}
+on every local part, since the combined time exceeds $h$.
+
+Included records inherit the old test. A pair fires if its own budget
+is positive and the other is zero. For the abstraction records in
+question a stored pair has time exactly $h<H$, so the test is correct.
+Call an included record by projecting the input, calling at the old
+level and including the answer. Call a pair $(q,F)$ on $v$ by returning
+\[
+        \iota\bigl(q^+\cdot_{\rm old}
+                       F(q^+\cdot_{\rm old}\rho v)\bigr).
+\]
+For a firing abstraction with $\tau(q)\ge h$ this expression also holds in the
+included case by the old call equation. Since $\tau(q^+)>h$, applying
+\eqref{eq:project} before and after $f$ gives exactly \eqref{eq:record}.
+This completes the induction. The number of levels is finite. The
+record sets themselves may be infinite.
+\end{proof}
+
+\begin{lemma}\label{lem:observe}
+With free variables plain of size one, the size calculated on $T$
+with cutoffs $i,j$ is $[w(i,j)]_K$.
+\end{lemma}
+\begin{proof}
+Evaluation respects root actions by the action laws, including the
+law for abstraction. It respects substitution in every environment
+by induction on the term. At an occurrence the extra mark acts on
+the inserted value. At a binder the identity holds for every local
+input by freshness, hence for the whole function in the record.
+
+At an allowed redex exactly the prescribed colour fires. The argument
+acted on by $q^+$ has the opposite record blank. Thus evaluating the
+body with that argument gives exactly the local function input used
+in \eqref{eq:record}. The action on the result blanks the opposite
+record too. The application mark then gives the rule at the root.
+Equality of values in all environments is preserved in all contexts,
+including under lambdas. Thus evaluation is invariant along the path
+of \cref{lem:finished}.
+
+On a finished term with variables plain of size one, induction shows
+that only a literal lambda can have a nonblank record. Indeed a
+function which is a literal lambda fails both tests at a finished
+application, and every other function has blank records by induction.
+Consequently the calculated size is exactly the capped node count.
+Apply this to the end of the path.
+\end{proof}
+
+\section{A uniform bound on the number of rows}\label{sec:keys}
+
+The two records of a term can carry large functions. The only information
+that must pass from one side to the other at a call is whether a record
+fires and the size returned. This gives a bound depending just on the
+unmarked tree and $K$, even when the cutoffs vary without limit.
+
+Allow arbitrary parameters $u,v$ on the red and blue sides respectively,
+including the choice of local interpretation on that side. Fix the marked
+tree. Say a family of values indexed by $(u,v)$ admits $b$ \emph{keys}
+if there are functions $\ell(u),r(v)$ with at most $b$ possible values
+each, such that
+\[
+ \begin{aligned}
+ \text{the red part is determined by }&u\text{ and }r(v),\\
+ \text{the blue part is determined by }&v\text{ and }\ell(u).
+ \end{aligned}
+\]
+The shared size belongs to each part. Reconstruction functions may be
+extended arbitrarily to unused keys.
+
+\begin{lemma}\label{lem:keys}
+Suppose each variable's environment value admits $K+1$ keys.
+The value of a marked tree with erasure $z$ admits $B(z,K)$ keys, where
+\[
+ \begin{aligned}
+ B(x,K)&=K+1 &&\text{for a variable},\\
+ B(\lambda x.M,K)&=B(M,K),\\
+ B(MN,K)&=UV\bigl(2(K+1)\bigr)^{UV},
+      &&U=B(M,K),\quad V=B(N,K).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Induct on the tree, allowing the parameters and environments to vary.
+Fixed link actions are local, which settles the variable case.
+
+At an application the red key contains the two red child keys and a
+table indexed by all $UV$ pairs of blue child keys. For each pair,
+$u$ and these keys determine both red child parts. Record the firing
+bit of the function and the capped size of its call on the argument,
+using zero for an unused answer. This gives $2(K+1)$ choices per entry.
+Build the blue key symmetrically. Given $u$ and the blue key we recover
+both red parts and can look up the blue reply at the red child keys,
+which are known from $u$. If red wins, compute its call locally. If
+blue wins, take its reported size and a blank red record. Otherwise
+add the sizes and one. Apply the application mark to the resulting
+local part. The blue reconstruction uses the same priority
+for red. These are exactly the application rules.
+
+At a lambda enlarge $u$ to $(u,a)$ where $a$ is an arbitrary red local
+argument. Give the bound variable that part and a blank blue record.
+Its red key can be the size of $a$, and its blue key is constant.
+The previous environment keys can ignore $a$. Apply the induction
+hypothesis to the body with these enlarged parameters. The blue key
+depends only on $v$. Thus \emph{one and the same key} gives the red
+answer for every $a$, determining the entire local function and also
+its size at the plain input of size one. This determines the red part
+of the abstraction. Reversing the roles gives a red key depending
+only on $u$ for the blue part. Each uses only the body bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{lem:grid}]
+Use the array of \cref{sec:colours}. Its axes and edges were established
+in \cref{sec:marking,sec:colours}. Take $u=i$, $v=j$ with the local
+interpretations of \cref{lem:records}. Plain variables have constant
+keys. By \cref{lem:keys} the blue part, including the size, is
+determined by $j$ and one of at most $B(z,K)$ red keys for $i$.
+By \cref{lem:observe} this size is $[w(i,j)]_K$. Equal red keys
+therefore give equal rows for every column, as required.
+\end{proof}
+
+\section{What the two programs compute}\label{sec:programs}
+
+Finite avoidance proves termination of two different searches.
+One finds a start that works beyond a computable radius. The other
+chooses the next contraction using only the current term.
+
+\begin{theorem}[One start for the whole tail]\label{thm:layeranswer}
+There is a total recursive function of $(x,p-1,n)$ for $p>0$ and
+$n\ge0$. If $d^p x\ne x$ it returns $(0,\mathrm{none})$.
+Otherwise it returns a radius $N>n$ and an optional term. With the
+notation of \cref{sec:sphere} its guarantees are as follows.
+\begin{enumerate}
+\item The term is absent exactly when $\Sigma_n$ is empty. In that
+case every periodic member of the class of $x$ lies in $\mathcal B_n$.
+\item A returned term $s$ belongs to $\Sigma_n$ and satisfies
+$s\leadsto_{\mathcal B_n}t$ for \emph{every} periodic $t\conv x$
+outside $\mathcal B_N$.
+\end{enumerate}
+In particular every valid triple has an accepting stage in
+\cref{thm:sphere}, and every sufficiently large stage accepts.
+\end{theorem}
+\begin{proof}
+Check the return equation first. Any positive witness works, including
+a multiple of the least period. For a valid input \cref{thm:avoidance}
+supplies the first assertion of \cref{thm:sphere} in the infinite case.
+In the finite case the outer layer eventually becomes empty. In either
+case a successful layer and finitely many finite paths witness success
+at every sufficiently large stage. Search from $h=0$ for the first
+acceptance and set $N=n+h+1$.
+
+In the computed list for $\Sigma_n$ take the first $s$ for which some
+$n<m\le N$ has all of $\Sigma_m$ reachable from $s$ in at most $h$
+ordinary steps outside $\mathcal B_n$. An empty outer layer permits
+every inner start. Thus a successful stage returns no start exactly
+when the inner layer is empty. In that event any periodic parallel
+path from $x$ leaving $\mathcal B_n$ would give a member of $\Sigma_n$
+at its first exit. Such paths exist to every periodic member by
+\cref{sec:path}, so the ball contains them all.
+
+For a returned $s$ and corresponding $m$, take a periodic $t\conv x$
+outside $\mathcal B_N$. On a periodic parallel path from $x$ to $t$
+the vertex immediately after the last exit from $\mathcal B_m$ lies
+in $\Sigma_m$. Reach that vertex from $s$ by the finite test. Every
+subsequent edge ends outside $\mathcal B_m$, hence outside
+$J(\mathcal B_n)$, and serializes safely by \cref{lem:boundaryserial}.
+All searches after computing $h$ are finite. The initial return test
+and the existence of $h$ give totality on all codes.
+\end{proof}
+
+On any infinite parallel path from $x$ through periodic terms whose
+prefixes are shortest parallel paths, every position beyond $N$ is
+outside $\mathcal B_N$. The same $s$ therefore works simultaneously
+for all such paths. For the chain of \cref{ex:sphere} at $P_0$ the
+answer is $(n+3,P_{n+1})$. A variable with $p=1,n=0$ gives
+$(1,\mathrm{none})$, whereas $I\,I$ with the same proposal gives
+$(0,\mathrm{none})$. The radius locates the start of the guarantee.
+Ordinary path lengths to distant targets can vary, and the proof
+requires no effective way to enclose an arbitrary finite deletion's
+reachable members in a ball.
+
+\begin{proof}[Proof of \cref{thm:joinall}]
+Apply \cref{thm:escape} with \cref{thm:avoidance}. We describe the
+resulting function to make explicit where the existence proof is used.
+Fix the finite syntax lists of \cref{app:commitments}, increasing the
+depth and the available variable indices. On input $x$ find a level
+containing it. Reconstruct the following schedule from the empty
+table through the whole batch at that level.
+\begin{enumerate}
+\item At level $r$ process all ordered pairs $(u,v)$ of its list in
+a fixed order. With bound $r$ look for a witness to a common reduct.
+If found, request a meeting of $u,v$. Otherwise request one of $u,u$.
+\item Search with increasing bounds over finite tables and witnesses.
+Preserve every old entry. Require a valid, safe, ready table as in
+\cref{sec:tables,sec:ends}. Require an entry for $u$ if reducible
+and a path of fixed entries from $u$ to a reduct of $d(u)$. Also
+require paths of fixed entries from both requested terms to a single
+endpoint. Use the first extension passing these tests.
+\item After the last batch return the successor assigned to $x$,
+or $x$ if none is assigned.
+\end{enumerate}
+Every request concerns two terms with a common reduct. The extension
+argument of \cref{thm:escape} supplies witnesses even when a class has
+infinitely many periodic points. It uses finite avoidance both around
+old keys and around temporary keys. Only the finite witnesses are
+tested. The program never searches for a grid or needs a decision
+procedure for periodicity. The searches are effective by enumeration
+and terminate by the extension proof.
+
+The pair $(x,x)$ occurs in the reconstructed batch. Thus a reducible
+$x$ has a fixed successor by one contraction, and validity leaves a
+normal form unassigned. If $x\conv y$, confluence supplies a common
+reduct. At a sufficiently late batch the pair occurs and the bounded
+test finds a witness. The two paths fixed at that request persist.
+For any reducible vertex on either path its own lookup agrees, even
+if made at an earlier level, since the tables increase and each key
+has a unique successor. Thus the two orbits meet, and every iterate
+is a reduct of its start. Taking $x\red y$ gives cofinality as well.
+\end{proof}
+
+This is a unary program. To find a meeting on convertible inputs,
+compare all pairs of positions in growing finite prefixes of the two
+orbits. The two positions may have different indices. A total computable bound
+on both meeting times for all such inputs would decide conversion by
+finite comparison. The obstruction in \cref{thm:tagged} applies even
+to the indicated closed recurrent proper forks. The separate question
+of deciding conversion on closed fixed points of $d$ remains open.

@@ -1,0 +1,139 @@
+\section{Two restrictions on paths that would be too strong}\label{sec:obstructions}
+
+The distinction between periodic endpoints and arbitrary intermediate
+terms matters. We give two classes with infinitely many periodic terms.
+Each satisfies (E), with a direct construction in each case. Write
+$e(X)=\lambda w.w\,X$ with $w$ fresh, and associate application to
+the left. The notation for the generators is local to each proof.
+
+\begin{proposition}\label{prop:integerline}
+In one conversion class the graph on cycles in \cref{rem:ends} is
+the integer line. Deleting one cycle leaves two infinite components.
+For every integer $a$ and natural $n$, all shortest paths from $a-n$
+to $a+n$ have midpoint cycle $a$.
+\end{proposition}
+\begin{proof}
+Take $I=\lambda z.z$ and put
+\[
+ \begin{aligned}
+ R&=\lambda x y z.e(z\,z\,z\,z), &X_0&=R\,R\,R\,R,\\
+ S&=\lambda x y z.e(z\,I\,I\,z), &Y_0&=S\,I\,I\,S .
+ \end{aligned}
+\]
+Each of $X_0,Y_0$ has a unique redex at every stage of its successive
+contractions, which define $X_i,Y_j$. Indeed the first two arguments are discarded
+and the third substitution gives
+$X_{i+3}=e(X_i)$ and $Y_{j+3}=e(Y_j)$. Peel all outer $e$ layers.
+The remaining spine has three, two or one applications and last
+argument $R$ or $S$, so the generator and the index are recoverable.
+
+For $P(i,j)=X_iY_j$ and $Q(i,j)=Y_jX_i$ put
+\[
+           q(P(i,j))=i-j,\qquad q(Q(i,j))=i-j+3 .
+\]
+In one parallel step the component indices may advance independently
+by $\delta,\epsilon\in\{0,1\}$. In addition the root may fire at $P$
+when $i\ge3$, giving $Q(i-3+\delta,j+\epsilon)$, or at $Q$ when
+$j\ge3$, giving $P(i+\delta,j-3+\epsilon)$. This exhausts the rules.
+Every edge changes $q$ by $\delta-\epsilon$. In particular $d$ preserves
+$q$, advancing both indices and firing any available root.
+
+For $q\ge2$ there is a three-phase cycle
+\[
+ P(q+1,1)\ \mapsto\ Q(q-1,2)\ \mapsto\ Q(q,3)\
+             \mapsto\ P(q+1,1).
+\]
+Every pair of this value enters it under $d$. At $Q$ advance to
+$j\ge3$ if necessary, then obtain a $P$ with right index at least
+one. At $P$ with $j\ge2$, two rounds give $P(i-1,j-1)$ since
+$i\ge j+2$. Repeat down to $j=1$. At $P(q,0)$ the next round gives
+$P(3,1)$ when $q=2$ and a $Q$ with right index one otherwise.
+Exchanging $X,Y$ replaces $q$ by $3-q$, covering all remaining values.
+
+Increasing the left index of $P(q+1,1)$ gives adjacency of $q,q+1$
+for $q\ge2$. Reflect these edges and use $P(2,1)\to P(3,1)$ at
+the junction. All these cycles thus belong to one class. Every
+periodic member of the class is reachable from a representative by
+recurrence. It is therefore among the pairs just analysed. The bound
+on each change of $q$ gives the exact distance $|q-q'|$, proving
+the graph and midpoint assertions.
+
+For a finite deletion take $n$ greater than all forbidden sizes and
+start at the periodic $P(n+3,1)$. To reach $P(i,j)$ of size at least
+$n$, let $m=n+1$. Increase the right index to $j+3m$, then the left
+to $i+3m$. The unchanged stack in each part has size at least $n$
+since a stack of index $k$ has at least $k$ nodes. Peel $m$ layers
+from each side by alternating root contractions. The intermediates
+are at least as large as the final pair. For $Q(i,j)$ aim first at
+$P(i+3,j)$ and fire one more root step. Only finitely many smaller
+closed terms remain, proving (E).
+\end{proof}
+
+\begin{proposition}\label{prop:twotrap}
+There exists a class with infinitely many periodic terms in which every
+weak head path runs forever without repetition. It has a two-term trap
+in the sense of \cref{def:trap}, and no singleton trap.
+\end{proposition}
+\begin{proof}
+Use
+\[
+ R=\lambda x z.z\,(x\,z\,x),\quad K=\lambda u.R,\quad
+ B=R\,K,\quad U=\lambda z.z\,(K\,z\,K),\quad D(Y)=K\,Y\,K .
+\]
+There is one step at $B$ and one inside $U$, giving $B\to U\to e(B)$.
+A step in $D(Y)$ changes $Y$ or erases it to give $B$. The root
+contraction at $U\,Y$ gives $Y\,D(Y)$, while $d(U\,Y)=d(Y)\,B$
+since development also contracts $K\,z$ under the binder.
+
+Call $X_{2m}=e^m(B)$ and $X_{2m+1}=e^m(U)$ stacks. Each develops to
+the next. Write $P(i,j)=X_iX_j$. Then
+\[
+ dP(0,j)=P(1,j+1),\qquad dP(i,j)=P(j+1,i-1)\quad(i\ge1).
+\]
+The fixed points $T_n=e^{n+1}(U)\,e^{n+1}(B)$ reach $T_0$ by peeling
+layers. Every periodic member of their class is a reduct of $T_0$.
+Every reduct is a pair whose components are stacks or terms $D(Y)$.
+Indeed at the root $U\,Y$ gives $Y\,D(Y)$, and $e(X)\,Y$ gives $Y\,X$.
+Development takes every such pair to a stack pair, and a second round
+makes the left index positive. Apply this to the two preceding phases
+of any periodic member. Conversely every $P(i,j)$ with $i\ge1$ returns
+after two developments and is reachable by the growth argument below.
+
+Take $F=\{U\,B,U\,U\}$. Along a path from a periodic member that
+avoids $F$, each term has one of the forms
+\[
+                   X\,Y,\qquad D(Z)\,Y,\qquad e(X)\,D(Z)
+\]
+with $X,Y$ stacks and $Z$ arbitrary. Indeed at $U\,Y$ outside $F$
+the stack $Y$ has an outer $e$, so the root step gives the third form.
+Its root step gives the second. Steps in $D(Z)$ keep the wrapper or
+return $B$. The stack steps preserve the alternatives.
+
+From $U\,e(X)$ the weak head path passes through
+$e(X)\,D(e(X))$, $D(e(X))\,X$ and $B\,X$ to $U\,X$. Thus it meets
+$F$ from $U$ applied to any stack. Two head steps peel one layer on
+each side when both stacks have one. A left $B$ becomes $U$, and
+if only the left stack has an outer layer one swap exposes $B$ or $U$.
+The other two displayed forms reach a stack pair in at most two head
+steps. This proves the trap property after every allowed detour.
+
+From $T_0$ the weak head path reaches $U\,B$ and visits $U\,D^k(B)$
+for every $k$. The next step at each such position puts $D^k(B)$ on
+the left and $D^{k+1}(B)$ on the right. The left then becomes $U$
+via $B$. Unbounded size excludes repetition by determinism.
+Every convertible term reduces to $T_0$, so \cref{prop:transport}
+transfers nonrepetition to the whole class. From $U\,B$ and $U\,U$
+the right components always belong respectively to the disjoint sets
+of iterates of $D$ on $B$ and on $U$. Strip common wrappers to see
+disjointness. Both starts are periodic. A singleton cannot meet both
+paths, even allowing a hit at the start.
+
+For ordinary avoidance, choose $n$ greater than all deleted sizes.
+From $T_n$ keep the outer $n+1$ layers while growing $U$ and $B$ to
+$e(X)$ and $e(Y)$ for any stacks $X,Y$. Peel $n+2$ layers on each
+side to reach $X\,Y$. Growth keeps the outer layers, and peeling
+keeps at least the final size. Every target of size at least $n$
+is therefore reached safely, leaving only finitely many smaller
+closed terms. With no deletion take $n=0$ to obtain the reachability
+used above.
+\end{proof}

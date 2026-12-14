@@ -7,26 +7,25 @@
 \newcommand{\conv}{\simeq_{\beta}}
 
 \title{Can two contraction orbits always meet?}
-\author{TLCA 8 project\thanks{AI-assisted working paper. The general question remains open here.}}
+\author{TLCA 8 project\thanks{AI-assisted working paper.}}
 \date{14 December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a single computable choice of one $\beta$-contraction at each reducible
-term make the orbits of all convertible terms intersect? For each $m\ge 1$
-we construct such a choice for every class with at most $m$ cycles of complete
-development. The same program covers a family encoding arbitrary conversion.
-We build the function by extending finite tables. A constraint on consecutive
-blocks of accessible iterates prevents the choices from separating two orbits
-on a cycle. A total test for conversion on closed fixed points of complete
-development would suffice to remove the bound on the number of cycles.
-A second sufficient condition asks for paths around finite sets of terms.
-We verify it in classes with infinitely many cycles. For failures
-it suffices to enumerate closed periodic root redexes, with at most one
-per class and one in each failure that contains such a redex.
-We give a separate equivalent formulation of the general question using only
-closed terms and show why a computable deadline for meeting is impossible.
+Yes. We construct one total recursive function on finite untyped
+lambda terms, open or closed. It contracts one $\beta$-redex whenever
+possible and fixes normal forms. From any two convertible terms its
+orbits meet at a common reduct. The function reconstructs a finite
+table of permanent choices from its input. The key to extending the
+table is a theorem about terms periodic under complete development.
+If a class contains infinitely many such terms, then after any finite
+deletion one survivor can still reach almost all the others. A
+separation would force arbitrarily many distinguishable rows in a
+grid of parallel reductions. We bound their number using only the
+syntax at one corner and a size cutoff. This also gives a terminating
+search for a single start serving all sufficiently distant periodic
+targets. No total computable deadline for meeting is possible.
 \end{abstract}
 
 \section{The question and the main results}\label{sec:intro}
@@ -47,21 +46,45 @@ strategy $f$ can satisfy
    \exists\,i,j\ge 0\quad f^i(x)=f^j(y).
 \end{equation}
 
-This is a strengthening of item 2 of TLCA problem 8~\cite{tlca8}.
+\begin{theorem}[Contraction-only joining]\label{thm:joinall}
+There is one strategy $f$ satisfying \eqref{eq:join}. The point of
+intersection is a common reduct. The same $f$ is cofinal, that is,
+if $x\red y$ then $y\red f^n(x)$ for some $n\ge0$.
+\end{theorem}
+
+The two iteration counts may differ. The program is given neither the
+other term nor a witness to conversion. The key argument begins in
+\cref{sec:grid}. The program and final proof are in \cref{sec:programs}.
+
+This answers the contraction question associated with item 2 of
+TLCA problem 8~\cite{tlca8}.
 In \statman{10}{Statman's formulation}~\cite[\S5]{statman96} each orbit may
-also use an expansion, the reverse of a contraction. The companion paper
+also use an expansion, the reverse of a contraction, and a step is
+required even at a normal form. The companion paper
 \repo{output/pdf/one-step.pdf}{\emph{One step at a time}} proves that version
 for the lambda calculus. We follow the report for the precise definitions.
 See also the conference record~\cite{statman97} and
 \survey~\cite{klop07}. The many-step result of Bergstra and Klop~\cite{bergstra79},
 as described in that survey, permits jumps over intermediate choices.
-Existence on countable confluent systems without a computability requirement
-\cite[Proposition 2(1)]{ivanov26} leaves the effective question open.
+The existence theorem for countable confluent systems
+\cite[Proposition 2(1)]{ivanov26} has no computability requirement.
 
-Our construction commits to a single next step at finitely many terms at
-a time. Each commitment includes a finite witness that future paths are
-still possible. The difficulty is to make two paths agree when a term can
-return to itself. We first isolate the choices that matter.
+\paragraph{Route to the proof.}
+The finite tables of \cref{sec:tables} prescribe a successor at each of
+finitely many terms. We keep every old choice when adding paths to a new
+meeting. The obstruction to doing this comes from cycles of complete
+development. \Cref{sec:fresh,sec:path} give the basic facts about
+repetition. \Cref{sec:ends} shows that the table search terminates if
+one periodic start can reach almost all periodic targets after any
+finite deletion in a class with infinitely many periodic terms.
+
+For the proof of that assertion, use the distance of \cref{sec:sync}
+and the reduction to two targets in \cref{sec:boundary}. The decisive
+argument starts in \cref{sec:grid}. It counts rows in two ways.
+\Cref{sec:marking,sec:colours,sec:keys} construct the grid and prove
+the bound. \Cref{sec:sphere,sec:programs} give the finite test and the
+two programs. The other sections develop separate reductions, stronger
+local guarantees and counterexamples to possible shortcuts.
 
 \subsection{Reducing the obligations}
 Write $D(x)$ for all reducts of $x$, including $x$. A term is \emph{recurrent} if all
@@ -106,18 +129,15 @@ tagged classes and all classes with at most $m$ cycles (\cref{thm:cycles}).
 In the latter, removing repeated visits from a parallel path leaves at
 most $m-1$ edges to enter a prescribed cycle. Comparing closed fixed
 points would give a general bound (\cref{thm:fixed}). We know neither
-such a comparison nor a proof that \eqref{eq:join} requires one.
+a decision procedure for that comparison nor a reduction of it to
+the existence of a joining strategy.
 
-With infinitely many periodic terms, it suffices that after each
-finite deletion one survivor reaches almost all others
-(\cref{thm:escape,ex:infinite,prop:chain}). Even if this fails,
-\cref{thm:anchors} needs only a computably enumerable partial
-transversal covering the failures. It suffices to select closed periodic
-root redexes (\cref{thm:names,thm:vacant}).
-For closed periodic root redexes test weak head period two or,
-separately, pairs in trapped classes
-(\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins,thm:sides}). See also
-\cref{thm:limited,thm:delay,prop:trapped,prop:forced}.
+The finite deletion theorem (\cref{thm:avoidance}) removes the cycle
+bound without a comparison test. We also study alternative criteria
+using representatives (\cref{thm:anchors,thm:names,thm:vacant}) and
+weak head paths (\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins,thm:sides}).
+The examples in \cref{thm:limited,thm:delay,prop:trapped,prop:forced}
+and \cref{sec:obstructions} show the limits of these criteria.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -437,7 +457,7 @@ then repair stationary choices. The required untagged meetings survive both step
 and all convertible tagged pairs meet. The reverse implication simply drops obligations.
 \end{proof}
 
-No construction for all remaining pairs is known here.
+The construction in \cref{sec:programs} handles the remaining pairs.
 
 \section{Nonrepeating developments}\label{sec:fresh}
 
@@ -542,7 +562,7 @@ two. In contrast, the untagged $G$ of \cref{sec:clock} reaches a fixed developme
 but has infinitely many reducts $C_n$.
 \end{example}
 
-The general repeating case remains unresolved.
+For the general repeating case see \cref{thm:avoidance}.
 The theorem gives a sufficient guarantee for one strategy. Combining it with
 a separately chosen strategy for the missing classes would itself require proof.
 
@@ -767,8 +787,8 @@ $K\,A$ of \cref{ex:infinite}, every $L_n$ misses some longer member of that infi
 of fixed points. Even the parallel edge to the next member needs care. Contract
 the root and the inner $V\,V$ together. Each possible single contraction gives
 a nonperiodic term, sent by $d$ to one of the two fixed points. The existence
-of a bound using the input terms remains open here. Its failure alone would
-leave the strategy question open.
+of a bound using the input terms remains open here. The proof of
+\cref{thm:joinall} uses no such bound.
 \end{remark}
 
 \section{Four size restrictions that fail}\label{sec:cost}
@@ -1039,10 +1059,10 @@ These two separations prove the claim.
 \end{proof}
 
 Thus conversion of the whole does not require conversion in either position. To obtain a general
-strategy by \cref{thm:fixed} we still need one total program that decides
-conversion of every pair of closed fixed points. A negative answer to that
-comparison problem would leave \eqref{eq:join} unresolved. The exact
-equivalence in \cref{thm:restricted} applies independently of that approach.
+strategy by \cref{thm:fixed} one would need a total program deciding
+conversion of every pair of closed fixed points. That comparison
+problem remains open. \Cref{thm:joinall} bypasses it, and the exact
+equivalence in \cref{thm:restricted} applies independently.
 
 \section{Paths around a finite set}\label{sec:ends}
 
@@ -1257,11 +1277,10 @@ Each such edge serializes without visiting $F$, since its endpoint
 would otherwise belong to a deleted cycle. This gives (E).
 \end{remark}
 
-We do not know whether (E) always holds in infinite periodic classes.
-By \cref{thm:escape}, a negative answer to \eqref{eq:join} would require
-one such class and a finite set $F$ for which every remaining periodic
-start misses infinitely many periodic targets when avoiding $F$.
-Finding this obstruction alone would leave the strategy question open.
+\Cref{prop:integerline} shows that deleting even one cycle can
+leave two infinite components. The ordinary paths required in (E)
+may pass through nonperiodic terms. \Cref{thm:avoidance} establishes
+(E) in full generality.
 
 \section{It suffices to consider closed root redexes}\label{sec:heads}
 
@@ -1438,8 +1457,8 @@ by \cref{sec:fresh}. But $\sigma(d^{i+1}t)$ was excluded from
 $\sigma B(F)$. The correction therefore avoids $F$ as well.
 \end{proof}
 
-The remaining question concerns closed periodic root redexes of
-arbitrary period. We have no proof of (E) for all their classes.
+This reduction leaves closed periodic root redexes of arbitrary period.
+\Cref{thm:avoidance} covers them without a period bound.
 
 \section{Where can a finite set block a reduction?}\label{sec:count}
 
@@ -1755,12 +1774,11 @@ finitely many candidates for $z$. Every $s$ lies in $D_i(z)$
 for one of them, contradicting the infinitude of $T(x)$.
 \end{proof}
 
-Consequently, a negative answer to \eqref{eq:join} would force
-a closed periodic root redex with a reduct having infinitely many
-periodic internal descendants in a class failing (E). The example
-$L\,P_0$ shows why the finiteness hypothesis cannot simply be
-dropped from the proof. We do not know whether (E) always holds
-in the remaining case.
+Thus a failure of (E) in any class with infinitely many periodic terms
+would force one containing a closed periodic root redex with a reduct
+having infinitely many periodic internal descendants. The example
+$L\,P_0$ shows why this proof needs the finiteness hypothesis.
+\Cref{thm:avoidance} also handles infinite internal families.
 
 \section{Detours through nonperiodic terms}\label{sec:detours}
 
@@ -1931,8 +1949,7 @@ Combine \cref{thm:heads,thm:internal,thm:detour,thm:intercept}.
 For the last assertion use \cref{thm:escape}.
 \end{proof}
 
-It remains open whether such a class can fail (E). Even a failure
-would leave open the possibility of another construction of a strategy.
+The argument in \cref{sec:grid} excludes such failures altogether.
 
 \section{Uniform access from late positions}\label{sec:context}
 
@@ -2209,10 +2226,10 @@ the first assertion.
 
 The proof supplies no algorithm for $k(u)$. The class of $L\,P_0$
 already has the finite prefix property by its repeating path, yet
-it satisfies (E). In the nonrepeating case the outstanding direction
-is to reach a clear position from some periodic term, or otherwise
-obtain access to almost all periodic targets. The result does not
-exclude other constructions of a strategy.
+it satisfies (E). Even in the nonrepeating case it can be impossible
+to reach a clear position from a surviving periodic term, as
+\cref{prop:twotrap} shows. Access to almost all periodic targets
+still follows from \cref{thm:avoidance}.
 
 \section{Distance between development orbits}\label{sec:sync}
 
@@ -2426,10 +2443,9 @@ $X_1$ is periodic. The displayed sequence therefore supplies only one
 \emph{periodic} start passing through $f_0$.
 \end{example}
 
-It remains open whether the hypothesis of \cref{thm:touch} always
-holds in the nonrepeating case with infinitely many periodic terms.
-Failure of this particular test would leave both (E) and the
-strategy question undecided.
+The last assertion of \cref{thm:delay} will refute the hypothesis of
+\cref{thm:touch} in a class with infinitely many periodic terms and
+a nonrepeating weak head path.
 
 \section{An argument passed repeatedly}\label{sec:passage}
 
@@ -2846,10 +2862,10 @@ If $\delta(t,y)\le m$, then $\delta(t,S)\le m+r$.
 \Cref{lem:range} proves the last assertion of \cref{thm:delay}.
 
 Thus even when all fixed points pass one term, ordinary paths may
-leave every fixed distance bound and avoid a deletion. It remains
-open whether in a nonrepeating class some finite $F$ can force
-every position accessible outside $F$ from any surviving periodic
-start to have a weak head path that visits $F$.
+leave every fixed distance bound and avoid a deletion.
+\Cref{prop:twotrap} gives a nonrepeating example where every
+surviving periodic start, after any allowed detour, still has a weak
+head path meeting a fixed set of two terms.
 
 \section{A finite trap in every smallest failure}\label{sec:trapped}
 
@@ -3093,10 +3109,9 @@ application. Only finitely many smaller targets are possible.
 This proves (E).
 \end{proof}
 
-It remains open whether any trapped class fails (E). The example
-has repeating weak head paths. It leaves open even the existence of
-a trap in a recurrent class with a nonrepeating weak head path and
-infinitely many periodic terms.
+This example has repeating weak head paths. For a trap with
+nonrepeating paths see \cref{prop:twotrap}. Both examples satisfy
+(E), as required by \cref{thm:avoidance}.
 
 \section{Two origins at a time}\label{sec:origins}
 
@@ -3328,11 +3343,10 @@ reduce $B_1$ inside the layer, reaching $e(e(B_0))\,K$ in two
 steps without visiting $f$.
 \end{example}
 
-The class may depend on $h$. These examples leave open whether
-the two active origins in \cref{cor:origins} always admit a common
-periodic predecessor outside the deletion. The pair test is an
-existence statement. We have neither a decision procedure for it
-nor a proof that its failure would prevent a strategy.
+The class may depend on $h$. The active origins in \cref{cor:origins}
+always admit a common periodic predecessor outside the deletion by
+\cref{thm:avoidance,thm:sources}. This existence statement gives no
+test here for whether an origin is active.
 
 \section{One representative for each failure}\label{sec:anchors}
 
@@ -3340,7 +3354,7 @@ The comparison in \cref{sec:block} concerns every pair of periodic terms.
 The avoidance hypothesis in \cref{sec:ends} concerns every class with
 infinitely many periodic terms. We can divide the work between them.
 Call a class a \emph{failure} if it contains infinitely many periodic terms
-and fails \emph{(E)} of \cref{def:escape}. No such class is known here.
+and fails \emph{(E)} of \cref{def:escape}. \Cref{thm:avoidance} rules out every such class.
 
 \begin{theorem}\label{thm:anchors}
 Let $A$ consist of the periodic members of a computably enumerable set.
@@ -3468,9 +3482,9 @@ representatives, we could fix both self-loops. Both local tests
 This tests the table rule alone, without assuming coverage of failures.
 \end{example}
 
-The outstanding question for \cref{thm:anchors} is whether such a
-partial transversal exists. We have no converse from a strategy to
-a transversal.
+By \cref{thm:avoidance} the empty partial transversal suffices for
+\cref{thm:anchors}. The table construction also applies to nonempty
+selections satisfying its hypotheses.
 
 \section{Representatives at the root}\label{sec:names}
 
@@ -3610,8 +3624,8 @@ cannot name this product. The function $\Omega$ is itself a root redex
 and the only member of its periodic set.
 \end{example}
 
-The equivalence concerns the two enumerations. We do not know how to
-construct either unconditionally or how to obtain one from a strategy.
+The equivalence concerns the two enumerations. In view of
+\cref{thm:avoidance} both may be empty.
 The closing step in \cref{sec:heads} chooses a marker using the size of
 a particular term. Different terms in one class may therefore give
 different closed classes. That argument alone does not let us restrict
@@ -3793,9 +3807,9 @@ $M_0$. The first marker passes at $(U,1)$, so $C(U)=U[a:=M_0]$
 is a closed root redex fixed by $d$.
 \end{example}
 
-The missing step in this approach is to enumerate the closed
-representatives. The proof gives no converse from a strategy to
-such an enumeration.
+The empty enumeration covers all failures by \cref{thm:avoidance}.
+The closing construction explains how to transport representatives
+when a nonempty selection is used.
 
 \section{Access to an active application}\label{sec:sides}
 
@@ -3915,8 +3929,8 @@ $B_1\,(I\,K)$ with $I=\lambda x.x$ reaches $z$ by growing two
 layers on the left and then contracting $I\,K$.
 \end{example}
 
-This example still satisfies (E). The argument leaves open the case
-of confined components and the case of origins that do not match.
+This example still satisfies (E). The argument by matching alone
+does not cover confined components or origins that do not match.
 Even a single root contraction
 can change both component classes (\cref{prop:roots}).
 
@@ -4165,12 +4179,12 @@ radius two cannot stay outside the deletion in this recurrent set.
 \end{proof}
 
 The example separates the two necessary conditions. It supplies
-no separated origins. We have neither excluded the larger balls in
-general nor dealt with origins whose component classes differ.
+no separated origins. \Cref{thm:avoidance,thm:sources} exclude
+separation even when the component classes differ.
 
 \section{Intersections of periodic predecessor sets}\label{sec:sources}
 
-We can state the remaining avoidance problem without weak head paths,
+We can state the avoidance property without weak head paths,
 origins or a comparison of components. For a finite set $F$ and
 \emph{any} term $z$ put
 \[
@@ -4251,10 +4265,8 @@ Each $P_F(z)$ can be enumerated uniformly. For each candidate
 term, a positive period and a finite path are finite certificates
 that can be checked directly. Enumerating all such certificates
 suffices. This observation on paper supplies no decision procedure
-for infinitude or disjointness. Proving the intersection assertion
-would suffice for \eqref{eq:join} by \cref{thm:escape}. A disjoint
-infinite pair would refute global (E) and leave the strategy
-question open.
+for infinitude or disjointness. The intersection assertion follows from
+\cref{thm:avoidance} by the equivalence just proved.
 
 \section{Removing one size-increasing contraction}\label{sec:separator}
 
@@ -4484,11 +4496,10 @@ by permitted paths. Any periodic predecessor of $T_1$ must itself
 lie on the cycle by recurrence.
 \end{example}
 
-The restricted test remains open. The detour settles an erasing
-approach that does not expose the function. It leaves the two
-kinds of final steps in \cref{ex:separator}. A proof of the test
-would give \eqref{eq:join} by \cref{thm:escape}. Failure would
-refute global (E) alone.
+The detour settles an erasing approach that does not expose the
+function. For both kinds of final step in \cref{ex:separator} the
+restricted test follows from global (E) by \cref{thm:avoidance}
+and the equivalence in this section.
 
 \subsection{A forced sequence of linear contractions}\label{sec:linear}
 
@@ -4604,7 +4615,7 @@ For $r=2$, the last two steps have sizes $44,41,38$ and the
 forbidden step goes from $38$ to $50$. The path from $s$ to $b$ need only
 peel one layer and stop. Continuing past $b$ can leave no way back.
 Thus no fixed number of final steps always suffices for this repair.
-It leaves the restricted test and \eqref{eq:join} open.
+The global argument need not repair a prescribed suffix.
 
 \section{One parallel round from the deleted terms}\label{sec:boundary}
 
@@ -4771,11 +4782,9 @@ surviving periodic member of the list.
 \end{example}
 
 Eligibility already implies infinitely many periodic terms in the class.
-Thus assertion 3 over all classes would give \eqref{eq:join} by
-\cref{thm:escape}. The program computes the list. We have no decision procedure here
-for eligibility or for existence of a common predecessor.
-A counterexample to assertion 3 would refute (E) in that class.
-It would leave the strategy question open.
+Assertion 3 now follows from \cref{thm:avoidance}. The program
+computes the list. Deciding which of its entries are eligible would
+require a further argument.
 
 \section{Finite certificates on two layers}\label{sec:sphere}
 
@@ -4913,16 +4922,19 @@ allows the start to depend on the target. In \eqref{eq:sphere} one
 start must serve the whole outer layer.
 \end{remark}
 
-A failed stage gives no negative answer. We have no proof that every
-valid triple admits a certificate. A valid triple with no accepting
-stage would refute the sufficient condition (E) in its class and
-would leave \eqref{eq:join} open.
+A failed stage gives no negative answer. We now prove the existence
+of an accepting stage for every valid input.
+
+\input{contractions-grid}
+\input{contractions-examples}
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
-The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the thirty-three principal theorems and the indicated examples.
-The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
+The answer to the \repo{research/questions/Q005.md}{precise question}
+is affirmative. Lean checks \cref{thm:joinall,thm:avoidance,thm:layeranswer},
+the grid construction, the examples of \cref{sec:obstructions} and the
+earlier principal results. The hypothesis of \cref{thm:escape} is now
+a theorem, so the empty enumeration suffices in \cref{thm:anchors}.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged,prop:keyhead} and \cref{rem:layer}
 are ordinary deductions on paper. The individual detour via
 $M_2\,P_1$ illustrates the checked general proof.
@@ -4930,7 +4942,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/sphere.json}{recorded replay} extends the checks for
+The \repo{results/layers-joining.json}{full replay} includes the
+\repo{results/sphere.json}{finite layer test} and the earlier checks for
 \repo{results/boundary.json}{one parallel round},
 \repo{results/linear.json}{linear contractions},
 \repo{results/separator.json}{size and erasure},
@@ -4955,7 +4968,7 @@ The \repo{results/sphere.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1904 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 2284 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5965,6 +5978,90 @@ For \cref{ex:sphere} see \lean{SphereExamples}{21}{Range},
 \lean{SphereExamples}{94}{Least stage},
 \lean{SphereExamples}{117}{Empty layer} and
 \lean{SphereExamples}{118}{False period}.
+\endgroup
+
+\subsection{The proof of the general result}\label{sec:proofmapgrid}
+
+\begingroup
+\renewcommand{\proofrev}{f353328bfaa49e9ca29a7f70b2e15dbea6171231}
+The following links pin the proofs at
+\href{\project/tree/\proofrev/formal}{revision \texttt{f353328}}.
+The Lean sources agree with those of the full replay at
+\href{\project/tree/98b098cfac05c5dad238f9448fd771db1f0f5856/formal}{\texttt{98b098c}}.
+These are internal checks. We make no priority claim.
+
+\paragraph{From separation to a grid.}
+See the \lean{LayersGrid}{27}{grid statement},
+\lean{LayersGeoDistance}{83}{endpoints at prescribed distance},
+\lean{LayersGeoRows}{46}{diagonal band},
+\lean{LayersGeoRows}{55}{corner bound},
+\lean{LayersGeoRows}{87}{middle rows},
+\lean{LayersGeo}{77}{row count} and
+\lean{LayersGeo}{110}{deduction of finite avoidance}.
+
+\paragraph{Constructing the grid.}
+The \lean{LayersDiamond}{141}{unique normal form},
+\lean{LayersDepthBound}{103}{greedy bound},
+\lean{LayersLift}{95}{path lifting},
+\lean{LayersPair}{108}{splitting},
+\lean{LayersClip}{80}{shift identity} and
+\lean{LayersFork}{58}{axis construction} give the corner.
+See also the \lean{LayersCommSub}{127}{substitution lemma},
+\lean{LayersComm}{141}{commutation},
+\lean{LayersTime}{125}{timing},
+\lean{LayersObsSide}{201}{record laws},
+\lean{LayersObsBeta}{121}{invariance},
+\lean{LayersObs}{71}{size observation},
+\lean{LayersSepKeys}{18}{key count},
+\lean{LayersSep}{114}{row bound} and
+\lean{LayersBuild}{45}{grid lemma}.
+The \claim{098}{finite proof} uses two finite paths.
+A \claim{097}{separate ordinary argument} uses a classification of
+periodic terms and lies outside the formal verification.
+
+\paragraph{Layer search.}
+From \lean{LayersResult}{10}{finite avoidance} one obtains
+\lean{LayersResult}{14}{eventual acceptance}.
+The \lean{LayersSearch}{42}{stage search} returns the
+\lean{LayersSearch}{44}{least accepting stage} on valid inputs and
+\lean{LayersSearch}{51}{zero} on invalid ones.
+The \lean{LayersCertificate}{15}{certificate} handles
+\lean{LayersCertificate}{21}{invalid periods},
+\lean{LayersCertificate}{38}{empty layers},
+\lean{LayersCertificate}{56}{exhaustion} and
+\lean{LayersCertificate}{64}{all targets beyond the cutoff}.
+See the numerical totality proofs for the
+\lean{LayersSearch}{70}{stage} and the
+\lean{LayersCertificate}{104}{certificate}, the
+\lean{LayersControls}{9}{controls} and the
+\lean{LayersCertificate}{115}{chain calculation}.
+
+\paragraph{The strategy.}
+The \lean{EndExtend}{59}{extension theorem} justifies the
+\lean{EndProbe}{51}{rule} used by the
+\lean{StrictSchedule}{105}{schedule}. Its exception predicate is false.
+The function \lean{LayersResult}{21}{\texttt{Layers.joinStep}} has a
+\lean{StrictProgram}{54}{numerical implementation}. The proofs of
+\lean{LayersResult}{23}{effectiveness},
+\lean{LayersResult}{29}{legality},
+\lean{LayersResult}{36}{intersection} and
+\lean{LayersResult}{45}{cofinality} concern this same function.
+The theorem \lean{LayersResult}{49}{\texttt{Layers.contractOnly}}
+exhibits a unary recursive code whose run relation is exactly the
+graph of a total numerical function acting as the strategy on term
+codes. It states the iteration equalities and both reductions to the
+meeting point explicitly. See the \claim{099}{algorithm} and the
+\repo{reviews/layers-proof.md}{mathematical reviews}.
+
+\paragraph{Examples.}
+For \cref{prop:integerline} see the
+\lean{LayersLineDistance}{77}{line},
+\lean{LayersLineDistance}{86}{midpoints} and
+\lean{LayersLineEscape}{93}{class theorem}.
+For \cref{prop:twotrap} see the
+\lean{LayersTrapEscape}{59}{periodic members},
+\lean{LayersTrapDrift}{93}{singleton obstruction} and
+\lean{LayersTrapDrift}{104}{class theorem}.
 \endgroup
 
 \subsection{Supporting records}
