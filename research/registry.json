@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find a computably enumerable partial transversal at periodic root redexes as in C070, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
+      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -586,7 +586,10 @@
         "C069",
         "C070",
         "C071",
-        "C072"
+        "C072",
+        "C073",
+        "C074",
+        "C075"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -690,7 +693,12 @@
         "formal/FrontierResearch/NamesControls.lean",
         "formal/FrontierResearch/NamesWrapper.lean",
         "results/names.json",
-        "results/names-paper.json"
+        "results/names-paper.json",
+        "formal/FrontierResearch/TransientProgram.lean",
+        "formal/FrontierResearch/TransientFibre.lean",
+        "formal/FrontierResearch/TransientControls.lean",
+        "results/transient.json",
+        "results/transient-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -716,7 +724,8 @@
         "reviews/trap.md",
         "reviews/origins.md",
         "reviews/anchors.md",
-        "reviews/names.md"
+        "reviews/names.md",
+        "reviews/transient.md"
       ]
     },
     {
@@ -3130,7 +3139,7 @@
       "path": "research/approaches/A033.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "next_step": "The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
       "depends_on": [
         "C040",
         "C067"
@@ -3162,7 +3171,7 @@
       "path": "research/claims/C070.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "next_step": "The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
       "depends_on": [
         "A033",
         "C067",
@@ -3189,7 +3198,7 @@
       "path": "research/claims/C071.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "next_step": "The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
       "depends_on": [
         "A033"
       ],
@@ -3213,7 +3222,7 @@
       "path": "research/claims/C072.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "next_step": "The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
       "depends_on": [
         "C070",
         "C071"
@@ -3230,6 +3239,120 @@
       ],
       "reviews": [
         "reviews/names.md"
+      ]
+    },
+    {
+      "id": "A034",
+      "title": "Choose the same marker throughout a periodic class",
+      "path": "research/approaches/A034.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
+      "depends_on": [
+        "C040",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndSealEqual.lean",
+        "formal/FrontierResearch/EndSealRoot.lean",
+        "formal/FrontierResearch/TrapCriterion.lean",
+        "formal/FrontierResearch/TransientFibre.lean",
+        "formal/FrontierResearch/TransientSelect.lean",
+        "formal/FrontierResearch/TransientStep.lean",
+        "formal/FrontierResearch/TransientClose.lean",
+        "formal/FrontierResearch/TransientNames.lean",
+        "formal/FrontierResearch/TransientCode.lean",
+        "formal/FrontierResearch/TransientProgram.lean",
+        "formal/FrontierResearch/TransientLiteral.lean",
+        "formal/FrontierResearch/TransientControls.lean",
+        "results/transient.json",
+        "results/transient-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/transient.md"
+      ]
+    },
+    {
+      "id": "C073",
+      "title": "The partial transversal premise reduces exactly to closed periodic root redexes",
+      "path": "research/claims/C073.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.",
+      "depends_on": [
+        "A034",
+        "C070",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndSealEqual.lean",
+        "formal/FrontierResearch/EndSealEscape.lean",
+        "formal/FrontierResearch/TransientStep.lean",
+        "formal/FrontierResearch/TransientClose.lean",
+        "formal/FrontierResearch/TransientNames.lean",
+        "formal/FrontierResearch/TransientCode.lean",
+        "formal/FrontierResearch/TransientProgram.lean",
+        "results/transient.json",
+        "results/transient-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/transient.md"
+      ]
+    },
+    {
+      "id": "C074",
+      "title": "An exact finite test detects erasure in every preimage",
+      "path": "research/claims/C074.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use the invariant test when closing terms in C073. The bound depends on a supplied return.",
+      "depends_on": [
+        "A034",
+        "C040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndSealEqual.lean",
+        "formal/FrontierResearch/EndSealPath.lean",
+        "formal/FrontierResearch/OriginPalette.lean",
+        "formal/FrontierResearch/TransientFibre.lean",
+        "formal/FrontierResearch/TransientSelect.lean",
+        "formal/FrontierResearch/TransientStep.lean",
+        "formal/FrontierResearch/TransientCode.lean",
+        "formal/FrontierResearch/TransientProgram.lean",
+        "results/transient.json",
+        "results/transient-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/transient.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "The test distinguishes regenerated and persistent copies",
+      "path": "research/claims/C075.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Keep both tests when changing the closing procedure. Neither family witnesses failure of avoidance.",
+      "depends_on": [
+        "C073",
+        "C074"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TransientLiteral.lean",
+        "formal/FrontierResearch/TransientControls.lean",
+        "results/transient.json",
+        "results/transient-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/transient.md"
       ]
     }
   ]

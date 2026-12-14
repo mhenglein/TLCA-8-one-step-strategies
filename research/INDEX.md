@@ -136,7 +136,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A033: Select periodic representatives only at the root](../research/approaches/A033.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+  - Next: The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
+
+- [A034: Choose the same marker throughout a periodic class](../research/approaches/A034.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
 
 ## Claims
 
@@ -418,15 +422,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C070: The partial transversal premise reduces exactly to periodic root redexes](../research/claims/C070.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+  - Next: The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
 
 - [C071: Exact finite reports can be merged with a partial list](../research/claims/C071.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+  - Next: The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
 
 - [C072: Delaying a report can change its name and finite factors can matter](../research/claims/C072.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+  - Next: The closed restriction is proved in C073. Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
+
+- [C073: The partial transversal premise reduces exactly to closed periodic root redexes](../research/claims/C073.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
+
+- [C074: An exact finite test detects erasure in every preimage](../research/claims/C074.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use the invariant test when closing terms in C073. The bound depends on a supplied return.
+
+- [C075: The test distinguishes regenerated and persistent copies](../research/claims/C075.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Keep both tests when changing the closing procedure. Neither family witnesses failure of avoidance.
 
 ## Experiments
 
@@ -452,7 +468,7 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find a computably enumerable partial transversal at periodic root redexes as in C070, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
+  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
