@@ -4215,24 +4215,27 @@ which gives the first assertion. This direction uses the test for
 all finite deletions.
 \end{proof}
 
-The source can have a further property. In the forward construction
-fix any $n\ge0$ and write $D=F\cup H$. We may require every member
-of $W_n(s)$ to be outside $D$ and to reach $s$ and be reached from
-$s$ avoiding $D$. Indeed, when applying (E), also delete the finitely
-many periodic terms whose cycles meet
+Fix the class, $F,H$ and a radius $r\ge0$ before choosing $s$.
+Write $D=F\cup H$. We can require every $y\in W_r(s)$ to be outside
+$D$ and to reach $s$ and be reached from $s$ avoiding $D$.
+When applying (E), also delete the finitely many periodic terms
+whose cycles meet
 \[
-             B(D)\ \cup\ W_n\bigl(D\cup W_n(D)\bigr).
+             B(D)\ \cup\ W_r\bigl(D\cup W_r(D)\bigr).
 \]
-For $s\Rightarrow^n y$ we have $y\Rightarrow^n d^n s$.
-Consequently $y\notin D\cup W_n(D)$. Both spans serialize safely
-as in \cref{thm:sides}, and the cycle gives a safe return to $s$.
-The intermediate $y$ need not be periodic.
+From $s\Rightarrow^r y$ we get $y\Rightarrow^r d^r s$.
+Thus $y\notin D\cup W_r(D)$. Serialize as in \cref{sec:fresh}
+so that each intermediate term can reach the endpoint of its span
+in at most $r$ parallel steps. Neither endpoint lies in $W_r(D)$, so both
+paths avoid $D$. The cycle misses $B(D)$, giving a safe return
+to $s$. The intermediate $y$ need not be periodic.
 
 \begin{example}\label{ex:sources}
-In \cref{ex:origins}, for $F=\{B\,B\}$, every $P_F(t_i)$ is infinite.
-By \cref{prop:trapped} the forward construction applies in this class.
-One source therefore reaches every $t_i$ avoiding $F$, with the ball
-property at any prescribed radius.
+For $F=\{B\,B\}$ in \cref{ex:origins}, choose $s$ as above using
+\cref{prop:trapped}. For each $n$ choose $k$ so large that
+$t_{n+k}$ lies beyond the finite exceptions. Follow $s\red t_{n+k}$,
+then peel $k$ layers from each stack to reach $t_n$ avoiding $F$.
+Thus $s$ may depend on $F,H,r$ but works for every $n$.
 
 For a different example, return to \cref{prop:balls} and now delete
 $H_0,H_1$ instead of $P_0,P_1$. Every periodic term of this class
