@@ -1,3 +1,4 @@
+import FrontierResearch.LayersLineEscape
 import FrontierResearch.LayersTrapDrift
 import FrontierResearch.SphereExamples
 import FrontierResearch.BoundaryExamples
@@ -1994,3 +1995,53 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.LayersTrap.different
 #print axioms FrontierResearch.LayersTrap.noSingleton
 #print axioms FrontierResearch.LayersTrap.exampleClass
+#print axioms FrontierResearch.LayersLine.closed
+#print axioms FrontierResearch.LayersLine.step
+#print axioms FrontierResearch.LayersLine.develop
+#print axioms FrontierResearch.LayersLine.options
+#print axioms FrontierResearch.LayersLine.par
+#print axioms FrontierResearch.LayersLine.unique
+#print axioms FrontierResearch.LayersLine.pairUnique
+#print axioms FrontierResearch.LayersLine.peel
+#print axioms FrontierResearch.LayersLine.tick
+#print axioms FrontierResearch.LayersLine.wait
+#print axioms FrontierResearch.LayersLine.At.unique
+#print axioms FrontierResearch.LayersLine.At.next
+#print axioms FrontierResearch.LayersLine.At.phase
+#print axioms FrontierResearch.LayersLine.rootPar
+#print axioms FrontierResearch.LayersLine.early
+#print axioms FrontierResearch.LayersLine.At.jump
+#print axioms FrontierResearch.LayersLine.At.reached
+#print axioms FrontierResearch.LayersLine.coreThree
+#print axioms FrontierResearch.LayersLine.coreRep
+#print axioms FrontierResearch.LayersLine.repValue
+#print axioms FrontierResearch.LayersLine.repPeriodic
+#print axioms FrontierResearch.LayersLine.one
+#print axioms FrontierResearch.LayersLine.two
+#print axioms FrontierResearch.LayersLine.positive
+#print axioms FrontierResearch.LayersLine.large
+#print axioms FrontierResearch.LayersLine.small
+#print axioms FrontierResearch.LayersLine.At.onto
+#print axioms FrontierResearch.LayersLine.sameCycle
+#print axioms FrontierResearch.LayersLine.consecutive
+#print axioms FrontierResearch.LayersLine.shiftEdge
+#print axioms FrontierResearch.LayersLine.outward
+#print axioms FrontierResearch.LayersLine.lower
+#print axioms FrontierResearch.LayersLine.distance
+#print axioms FrontierResearch.LayersLine.isometry
+#print axioms FrontierResearch.LayersLine.allIntegers
+#print axioms FrontierResearch.LayersLine.covers
+#print axioms FrontierResearch.LayersLine.line
+#print axioms FrontierResearch.LayersLine.midpoint
+#print axioms FrontierResearch.LayersLine.weight
+#print axioms FrontierResearch.LayersLine.grow
+#print axioms FrontierResearch.LayersLine.layers
+#print axioms FrontierResearch.LayersLine.straight
+#print axioms FrontierResearch.LayersLine.opposite
+#print axioms FrontierResearch.LayersLine.detour
+#print axioms FrontierResearch.LayersLine.coreMember
+#print axioms FrontierResearch.LayersLine.big
+#print axioms FrontierResearch.LayersLine.infinite
+#print axioms FrontierResearch.LayersLine.escape
+#print axioms FrontierResearch.LayersLine.accepts
+#print axioms FrontierResearch.LayersLine.exampleClass
