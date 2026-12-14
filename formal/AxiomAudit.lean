@@ -1,3 +1,4 @@
+import FrontierResearch.MarkerControls
 import FrontierResearch.DelayCommon
 import FrontierResearch.PassControls
 import FrontierResearch.SyncControls
@@ -1271,3 +1272,39 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Delay.fixedAlt
 #print axioms FrontierResearch.Delay.classify
 #print axioms FrontierResearch.Delay.common
+#print axioms FrontierResearch.Marker.measured
+#print axioms FrontierResearch.Marker.Depth.once
+#print axioms FrontierResearch.Marker.Depth.fresh
+#print axioms FrontierResearch.Marker.Depth.sub
+#print axioms FrontierResearch.Marker.Depth.shift
+#print axioms FrontierResearch.Marker.Depth.beta
+#print axioms FrontierResearch.Marker.Depth.scope
+#print axioms FrontierResearch.Marker.under
+#print axioms FrontierResearch.Marker.clear
+#print axioms FrontierResearch.Marker.atom
+#print axioms FrontierResearch.Marker.readVar
+#print axioms FrontierResearch.Marker.read
+#print axioms FrontierResearch.Marker.Depth.unique
+#print axioms FrontierResearch.Marker.recover
+#print axioms FrontierResearch.Marker.pull
+#print axioms FrontierResearch.Marker.Returns.next
+#print axioms FrontierResearch.Marker.settle
+#print axioms FrontierResearch.Marker.least
+#print axioms FrontierResearch.Marker.descend
+#print axioms FrontierResearch.Marker.bottom
+#print axioms FrontierResearch.Marker.repeated
+#print axioms FrontierResearch.Marker.internal
+#print axioms FrontierResearch.Marker.rootHead
+#print axioms FrontierResearch.Marker.backRoot
+#print axioms FrontierResearch.Marker.action
+#print axioms FrontierResearch.Marker.found
+#print axioms FrontierResearch.Marker.finiteFrame
+#print axioms FrontierResearch.Marker.separate
+#print axioms FrontierResearch.Marker.minimum
+#print axioms FrontierResearch.Marker.Minimal.shorter
+#print axioms FrontierResearch.Marker.Minimal.root
+#print axioms FrontierResearch.Marker.exposes
+#print axioms FrontierResearch.Marker.only
+#print axioms FrontierResearch.Marker.depths
+#print axioms FrontierResearch.Marker.exampleArgument
+#print axioms FrontierResearch.Marker.parked
