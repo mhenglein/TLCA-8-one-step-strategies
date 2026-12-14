@@ -4168,10 +4168,95 @@ The example separates the two necessary conditions. It supplies
 no separated origins. We have neither excluded the larger balls in
 general nor dealt with origins whose component classes differ.
 
+\section{Intersections of periodic predecessor sets}\label{sec:sources}
+
+We can state the remaining avoidance problem without weak head paths,
+origins or a comparison of components. For a finite set $F$ and
+\emph{any} term $z$ put
+\[
+   P_F(z)=\{t:t\text{ is periodic and }t\red z
+                  \text{ by a path avoiding }F\}.
+\]
+Both endpoints must survive, even for the empty path. Only the
+starting term has to be periodic.
+
+\begin{theorem}\label{thm:sources}
+The following assertions are equivalent.
+\begin{enumerate}
+\item Every conversion class with infinitely many periodic terms
+satisfies \emph{(E)}.
+\item For every finite $F$ and every $z\conv w$, if $P_F(z)$ and
+$P_F(w)$ are both infinite, they intersect.
+\item Under the same hypotheses their intersection is infinite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume the first assertion. Fix a class with infinitely many periodic
+terms and finite sets $F,H$. Apply (E) with $F\cup H$. We get one
+periodic $s\notin F\cup H$ that reaches all but finitely many periodic
+terms of the class avoiding $F\cup H$. For \emph{every} $z$ in the
+class with $P_F(z)$ infinite, choose $t\in P_F(z)$ beyond these
+exceptions. Follow
+\[
+                 s\red t\red z .
+\]
+Only the first path must avoid $H$. Both avoid $F$, so $s\in P_F(z)$.
+The two infinite sets in the second assertion already ensure that
+the class has infinitely many periodic terms. Since $H$ was arbitrary,
+we have proved the third assertion. It implies the second.
+
+Conversely take the second assertion and the classes of
+\cref{cor:origins}. Every periodic term served by an active origin
+$z$ returns to $z$ avoiding $F$, so $P_F(z)$ is infinite.
+Two active origins in one class therefore have a common surviving
+periodic predecessor. This is precisely the test of that corollary,
+which gives the first assertion. This direction uses the test for
+all finite deletions.
+\end{proof}
+
+The source can have a further property. In the forward construction
+fix any $n\ge0$ and write $D=F\cup H$. We may require every member
+of $W_n(s)$ to be outside $D$ and to reach $s$ and be reached from
+$s$ avoiding $D$. Indeed, when applying (E), also delete the finitely
+many periodic terms whose cycles meet
+\[
+             B(D)\ \cup\ W_n\bigl(D\cup W_n(D)\bigr).
+\]
+For $s\Rightarrow^n y$ we have $y\Rightarrow^n d^n s$.
+Consequently $y\notin D\cup W_n(D)$. Both spans serialize safely
+as in \cref{thm:sides}, and the cycle gives a safe return to $s$.
+The intermediate $y$ need not be periodic.
+
+\begin{example}\label{ex:sources}
+In \cref{ex:origins}, for $F=\{B\,B\}$, every $P_F(t_i)$ is infinite.
+By \cref{prop:trapped} the forward construction applies in this class.
+One source therefore reaches every $t_i$ avoiding $F$, with the ball
+property at any prescribed radius.
+
+For a different example, return to \cref{prop:balls} and now delete
+$H_0,H_1$ instead of $P_0,P_1$. Every periodic term of this class
+reaches $P_0$ or $P_1$ in at most two developments. Since it must
+return to itself, it lies on the four-term cycle. Only $P_0,P_1$
+survive on the cycle and each has just one ordinary step, into the
+deletion. Thus the two sets of periodic predecessors are the
+disjoint singletons $\{P_0\}$ and $\{P_1\}$. Mere nonemptiness
+would give a false test.
+\end{example}
+
+Each $P_F(z)$ can be enumerated uniformly. For each candidate
+term, a positive period and a finite path are finite certificates
+that can be checked directly. Enumerating all such certificates
+suffices. This observation on paper supplies no decision procedure
+for infinitude or disjointness. Proving the intersection assertion
+would suffice for \eqref{eq:join} by \cref{thm:escape}. A disjoint
+infinite pair would refute global (E) and leave the strategy
+question open.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-nine principal theorems and the indicated examples.
+Lean checks the thirty principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -4180,7 +4265,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/balls.json}{recorded replay} extends the checks for
+The \repo{results/sources.json}{recorded replay} extends the checks for
+\repo{results/balls.json}{parallel balls},
 \repo{results/components.json}{recurrent components},
 \repo{results/sides.json}{access by components},
 \repo{results/transient.json}{closed representatives},
@@ -4200,7 +4286,7 @@ The \repo{results/balls.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1661 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1685 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5057,6 +5143,29 @@ For \cref{prop:balls} see
 \lean{BallsBoundary}{61}{Closure},
 \lean{BallsBoundary}{119}{Uniform bound} and
 \lean{BallsBoundary}{132}{Strict distinction}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{9b471a257b275ac5b49f2c68967292125686f38f}
+\paragraph{Periodic predecessors.}
+For \cref{sec:sources} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{9b471a2}}.
+The \lean{SourcesCriterion}{16}{predecessor sets} exclude both
+endpoints of a path from the deletion. The common reduct relation
+agrees with \lean{RotorTest}{19}{conversion}.
+See \lean{SourcesCriterion}{32}{Active targets},
+\lean{SourcesCriterion}{53}{Reaching a target},
+\lean{SourcesCriterion}{70}{Intersection},
+\lean{SourcesCriterion}{73}{Infinite intersection} and
+\lean{SourcesCriterion}{76}{Sufficiency}.
+The \lean{SourcesTogether}{18}{return argument} gives
+\lean{SourcesTogether}{37}{simultaneous access} and the
+\lean{SourcesTogether}{46}{global equivalence}.
+For \cref{ex:sources} see
+\lean{SourcesExamples}{18}{One source for all indices},
+\lean{SourcesExamples}{45}{Four phases},
+\lean{SourcesExamples}{76}{Singletons} and
+\lean{SourcesExamples}{87}{Disjointness}.
 \endgroup
 
 \subsection{Supporting records}
