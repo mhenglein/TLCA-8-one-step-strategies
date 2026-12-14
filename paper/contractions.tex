@@ -111,10 +111,10 @@ that every strategy satisfying \eqref{eq:join} must provide one.
 By \cref{thm:escape}, in each class with infinitely many periodic terms it
 suffices that after any finite deletion one surviving periodic term can
 reach almost all the others. See \cref{prop:chain} for \cref{ex:infinite}.
-Only closed periodic root redexes of weak head period
-two need checking (\cref{thm:heads,thm:tworoots}). \Cref{thm:limited} constrains
-failures. \Cref{thm:delay} shows that avoidance can hold even when
-\cref{thm:touch} does not apply.
+Among closed periodic root redexes it suffices to test those of weak
+head period two, or alternatively those in classes with a finite trap
+(\cref{thm:heads,thm:tworoots,thm:traptest}). For limits of the tests
+see \cref{thm:limited,thm:delay,prop:trapped}.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -2848,10 +2848,257 @@ open whether in a nonrepeating class some finite $F$ can force
 every position accessible outside $F$ from any surviving periodic
 start to have a weak head path that visits $F$.
 
+\section{A finite trap in every smallest failure}\label{sec:trapped}
+
+The size bound in \cref{thm:uniform} still gives access when paths
+repeat if we work in a smallest failure of (E). A single finite set
+must then intercept every weak head path after every allowed detour.
+The last example shows why this is only a necessary condition.
+
+\begin{definition}\label{def:trap}
+Call $x$ a \emph{least witness} if $x$ is periodic, $T(x)$ is infinite,
+its class fails (E), and no smaller periodic term in any class has
+these properties. Size counts nodes. Open terms are included.
+A finite set $L$ is a \emph{trap} for the class of $x$ if, for every
+$s\in T(x)$ and every ordinary path from $s$ to $u$ avoiding $L$,
+the weak head path from $u$ meets $L$. This includes the empty
+ordinary path from a surviving start.
+\end{definition}
+
+\begin{theorem}\label{thm:traptest}
+The global condition \emph{(E)} holds if and only if it holds in
+every class with infinitely many periodic terms that admits a trap
+and contains a closed periodic root redex.
+\end{theorem}
+
+The two-step restriction of \cref{thm:tworoots} and the trap
+restriction are separate. Our proof of one does not impose the other.
+
+\subsection{Finding a whole argument}
+
+Suppose $x$ is a least witness. Some phase of $x$ is a root redex.
+Indeed the proof of \cref{lem:parts} rules out a variable, an
+abstraction and an application whose root is preserved at every
+phase. Every term convertible to $x$ reduces to $x$ by recurrence,
+hence reaches a root redex. Its weak head path must therefore
+reach a root redex as well. Factor the reduction by \cref{lem:factor}.
+An internal suffix cannot create a lambda on the left of the outermost
+application. In particular this argument applies again after every
+weak head prefix.
+
+Choose the free index of the marker $p$ above all the other free
+indices. By a filling of a term $M$ with one free $p$ we mean replacement of
+that occurrence by an arbitrary subtree, with indices appropriate
+to its position. It may refer to surrounding binders. Say $M$
+\emph{exposes} $p$ if its weak head path reaches $p$ applied to
+zero or more arguments.
+
+\begin{lemma}\label{lem:minimum}
+Suppose $M$ has only finitely many reducts and $p$ occurs free
+exactly once in each. If some filling of $M$ is convertible to
+a least witness, then $M$ exposes $p$.
+\end{lemma}
+
+\begin{proof}
+Suppose $M$ does not expose $p$. Until exposure, weak head steps
+of the test and of its filling correspond in both directions as
+in \cref{lem:context}. At each stage the two terms agree outside
+the occurrence of $p$. A substitution at a surrounding binder
+acts on the filling as well. A root redex in the filling is a root
+redex in the test unless the marker is already at its head. Thus the
+test reaches a root redex after every prefix. Its path runs forever
+and eventually cycles.
+
+Count the binders and right turns on the path from the root to
+$p$. Left turns cost zero. On the cycle choose a position of least
+count $n$. Follow the path to the first weak head redex containing
+$p$. Such a step occurs at the latest when the root contracts.
+Until then the marker stays in a trailing argument, so the count
+does not change. If the marker is in the body of the selected redex,
+contraction removes one binder without changing the rest of its
+path. The substituted argument contains no $p$. This contradicts
+minimality. Thus $p$ occurs in the whole argument $A$ of this step,
+and its count within $A$ is $n-1$.
+
+At this position replace the whole argument $A$ by a fresh $q$ to obtain $Y$.
+The test is $Y[A/q]$, and the corresponding
+actual term is $Y[a/q]$ for some $a$. This occurrence is on the
+spine, under no binders. All reducts of $Y$ have exactly one $q$,
+since substituting $A$ maps their reductions to reductions of the
+test and $A$ contains exactly one $p$. Their sizes are bounded by
+those of their images. Free indices stay in a fixed finite set,
+so $Y$ has finitely many reducts.
+
+The path from $Y$ cannot expose $q$. Otherwise its image would
+have $A$ at the head with only left turns above it, giving count
+$n-1$ on the original cycle. Thus the test cycle can be followed
+in $Y$ for a full turn. At the end the resulting term is $Y$ again.
+Indeed the unique $p$ identifies the inserted copy of $A$ in the
+returned image. Two candidate copies would be nested on its path
+and have the same size, hence coincide. Under binders the copy is
+shifted, which preserves its size. Consequently the weak head path
+from $Y$ passes $q$ infinitely often.
+
+Apply \cref{thm:passdescent} to $Y[a/q]$. Its class is the class of
+$x$, and $Y$ has only finitely many periodic representatives since
+each is a reduct. We obtain a periodic witness smaller than $x$,
+a contradiction.
+\end{proof}
+
+\begin{example}\label{ex:packet}
+With $Z$ from \cref{sec:passage}, the two reducts of $Z\,(p\,I)\,Z$
+have counts one and two. The argument passed repeatedly is $p\,I$.
+The marker $p$ itself is applied. By contrast, $\Omega\,p$ has
+one self-step, never passes $p$ and never reaches a root redex.
+This is why the root argument precedes \cref{lem:minimum}.
+\end{example}
+
+\subsection{Uniform access without a nonrepetition hypothesis}
+
+\begin{theorem}\label{thm:tall}
+Let $x$ be a least witness. For every finite set $F$ there are a
+number $N$ and a finite set $E$ such that every reduct $s$ of $x$
+whose weak head positions all have size at least $N$ can reach
+every $t\in T(x)\setminus E$ by contractions avoiding $F$.
+\end{theorem}
+
+\begin{proof}
+Use the descent of \cref{lem:context}. We specify the replacement
+for the small-position hypothesis and prove the exposure that
+the descent needs. Fix $F$. If the assertion fails, at arbitrarily
+large levels $n$ we can take a source $s$ with the stated lower
+bound $n$ and an inaccessible periodic target $t$ outside the
+finite exceptions used in the proof of \cref{thm:uniform}.
+That argument up to distance uses only periodicity, the triangle
+and serialization. Thus $t$ is distant at level $n$ from $s$.
+Its cycle misses $B(F)$ and $W_n(F)$. As before, we exclude $F$
+itself from the targets. Accessibility tests the source of each step.
+
+Start with empty contexts. At each depth fix the contexts and a
+comparison $C[w]\Rightarrow^r D[w]$ valid for every $w$ before
+choosing a level. At arbitrarily large levels
+we have $u\red v$ with both sizes at least $n$, access to $C[u]$
+from $s$, and size at least $n$ throughout the weak head path from
+$C[u]$. We keep $D[v]=t$ unchanged during descent. The target and
+fillings may vary with the level. We no longer require any small
+position on the weak head path from $t$.
+
+First observe that if $C[v]\Rightarrow^m w$ and $m+r\le n$, then
+$w$ is inaccessible. Indeed the triangle and compatibility of $d$
+with parallel reduction give
+\[
+     w\Rightarrow^m d^m(C[v])
+       \Rightarrow^r d^m(D[v])=d^m t .
+\]
+Serialization misses $F$ since the endpoint lies outside $W_n(F)$.
+The return around the cycle is safe since the cycle misses $B(F)$.
+Access to $w$ would therefore give access to $t$.
+
+Test $C[p]$. Fix \emph{any} ordinary reduction of this test of
+length $m$. Choose the level only now, with $n\ge m+r$ and
+$n$ larger than every size in $F$. Lift its steps to $C[u]$ and
+$C[v]$ up to and including the first loss or duplication, or to
+the end if there is none. Inductively, each redex in the test is
+present in both fillings. At a binder compose the substitution
+at the hole with the new substitution. Every edge source on the
+first path contains a substituted copy of $u$, so it stays accessible.
+At a loss, the two lifted paths agree immediately after that step.
+At a duplication we can change the disjoint copies one at a time
+using $u\red v$, with a large copy always present. The argument
+also works under binders by shifting the substitutions. In either
+case the accessible term is a reduct of $C[v]$ in at most $m$
+parallel steps. Pad with reflexive steps to contradict the observation.
+
+Thus all reducts of $C[p]$ retain a single marker. Fix $b$ larger
+than all sizes in $F$. If a test reduct had size at least $b$,
+we could again replace its filling using $u\red v$. Even with
+a one-node filling the surrounding term has size at least $b$.
+This gives the same contradiction. All test reducts therefore
+belong to a single finite set, by bounded size and free indices.
+The bound $b$ is independent of the length $m$ chosen for the
+particular reduction.
+
+Since $C[v]\red t$, \cref{lem:minimum} forces $C[p]$ to expose
+$p$. This supplies exactly the starting point of the first-copy
+or first-exposure argument of \cref{lem:context}. Its remaining
+steps use only the source size bound, distance, the fixed comparison
+and $u\red v$. In particular factoring the reduction in the hole
+changes the source but preserves the target. Passing to a child
+keeps that same target by placing the sibling into its context.
+The descent past the sizes in $F$ is impossible as before.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:traptest}]
+If the global condition fails, choose a least witness $x$ and
+a finite deletion $F$ witnessing failure for its class.
+Take $N$ from \cref{thm:tall}, increased beyond the sizes in $F$.
+Add to $F$ all terms of size below $N$ over the free variables of
+$x$, obtaining a finite set $L$. Every periodic start is a reduct
+of $x$. If a path avoiding $L$ led from one such start to a point
+whose weak head path missed $L$, the whole weak head path would
+have sizes at least $N$. By \cref{thm:tall} this start would reach
+almost all periodic targets outside $F$, a contradiction. Hence
+$L$ is a trap.
+
+Take the periodic root phase of $x$ and close it one free variable
+at a time as in \cref{thm:heads}. Each substitution $\sigma$
+preserves infinitude and reflects avoidance. It also carries the
+trap to $\sigma L$. Every new periodic start has a periodic preimage.
+An ordinary path avoiding $\sigma L$ lifts to one avoiding $L$
+after ignoring stationary steps. The weak head path of the lifted
+endpoint meets $L$, and substitution preserves these head steps.
+This proves failure in the restricted test. The converse follows
+by restriction.
+\end{proof}
+
+\subsection{A trap does not imply failure}
+
+\begin{proposition}\label{prop:trapped}
+There is a class with infinitely many periodic terms, a closed
+development-fixed root redex, a singleton trap and property \emph{(E)}.
+\end{proposition}
+
+\begin{proof}
+Keep $e(v)=\lambda y.y\,v$ with $y$ fresh. Remove the growing
+identity chain of \cref{sec:delay}. In this proof put
+\[
+  R=\lambda xz.e(z\,z\,z),\qquad
+  B=R\,R\,R,\qquad C=(\lambda z.e(z\,z\,z))\,R .
+\]
+Now $B\to_h C\to_h e(B)$ and $dB=C$, $dC=e(B)$.
+As before, $t_n=e^{n+1}(C)\,e^{n+1}(B)$ is fixed by $d$ and
+reaches $t_0$ by stripping layers. The $t_n$ have unbounded sizes.
+
+Every reduct of $t_0$ has the form $X\,Y$ where each component
+is a stack of zero or more $e$'s over $B$ or $C$. Indeed $B$
+and $C$ each have only the step displayed above. Inside a layer
+only its contents can reduce, and the root of the pair can only
+exchange the components and remove a layer. Every such pair
+reaches $B\,B$ by weak head steps. On the left a layer is peeled,
+while a bare $B$ or $C$ takes a turn ending at $Y\,B$. Two turns
+therefore remove at least one layer or reach $B\,B$. This covers
+all ordinary reducts of every periodic start by recurrence.
+Thus $\{B\,B\}$ is a trap.
+
+For a finite $F$ take $n$ above its sizes. From $B$ one can build
+any stack by reducing inside layers. Given a target $X\,Y$ of
+size at least $n$, reduce $C$ to $e(X)$ and $B$ to $e(Y)$ inside
+$t_n$. Peel $n+2$ layers from both sides. During the growth the
+old layers protect the path. During the exchanges the two target
+components remain intact, so the size is at least that of their
+application. Only finitely many smaller targets are possible.
+This proves (E).
+\end{proof}
+
+It remains open whether any trapped class fails (E). The example
+has repeating weak head paths. It leaves open even the existence of
+a trap in a recurrent class with a nonrepeating weak head path and
+infinitely many periodic terms.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty principal theorems and the indicated examples.
+Lean checks the twenty-two principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -2860,7 +3107,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/delay.json}{recorded replay} extends the checks for
+The \repo{results/trap.json}{recorded replay} extends the checks for
+\repo{results/delay.json}{the common position},
 \repo{results/passage.json}{independent arguments},
 \repo{results/sync.json}{distance between orbits},
 \repo{results/context.json}{uniform access},
@@ -2872,7 +3120,7 @@ The \repo{results/delay.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1239 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1319 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -2911,9 +3159,10 @@ of its length. If $x\red f$, all these starts belong to $T(x)$.
 The use of \texttt{Avoid} in \cref{lem:headreturn} is sufficient
 because the target itself misses the deletion.
 
-For \cref{thm:uniform}, \texttt{Tall} tests every weak head position.
-The exceptional list in \texttt{uniformAccess} is chosen before the
-source. Add $F$ to it to exclude forbidden destinations.
+For \cref{thm:uniform,thm:tall}, \texttt{Tall} tests every weak head
+position. Both exceptional lists precede the choice of source.
+Add $F$ to exclude forbidden destinations. In \cref{def:trap}, an
+endpoint in the trap already gives a hit at zero weak head steps.
 For \cref{thm:limited}, \texttt{Limited} quantifies over all periodic
 targets after fixing the bound for one starting term. The final
 criterion incorporates these necessary conditions into
@@ -3369,6 +3618,7 @@ For \cref{thm:history,ex:reverse}, see
 
 \begingroup
 \renewcommand{\proofrev}{d883e4074c94df49c2772b995593ef1100113755}
+\paragraph{A recurring argument.}
 For \cref{sec:passage} see
 \href{\project/tree/\proofrev/formal}{revision \texttt{d883e40}}.
 For \cref{thm:passage,ex:passage}, see
@@ -3413,6 +3663,7 @@ For \cref{thm:tworoots,ex:headprefix}, see
 
 \begingroup
 \renewcommand{\proofrev}{bac2426b255f9ef54890f4a146fb9aee7c91aec3}
+\paragraph{Fixed predecessors.}
 For \cref{thm:delay} see
 \href{\project/tree/\proofrev/formal}{revision \texttt{bac2426}}.
 For the construction and the common position, see
@@ -3438,6 +3689,61 @@ For the remaining assertions, see
 \lean{DelayRange}{76}{All trajectories},
 \lean{DelayLimit}{17}{Endpoint bound} and
 \lean{DelayLimit}{32}{Separation}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{91c4a55ae1e5bc5d962789a74d4012f6d07bf559}
+\paragraph{Finite traps.}
+For \cref{sec:trapped} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{91c4a55}}.
+For \cref{lem:minimum,ex:packet}, see
+\lean{MarkerSmall}{21}{Least witness},
+\lean{MarkerSmall}{38}{Root access},
+\lean{MarkerDepth}{12}{Count},
+\lean{MarkerDepth}{53}{Binder removal},
+\lean{MarkerRead}{66}{Reading the argument},
+\lean{MarkerReflect}{26}{Recovery},
+\lean{MarkerReflect}{53}{Reflection},
+\lean{MarkerReturn}{47}{Minimum on a cycle},
+\lean{MarkerReturn}{55}{Repeated passage},
+\lean{MarkerSpine}{31}{Root transfer},
+\lean{MarkerSpine}{54}{Choice of argument},
+\lean{MarkerCycle}{13}{Occurrence},
+\lean{MarkerCycle}{43}{Separation},
+\lean{MarkerSmall}{77}{Exposure},
+\lean{MarkerControls}{35}{Applied marker} and
+\lean{MarkerControls}{65}{Passive marker}.
+For \cref{thm:tall}, see
+\lean{TrapResidual}{16}{Substituted copies},
+\lean{TrapResidual}{56}{First change},
+\lean{TrapBlock}{16}{Target condition},
+\lean{TrapBlock}{19}{Short reductions},
+\lean{TrapBlock}{26}{Exclusion},
+\lean{TrapBlock}{34}{Retention},
+\lean{TrapBlock}{45}{Size bound},
+\lean{TrapExpose}{16}{Transport},
+\lean{TrapExpose}{39}{Test},
+\lean{ContextChallenge}{39}{Exposure hypothesis},
+\lean{ContextChallenge}{58}{Earlier instance},
+\lean{ContextDescent}{75}{Descent},
+\lean{ContextAccess}{18}{Nonrepeating case},
+\lean{TrapAccess}{26}{Uniform access} and
+\lean{TrapAccess}{43}{Small positions}.
+For \cref{thm:traptest,prop:trapped}, see
+\lean{TrapCriterion}{16}{Finite trap},
+\lean{TrapCriterion}{30}{Root phase},
+\lean{TrapCriterion}{49}{Closing},
+\lean{TrapCriterion}{73}{Equivalence},
+\lean{TrapCriterion}{83}{Sufficiency},
+\lean{TrapStack}{27}{Fixed points},
+\lean{TrapStack}{41}{Infinitude},
+\lean{TrapStack}{72}{Shape},
+\lean{TrapCatch}{25}{Pairs},
+\lean{TrapCatch}{37}{All reducts},
+\lean{TrapCatch}{41}{Singleton trap},
+\lean{TrapExample}{31}{Detour},
+\lean{TrapExample}{40}{Avoidance} and
+\lean{TrapExample}{52}{Counterexample}.
 \endgroup
 
 \subsection{Supporting records}
