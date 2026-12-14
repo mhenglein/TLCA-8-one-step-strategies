@@ -29,6 +29,8 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[Theorem 27.1](output/pdf/contractions.pdf#page=58) gives an equivalent test.** Delete any finite set of terms. For each target, collect the surviving periodic terms that can reach it without touching the deletion. If two convertible targets each have infinitely many such predecessors, [must they have one in common](research/claims/C083.md)? The targets can be any terms, including open ones.
 
+**[Section 28](output/pdf/contractions.pdf#page=59) narrows the test to one missing contraction.** Raise a lower bound on term size by removing one exit at a time. It suffices to [check certain paths that used that exit](research/claims/C084.md). An [erasing step can give a detour](research/claims/C085.md), unless it reveals the function needed for the missing contraction. The general test is open.
+
 <details>
 <summary>Other sufficient conditions, examples and limits in Sections 13–26</summary>
 
@@ -60,12 +62,12 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/sources.json) · [Paper checks](results/sources-paper.json) · [Section 27 review](reviews/sources.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/separator.json) · [Paper checks](results/separator-paper.json) · [Section 28 review](reviews/separator.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 <details>
 <summary>Earlier checks and reviews</summary>
 
-[Section 26 proof checks](results/balls.json) · [Paper checks](results/balls-paper.json) · [Section 26 reviews](reviews/sides.md), [recurrence](reviews/components.md) and [parallel balls](reviews/balls.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md)
+[Proof checks](results/sources.json) · [Paper checks](results/sources-paper.json) · [Section 27 review](reviews/sources.md) · [Section 26 proof checks](results/balls.json) · [Paper checks](results/balls-paper.json) · [Section 26 reviews](reviews/sides.md), [recurrence](reviews/components.md) and [parallel balls](reviews/balls.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md)
 
 </details>
 

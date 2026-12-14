@@ -158,6 +158,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
 
+- [A039: Remove size-increasing steps one at a time](../research/approaches/A039.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -492,6 +496,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
 
+- [C084: A directed test for deleting one size-increasing step](../research/claims/C084.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?
+
+- [C085: Erasure before a forbidden growing contraction](../research/claims/C085.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Test transport through contractions using the bound variable once. Account for newly created redexes and the size of every intermediate term.
+
 ## Experiments
 
 No records yet.
@@ -520,4 +532,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
+  - Next: Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?

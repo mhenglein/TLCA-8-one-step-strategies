@@ -597,7 +597,9 @@
         "C080",
         "C081",
         "C082",
-        "C083"
+        "C083",
+        "C084",
+        "C085"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -731,7 +733,12 @@
         "formal/FrontierResearch/SourcesTogether.lean",
         "formal/FrontierResearch/SourcesExamples.lean",
         "results/sources.json",
-        "results/sources-paper.json"
+        "results/sources-paper.json",
+        "formal/FrontierResearch/SeparatorCriterion.lean",
+        "formal/FrontierResearch/SeparatorEntry.lean",
+        "formal/FrontierResearch/SeparatorAccess.lean",
+        "results/separator.json",
+        "results/separator-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -762,7 +769,8 @@
         "reviews/sides.md",
         "reviews/components.md",
         "reviews/balls.md",
-        "reviews/sources.md"
+        "reviews/sources.md",
+        "reviews/separator.md"
       ]
     },
     {
@@ -1798,7 +1806,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?",
+      "next_step": "Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?",
       "depends_on": [
         "A018",
         "C038",
@@ -1837,7 +1845,9 @@
         "C080",
         "C081",
         "C082",
-        "C083"
+        "C083",
+        "C084",
+        "C085"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1918,7 +1928,12 @@
         "formal/FrontierResearch/SourcesTogether.lean",
         "formal/FrontierResearch/SourcesExamples.lean",
         "results/sources.json",
-        "results/sources-paper.json"
+        "results/sources-paper.json",
+        "formal/FrontierResearch/SeparatorCriterion.lean",
+        "formal/FrontierResearch/SeparatorEntry.lean",
+        "formal/FrontierResearch/SeparatorAccess.lean",
+        "results/separator.json",
+        "results/separator-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1934,7 +1949,8 @@
         "reviews/sides.md",
         "reviews/components.md",
         "reviews/balls.md",
-        "reviews/sources.md"
+        "reviews/sources.md",
+        "reviews/separator.md"
       ]
     },
     {
@@ -3747,6 +3763,100 @@
       ],
       "reviews": [
         "reviews/sources.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Remove size-increasing steps one at a time",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?",
+      "depends_on": [
+        "C019",
+        "C066",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SeparatorSize.lean",
+        "formal/FrontierResearch/SeparatorStep.lean",
+        "formal/FrontierResearch/SeparatorLarge.lean",
+        "formal/FrontierResearch/SeparatorRemove.lean",
+        "formal/FrontierResearch/SeparatorLevel.lean",
+        "formal/FrontierResearch/SeparatorCriterion.lean",
+        "formal/FrontierResearch/SeparatorErase.lean",
+        "formal/FrontierResearch/SeparatorLift.lean",
+        "formal/FrontierResearch/SeparatorEntry.lean",
+        "formal/FrontierResearch/SeparatorExample.lean",
+        "formal/FrontierResearch/SeparatorFinite.lean",
+        "formal/FrontierResearch/SeparatorAccess.lean",
+        "results/separator.json",
+        "results/separator-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/separator.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "A directed test for deleting one size-increasing step",
+      "path": "research/claims/C084.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?",
+      "depends_on": [
+        "A039",
+        "C038",
+        "C063",
+        "C064",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SeparatorSize.lean",
+        "formal/FrontierResearch/SeparatorStep.lean",
+        "formal/FrontierResearch/SeparatorLarge.lean",
+        "formal/FrontierResearch/SeparatorRemove.lean",
+        "formal/FrontierResearch/SeparatorLevel.lean",
+        "formal/FrontierResearch/SeparatorCriterion.lean",
+        "results/separator.json",
+        "results/separator-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/separator.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "Erasure before a forbidden growing contraction",
+      "path": "research/claims/C085.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Test transport through contractions using the bound variable once. Account for newly created redexes and the size of every intermediate term.",
+      "depends_on": [
+        "A039",
+        "C033",
+        "C066",
+        "C084"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SeparatorErase.lean",
+        "formal/FrontierResearch/SeparatorLift.lean",
+        "formal/FrontierResearch/SeparatorEntry.lean",
+        "formal/FrontierResearch/SeparatorExample.lean",
+        "formal/FrontierResearch/SeparatorFinite.lean",
+        "formal/FrontierResearch/SeparatorAccess.lean",
+        "formal/FrontierResearch/SeparatorSize.lean",
+        "results/separator.json",
+        "results/separator-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/separator.md"
       ]
     }
   ]
