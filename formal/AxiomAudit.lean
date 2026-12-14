@@ -1,3 +1,4 @@
+import FrontierResearch.BoundaryExamples
 import FrontierResearch.LinearExample
 import FrontierResearch.SeparatorAccess
 import FrontierResearch.SourcesExamples
@@ -1863,3 +1864,48 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Linear.survives
 #print axioms FrontierResearch.Linear.entry
 #print axioms FrontierResearch.Linear.exampleFamily
+#print axioms FrontierResearch.Boundary.inImage
+#print axioms FrontierResearch.Boundary.lift
+#print axioms FrontierResearch.Boundary.prefixPath
+#print axioms FrontierResearch.Boundary.fromClear
+#print axioms FrontierResearch.Boundary.out
+#print axioms FrontierResearch.Boundary.serial
+#print axioms FrontierResearch.Boundary.Linked.flip
+#print axioms FrontierResearch.Boundary.Linked.trans
+#print axioms FrontierResearch.Boundary.Linked.same
+#print axioms FrontierResearch.Boundary.Clear.rotate
+#print axioms FrontierResearch.Boundary.Clear.forward
+#print axioms FrontierResearch.Boundary.phase
+#print axioms FrontierResearch.Boundary.across
+#print axioms FrontierResearch.Boundary.cross
+#print axioms FrontierResearch.Boundary.lastExit
+#print axioms FrontierResearch.Boundary.cover
+#print axioms FrontierResearch.Boundary.clearOfMiss
+#print axioms FrontierResearch.Boundary.miss
+#print axioms FrontierResearch.Boundary.discard
+#print axioms FrontierResearch.Boundary.typical
+#print axioms FrontierResearch.Boundary.Live.many
+#print axioms FrontierResearch.Boundary.Candidate.out
+#print axioms FrontierResearch.Boundary.simultaneous
+#print axioms FrontierResearch.Boundary.oneSource
+#print axioms FrontierResearch.Boundary.ofAll
+#print axioms FrontierResearch.Boundary.localCriterion
+#print axioms FrontierResearch.Boundary.required
+#print axioms FrontierResearch.Boundary.Eligible.touch
+#print axioms FrontierResearch.Boundary.Eligible.refine
+#print axioms FrontierResearch.Boundary.combine
+#print axioms FrontierResearch.Boundary.collect
+#print axioms FrontierResearch.Boundary.allOfPairs
+#print axioms FrontierResearch.Boundary.pairCriterion
+#print axioms FrontierResearch.Boundary.criterion
+#print axioms FrontierResearch.Boundary.strategy
+#print axioms FrontierResearch.Boundary.bodyCode
+#print axioms FrontierResearch.Boundary.kept
+#print axioms FrontierResearch.Boundary.fired
+#print axioms FrontierResearch.Boundary.outcomesCode
+#print axioms FrontierResearch.Boundary.imageCode
+#print axioms FrontierResearch.Boundary.listOnto
+#print axioms FrontierResearch.Boundary.total
+#print axioms FrontierResearch.Boundary.chain
+#print axioms FrontierResearch.Boundary.empty
+#print axioms FrontierResearch.Boundary.stopped
