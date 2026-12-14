@@ -4777,10 +4777,139 @@ for eligibility or for existence of a common predecessor.
 A counterexample to assertion 3 would refute (E) in that class.
 It would leave the strategy question open.
 
+\section{Finite certificates on two layers}\label{sec:sphere}
+
+The list in \cref{thm:boundary} is finite, but eligibility involves
+infinitely many returns. We can remove that hypothesis from the test.
+Instead of recognising an infinite set of targets, reach one entire
+layer sufficiently far out. The last crossing of this layer gives
+access to every periodic term beyond it.
+
+Fix a term $x$ with $d^p x=x$ for a proposed $p>0$. In this section put
+\[
+  \mathcal B_0=\{x\},\qquad
+  \mathcal B_{i+1}=J(\mathcal B_i),\qquad
+  \Sigma_i=\{t\in\mathcal B_{i+1}\setminus\mathcal B_i:
+                    t\text{ is periodic}\}.
+\]
+The balls use parallel steps and include nonperiodic terms.
+They increase by reflexivity. The layers contain only periodic terms.
+In particular $\Sigma_0$ starts at distance one.
+
+\begin{theorem}\label{thm:sphere}
+In the conversion class of $x$ the following are equivalent.
+\begin{enumerate}
+\item If the class contains infinitely many periodic terms, it satisfies
+\emph{(E)}.
+\item For every $n\ge0$ there is an $m>n$ such that
+\begin{equation}\label{eq:sphere}
+  \Sigma_m=\varnothing\quad\text{or}\quad
+  \exists s\in\Sigma_n\ \ \forall t\in\Sigma_m\quad
+                         s\leadsto_{\mathcal B_n} t .
+\end{equation}
+\end{enumerate}
+There is one total recursive Boolean test on $(x,p-1,n,h)$.
+It rejects a false period. Otherwise it checks whether \eqref{eq:sphere} holds for
+some $n<m\le n+h+1$ with paths of at most $h$ ordinary contractions.
+Thus the global hypothesis of \cref{thm:escape} holds exactly when
+every valid triple $(x,p,n)$ has some accepting stage $h$.
+\end{theorem}
+
+\begin{lemma}\label{lem:layer}
+On the list for $\mathcal B_i$ of length $L$, a member $t$ is periodic
+if and only if $d^j t=t$ for some $1\le j\le pL$.
+\end{lemma}
+\begin{proof}
+The map $d^p$ preserves the ball. Apply it to all steps of a parallel
+path from $x$ and use $d^p x=x$. Two of the $L+1$ terms $d^{ap}t$
+for $0\le a\le L$ therefore coincide. If $t$ is periodic, cancel
+the smaller exponent on its cycle. The difference is the required
+positive return time. The converse is immediate. Repetitions in the
+list only increase the bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:sphere}]
+Every ordinary contraction is parallel. Thus the union of the balls
+contains every reduct of $x$ and, by recurrence, every periodic member
+of its class. Conversely each ball consists of reducts of $x$.
+Consequently one ball contains any prescribed finite set of reducts.
+
+If the periodic set is finite, a large enough ball contains all its
+members, giving the empty layer in \eqref{eq:sphere}. Otherwise suppose
+(E) holds. Take $F=\mathcal B_n$. The image $J(F)$ contains $x$,
+so by \cref{lem:boundarycover} there is a finite exception set $D$
+outside which every periodic member has an eligible representative.
+Apply (E) to $F\cup D$. The resulting start has a representative $s$
+for $F$ reaching it outside $F$. Since $s$ survives and is periodic
+in $J(F)$, it lies in $\Sigma_n$. It reaches all but finitely many
+periodic members outside $F$, with the same $s$ for all these targets.
+Choose $m>n$ large enough to include all periodic exceptions in
+$\mathcal B_m$. This gives \eqref{eq:sphere}.
+
+Conversely assume assertion 2 and infinitely many periodic members.
+Given a finite deletion $F$, choose $n$ so that $\mathcal B_n$ contains
+every reduct of $x$ in $F$. This avoids any assumption about
+reachability of other forbidden terms. Choose $m$ by assertion 2.
+For any periodic $t$ of the class outside $\mathcal B_m$ take a path
+from $x$ to $t$ through periodic parallel edges by \cref{sec:path}.
+At its last exit from $\mathcal B_m$ the next vertex $v$ belongs to
+$\Sigma_m$. Such a $t$ exists by infinitude, so the empty alternative
+is impossible. Use the same $s$ of \eqref{eq:sphere} for all $t$.
+Reach $v$ from $s$ outside $\mathcal B_n$. Every subsequent edge ends
+outside $\mathcal B_m$, hence outside
+$\mathcal B_{n+1}=J(\mathcal B_n)$ since $m>n$. By
+\cref{lem:boundaryserial} each serializes outside $\mathcal B_n$.
+The resulting path uses only reducts of $x$, hence avoids $F$.
+The finite ball $\mathcal B_m$ contains all exceptions.
+
+For the program, first test the return equation. Use the list
+program of \cref{sec:boundary} and \cref{lem:layer} to compute each
+required layer. From each proposed $s$ start the list at $[s]$.
+For $h$ rounds retain the list and append all ordinary successors
+of entries outside $\mathcal B_n$. Test inclusion of the outer layer
+in the result. A deleted term can be appended but never expanded,
+and neither endpoint is deleted. Induction on the rounds therefore
+gives precisely the allowed test for these targets. All loops have
+finite bounds. Conversely, for a successful $m$ take $h$ at least
+$m-n-1$ and at least the maximum of the finitely many path lengths,
+using zero for an empty family. This and every larger stage accept.
+Every class with infinitely many periodic terms supplies a centre
+with a positive period, proving the global equivalence.
+\end{proof}
+
+\begin{example}\label{ex:sphere}
+For $x=P_0$ of \cref{prop:chain}, the least accepting stage is
+\emph{two} for every $n$ and every positive $p$. Indeed the periodic
+members of $\mathcal B_i$ are exactly $P_0,\ldots,P_i$. To see the
+upper bound, take a parallel path of length at most $i$ to $P_j$.
+Apply enough developments to make all intermediate terms periodic
+as in \cref{sec:path}. Both endpoints are fixed. Each edge changes
+the index by at most one. Conversely each increase by one is possible.
+Thus $\Sigma_n=\{P_{n+1}\}$.
+
+Use $m=n+1$ and the ordinary path
+\[
+      P_{n+1}\to J\,A_{n+3}\to P_{n+2}
+\]
+in the notation of \cref{prop:chain}. The middle term cannot lie
+in $\mathcal B_n$, since its successor would lie in $\mathcal B_{n+1}$.
+No single ordinary step increases the index. A root contraction
+changes the function to $J$, a step within the function leaves the
+argument fixed, and a step within the argument can only shorten the
+chain. Thus stages zero and one fail. In contrast a variable already
+passes at stage zero with $p=1$ by the empty layer. The proposal
+$p=1$ for $I\,I$ fails at every stage since $d(I\,I)=I$.
+\end{example}
+
+A failed stage gives no negative answer. We have no proof that every
+valid triple admits a certificate. A valid triple with no accepting
+stage would refute the sufficient condition (E) in its class and
+would leave \eqref{eq:join} open.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the thirty-two principal theorems and the indicated examples.
+Lean checks the thirty-three principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -4789,7 +4918,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/boundary.json}{recorded replay} extends the checks for
+The \repo{results/sphere.json}{recorded replay} extends the checks for
+\repo{results/boundary.json}{one parallel round},
 \repo{results/linear.json}{linear contractions},
 \repo{results/separator.json}{size and erasure},
 \repo{results/sources.json}{periodic predecessors},
@@ -4813,7 +4943,7 @@ The \repo{results/boundary.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1863 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1904 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5789,6 +5919,40 @@ See \lean{BoundaryCriterion}{28}{Simultaneous choice},
 The controls are \lean{BoundaryExamples}{18}{Identity chain},
 \lean{BoundaryExamples}{36}{Empty deletion} and
 \lean{BoundaryExamples}{40}{Four phases}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{5187de1d86228c51b7b5133efdf4eca6a8b7d47a}
+\paragraph{Finite certificates.}
+For \cref{thm:sphere} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{5187de1}}.
+The \lean{SphereList}{11}{balls} satisfy
+\lean{SphereList}{39}{finite absorption}.
+See \lean{SphereList}{62}{Period bound} and
+\lean{SphereList}{80}{Exact layer}.
+For the \lean{SphereCriterion}{11}{two alternatives} see
+\lean{SphereCriterion}{18}{Necessity},
+\lean{SphereCriterion}{49}{Last exit},
+\lean{SphereCriterion}{64}{One start},
+\lean{SphereCriterion}{77}{Arbitrary deletions},
+\lean{SphereCriterion}{84}{One class} and
+\lean{SphereCriterion}{93}{Global condition}.
+The \lean{SphereCheck}{14}{path lists} give the
+\lean{SphereCheck}{62}{stage test}.
+See \lean{SphereCheck}{66}{Soundness},
+\lean{SphereCheck}{75}{Eventual acceptance},
+\lean{SphereCheck}{93}{Equivalence} and
+\lean{SphereCheck}{103}{Conditional strategy}.
+For numerical inputs see \lean{SphereCode}{36}{Layers},
+\lean{SphereCode}{48}{Paths}, \lean{SphereCode}{66}{Stage program}
+and \lean{SphereCode}{84}{Totality}.
+For \cref{ex:sphere} see \lean{SphereExamples}{21}{Range},
+\lean{SphereExamples}{49}{Singleton layers},
+\lean{SphereExamples}{61}{Two steps},
+\lean{SphereExamples}{78}{One step},
+\lean{SphereExamples}{94}{Least stage},
+\lean{SphereExamples}{117}{Empty layer} and
+\lean{SphereExamples}{118}{False period}.
 \endgroup
 
 \subsection{Supporting records}
