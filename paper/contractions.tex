@@ -4030,14 +4030,146 @@ every matching active application for this deletion, even though
 the left side fails in \cref{ex:sides}.
 \end{example}
 
-The theorem gives no converse. We have neither ruled out the two
-infinite families in general nor constructed separated origins.
-Origins with different component classes are outside its scope.
+\subsection{Parallel reduction inside each family}\label{sec:balls}
+
+Two infinite sets as in \cref{thm:components} can occur. Separation
+of the origins would force more. Each set must contain whole balls
+of arbitrarily large radius for parallel reduction. Write
+$W_n(u)=\{y:u\Rightarrow^n y\}$. Reflexivity includes all shorter
+paths, including the empty one.
+
+\begin{theorem}\label{thm:balls}
+In \cref{thm:components} the sets $A,B$ can be chosen so that for
+each $C\in\{A,B\}$, each $n\ge 0$ and each finite set $H$,
+\[
+            \exists\,u\in C\setminus H\qquad W_n(u)\subseteq C .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose the right components are confined. For $A$ take all $u$
+outside $L$ for which there exists $v$ such that $u\,v$ matches
+$z$, both children are recurrent, and $z$ and $u\,v$ reach each
+other avoiding $F$. Define $B$ likewise at $w$. The last argument
+of \cref{thm:components} excludes paths between these sets in either
+direction.
+
+Fix $n,H$ and work at $z$. Use recurrent inputs from
+$\mathcal R(f)\cap L$ and $\mathcal R(a)\cap R$ in
+\cref{lem:supply}. Choose a depth $k$ above their two bounds.
+Exclude the finite rectangle
+\[
+         \{u\,v:u\in L\cup H,\ v\in R\}
+\]
+as the extra set for the lemma. When choosing the served term $t$,
+also impose the cycle exclusions of \cref{thm:sides} at depth $k+n$.
+Both depths are fixed before choosing $t$, so only finitely many
+periodic terms are lost. This gives
+$t\Rightarrow^k u\,v$ as in the lemma, with recurrent children.
+Confinement gives $v\in R$, hence $u\in A\setminus H$.
+
+For any $y\in W_n(u)$, we have $t\Rightarrow^{k+n}y\,v$.
+The iterated triangle gives
+$y\,v\Rightarrow^{k+n}d^{k+n}t$. The exclusions at depth $k+n$
+therefore give paths between $y\,v$ and $z$ in both directions
+avoiding $F$, just as in \cref{thm:sides}. They also exclude
+$y\,v$ from the rectangle with sides $L,R$. Thus $y\notin L$.
+It is a reduct of $u$, so it is recurrent and convertible to $f$.
+This proves $y\in A$ with the same witness $v$ throughout the ball.
+Repeat at $w$ for $B$. Under left confinement exchange the two
+positions.
+\end{proof}
+
+The centre may change with the radius. Indeed every recurrent term
+in the unconfined component can reach a point of the deleted
+projection by \cref{thm:components}. No one centre could work for
+every radius.
+
+\begin{proposition}\label{prop:balls}
+In one conversion class there are two infinite sets of recurrent
+terms with no path between the sets in either direction after
+deleting two terms. Yet every recurrent term in that class reaches
+the deletion in one or two complete developments. Thus no choice of
+sets outside that deletion can witness \cref{thm:balls}.
+\end{proposition}
+
+\begin{proof}
+Let $I_0=\lambda x.x$, $I_1=\lambda x y.x$ and, for $i=0,1$, put
+$j=1-i$. Define the terms and contexts by
+\[
+\begin{aligned}
+ E_i&=\lambda y z.\,y\,(y\,I_i\,z\,y)\,z\,y,
+ &D_i&=\lambda x.E_i,\\
+ S_i(X)&=D_i\,X\,D_j\,D_i,
+ &P_i&=E_i\,D_j\,D_i,\\
+ A_i&=S_i(I_j),
+ &H_i&=(\lambda z.D_j\,(D_j\,I_i\,z\,D_j)\,z\,D_j)\,D_i .
+\end{aligned}
+\]
+Every $S_i(X)$ contracts to $P_i$ by erasing $X$. On the other hand,
+\[
+                    P_i\to H_i\to S_j(A_j).
+\]
+Here $dP_i=H_i$. Under the binder of $H_i$, contracting
+$D_j\,(D_j\,I_i\,z\,D_j)$ erases the entire argument and leaves
+$E_j$. Developing the outer redex as well gives $dH_i=P_j$.
+Hence $d^4P_i=P_i$. Both $P_i$ are periodic, so they and all their
+reducts are recurrent.
+
+Starting at $P_0$ we can thus reach both $S_i(A_i)$. In the
+argument position replace $A_i$ by $S_j(A_j)$ via $P_i$, then
+repeat inside the new argument. The sizes grow without bound for
+each fixed outer index. Delete $P_0,P_1$. A step from $S_i(X)$
+either hits $P_i$ or changes only $X$, since both $D_i,D_j$ are
+normal. Thus every surviving path keeps its outer index, as can
+also be read from its last argument $D_i$. This proves the first
+assertion.
+
+For the uniform bound we must consider all reducts of $P_0$.
+In addition to $P_i,S_i(X)$ use the forms
+\[
+\begin{aligned}
+ Q_i(Y)&=(\lambda z.D_j\,Y\,z\,D_j)\,D_i,\\
+ R_i&=(\lambda z.E_j\,z\,D_j)\,D_i,\\
+ V_i&=(\lambda z.(\lambda w.z\,(z\,I_j\,w\,z)\,w\,z)\,D_j)\,D_i,\\
+ W_i'&=(\lambda z.z\,(z\,I_j\,D_j\,z)\,D_j\,z)\,D_i .
+\end{aligned}
+\]
+Here $Y$ may depend on $z$, and $H_i$ is a case of $Q_i(Y)$.
+Apart from steps inside $X$ or $Y$, the full list of one-step
+reducts is as follows. The last column gives the complete development.
+\[
+\begin{array}{lll}
+\toprule
+ t & \text{Ordinary reducts} & dt\\
+\midrule
+ P_i & H_i & H_i\\
+ S_i(X) & P_i & P_i\\
+ Q_i(Y) & R_i,\ S_j(Y[D_i/z]) & P_j\\
+ R_i & P_j,\ V_i & H_j\\
+ V_i & H_j,\ W_i' & S_i(A_i)\\
+ W_i' & S_i(A_i) & S_i(A_i)\\
+\bottomrule
+\end{array}
+\]
+Indeed, for $Q_i$ the two redexes outside $Y$ erase $Y$ or
+substitute $D_i$ for $z$. For $R_i,V_i$ there is just one redex
+under the binder besides the outer redex. In $W_i'$ only the
+outer redex remains. This proves closure of the list. Every
+recurrent term convertible to $P_0$ is reachable from $P_0$.
+The last column sends each form to the deletion or to a term
+whose next development lies there. Consequently even a ball of
+radius two cannot stay outside the deletion in this recurrent set.
+\end{proof}
+
+The example separates the two necessary conditions. It supplies
+no separated origins. We have neither excluded the larger balls in
+general nor dealt with origins whose component classes differ.
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-eight principal theorems and the indicated examples.
+Lean checks the twenty-nine principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -4046,7 +4178,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/components.json}{recorded replay} extends the checks for
+The \repo{results/balls.json}{recorded replay} extends the checks for
+\repo{results/components.json}{recurrent components},
 \repo{results/sides.json}{access by components},
 \repo{results/transient.json}{closed representatives},
 \repo{results/names.json}{root representatives},
@@ -4065,7 +4198,7 @@ The \repo{results/components.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1633 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1661 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -4901,6 +5034,27 @@ For \cref{ex:component} see
 \lean{ComponentExample}{40}{Missing projection},
 \lean{ComponentExample}{47}{Normal argument} and
 \lean{ComponentExample}{60}{Common start}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{db462db3a6713b2c8fa657f703830ed19942e24a}
+\paragraph{Parallel balls and erasure.}
+For \cref{sec:balls} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{db462db}}.
+The \lean{BallsCenter}{24}{choice of centre} gives the
+\lean{BallsLarge}{20}{ball condition} on the
+\lean{BallsLarge}{23}{left} or the \lean{BallsLarge}{36}{right}.
+See the \lean{BallsLarge}{50}{combined condition} and
+\lean{BallsLarge}{54}{proof of the theorem}.
+For \cref{prop:balls} see
+\lean{BallsTower}{36}{Two developments},
+\lean{BallsTower}{65}{Growing terms},
+\lean{BallsControl}{37}{Surviving paths},
+\lean{BallsControl}{82}{Two families},
+\lean{BallsBoundary}{29}{Six forms},
+\lean{BallsBoundary}{61}{Closure},
+\lean{BallsBoundary}{119}{Uniform bound} and
+\lean{BallsBoundary}{132}{Strict distinction}.
 \endgroup
 
 \subsection{Supporting records}
