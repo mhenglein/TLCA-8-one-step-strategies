@@ -142,6 +142,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Find a computably enumerable selection on closed periodic root redexes covering the required failures, or prove the pair test so the empty list suffices.
 
+- [A035: Reach an active application one component at a time](../research/approaches/A035.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -444,6 +448,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Keep both tests when changing the closing procedure. Neither family witnesses failure of avoidance.
 
+- [C076: For each active application one side works for all matching inputs](../research/claims/C076.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+
+- [C077: Separated matching origins confine the same component](../research/claims/C077.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+
+- [C078: A forced suffix can make only the right side work](../research/claims/C078.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Check any stronger access claim against the two-layer example. Failure of one side does not imply separation.
+
 ## Experiments
 
 No records yet.
@@ -472,4 +488,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.

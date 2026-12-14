@@ -589,7 +589,10 @@
         "C072",
         "C073",
         "C074",
-        "C075"
+        "C075",
+        "C076",
+        "C077",
+        "C078"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -698,7 +701,13 @@
         "formal/FrontierResearch/TransientFibre.lean",
         "formal/FrontierResearch/TransientControls.lean",
         "results/transient.json",
-        "results/transient-paper.json"
+        "results/transient-paper.json",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/SidesChoice.lean",
+        "formal/FrontierResearch/SidesSeparation.lean",
+        "formal/FrontierResearch/SidesExample.lean",
+        "results/sides.json",
+        "results/sides-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -725,7 +734,8 @@
         "reviews/origins.md",
         "reviews/anchors.md",
         "reviews/names.md",
-        "reviews/transient.md"
+        "reviews/transient.md",
+        "reviews/sides.md"
       ]
     },
     {
@@ -1761,7 +1771,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
       "depends_on": [
         "A018",
         "C038",
@@ -1792,7 +1802,10 @@
         "C063",
         "C064",
         "C065",
-        "C066"
+        "C066",
+        "C076",
+        "C077",
+        "C078"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1848,7 +1861,13 @@
         "formal/FrontierResearch/OriginsExample.lean",
         "formal/FrontierResearch/ForcedExample.lean",
         "results/origins.json",
-        "results/origins-paper.json"
+        "results/origins-paper.json",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/SidesChoice.lean",
+        "formal/FrontierResearch/SidesSeparation.lean",
+        "formal/FrontierResearch/SidesExample.lean",
+        "results/sides.json",
+        "results/sides-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1860,7 +1879,8 @@
         "reviews/passage.md",
         "reviews/delay.md",
         "reviews/trap.md",
-        "reviews/origins.md"
+        "reviews/origins.md",
+        "reviews/sides.md"
       ]
     },
     {
@@ -3353,6 +3373,108 @@
       ],
       "reviews": [
         "reviews/transient.md"
+      ]
+    },
+    {
+      "id": "A035",
+      "title": "Reach an active application one component at a time",
+      "path": "research/approaches/A035.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "depends_on": [
+        "C064",
+        "C066",
+        "C037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginsPair.lean",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/SidesChoice.lean",
+        "formal/FrontierResearch/SidesSeparation.lean",
+        "formal/FrontierResearch/SidesExample.lean",
+        "results/sides.json",
+        "results/sides-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sides.md"
+      ]
+    },
+    {
+      "id": "C076",
+      "title": "For each active application one side works for all matching inputs",
+      "path": "research/claims/C076.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "depends_on": [
+        "A035",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextReturn.lean",
+        "formal/FrontierResearch/OriginsActive.lean",
+        "formal/FrontierResearch/SyncRange.lean",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/SidesChoice.lean",
+        "formal/FrontierResearch/SidesSeparation.lean",
+        "results/sides.json",
+        "results/sides-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sides.md"
+      ]
+    },
+    {
+      "id": "C077",
+      "title": "Separated matching origins confine the same component",
+      "path": "research/claims/C077.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "depends_on": [
+        "A035",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SidesChoice.lean",
+        "formal/FrontierResearch/SidesSeparation.lean",
+        "results/sides.json",
+        "results/sides-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sides.md"
+      ]
+    },
+    {
+      "id": "C078",
+      "title": "A forced suffix can make only the right side work",
+      "path": "research/claims/C078.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Check any stronger access claim against the two-layer example. Failure of one side does not imply separation.",
+      "depends_on": [
+        "A035",
+        "C066",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ForcedExample.lean",
+        "formal/FrontierResearch/ForcedSuffix.lean",
+        "formal/FrontierResearch/SidesExample.lean",
+        "results/sides.json",
+        "results/sides-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sides.md"
       ]
     }
   ]
