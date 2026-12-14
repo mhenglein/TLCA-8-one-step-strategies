@@ -1,3 +1,4 @@
+import FrontierResearch.SidesExample
 import FrontierResearch.TransientControls
 import FrontierResearch.NamesWrapper
 import FrontierResearch.AnchorControls
@@ -1629,3 +1630,27 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Transient.first
 #print axioms FrontierResearch.Transient.contrast
 #print axioms FrontierResearch.Transient.openRoot
+#print axioms FrontierResearch.Sides.catchUp
+#print axioms FrontierResearch.Sides.together
+#print axioms FrontierResearch.Sides.finish
+#print axioms FrontierResearch.Sides.changeLeft
+#print axioms FrontierResearch.Sides.changeRight
+#print axioms FrontierResearch.Sides.every
+#print axioms FrontierResearch.Sides.frequent
+#print axioms FrontierResearch.Sides.fromLeft
+#print axioms FrontierResearch.Sides.fromRight
+#print axioms FrontierResearch.Sides.oneSide
+#print axioms FrontierResearch.Sides.Joint.symm
+#print axioms FrontierResearch.Sides.common
+#print axioms FrontierResearch.Sides.crossing
+#print axioms FrontierResearch.Sides.confines
+#print axioms FrontierResearch.Sides.separated
+#print axioms FrontierResearch.Sides.matching
+#print axioms FrontierResearch.Sides.Test.clear
+#print axioms FrontierResearch.Sides.Test.underTwo
+#print axioms FrontierResearch.Sides.Test.grow
+#print axioms FrontierResearch.Sides.Test.back
+#print axioms FrontierResearch.Sides.Test.active
+#print axioms FrontierResearch.Sides.Test.notLeft
+#print axioms FrontierResearch.Sides.Test.rightWorks
+#print axioms FrontierResearch.Sides.Test.restored
