@@ -3342,16 +3342,17 @@ Call a class a \emph{failure} if it contains infinitely many periodic terms
 and fails \emph{(E)} of \cref{def:escape}. No such class is known here.
 
 \begin{theorem}\label{thm:anchors}
-Suppose a computably enumerable set $A$ of periodic terms contains
-at most one term in each conversion class and meets every failure.
+Let $A$ consist of the periodic members of a computably enumerable set.
+Suppose $A$ has at most one term per class and meets every failure.
 Then a single total recursive cofinal strategy satisfies \eqref{eq:join}.
 \end{theorem}
 
-The set $A$ is a partial transversal. It can meet other classes too.
+Testing for a return enumerates this partial transversal $A$.
+It may meet other classes too.
 We need neither a test for failure nor a decision procedure for membership
 in $A$. The empty set gives \cref{thm:escape} under its hypothesis.
 At the other extreme, if $A$ meets all repeating classes, it gives a
-conversion test on periodic inputs. Enumerate $A$ and conversion witnesses
+conversion test on promised periodic inputs. Enumerate $A$ and conversion witnesses
 in parallel until both inputs have representatives, then compare those
 representatives for equality. This last argument gives no such test
 on classes that $A$ may miss.
@@ -3424,8 +3425,8 @@ searching for finite witnesses of either alternative at each key.
 For \eqref{eq:fixedname} include a return time for $t$.
 Take computable enumerability to mean that a total recursive Boolean
 test on $(t,k)$ accepts at some $k$ exactly when $t\in A$.
-Test all $k$ up to the current depth. Once successful, this test
-stays successful, as required in \cref{sec:block}. Increase the bound on all
+The disjunction over all $k$ up to the current depth stays true once
+it succeeds, as required in \cref{sec:block}. Increase the bound on all
 witnesses together. The case split proves termination without ever
 asking whether a class has a representative. The fixed paths persist,
 so replay of the schedule yields the claimed strategy.
