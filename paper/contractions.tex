@@ -116,7 +116,7 @@ transversal covering the failures. It suffices to select closed periodic
 root redexes (\cref{thm:names,thm:vacant}).
 For closed periodic root redexes test weak head period two or,
 separately, pairs in trapped classes
-(\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins}). See also
+(\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins,thm:sides}). See also
 \cref{thm:limited,thm:delay,prop:trapped,prop:forced}.
 
 \section{Cofinality and finite choices}\label{sec:tables}
@@ -3797,10 +3797,132 @@ The missing step in this approach is to enumerate the closed
 representatives. The proof gives no converse from a strategy to
 such an enumeration.
 
+\section{Access to an active application}\label{sec:sides}
+
+Return to the pair test of \cref{thm:pairtest}. To get to an active
+application we can change its two components separately, provided
+we have a suitable starting point. The key is to leave one component
+untouched while changing the other. A component absent from the
+corresponding positions in the deletion protects the entire path.
+
+\begin{definition}\label{def:works}
+Fix a finite deletion $F$. For an application, let $\ell$ and $r$
+select its left and right components. On other terms both maps
+are the identity. Write $L=\ell(F)$ and $R=r(F)$. Say $u\,v$
+\emph{matches} $f\,a$ if $u\conv f$ and $v\conv a$.
+The left side \emph{works} for $f\,a$ if every matching $u\,v$ with
+$u\notin L$ reaches $f\,a$ avoiding $F$. For the right side require
+$v\notin R$ instead.
+\end{definition}
+
+\begin{theorem}\label{thm:sides}
+For each active application $z=f\,a$ at least one side works.
+In particular every matching application with both components
+larger than all terms of $F$ reaches $z$ avoiding $F$.
+\end{theorem}
+
+The choice is uniform over the starting applications. Neither they
+nor their components need be periodic. We make no effective choice
+of side.
+
+\begin{proof}
+First, for $u\conv f$ there is a bound $k$ such that
+\[
+             n\ge k,\quad f\red g\quad\Longrightarrow\quad
+             u\red d^n g .
+\]
+Indeed take a common reduct $c$ of $u$ and $f$. For $k$ steps
+from $f$ to $c$ the iterated triangle gives $c\red d^k f$.
+Continue to $d^n f$ and use that development preserves reduction.
+The bound is independent of $g$.
+
+Fix $n\ge0$. We claim there are $f\red g$ and $a\red b$ such that
+\[
+            q=(d^n g)\,(d^n b)
+\]
+is reachable from $z$ and can return to $z$, avoiding $F$ both
+ways, with $d^n g\notin L$ or $d^n b\notin R$. To see this, put
+$P=\{u\,v:u\in L,\ v\in R\}$. As in the proof of
+\cref{thm:uniform}, let $W_n(A)$ consist of the terms reached
+from $A$ in at most $n$ parallel steps. Recall that $B(F)$ is the
+union of the ordinary balls $B(x)$ for $x\in F$ and contains
+$W_1(F)$. Choose a periodic $t$ served by $z$
+whose development cycle misses
+\[
+              B(F)\ \cup\ W_n\bigl(F\cup W_n(F)\cup P\bigr).
+\]
+Only finitely many periodic terms are excluded, since the set is
+finite and distinct cycles are disjoint. The internal path from $z$
+gives $t=g\,b$ with the required component reductions. Keeping the
+outer application intact gives the first half of
+\[
+                t\Rightarrow^n q\Rightarrow^n d^n t .
+\]
+The second half follows by the iterated triangle. Its endpoint
+lies outside the displayed set, so $q\notin F\cup W_n(F)\cup P$. Both halves serialize safely,
+since from any intermediate term the respective endpoint is at most
+$n$ parallel steps away. The cycle from $d^n t$ back to $t$ is safe
+as each development ends outside $B(F)$. Use the paths in
+\cref{def:round} between $t$ and $z$ to finish the claim.
+
+One of the two exclusions for $q$ holds for arbitrarily large $n$.
+Suppose it is $d^n b\notin R$. Take any matching $u\,v$ with
+$u\notin L$. Choose such an $n$ above both bounds for the two
+component comparisons. Now follow
+\[
+         u\,v\red u\,(d^n b)\red(d^n g)\,(d^n b)=q .
+\]
+The fixed left component protects the first path and the fixed
+right component protects the second. Return from $q$ to $z$.
+Thus the left side works. If $d^n g\notin L$ for arbitrarily
+large $n$, change the components in reverse order and the right
+side works.
+\end{proof}
+
+\begin{corollary}\label{cor:confined}
+Let $z,w$ be matching active applications for $F$ in one class.
+Suppose no periodic term outside $F$ reaches both avoiding $F$.
+Consider all applications matching $z$ reachable from either $z$
+or $w$ avoiding $F$. Either all their left components lie in $L$
+or all their right components lie in $R$.
+\end{corollary}
+
+\begin{proof}
+Neither origin can reach the other avoiding $F$, since any periodic
+term served by the first could then reach both. For each origin
+choose the side of $q$ outside its projection for arbitrarily large
+$n$ in the proof above. If the choices differed, a $q$ reached
+from the first would pass the test for the second, since the
+\emph{opposite} side works there. Hence the choices agree. The
+opposite side works at both origins. Its component at any reachable
+match must therefore lie in the corresponding projection, or that
+match would give a path to the other origin.
+\end{proof}
+
+\begin{example}\label{ex:sides}
+The left side need not work. Use \cref{prop:forced} for any $h\ge3$,
+delete only $f=t_{1,0}=e(B_0)\,K$, and take $z=t_{2,1}=e^2(B_1)\,K$.
+It serves every $t_{n+2,1}$ for $n\ge0$. Grow $n$ layers internally
+under the two existing layers using $d^h B_1=e(B_1)$, then remove
+$n$ layers by weak head steps. The two layers protect the growth.
+The return stops with two layers still present.
+
+Now $B_1\,K$ matches $z$, with $B_1\notin L$ since $B_1$ is an
+application. The forced suffix reaches $f$ before it can reach
+any other root redex. Thus only the right side works. For example
+$B_1\,(I\,K)$ with $I=\lambda x.x$ reaches $z$ by growing two
+layers on the left and then contracting $I\,K$.
+\end{example}
+
+This example still satisfies (E). The argument leaves open how to
+find a common periodic predecessor when one component is confined, or
+when the two origins do not match. Even a single root contraction
+can change both component classes (\cref{prop:roots}).
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-six principal theorems and the indicated examples.
+Lean checks the twenty-seven principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -3809,7 +3931,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/transient.json}{recorded replay} extends the checks for
+The \repo{results/sides.json}{recorded replay} extends the checks for
+\repo{results/transient.json}{closed representatives},
 \repo{results/names.json}{root representatives},
 \repo{results/anchors.json}{periodic representatives},
 \repo{results/origins.json}{pairs of origins},
@@ -3826,7 +3949,7 @@ The \repo{results/transient.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1590 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1614 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -4602,6 +4725,38 @@ See \lean{TransientNames}{29}{Uniqueness},
 \lean{TransientProgram}{32}{Closing program},
 \lean{TransientProgram}{43}{Enumeration} and
 \lean{TransientControls}{36}{Open example} (\cref{ex:close}).
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{a2a2866c0e5dd12a3e0aae97058d90e1d1747933}
+\paragraph{Access by components.}
+For \cref{sec:sides} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{a2a2866}}.
+Lean bounds $W_n$ by $n$ iterations of the finite ball operation $B$
+and tests both projections directly. For \cref{def:works,thm:sides} see
+\lean{SidesChoice}{16}{Works},
+\lean{SidesProject}{16}{Projection},
+\lean{SidesProject}{28}{Parallel steps},
+\lean{SidesProject}{39}{Exclusions},
+\lean{SidesProject}{42}{Safe return},
+\lean{SidesChoice}{35}{Choice at each depth},
+\lean{SidesChoice}{48}{Unbounded depths},
+\lean{SidesChoice}{56}{Left},
+\lean{SidesChoice}{64}{Right},
+\lean{SidesChoice}{72}{One side} and
+\lean{SidesSeparation}{57}{Both projections missed}.
+For \cref{cor:confined} see
+\lean{SidesSeparation}{15}{Common predecessor},
+\lean{SidesSeparation}{26}{Crossing},
+\lean{SidesSeparation}{34}{Confinement} and
+\lean{SidesSeparation}{44}{Separation}.
+For \cref{ex:sides} see
+\lean{SidesExample}{32}{Growth},
+\lean{SidesExample}{40}{Return},
+\lean{SidesExample}{47}{Activity},
+\lean{SidesExample}{58}{Left fails},
+\lean{SidesExample}{67}{Right works} and
+\lean{SidesExample}{70}{Successful input}.
 \endgroup
 
 \subsection{Supporting records}
