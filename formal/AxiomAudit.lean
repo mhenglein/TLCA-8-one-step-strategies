@@ -1,3 +1,4 @@
+import FrontierResearch.LayersTrapDrift
 import FrontierResearch.SphereExamples
 import FrontierResearch.BoundaryExamples
 import FrontierResearch.LinearExample
@@ -1951,3 +1952,45 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Sphere.control
 #print axioms FrontierResearch.Sphere.empty
 #print axioms FrontierResearch.Sphere.rejected
+#print axioms FrontierResearch.LayersTrap.headB
+#print axioms FrontierResearch.LayersTrap.headU
+#print axioms FrontierResearch.LayersTrap.headD
+#print axioms FrontierResearch.LayersTrap.body
+#print axioms FrontierResearch.LayersTrap.closedB
+#print axioms FrontierResearch.LayersTrap.closedU
+#print axioms FrontierResearch.LayersTrap.Stack.closed
+#print axioms FrontierResearch.LayersTrap.Stack.next
+#print axioms FrontierResearch.LayersTrap.Stack.step
+#print axioms FrontierResearch.LayersTrap.noK
+#print axioms FrontierResearch.LayersTrap.stepD
+#print axioms FrontierResearch.LayersTrap.Part.step
+#print axioms FrontierResearch.LayersTrap.Part.next
+#print axioms FrontierResearch.LayersTrap.shape
+#print axioms FrontierResearch.LayersTrap.images
+#print axioms FrontierResearch.LayersTrap.stackPair
+#print axioms FrontierResearch.LayersTrap.twice
+#print axioms FrontierResearch.LayersTrap.flip
+#print axioms FrontierResearch.LayersTrap.fixed
+#print axioms FrontierResearch.LayersTrap.member
+#print axioms FrontierResearch.LayersTrap.infinite
+#print axioms FrontierResearch.LayersTrap.grow
+#print axioms FrontierResearch.LayersTrap.detour
+#print axioms FrontierResearch.LayersTrap.both
+#print axioms FrontierResearch.LayersTrap.exactClass
+#print axioms FrontierResearch.LayersTrap.escape
+#print axioms FrontierResearch.LayersTrap.accepts
+#print axioms FrontierResearch.LayersTrap.Safe.step
+#print axioms FrontierResearch.LayersTrap.Hit.before
+#print axioms FrontierResearch.LayersTrap.catchU
+#print axioms FrontierResearch.LayersTrap.catchPair
+#print axioms FrontierResearch.LayersTrap.Safe.hit
+#print axioms FrontierResearch.LayersTrap.traps
+#print axioms FrontierResearch.LayersTrap.turn
+#print axioms FrontierResearch.LayersTrap.visit
+#print axioms FrontierResearch.LayersTrap.drifts
+#print axioms FrontierResearch.LayersTrap.allDrift
+#print axioms FrontierResearch.LayersTrap.On.step
+#print axioms FrontierResearch.LayersTrap.rightBase
+#print axioms FrontierResearch.LayersTrap.different
+#print axioms FrontierResearch.LayersTrap.noSingleton
+#print axioms FrontierResearch.LayersTrap.exampleClass
