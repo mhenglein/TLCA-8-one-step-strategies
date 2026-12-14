@@ -160,7 +160,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A039: Remove size-increasing steps one at a time](../research/approaches/A039.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?
+  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
+
+- [A040: Follow a redex through linear contractions](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
 
 ## Claims
 
@@ -502,7 +506,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C085: Erasure before a forbidden growing contraction](../research/claims/C085.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test transport through contractions using the bound variable once. Account for newly created redexes and the size of every intermediate term.
+  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
+
+- [C086: A surviving redex can force the same exit after arbitrarily many linear steps](../research/claims/C086.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
 
 ## Experiments
 
@@ -532,4 +540,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?
+  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?

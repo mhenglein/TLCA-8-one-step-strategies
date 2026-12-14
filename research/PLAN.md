@@ -93,7 +93,9 @@ Next, test whether two active origins in a trapped class can have disjoint sets 
 
 [A038](approaches/A038.md) removes component comparisons from the statement of the [global test](claims/C083.md) in [issue 100](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/100). Test whether two disjoint infinite sets of periodic predecessors can arise for arbitrary convertible targets after a common finite deletion. Any witness needs both an unbounded supply of distinct periodic terms on each side and exclusion of every common periodic start. A finite search cannot establish either condition. See [review](../reviews/sources.md).
 
-[A039](approaches/A039.md) gives a [directed test](claims/C084.md) and [an erasure detour](claims/C085.md). See the [review](../reviews/separator.md). Next try transporting the step through a sequence of contractions that use their arguments exactly once. Test both ways a redex can be created, the sizes of intermediate terms and the forced family. A failure of that method alone would decide neither [Q006](questions/Q006.md) nor [Q005](questions/Q005.md).
+[A039](approaches/A039.md) gives a [directed test](claims/C084.md) and [an erasure detour](claims/C085.md). See the [review](../reviews/separator.md). [A040](approaches/A040.md) tested moving the missing contraction earlier through steps that use their argument exactly once.
+
+[Issue 105](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/105) found a [counterexample to this repair](claims/C086.md) where the redex already exists. See the [independent readings](../reviews/linear.md). Next consider the restricted directed test when neither large target reaches the other. Study the first point on the approach to the deletion from which a return to the starting target is impossible. A disproof of [Q006](questions/Q006.md) would still leave [Q005](questions/Q005.md) open.
 
 ## Article and working paper editions
 

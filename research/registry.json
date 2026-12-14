@@ -599,7 +599,8 @@
         "C082",
         "C083",
         "C084",
-        "C085"
+        "C085",
+        "C086"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -738,7 +739,12 @@
         "formal/FrontierResearch/SeparatorEntry.lean",
         "formal/FrontierResearch/SeparatorAccess.lean",
         "results/separator.json",
-        "results/separator-paper.json"
+        "results/separator-paper.json",
+        "formal/FrontierResearch/LinearExample.lean",
+        "formal/FrontierResearch/LinearMark.lean",
+        "formal/FrontierResearch/LinearSuffix.lean",
+        "results/linear.json",
+        "results/linear-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -770,7 +776,8 @@
         "reviews/components.md",
         "reviews/balls.md",
         "reviews/sources.md",
-        "reviews/separator.md"
+        "reviews/separator.md",
+        "reviews/linear.md"
       ]
     },
     {
@@ -1806,7 +1813,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?",
+      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
       "depends_on": [
         "A018",
         "C038",
@@ -1847,7 +1854,8 @@
         "C082",
         "C083",
         "C084",
-        "C085"
+        "C085",
+        "C086"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1933,7 +1941,12 @@
         "formal/FrontierResearch/SeparatorEntry.lean",
         "formal/FrontierResearch/SeparatorAccess.lean",
         "results/separator.json",
-        "results/separator-paper.json"
+        "results/separator-paper.json",
+        "formal/FrontierResearch/LinearExample.lean",
+        "formal/FrontierResearch/LinearMark.lean",
+        "formal/FrontierResearch/LinearSuffix.lean",
+        "results/linear.json",
+        "results/linear-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1950,7 +1963,8 @@
         "reviews/components.md",
         "reviews/balls.md",
         "reviews/sources.md",
-        "reviews/separator.md"
+        "reviews/separator.md",
+        "reviews/linear.md"
       ]
     },
     {
@@ -3771,7 +3785,7 @@
       "path": "research/approaches/A039.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can every remaining instance of the directed test in C085 be proved, or is there an instance with only finitely many common periodic predecessors?",
+      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
       "depends_on": [
         "C019",
         "C066",
@@ -3835,7 +3849,7 @@
       "path": "research/claims/C085.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Test transport through contractions using the bound variable once. Account for newly created redexes and the size of every intermediate term.",
+      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
       "depends_on": [
         "A039",
         "C033",
@@ -3857,6 +3871,65 @@
       ],
       "reviews": [
         "reviews/separator.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "Follow a redex through linear contractions",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
+      "depends_on": [
+        "C066",
+        "C084",
+        "C085"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LinearBase.lean",
+        "formal/FrontierResearch/LinearDevelop.lean",
+        "formal/FrontierResearch/LinearSuffix.lean",
+        "formal/FrontierResearch/LinearStacks.lean",
+        "formal/FrontierResearch/LinearMark.lean",
+        "formal/FrontierResearch/LinearRelevant.lean",
+        "formal/FrontierResearch/LinearExample.lean",
+        "results/linear.json",
+        "results/linear-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/linear.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "A surviving redex can force the same exit after arbitrarily many linear steps",
+      "path": "research/claims/C086.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
+      "depends_on": [
+        "A040",
+        "C066",
+        "C084",
+        "C085"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LinearBase.lean",
+        "formal/FrontierResearch/LinearDevelop.lean",
+        "formal/FrontierResearch/LinearSuffix.lean",
+        "formal/FrontierResearch/LinearStacks.lean",
+        "formal/FrontierResearch/LinearMark.lean",
+        "formal/FrontierResearch/LinearRelevant.lean",
+        "formal/FrontierResearch/LinearExample.lean",
+        "results/linear.json",
+        "results/linear-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/linear.md"
       ]
     }
   ]
