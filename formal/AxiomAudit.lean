@@ -1,3 +1,4 @@
+import FrontierResearch.SphereExamples
 import FrontierResearch.BoundaryExamples
 import FrontierResearch.LinearExample
 import FrontierResearch.SeparatorAccess
@@ -1909,3 +1910,44 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Boundary.chain
 #print axioms FrontierResearch.Boundary.empty
 #print axioms FrontierResearch.Boundary.stopped
+#print axioms FrontierResearch.Sphere.step
+#print axioms FrontierResearch.Sphere.grow
+#print axioms FrontierResearch.Sphere.center
+#print axioms FrontierResearch.Sphere.reduct
+#print axioms FrontierResearch.Sphere.inside
+#print axioms FrontierResearch.Sphere.absorb
+#print axioms FrontierResearch.Sphere.track
+#print axioms FrontierResearch.Sphere.bound
+#print axioms FrontierResearch.Sphere.exactLayer
+#print axioms FrontierResearch.Sphere.forward
+#print axioms FrontierResearch.Sphere.last
+#print axioms FrontierResearch.Sphere.witness
+#print axioms FrontierResearch.Sphere.restrict
+#print axioms FrontierResearch.Sphere.localTest
+#print axioms FrontierResearch.Sphere.criterion
+#print axioms FrontierResearch.Sphere.optionStep
+#print axioms FrontierResearch.Sphere.longer
+#print axioms FrontierResearch.Sphere.routeSound
+#print axioms FrontierResearch.Sphere.routeFull
+#print axioms FrontierResearch.Sphere.allRoutes
+#print axioms FrontierResearch.Sphere.sound
+#print axioms FrontierResearch.Sphere.full
+#print axioms FrontierResearch.Sphere.exactCheck
+#print axioms FrontierResearch.Sphere.strategy
+#print axioms FrontierResearch.Sphere.regionCode
+#print axioms FrontierResearch.Sphere.costCode
+#print axioms FrontierResearch.Sphere.selectCode
+#print axioms FrontierResearch.Sphere.layerCode
+#print axioms FrontierResearch.Sphere.routesCode
+#print axioms FrontierResearch.Sphere.trialCode
+#print axioms FrontierResearch.Sphere.checkCode
+#print axioms FrontierResearch.Sphere.onto
+#print axioms FrontierResearch.Sphere.total
+#print axioms FrontierResearch.Sphere.stays
+#print axioms FrontierResearch.Sphere.chainRange
+#print axioms FrontierResearch.Sphere.chainLayer
+#print axioms FrontierResearch.Sphere.two
+#print axioms FrontierResearch.Sphere.nonincrease
+#print axioms FrontierResearch.Sphere.control
+#print axioms FrontierResearch.Sphere.empty
+#print axioms FrontierResearch.Sphere.rejected
