@@ -96,7 +96,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A023: Return to a periodic term after a weak head prefix](../research/approaches/A023.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
 
 - [A024: Descent through a single large subterm](../research/approaches/A024.md) (completed)
   - Owner: Codex TLCA-8 / Q005
@@ -104,7 +104,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A025: Paths near a development orbit](../research/approaches/A025.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [A026: Repeated passage of an argument](../research/approaches/A026.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+
+- [A027: A common position on nonrepeating weak head paths](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
 
 ## Claims
 
@@ -286,7 +294,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Return along weak head paths and a smaller test for finite avoidance](../research/claims/C045.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
 
 - [C046: Uniform access from late weak head positions](../research/claims/C046.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -298,7 +306,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C048: Access to one weak head path at bounded orbit distance](../research/claims/C048.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
 
 - [C049: Projection to a variable synchronizes all substitutions](../research/claims/C049.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -310,7 +318,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C051: A recurrent sequence of predecessors and a class satisfying finite avoidance](../research/claims/C051.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Use periodicity of the starting terms to test the remaining obstruction in issue 71.
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [C052: A repeatedly passed variable stays independent](../research/claims/C052.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+
+- [C053: Separate reductions and smaller witnesses of failure](../research/claims/C053.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+
+- [C054: Exact weak head period two suffices to test finite avoidance](../research/claims/C054.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+
+- [C055: Infinitely many fixed predecessors on a nonrepeating weak head path](../research/claims/C055.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [C056: A detour from the fixed predecessors](../research/claims/C056.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [C057: Bounded orbit distance is not necessary for finite avoidance](../research/claims/C057.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
 
 ## Experiments
 
@@ -336,8 +368,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Test the criterion in C048, compare closed fixed points or rule out every total strategy.
+  - Next: Prove finite avoidance without assuming the distance test, compare closed fixed points or rule out every strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance? Check whether nonperiodic terms provide detours in the remaining repeating classes.
+  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion? Test descent in the repeating case.

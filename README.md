@@ -27,11 +27,11 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md).
 
-[It suffices to test closed periodic root redexes](research/claims/C040.md). These have no free variables and allow a contraction at the outermost position. [Sections 14 and 15](output/pdf/contractions.pdf#page=22) prove the condition for several families.
+[Sections 13–15](output/pdf/contractions.pdf#page=20) reduce the test to closed periodic root redexes and prove it for several families. [Section 18](output/pdf/contractions.pdf#page=35) shows that it suffices to check redexes that return in exactly two weak head steps. Weak head reduction contracts at the root when possible and otherwise follows the left side. The period of parallel development remains unrestricted.
 
-[Section 16](output/pdf/contractions.pdf#page=28) handles one direction when the weak head path runs forever without repetition. This path contracts at the root when possible and otherwise follows the left side. Every sufficiently late position in a recurrent component can reach almost all periodic targets after the deletion.
+[Section 16](output/pdf/contractions.pdf#page=28) handles one direction when a recurrent term’s weak head path never repeats. Every sufficiently late position can reach almost all periodic targets after a finite deletion. [Section 17](output/pdf/contractions.pdf#page=32) gives a sufficient test for the other direction using distance between development orbits.
 
-**[Section 17](output/pdf/contractions.pdf#page=32) tests the other direction.** In the nonrepeating case [it suffices](research/claims/C048.md) for infinitely many periodic starts to reach a single weak head path while staying within a fixed distance of their own development orbits. [A new example](research/claims/C051.md) works at distance zero. We do not know if the test always succeeds. Repeating paths also need a general argument.
+**[Section 19](output/pdf/contractions.pdf#page=38) shows that this test can fail even when avoidance holds.** In [one nonrepeating class](research/claims/C055.md), infinitely many terms are fixed by parallel development. All such terms visit a common position. [Other contractions](research/claims/C056.md) can avoid it.
 
 **What remains.** Prove the [finite deletion condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
@@ -39,6 +39,6 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/sync.json) · [Paper checks](results/sync-paper.json) · [Section 17 review](reviews/sync.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/delay.json) · [Paper checks](results/passage-paper.json) · [Section 18 review](reviews/passage.md) · [Section 19 review](reviews/delay.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

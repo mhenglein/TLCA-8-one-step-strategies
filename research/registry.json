@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Test the criterion in C048, compare closed fixed points or rule out every total strategy.",
+      "next_step": "Prove finite avoidance without assuming the distance test, compare closed fixed points or rule out every strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -565,7 +565,13 @@
         "C048",
         "C049",
         "C050",
-        "C051"
+        "C051",
+        "C052",
+        "C053",
+        "C054",
+        "C055",
+        "C056",
+        "C057"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -637,7 +643,16 @@
         "formal/FrontierResearch/SyncAccess.lean",
         "formal/FrontierResearch/SyncDistance.lean",
         "formal/FrontierResearch/SyncFamily.lean",
-        "formal/FrontierResearch/SyncControls.lean"
+        "formal/FrontierResearch/SyncControls.lean",
+        "formal/FrontierResearch/PassDescent.lean",
+        "formal/FrontierResearch/PassCriterion.lean",
+        "formal/FrontierResearch/DelayDrift.lean",
+        "formal/FrontierResearch/DelayCommon.lean",
+        "formal/FrontierResearch/DelayAvoid.lean",
+        "formal/FrontierResearch/DelayLimit.lean",
+        "results/passage.json",
+        "results/delay.json",
+        "results/passage-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -657,7 +672,9 @@
         "reviews/count.md",
         "reviews/detour.md",
         "reviews/context.md",
-        "reviews/sync.md"
+        "reviews/sync.md",
+        "reviews/passage.md",
+        "reviews/delay.md"
       ]
     },
     {
@@ -1693,7 +1710,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance? Check whether nonperiodic terms provide detours in the remaining repeating classes.",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion? Test descent in the repeating case.",
       "depends_on": [
         "A018",
         "C038",
@@ -1709,7 +1726,13 @@
         "C048",
         "C049",
         "C050",
-        "C051"
+        "C051",
+        "C052",
+        "C053",
+        "C054",
+        "C055",
+        "C056",
+        "C057"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1743,7 +1766,16 @@
         "formal/FrontierResearch/SyncAccess.lean",
         "formal/FrontierResearch/SyncDistance.lean",
         "formal/FrontierResearch/SyncFamily.lean",
-        "formal/FrontierResearch/SyncControls.lean"
+        "formal/FrontierResearch/SyncControls.lean",
+        "formal/FrontierResearch/PassDescent.lean",
+        "formal/FrontierResearch/PassCriterion.lean",
+        "formal/FrontierResearch/DelayDrift.lean",
+        "formal/FrontierResearch/DelayCommon.lean",
+        "formal/FrontierResearch/DelayAvoid.lean",
+        "formal/FrontierResearch/DelayLimit.lean",
+        "results/passage.json",
+        "results/delay.json",
+        "results/passage-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1751,7 +1783,9 @@
         "reviews/count.md",
         "reviews/detour.md",
         "reviews/context.md",
-        "reviews/sync.md"
+        "reviews/sync.md",
+        "reviews/passage.md",
+        "reviews/delay.md"
       ]
     },
     {
@@ -2038,7 +2072,7 @@
       "path": "research/approaches/A023.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
       "depends_on": [
         "C042",
         "C043",
@@ -2064,7 +2098,7 @@
       "path": "research/claims/C045.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Determine whether a fixed reduct can have infinitely many distinct periodic weak head predecessors in a nonrepeating component.",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
       "depends_on": [
         "A023",
         "C040",
@@ -2197,7 +2231,7 @@
       "path": "research/approaches/A025.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
       "depends_on": [
         "C039",
         "C045",
@@ -2230,7 +2264,7 @@
       "path": "research/claims/C048.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Must some weak head path be reachable from infinitely many periodic starts by routes of uniformly bounded orbit distance?",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
       "depends_on": [
         "A025",
         "C046",
@@ -2303,7 +2337,7 @@
       "path": "research/claims/C051.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Use periodicity of the starting terms to test the remaining obstruction in issue 71.",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
       "depends_on": [
         "A025",
         "C048",
@@ -2320,6 +2354,244 @@
       ],
       "reviews": [
         "reviews/sync.md"
+      ]
+    },
+    {
+      "id": "A026",
+      "title": "Repeated passage of an argument",
+      "path": "research/approaches/A026.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "depends_on": [
+        "C038",
+        "C040",
+        "C044",
+        "C046",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PassAvoid.lean",
+        "formal/FrontierResearch/PassControls.lean",
+        "formal/FrontierResearch/PassCriterion.lean",
+        "formal/FrontierResearch/PassCycle.lean",
+        "formal/FrontierResearch/PassDescent.lean",
+        "formal/FrontierResearch/PassFill.lean",
+        "formal/FrontierResearch/PassGuard.lean",
+        "formal/FrontierResearch/PassIsolate.lean",
+        "formal/FrontierResearch/PassMember.lean",
+        "formal/FrontierResearch/PassOften.lean",
+        "formal/FrontierResearch/PassPath.lean",
+        "formal/FrontierResearch/PassProduct.lean",
+        "formal/FrontierResearch/PassProject.lean",
+        "formal/FrontierResearch/PassRead.lean",
+        "formal/FrontierResearch/PassRound.lean",
+        "formal/FrontierResearch/PassSeparate.lean",
+        "formal/FrontierResearch/PassSlot.lean",
+        "formal/FrontierResearch/PassSub.lean",
+        "formal/FrontierResearch/PassVisit.lean",
+        "results/passage.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/passage.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "A repeatedly passed variable stays independent",
+      "path": "research/claims/C052.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "depends_on": [
+        "A026",
+        "C049"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PassGuard.lean",
+        "formal/FrontierResearch/PassSub.lean",
+        "formal/FrontierResearch/PassVisit.lean",
+        "formal/FrontierResearch/PassProject.lean",
+        "formal/FrontierResearch/PassOften.lean",
+        "formal/FrontierResearch/PassIsolate.lean",
+        "formal/FrontierResearch/PassSlot.lean",
+        "formal/FrontierResearch/PassControls.lean",
+        "results/passage.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/passage.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Separate reductions and smaller witnesses of failure",
+      "path": "research/claims/C053.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "depends_on": [
+        "A026",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PassFill.lean",
+        "formal/FrontierResearch/PassRound.lean",
+        "formal/FrontierResearch/PassSeparate.lean",
+        "formal/FrontierResearch/PassPath.lean",
+        "formal/FrontierResearch/PassMember.lean",
+        "formal/FrontierResearch/PassAvoid.lean",
+        "formal/FrontierResearch/PassProduct.lean",
+        "formal/FrontierResearch/PassDescent.lean",
+        "results/passage.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/passage.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "Exact weak head period two suffices to test finite avoidance",
+      "path": "research/claims/C054.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "depends_on": [
+        "A026",
+        "C038",
+        "C040",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PassCycle.lean",
+        "formal/FrontierResearch/PassRead.lean",
+        "formal/FrontierResearch/PassCriterion.lean",
+        "formal/FrontierResearch/PassControls.lean",
+        "results/passage.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/passage.md"
+      ]
+    },
+    {
+      "id": "A027",
+      "title": "A common position on nonrepeating weak head paths",
+      "path": "research/approaches/A027.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "depends_on": [
+        "C045",
+        "C046",
+        "C048",
+        "C051"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayAvoid.lean",
+        "formal/FrontierResearch/DelayCommon.lean",
+        "formal/FrontierResearch/DelayCore.lean",
+        "formal/FrontierResearch/DelayDrift.lean",
+        "formal/FrontierResearch/DelayFixed.lean",
+        "formal/FrontierResearch/DelayForm.lean",
+        "formal/FrontierResearch/DelayLimit.lean",
+        "formal/FrontierResearch/DelayOrbits.lean",
+        "formal/FrontierResearch/DelayRange.lean",
+        "formal/FrontierResearch/DelayShape.lean",
+        "results/delay.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/delay.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "Infinitely many fixed predecessors on a nonrepeating weak head path",
+      "path": "research/claims/C055.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "depends_on": [
+        "A027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayCore.lean",
+        "formal/FrontierResearch/DelayFixed.lean",
+        "formal/FrontierResearch/DelayDrift.lean",
+        "formal/FrontierResearch/DelayShape.lean",
+        "formal/FrontierResearch/DelayForm.lean",
+        "formal/FrontierResearch/DelayCommon.lean",
+        "results/delay.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/delay.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "A detour from the fixed predecessors",
+      "path": "research/claims/C056.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "depends_on": [
+        "A027",
+        "C046",
+        "C055"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayDrift.lean",
+        "formal/FrontierResearch/DelayAvoid.lean",
+        "results/delay.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/delay.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "Bounded orbit distance is not necessary for finite avoidance",
+      "path": "research/claims/C057.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "depends_on": [
+        "A027",
+        "C048",
+        "C055",
+        "C056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayOrbits.lean",
+        "formal/FrontierResearch/DelayRange.lean",
+        "formal/FrontierResearch/DelayLimit.lean",
+        "results/delay.json",
+        "results/passage-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/delay.md"
       ]
     }
   ]
