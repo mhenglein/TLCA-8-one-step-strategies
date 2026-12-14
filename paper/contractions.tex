@@ -4256,10 +4256,217 @@ would suffice for \eqref{eq:join} by \cref{thm:escape}. A disjoint
 infinite pair would refute global (E) and leave the strategy
 question open.
 
+\section{Removing one size-increasing contraction}\label{sec:separator}
+
+Instead of deleting a finite set of terms at once, raise a lower
+bound on size by one node at a time. To pass from $n$ to $n+1$,
+we can first remove the exits from size $n$, one by one. At each
+removal it suffices to study a \emph{directed} path that used the
+missing step. We need only test targets
+with infinitely many returns above the bound.
+
+\begin{definition}\label{def:separator}
+Count each variable, abstraction and application as one node. Fix
+$n\ge0$. Let $D$ be any finite set of ordered pairs $(a,b)$ with
+$a$ closed, $a\to b$ and $|a|=n<|b|$. Write $x\leadsto y$ for a
+path of ordinary contractions, possibly empty, with every vertex of
+size at least $n$ and no step in $D$. Deleting a pair removes all
+steps with those endpoints.
+
+Call $s$ \emph{large at $n$} if it is closed, periodic, has more
+than $n$ nodes and there are infinitely many distinct periodic $v$
+such that
+\[
+                    s\red v\red s
+\]
+with every vertex strictly above size $n$. The intermediate vertices
+need not be periodic. These paths automatically avoid the steps in $D$.
+\end{definition}
+
+\begin{theorem}\label{thm:separator}
+Global \emph{(E)} is equivalent to the following test. For every
+$n,D$ as in \cref{def:separator}, every $(a,b)\in D$ and every
+$s,t$ large at $n$, suppose
+\begin{equation}\label{eq:separator}
+     s\leadsto a,\qquad b\leadsto t,\qquad a\not\leadsto b .
+\end{equation}
+Then infinitely many distinct periodic $u$ satisfy both $u\leadsto s$
+and $u\leadsto t$.
+\end{theorem}
+
+\begin{proof}
+Let $F_n$ be the finite set of closed terms of size at most $n$,
+up to renaming bound variables. Every periodic term convertible to
+a closed term is closed. Indeed it returns from a common reduct,
+which is closed. In particular all paths from such periodic terms
+stay closed.
+
+Assume global (E). Restoring the missing step gives $s\red t$.
+Both $P_{F_n}(s)$ and $P_{F_n}(t)$ are infinite by largeness.
+By \cref{thm:sources} infinitely many periodic terms reach both
+targets avoiding $F_n$. These paths stay strictly above $n$, as
+required.
+
+Conversely assume the test. Fix a class as in \cref{cor:origins}.
+For each $n$, all but finitely many periodic terms of this class
+are large at $n$. Indeed apply \cref{lem:origins} to $F_n$.
+Any two periodic terms served by the same active origin can reach
+one another via that origin avoiding $F_n$, and each active origin
+serves infinitely many of them.
+
+We maintain the assertion that any two terms large at $n$ in this
+class have infinitely many common periodic predecessors by permitted
+paths. For $n=0$ and $D=\varnothing$ this follows from recurrence
+and confluence. Every periodic term in the class can reach both targets.
+
+\emph{Remove one more step.}
+First consider large $s,t$ with a permitted path from $s$ to $t$
+before deleting $a\to b$. In what follows $\leadsto$ refers to
+paths \emph{after} deletion. If $s\leadsto t$, infinitely many
+periodic terms reach $s$ strictly above $n$ and hence reach both.
+Otherwise split the old path just before the first use of the step
+and just after the last. This gives $s\leadsto a$ and $b\leadsto t$.
+If $a\leadsto b$, composition would give $s\leadsto t$. Thus
+\eqref{eq:separator} holds and the test gives the same conclusion.
+
+For arbitrary large $s,t$ choose a large common predecessor $u$
+before deletion, using the assertion and the finite exception set.
+Apply the directed argument to the old path from $u$ to $s$.
+Among the resulting infinitely many periodic predecessors choose a
+large $v$ with $v\leadsto u$ and $v\leadsto s$. Before deletion
+$v$ could still reach $t$ via $u$. Apply the directed argument
+again, now from $v$ to $t$. All the resulting predecessors reach
+$s$ via $v$. This proves the assertion after deletion.
+
+\emph{Raise the bound.}
+There are finitely many closed terms of size $n$, each with
+finitely many steps. Delete all their steps to larger terms.
+A permitted path from a closed term to a target above $n$ can
+no longer touch size $n$, since it could never leave that size
+upwards. Largeness at $n+1$ implies largeness at $n$. We therefore
+have the assertion at $n+1$ with no steps deleted.
+
+Finally fix any finite $F$ and two active origins for $F$. Choose
+$n$ larger than the sizes of all terms in $F$. Each origin serves
+some term large at $n$. Take a common periodic predecessor of these
+two terms at level $n$ with no step deleted. Its paths miss $F$.
+Append the returns to the two origins and apply \cref{cor:origins}.
+\end{proof}
+
+\subsection{When erasure gives a detour}
+
+If $x$ occurs free $k$ times in $M$, the signed change in size
+when contracting $(\lambda x.M)\,A$ in any context is
+\[
+    |M[A/x]|-|(\lambda x.M)\,A|=(k-1)(|A|-1)-3 .
+\]
+Indeed each substituted occurrence adds $|A|-1$ nodes. Hence the
+missing step duplicates an argument of at least two nodes. A loss
+of more than three nodes forces an \emph{erasure}, a contraction
+with $k=0$.
+
+\begin{corollary}\label{cor:entry}
+The equivalence in \cref{thm:separator} still holds if the test
+is restricted to instances satisfying this further condition.
+For every $s\leadsto u$ with $u\to a$, at least one of the following
+holds.
+\begin{enumerate}
+\item $|u|\le n+3$ and no erasure takes $u$ to $a$.
+\item The triple $u,a,b$ has the following form in a common
+one-hole context $C$, where $q$ is fresh.
+\begin{equation}\label{eq:exposed}
+ C[((\lambda q.\lambda x.M)\,W)\,A]
+   \to C[(\lambda x.M)\,A]\to C[M[A/x]] .
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Suppose an erasure takes $u$ to $a$. Unless \eqref{eq:exposed}
+holds we can perform one contraction first and then only erasures,
+\[
+                   u\to v\to_{\rm erase}^{*} b .
+\]
+To see this, write the erased redex as $(\lambda q.Z)\,W$ with
+$q$ fresh. Strip the common outer context of the two steps, allowing
+abstractions. Disjoint steps commute. A contraction in the surviving
+$Z$ can be done under $\lambda q$ before the erasure, renaming
+bound variables as needed. If the second contraction surrounds the
+erasure, consider its application. An erasure in the body of the
+function remains an erasure after substitution, by freshness.
+For an erasure in the argument, erase the residual in every copy
+after substitution, possibly none. This follows by induction on the
+body, renaming under binders and treating both children of each
+application in turn. The remaining case is that the erasure itself
+reveals the function abstraction. This gives \eqref{eq:exposed}.
+
+Now $|u|>n$ and the erasures starting at $v$ strictly decrease size
+down to $|b|>n$. Thus the whole detour is permitted. If the further
+condition fails, the size formula guarantees such an erasure without
+\eqref{eq:exposed}. We obtain $s\leadsto u\leadsto b\leadsto t$,
+so largeness of $s$ supplies infinitely many common predecessors.
+In all other cases use the restricted test. The forward implication
+follows by restriction.
+\end{proof}
+
+\begin{example}\label{ex:two-copies}
+Take $h=3$ in \cref{prop:forced}, $A=B_2$ of size $29$, $I=\lambda x.x$,
+$H=(\lambda q.A)\,I$ and $\Delta=\lambda v.v\,v$. Instead of erasing
+first to reach $\Delta\,A$ of size $34$, take
+\[
+   \Delta\,H\to H\,H\to A\,H\to A\,A .
+\]
+The sizes are $38,67,63,59$. Both copies can be erased above the bound.
+\end{example}
+
+\begin{example}\label{ex:separator}
+Still with $h=3$, let $n=35$ and delete just
+\[
+          a=B_2\,K\to e(B_0)\,K=b .
+\]
+Take $s=t_{2,0}$ and $t=b=t_{1,0}$. The sizes of $a,b,s$ are
+$35,74,79$. The deleted step is the only step out of $a$.
+Peel a layer from $s$ to reach $b$, then peel again and follow
+$B_0\,K\to B_1\,K\to a$. The path from $b$ to $t$ is empty.
+
+All $t_{j,0}$ with $j\ge1$ can reach one another strictly above
+$35$. To add a layer, advance $B_0$ through $B_1,B_2$ inside at
+least one layer. The three bases have sizes $63,46,29$, each
+layer adds five nodes and application to $K$ adds six. To remove
+a layer keep the base $B_0$ intact. Thus both targets are large
+and the stacks themselves supply infinitely many common predecessors.
+
+The further condition also holds. Inspect the three forms of
+reducts in \cref{prop:forced}. Only $B_1\,K$ can advance the base
+to give $a$, and this erasure reveals the function as in
+\eqref{eq:exposed}. A peeling step from a layer gives $Q_0(X)$,
+and its next outer step gives $P(X)$. Only $P(B_2)$ can finish
+a peel at $a$. It has size $38$ and the final step uses its
+argument once.
+\end{example}
+
+\begin{example}\label{ex:finite-separator}
+The infinitude requirement in largeness cannot be replaced by
+nonemptiness. Use the six phases of \cref{prop:scores} with sizes
+$70,85,64,61,58,73$ in order. At $n=70$ delete $T_0\to T_1$
+and take $s=T_5$, $t=T_1$. Each phase has just one contraction.
+Only $T_5\to T_0$ survives among the phases. It uses its argument
+once, so the further condition holds. Each target has itself as
+a return above $70$. Yet no periodic term reaches both targets
+by permitted paths. Any periodic predecessor of $T_1$ must itself
+lie on the cycle by recurrence.
+\end{example}
+
+The restricted test remains open. The detour settles an erasing
+approach that does not expose the function. It leaves the two
+kinds of final steps in \cref{ex:separator}. A proof of the test
+would give \eqref{eq:join} by \cref{thm:escape}. Failure would
+refute global (E) alone.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the thirty principal theorems and the indicated examples.
+Lean checks the thirty-one principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -4268,7 +4475,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/sources.json}{recorded replay} extends the checks for
+The \repo{results/separator.json}{recorded replay} extends the checks for
+\repo{results/sources.json}{periodic predecessors},
 \repo{results/balls.json}{parallel balls},
 \repo{results/components.json}{recurrent components},
 \repo{results/sides.json}{access by components},
@@ -4289,7 +4497,7 @@ The \repo{results/sources.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1685 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1750 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5169,6 +5377,40 @@ For \cref{ex:sources} see
 \lean{SourcesExamples}{45}{Four phases},
 \lean{SourcesExamples}{76}{Singletons} and
 \lean{SourcesExamples}{87}{Disjointness}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{d198eb3e133322c3ab734a1eb9a17979519aa0a4}
+\paragraph{Size and erasure.}
+For \cref{sec:separator} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{d198eb3}}.
+The \lean{SeparatorStep}{24}{path predicate} checks each source.
+In \lean{SeparatorStep}{36}{the test} every destination already
+satisfies the size bound. In the \lean{SeparatorEntry}{31}{additional
+condition} a final source below $n$ would satisfy the first alternative
+automatically, since an erasure strictly reduces size.
+See \lean{SeparatorStep}{27}{Largeness},
+\lean{SeparatorLarge}{41}{Necessity},
+\lean{SeparatorLarge}{49}{Finite exceptions},
+\lean{SeparatorStep}{71}{Directed paths},
+\lean{SeparatorRemove}{26}{One removal},
+\lean{SeparatorLevel}{23}{No exit},
+\lean{SeparatorLevel}{40}{Induction on size} and
+\lean{SeparatorCriterion}{40}{Equivalence}.
+For \cref{cor:entry} see
+\lean{SeparatorSize}{34}{Size change},
+\lean{SeparatorSize}{50}{Duplication},
+\lean{SeparatorErase}{56}{Forced erasure},
+\lean{SeparatorLift}{47}{Exposure},
+\lean{SeparatorLift}{62}{Transport},
+\lean{SeparatorEntry}{24}{Detour},
+\lean{SeparatorEntry}{53}{Restricted equivalence} and
+\lean{SeparatorEntry}{57}{Conditional strategy}.
+The examples use \lean{SeparatorAccess}{87}{Two copies},
+\lean{SeparatorExample}{87}{Infinite returns},
+\lean{SeparatorAccess}{61}{Possible last steps},
+\lean{SeparatorFinite}{60}{Six phases} and
+\lean{SeparatorAccess}{100}{Final approach}.
 \endgroup
 
 \subsection{Supporting records}
