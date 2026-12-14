@@ -50,7 +50,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Recurrent components
 
-[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../output/pdf/contractions.pdf#page=61) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
+[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../output/pdf/contractions.pdf#page=63) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
 
 * [DirectedBeta.uniform](FrontierResearch/DirectedBeta.lean) excludes failures in classes with no nontrivial recurrent component. [StrictSchedule.runRule](FrontierResearch/StrictProgram.lean) allows an additional certified condition on tables. The old theorem remains a corollary.
 * [ProtectBeta.numerical](FrontierResearch/ProtectBeta.lean) takes any total recursive binary radius. Its output is a single total recursive cofinal contraction strategy with a precisely bounded guarantee. The theorems `bounded` and `fourControl` give positive controls.
@@ -59,15 +59,15 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Equivalent form of the open question
 
-[Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../output/pdf/contractions.pdf#page=67) and [combined verification](../results/forks.json).
+[Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../output/pdf/contractions.pdf#page=69) and [combined verification](../results/forks.json).
 
 ## Closed terms and changing steps
 
-[Proper.equivalence](FrontierResearch/ProperJoin.lean) proves `ProtectBeta.Goal ↔ Proper.Restricted`. See the [exact input conditions](FrontierResearch/ProperRule.lean), [handling of erasure](FrontierResearch/ProperLift.lean) and [proof](../output/pdf/contractions.pdf#page=64). [Proper.numerical](FrontierResearch/ProperBound.lean) sharpens the guarantee in C017. [Proper.against and Proper.far](FrontierResearch/ProperLimits.lean) show that the C018 obstruction survives. The [two-term cycle and scope controls](FrontierResearch/ProperExamples.lean) require no assumed solution. See the [combined replay](../results/proper-forks.json).
+[Proper.equivalence](FrontierResearch/ProperJoin.lean) proves `ProtectBeta.Goal ↔ Proper.Restricted`. See the [exact input conditions](FrontierResearch/ProperRule.lean), [handling of erasure](FrontierResearch/ProperLift.lean) and [proof](../output/pdf/contractions.pdf#page=66). [Proper.numerical](FrontierResearch/ProperBound.lean) sharpens the guarantee in C017. [Proper.against and Proper.far](FrontierResearch/ProperLimits.lean) show that the C018 obstruction survives. The [two-term cycle and scope controls](FrontierResearch/ProperExamples.lean) require no assumed solution. See the [combined replay](../results/proper-forks.json).
 
 ## A counter inside a term
 
-[Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../output/pdf/contractions.pdf#page=69) and [combined replay](../results/clock.json).
+[Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../output/pdf/contractions.pdf#page=71) and [combined replay](../results/clock.json).
 
 ## Complete developments
 
@@ -174,3 +174,9 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 [Theorem 26.5](../output/pdf/contractions.pdf#page=55) combines [Component.hits](FrontierResearch/ComponentHits.lean#L38) and [Component.obstruction](FrontierResearch/ComponentObstruction.lean#L43). The [supply lemma](FrontierResearch/ComponentSupply.lean#L22) chooses a new returning application below both given inputs. [Two successive choices](FrontierResearch/ComponentHits.lean#L23) suffice if either component has a reduct from which its projection is unreachable.
 
 [Divided](FrontierResearch/ComponentFamilies.lean#L22) requires two infinite families of recurrent terms with both directions of access excluded. [Enclosed](FrontierResearch/ComponentFamilies.lean#L26) requires at least one recurrent term and puts all of them for that component class in the finite projection. See [the worked control](FrontierResearch/ComponentExample.lean#L60), [review](../reviews/components.md) and [replay](../results/components.json). No existence of a separated pair is claimed.
+
+## Parallel balls
+
+[Theorem 26.8](../output/pdf/contractions.pdf#page=56) gives [Balls.necessary](FrontierResearch/BallsLarge.lean#L54). Its [two families](FrontierResearch/BallsLarge.lean#L50) must each contain [arbitrarily large balls](FrontierResearch/BallsLarge.lean#L20). For every fixed radius and finite list, [choose a centre](FrontierResearch/BallsCenter.lean#L24) first, then test all endpoints with one component fixed.
+
+[Proposition 26.9](../output/pdf/contractions.pdf#page=57) proves [Tower.strict](FrontierResearch/BallsBoundary.lean#L132). The class of two alternating erasers has [two infinite families](FrontierResearch/BallsControl.lean#L82). Yet every recurrent term in it hits the deletion [within two developments](FrontierResearch/BallsBoundary.lean#L119). See [review](../reviews/balls.md) and [replay](../results/balls.json).

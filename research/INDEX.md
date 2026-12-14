@@ -144,11 +144,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A035: Reach an active application one component at a time](../research/approaches/A035.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 - [A036: Test separation by recurrence in each component class](../research/approaches/A036.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
+
+- [A037: Test whether whole parallel balls distinguish the two infinite families](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 ## Claims
 
@@ -454,11 +458,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C076: For each active application one side works for all matching inputs](../research/claims/C076.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 - [C077: Separated matching origins confine the same component](../research/claims/C077.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 - [C078: A forced suffix can make only the right side work](../research/claims/C078.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -466,11 +470,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C079: Separated matching applications force finite and infinite sets of recurrent terms on opposite sides](../research/claims/C079.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 - [C080: The two-layer origin passes the pair test against every matching active application](../research/claims/C080.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Use the forced example to rule out any argument from failure of just one side to separation.
+
+- [C081: Two infinite incomparable recurrent families can survive a finite deletion without a ball of radius two](../research/claims/C081.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use the example to test failure of approaches based only on two infinite sets. See C082.
+
+- [C082: Separation of matching active applications requires arbitrarily large parallel balls in both families](../research/claims/C082.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
 ## Experiments
 
@@ -500,4 +512,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+  - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.

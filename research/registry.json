@@ -594,7 +594,9 @@
         "C077",
         "C078",
         "C079",
-        "C080"
+        "C080",
+        "C081",
+        "C082"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -716,7 +718,14 @@
         "formal/FrontierResearch/ComponentObstruction.lean",
         "formal/FrontierResearch/ComponentExample.lean",
         "results/components.json",
-        "results/components-paper.json"
+        "results/components-paper.json",
+        "formal/FrontierResearch/BallsTower.lean",
+        "formal/FrontierResearch/BallsControl.lean",
+        "formal/FrontierResearch/BallsCenter.lean",
+        "formal/FrontierResearch/BallsLarge.lean",
+        "formal/FrontierResearch/BallsBoundary.lean",
+        "results/balls.json",
+        "results/balls-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -745,7 +754,8 @@
         "reviews/names.md",
         "reviews/transient.md",
         "reviews/sides.md",
-        "reviews/components.md"
+        "reviews/components.md",
+        "reviews/balls.md"
       ]
     },
     {
@@ -1781,7 +1791,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "A018",
         "C038",
@@ -1817,7 +1827,9 @@
         "C077",
         "C078",
         "C079",
-        "C080"
+        "C080",
+        "C081",
+        "C082"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1886,7 +1898,14 @@
         "formal/FrontierResearch/ComponentObstruction.lean",
         "formal/FrontierResearch/ComponentExample.lean",
         "results/components.json",
-        "results/components-paper.json"
+        "results/components-paper.json",
+        "formal/FrontierResearch/BallsTower.lean",
+        "formal/FrontierResearch/BallsControl.lean",
+        "formal/FrontierResearch/BallsCenter.lean",
+        "formal/FrontierResearch/BallsLarge.lean",
+        "formal/FrontierResearch/BallsBoundary.lean",
+        "results/balls.json",
+        "results/balls-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1900,7 +1919,8 @@
         "reviews/trap.md",
         "reviews/origins.md",
         "reviews/sides.md",
-        "reviews/components.md"
+        "reviews/components.md",
+        "reviews/balls.md"
       ]
     },
     {
@@ -3401,7 +3421,7 @@
       "path": "research/approaches/A035.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "C064",
         "C066",
@@ -3428,7 +3448,7 @@
       "path": "research/claims/C076.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "A035",
         "C063"
@@ -3455,7 +3475,7 @@
       "path": "research/claims/C077.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "A035",
         "C076"
@@ -3503,7 +3523,7 @@
       "path": "research/approaches/A036.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "C076",
         "C077",
@@ -3530,7 +3550,7 @@
       "path": "research/claims/C079.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "next_step": "See C081 for two infinite sets and C082 for a stronger necessary condition. Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
       "depends_on": [
         "A036",
         "C077",
@@ -3576,6 +3596,86 @@
       ],
       "reviews": [
         "reviews/components.md"
+      ]
+    },
+    {
+      "id": "A037",
+      "title": "Test whether whole parallel balls distinguish the two infinite families",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
+      "depends_on": [
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BallsTower.lean",
+        "formal/FrontierResearch/BallsControl.lean",
+        "formal/FrontierResearch/BallsCenter.lean",
+        "formal/FrontierResearch/BallsLarge.lean",
+        "formal/FrontierResearch/BallsBoundary.lean",
+        "results/balls.json",
+        "results/balls-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/balls.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "Two infinite incomparable recurrent families can survive a finite deletion without a ball of radius two",
+      "path": "research/claims/C081.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use the example to test failure of approaches based only on two infinite sets. See C082.",
+      "depends_on": [
+        "A037",
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/BallsTower.lean",
+        "formal/FrontierResearch/BallsControl.lean",
+        "formal/FrontierResearch/BallsCenter.lean",
+        "formal/FrontierResearch/BallsLarge.lean",
+        "formal/FrontierResearch/BallsBoundary.lean",
+        "results/balls.json",
+        "results/balls-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/balls.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Separation of matching active applications requires arbitrarily large parallel balls in both families",
+      "path": "research/claims/C082.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.",
+      "depends_on": [
+        "A037",
+        "C079",
+        "C077"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/ComponentObstruction.lean",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/BallsCenter.lean",
+        "formal/FrontierResearch/BallsLarge.lean",
+        "results/balls.json",
+        "results/balls-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/balls.md"
       ]
     }
   ]
