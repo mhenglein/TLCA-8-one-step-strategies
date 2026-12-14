@@ -3137,8 +3137,8 @@ active origins serving all but finitely many terms of $T$ between them.
 
 \begin{proof}
 Take $L$ as in \cref{def:round} and put $J=L\cup B(F)$.
-The finite union of balls $B(F)$ from \cref{sec:ends} contains
-$F$ and every parallel reduct of a member of $F$.
+The finite union $B(F)=\bigcup_{f\in F} B(f)$ from \cref{sec:ends}
+contains $F$ and every parallel reduct of a member of $F$.
 Discard the finitely many periodic terms whose
 development cycles meet $J$. Indeed a cycle meeting $J$ is the
 orbit of one of its members in $J$.
@@ -3174,10 +3174,10 @@ Thus $z$ serves $t$.
 
 Only finitely many $z$ can occur. In \eqref{eq:seen} there are
 finitely many choices of $v$. The weak head path from $z$ still
-visits $J$, since the prefix from $a$ avoided $J$. On the path
-from a fixed $v$, either only finitely many distinct terms occur,
-or none repeats and only finitely many positions can still visit
-$J$. This gives a single finite list, independent of $t$.
+visits $J$, since the prefix from $a$ avoided $J$. By determinism,
+$z$ lies on the unique trajectory from $v$. Either only finitely
+many distinct terms occur on it, or none repeats and only finitely
+many positions can still visit $J$. This gives a single finite list, independent of $t$.
 Each inactive entry serves only finitely many targets. Omit these
 entries and add their targets to the exceptions.
 \end{proof}
@@ -3296,17 +3296,34 @@ For the trap, every reduct of $f$ is $X\,K$, $Q_j(X)$ or $P(X)$
 where $X=e^n(B_i)$ with $n\ge0$. Indeed $K$ is normal and the only
 steps besides the indicated outer steps advance the base inside
 a stack. Weak head steps remove the layers, then proceed from
-$B_i\,K$ to $f$ in $h-i$ steps. Recurrence of each periodic start
-makes it a reduct of $f$. This proves the trap assertion.
+$B_i\,K$ to $f$ in $h-i$ steps. For any periodic $t$ in the class,
+confluence gives a common reduct of $f$ and $t$. Recurrence of $t$
+takes this reduct back to $t$. Thus $t$ and all its reducts have
+the displayed forms. This proves the trap assertion.
 
 Finally let $N$ exceed all sizes in a finite deletion. From
 $t_{N+1,0}$ build any desired stack $X$ in place of the innermost
 $B_0$, then remove the $N+1$ outer layers. To reach $Q_j(X)$ or
 $P(X)$, build $e(X)$ instead and remove the last layer only in part.
 If $X$ has size at least $N$, the old layers protect the growth
-and $X$ protects the rest of the path. Only finitely many displayed
-forms have smaller stacks, proving (E).
+and $X$ protects the rest of the path. Every periodic target has
+one of these forms. There are only finitely many stacks of size
+below $N$, since $i<h$ and each layer adds nodes. Each has only
+$h$ possible surrounding forms. Taking all of these as exceptions
+proves (E).
 \end{proof}
+
+\begin{example}\label{ex:threepeel}
+For $h=3$, $K=\lambda s v.v\,s$ and $e(X)=\lambda y.y\,y\,X$.
+The path from $t_{1,1}$ is
+\[
+ e(B_1)\,K\to_h K\,K\,B_1\to_h(\lambda v.v\,K)\,B_1
+ \to_h B_1\,K\to_h B_2\,K\to_h e(B_0)\,K .
+\]
+The last two steps are forced. At the first term one can instead
+reduce $B_1$ inside the layer, reaching $e(e(B_0))\,K$ in two
+steps without visiting $f$.
+\end{example}
 
 The class may depend on $h$. These examples leave open whether
 the two active origins in \cref{cor:origins} always admit a common
@@ -3994,6 +4011,10 @@ For \cref{thm:pairtest,cor:origins,ex:origins}, see
 \lean{OriginsExample}{55}{Active family} and
 \lean{OriginsExample}{63}{Control}.
 
+In a return path both $z$ and $t$ are explicitly outside $F$.
+The phase is the source of a weak head step or equals $z$.
+In the pair test both endpoints are active, hence outside $F$.
+
 For \cref{prop:forced}, Lean uses $m=h-3$ and denotes $B_i$ by
 \texttt{U} with second argument $h-1-i$. The layer count for
 \texttt{point} is one more than its second argument.
@@ -4012,6 +4033,9 @@ See \lean{ForcedSpine}{39}{Only contraction},
 \lean{ForcedSuffix}{49}{Length},
 \lean{ForcedSuffix}{77}{Approach} and
 \lean{ForcedExample}{16}{Combined statement}.
+The formal uniqueness claim concerns the resulting term.
+The positions and the instance in \cref{ex:threepeel} are read
+directly from the syntax.
 \endgroup
 
 \subsection{Supporting records}
