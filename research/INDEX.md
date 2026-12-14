@@ -144,7 +144,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A035: Reach an active application one component at a time](../research/approaches/A035.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+
+- [A036: Test separation by recurrence in each component class](../research/approaches/A036.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
 
 ## Claims
 
@@ -450,15 +454,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C076: For each active application one side works for all matching inputs](../research/claims/C076.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
 
 - [C077: Separated matching origins confine the same component](../research/claims/C077.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+  - Next: See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
 
 - [C078: A forced suffix can make only the right side work](../research/claims/C078.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Check any stronger access claim against the two-layer example. Failure of one side does not imply separation.
+
+- [C079: Separated matching applications force finite and infinite sets of recurrent terms on opposite sides](../research/claims/C079.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.
+
+- [C080: The two-layer origin passes the pair test against every matching active application](../research/claims/C080.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Use the forced example to rule out any argument from failure of just one side to separation.
 
 ## Experiments
 
@@ -488,4 +500,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.
+  - Next: Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.

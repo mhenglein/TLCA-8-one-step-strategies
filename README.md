@@ -43,12 +43,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 [Section 26](output/pdf/contractions.pdf#page=53) proves a partial result for the pair test. Suppose two applications have separately convertible left and right parts. For an active target, [one side suffices](research/claims/C076.md). If the starting part on that side is absent from the corresponding positions in the forbidden set, the start can reach the target. [The side can matter](research/claims/C078.md).
 
+[Theorem 26.5](output/pdf/contractions.pdf#page=55) rules out many potential counterexamples to this pair test. A term is recurrent if every reduct can return to it. For two matching active applications to fail the test, one component class must have finitely many recurrent terms. The other must have [two infinite families that cannot reach each other](research/claims/C079.md) after a finite deletion.
+
 **What remains.** Construct [this list](research/claims/C073.md), prove the [pair condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/sides.json) · [Paper checks](results/sides-paper.json) · [Section 26 review](reviews/sides.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/components.json) · [Paper checks](results/components-paper.json) · [Section 26 reviews](reviews/sides.md) and [recurrence](reviews/components.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

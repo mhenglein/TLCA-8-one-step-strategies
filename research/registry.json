@@ -592,7 +592,9 @@
         "C075",
         "C076",
         "C077",
-        "C078"
+        "C078",
+        "C079",
+        "C080"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -707,7 +709,14 @@
         "formal/FrontierResearch/SidesSeparation.lean",
         "formal/FrontierResearch/SidesExample.lean",
         "results/sides.json",
-        "results/sides-paper.json"
+        "results/sides-paper.json",
+        "formal/FrontierResearch/ComponentSupply.lean",
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/ComponentObstruction.lean",
+        "formal/FrontierResearch/ComponentExample.lean",
+        "results/components.json",
+        "results/components-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -735,7 +744,8 @@
         "reviews/anchors.md",
         "reviews/names.md",
         "reviews/transient.md",
-        "reviews/sides.md"
+        "reviews/sides.md",
+        "reviews/components.md"
       ]
     },
     {
@@ -1771,7 +1781,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
       "depends_on": [
         "A018",
         "C038",
@@ -1805,7 +1815,9 @@
         "C066",
         "C076",
         "C077",
-        "C078"
+        "C078",
+        "C079",
+        "C080"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1867,7 +1879,14 @@
         "formal/FrontierResearch/SidesSeparation.lean",
         "formal/FrontierResearch/SidesExample.lean",
         "results/sides.json",
-        "results/sides-paper.json"
+        "results/sides-paper.json",
+        "formal/FrontierResearch/ComponentSupply.lean",
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/ComponentObstruction.lean",
+        "formal/FrontierResearch/ComponentExample.lean",
+        "results/components.json",
+        "results/components-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1880,7 +1899,8 @@
         "reviews/delay.md",
         "reviews/trap.md",
         "reviews/origins.md",
-        "reviews/sides.md"
+        "reviews/sides.md",
+        "reviews/components.md"
       ]
     },
     {
@@ -3381,7 +3401,7 @@
       "path": "research/approaches/A035.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
       "depends_on": [
         "C064",
         "C066",
@@ -3408,7 +3428,7 @@
       "path": "research/claims/C076.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
       "depends_on": [
         "A035",
         "C063"
@@ -3435,7 +3455,7 @@
       "path": "research/claims/C077.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can two active applications with matching components remain separated when one component is confined as in C077? Distinct component classes also remain open.",
+      "next_step": "See C079 for a necessary condition. Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
       "depends_on": [
         "A035",
         "C076"
@@ -3475,6 +3495,87 @@
       ],
       "reviews": [
         "reviews/sides.md"
+      ]
+    },
+    {
+      "id": "A036",
+      "title": "Test separation by recurrence in each component class",
+      "path": "research/approaches/A036.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "depends_on": [
+        "C076",
+        "C077",
+        "C078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ComponentSupply.lean",
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/ComponentObstruction.lean",
+        "formal/FrontierResearch/ComponentExample.lean",
+        "results/components.json",
+        "results/components-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/components.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "Separated matching applications force finite and infinite sets of recurrent terms on opposite sides",
+      "path": "research/claims/C079.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an infinite recurrent component contain two infinite families as in C079 after a finite deletion? The origins might also have different component classes.",
+      "depends_on": [
+        "A036",
+        "C077",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProtectReach.lean",
+        "formal/FrontierResearch/DirectedReturn.lean",
+        "formal/FrontierResearch/SidesProject.lean",
+        "formal/FrontierResearch/ComponentSupply.lean",
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentFamilies.lean",
+        "formal/FrontierResearch/ComponentObstruction.lean",
+        "results/components.json",
+        "results/components-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/components.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "The two-layer origin passes the pair test against every matching active application",
+      "path": "research/claims/C080.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Use the forced example to rule out any argument from failure of just one side to separation.",
+      "depends_on": [
+        "A036",
+        "C078",
+        "C079"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SidesExample.lean",
+        "formal/FrontierResearch/ComponentHits.lean",
+        "formal/FrontierResearch/ComponentExample.lean",
+        "results/components.json",
+        "results/components-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/components.md"
       ]
     }
   ]
