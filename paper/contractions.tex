@@ -4606,10 +4606,176 @@ peel one layer and stop. Continuing past $b$ can leave no way back.
 Thus no fixed number of final steps always suffices for this repair.
 It leaves the restricted test and \eqref{eq:join} open.
 
+\section{One parallel round from the deleted terms}\label{sec:boundary}
+
+How far from a finite deletion must one look for the two targets
+in \cref{thm:sources}? One parallel step suffices if we also require
+infinitely many returns. The key is to reverse an edge entering a
+cycle that stays clear of the deletion, even when the cycle we leave
+does not.
+
+For a finite set $F$ put
+\[
+   J(F)=\{y:\text{some }x\in F\text{ satisfies }x\Rightarrow y\}.
+\]
+This includes $F$ by reflexivity. One total recursive program lists
+$J(F)$, allowing repetitions. Recurse on the syntax of each input.
+Keep a variable, descend under a binder and combine the two lists at
+an application. For an original redex $(\lambda x.M)N$, also list
+$M'[N'/x]$ for every $M\Rightarrow M'$ and $N\Rightarrow N'$.
+These are exactly the parallel rules. The list code for the empty
+list is zero and every positive code unpairs after subtracting one,
+with a smaller tail code. Thus the program covers every numerical input.
+
+Write $x\leadsto_F y$ for an ordinary contraction path, possibly empty,
+avoiding $F$ including both endpoints. Write $x\sim_F y$ if such paths
+exist in both directions. Intermediate terms need not be periodic.
+Fix a conversion class $C$. Call $v$ \emph{eligible} for $F$ in $C$
+if $v$ is periodic, belongs to $C\cap J(F)$ and satisfies $v\sim_F t$
+for infinitely many distinct periodic $t$. In particular $v\notin F$.
+
+\begin{theorem}\label{thm:boundary}
+If $C$ has infinitely many periodic terms, the following are equivalent.
+\begin{enumerate}
+\item $C$ satisfies \emph{(E)} of \cref{def:escape}.
+\item For every finite $F$ for which $C\cap J(F)$ contains a periodic
+term, some eligible $s$ satisfies $s\leadsto_F t$ for every eligible $t$.
+\item For every finite $F$ and every two eligible terms $s,t$, there is
+a periodic $u$ with $u\leadsto_F s$ and $u\leadsto_F t$.
+\end{enumerate}
+In the second assertion one can require the same $s$ to reach
+every $z\in C$ with $P_F(z)$ infinite, even if $z$ is not periodic.
+In the third assertion $u$ need not be chosen in $J(F)$.
+\end{theorem}
+
+\subsection{Reversing a crossing}
+
+Call a periodic $y$ \emph{clear} if $d^i y\notin J(F)$ for every $i\ge0$.
+Only finitely many periodic terms fail this condition, since the finite
+set $J(F)$ meets only finitely many cycles of complete development.
+
+\begin{lemma}\label{lem:crossing}
+If $x\Rightarrow y$ with $x$ periodic and $y$ clear, then $x\sim_F y$.
+\end{lemma}
+\begin{proof}
+Consider any $a\Rightarrow b$. We can serialize the step so each
+intermediate $w$ satisfies $a\Rightarrow w$. We can also arrange that
+each $w$ satisfies $w\Rightarrow b$. For both statements use induction
+under binders and process the two parts of an application from left to
+right. For a selected root redex first process the body, then the
+argument and finally the root. A partial result before the last step
+keeps the root and uses only part of the original selection.
+The remaining work under the root and the root itself form one parallel
+step to the result. This order also works if the root erases or copies
+its argument. The endpoint cases follow by reflexivity and the given edge.
+
+Consequently $a\leadsto_F b$ if $b\notin J(F)$, by the second
+serialization. It also holds if $da\notin J(F)$, by the first.
+Indeed, a forbidden $w$ with $a\Rightarrow w$ would satisfy
+$w\Rightarrow da$ by the triangle.
+
+The first sufficient condition gives $x\leadsto_F y$. Choose any
+positive period $p$ of $x$. Develop $y$ through $p-1$ rounds, safe
+by clearness. Preservation of parallel reduction and the triangle give
+\[
+     d^{p-1}x\Rightarrow d^{p-1}y\Rightarrow d^p x=x .
+\]
+The last edge serializes safely by the second sufficient condition,
+since $d^p y\notin J(F)$. This proves the return without assuming
+that $p$ is a period of $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:boundarycover}
+If $C\cap J(F)$ contains no periodic term, all periodic terms of $C$
+communicate in both directions outside $F$. Otherwise, apart from
+finitely many exceptions, each periodic $t\in C$ satisfies $v\sim_F t$
+for some eligible $v$.
+\end{lemma}
+\begin{proof}
+By \cref{sec:path} any two periodic terms of $C$ are connected by
+a directed parallel path through periodic terms. In the first case
+every term on the path is clear, so apply \cref{lem:crossing} throughout.
+A clear term also communicates with itself and all its phases by
+following its cycle.
+
+In the second case take such a path from a periodic member of
+$C\cap J(F)$ to any clear $t\in C$. Let $x$ be its last term that
+is not clear and $y$ the next term. Choose $i$ with $v=d^i x\in J(F)$.
+Then $v\Rightarrow d^i y$ and $d^i y$ is clear. By \cref{lem:crossing},
+\[
+            v\sim_F d^i y\sim_F y\sim_F t .
+\]
+The last relation follows along the clear suffix. In particular $v$
+itself survives. For each of the finitely many periodic $v\in C\cap J(F)$
+discard its set of mutually reachable periodic terms if that set is
+finite. Together with the terms that are not clear this discards only
+finitely many terms. All remaining periodic terms have eligible
+representatives.
+\end{proof}
+
+\subsection{From two targets to all targets}
+
+\begin{proof}[Proof of \cref{thm:boundary}]
+Assume (E) and fix $F$ as in assertion 2. Let $D$ be the finite
+exception set of \cref{lem:boundarycover}. Apply (E) to $F\cup D$.
+Its periodic start lies outside $D$, so some eligible $s$ for $F$
+reaches it outside $F$. If $P_F(z)$ is infinite, choose a member
+outside the finite exceptions of this application of (E).
+Reach that member and continue to $z$. Only $F$ needs to be avoided
+on the final path. This gives the stronger assertion 2, since eligible
+terms have infinitely many periodic predecessors.
+
+Conversely assertion 2 gives (E) by following the chosen paths to
+eligible representatives and then to the terms they represent.
+If $C\cap J(F)$ has no periodic member, start at any periodic term
+and use the first case of \cref{lem:boundarycover}. Assertion 2 also
+implies assertion 3 directly.
+
+Assume assertion 3. Fix $F$ as in assertion 2. At least one eligible
+term exists by the cover and infinitude. Given two eligible terms
+$s,t$, we want an \emph{eligible} common predecessor. To prevent the
+common predecessor from being exceptional, put $F'=F\cup D$.
+As $J(F)\subseteq J(F')$, the second case of the cover applies again.
+Among the infinitely many periodic $w$ with $s\sim_F w$, choose
+one outside the new finite exception set. Its representative $s'$ for
+$F'$ reaches it outside $F'$, hence $s'\leadsto_F s$. Obtain $t'$
+in the same way.
+
+Apply assertion 3 at $F'$ to $s',t'$. The common periodic predecessor
+lies outside $D$, so the original cover supplies an eligible $v$ for
+$F$ reaching it outside $F$. Thus $v\leadsto_F s$ and $v\leadsto_F t$.
+Starting with one eligible term, combine it successively with each
+eligible term in the finite list $J(F)$. Each new start still reaches
+all earlier targets. The final start proves assertion 2.
+\end{proof}
+
+\begin{example}\label{ex:boundary}
+In \cref{prop:chain} take $F=\{P_0\}$. Only $P_0,P_1$ are periodic
+in $J(F)$. The first is deleted, so the second is the unique eligible
+term by (E) and \cref{thm:boundary}. Yet each ordinary successor of
+$P_0$ is nonperiodic. Contracting in the argument gives $K\,I$, in
+the body gives $H\,A_1$ and at the root gives $J\,A_2$, in the
+notation of that proof. Ordinary successors alone would miss the
+representative.
+
+In the second case of \cref{ex:sources}, take $F=\{H_0,H_1\}$.
+Both surviving $P_i$ lie in $J(F)$ since $dH_{1-i}=P_i$. Their
+periodic predecessor sets are disjoint singletons. This finite cycle
+shows why the test over \emph{all} classes cannot simply use every
+surviving periodic member of the list.
+\end{example}
+
+Eligibility already implies infinitely many periodic terms in the class.
+Thus assertion 3 over all classes would give \eqref{eq:join} by
+\cref{thm:escape}. The program computes the list. We have no decision procedure here
+for eligibility or for existence of a common predecessor.
+A counterexample to assertion 3 would refute (E) in that class.
+It would leave the strategy question open.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the thirty-one principal theorems and the indicated examples.
+Lean checks the thirty-two principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -4618,7 +4784,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/linear.json}{recorded replay} extends the checks for
+The \repo{results/boundary.json}{recorded replay} extends the checks for
+\repo{results/linear.json}{linear contractions},
 \repo{results/separator.json}{size and erasure},
 \repo{results/sources.json}{periodic predecessors},
 \repo{results/balls.json}{parallel balls},
@@ -4641,7 +4808,7 @@ The \repo{results/linear.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1818 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1863 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -5581,6 +5748,42 @@ For the last condition and the combined statement see
 \lean{LinearRelevant}{103}{Used binders},
 \lean{LinearExample}{50}{Every approach} and
 \lean{LinearExample}{60}{The family}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{f59b00afcb4b6191285cc2773fb10a6362318a98}
+\paragraph{One parallel round.}
+For \cref{thm:boundary} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{f59b00a}}.
+The \lean{BoundaryStep}{14}{list} has
+\lean{BoundaryStep}{21}{exact membership}.
+See \lean{BoundaryCode}{42}{Parallel outcomes},
+\lean{BoundaryCode}{64}{List program},
+\lean{BoundaryCode}{67}{Every input} and
+\lean{BoundaryCode}{80}{Totality}.
+For \cref{lem:crossing,lem:boundarycover} see
+\lean{BoundaryStep}{39}{Prefixes},
+\lean{BoundaryStep}{54}{Safe source},
+\lean{BoundaryStep}{60}{Safe target},
+\lean{BoundaryStep}{89}{Return},
+\lean{BoundaryStep}{98}{Rotation},
+\lean{BoundaryCover}{32}{Last crossing},
+\lean{BoundaryCover}{42}{No periodic intersection} and
+\lean{BoundaryCover}{70}{Finite exceptions}.
+The \lean{BoundaryPair}{13}{eligible terms} use
+\lean{BoundaryCover}{51}{infinitely many returns}.
+See \lean{BoundaryCriterion}{28}{Simultaneous choice},
+\lean{BoundaryCriterion}{53}{First equivalence},
+\lean{BoundaryPair}{15}{Pair condition},
+\lean{BoundaryPair}{26}{Enlargement},
+\lean{BoundaryPair}{40}{Combination},
+\lean{BoundaryPair}{51}{Finite collection},
+\lean{BoundaryPair}{74}{Second equivalence},
+\lean{BoundaryPair}{77}{All classes} and
+\lean{BoundaryPair}{86}{Conditional strategy}.
+The controls are \lean{BoundaryExamples}{18}{Identity chain},
+\lean{BoundaryExamples}{36}{Empty deletion} and
+\lean{BoundaryExamples}{40}{Four phases}.
 \endgroup
 
 \subsection{Supporting records}
