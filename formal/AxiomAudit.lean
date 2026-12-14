@@ -1,3 +1,4 @@
+import FrontierResearch.ComponentExample
 import FrontierResearch.SidesExample
 import FrontierResearch.TransientControls
 import FrontierResearch.NamesWrapper
@@ -1654,3 +1655,22 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Sides.Test.notLeft
 #print axioms FrontierResearch.Sides.Test.rightWorks
 #print axioms FrontierResearch.Sides.Test.restored
+#print axioms FrontierResearch.Component.supply
+#print axioms FrontierResearch.Component.Clear.sub
+#print axioms FrontierResearch.Component.Clear.avoid
+#print axioms FrontierResearch.Component.dichotomy
+#print axioms FrontierResearch.Component.Hit.transfer
+#print axioms FrontierResearch.Component.pass
+#print axioms FrontierResearch.Component.hits
+#print axioms FrontierResearch.Component.many
+#print axioms FrontierResearch.Component.first
+#print axioms FrontierResearch.Component.second
+#print axioms FrontierResearch.Component.Family.transfer
+#print axioms FrontierResearch.Component.linkFirst
+#print axioms FrontierResearch.Component.linkSecond
+#print axioms FrontierResearch.Component.obstruction
+#print axioms FrontierResearch.Component.Test.layer
+#print axioms FrontierResearch.Component.Test.retain
+#print axioms FrontierResearch.Component.Test.misses
+#print axioms FrontierResearch.Component.Test.enclosed
+#print axioms FrontierResearch.Component.Test.joins
