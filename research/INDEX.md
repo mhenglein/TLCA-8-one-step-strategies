@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
 
+- [A041: Look for representatives one parallel step from the deleted terms](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -512,6 +516,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
 
+- [C087: One parallel round from a finite deletion gives a finite cover](../research/claims/C087.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+
+- [C088: Finite avoidance in a class is equivalent to a pair test on one parallel image](../research/claims/C088.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+
 ## Experiments
 
 No records yet.
@@ -536,8 +548,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
+  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair condition of C088, compare closed fixed points, construct another program or refute the general strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?
+  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?

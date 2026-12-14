@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
+      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair condition of C088, compare closed fixed points, construct another program or refute the general strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -600,7 +600,9 @@
         "C083",
         "C084",
         "C085",
-        "C086"
+        "C086",
+        "C087",
+        "C088"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -744,7 +746,13 @@
         "formal/FrontierResearch/LinearMark.lean",
         "formal/FrontierResearch/LinearSuffix.lean",
         "results/linear.json",
-        "results/linear-paper.json"
+        "results/linear-paper.json",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryCode.lean",
+        "formal/FrontierResearch/BoundaryCover.lean",
+        "formal/FrontierResearch/BoundaryExamples.lean",
+        "results/boundary.json",
+        "results/boundary-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -777,7 +785,8 @@
         "reviews/balls.md",
         "reviews/sources.md",
         "reviews/separator.md",
-        "reviews/linear.md"
+        "reviews/linear.md",
+        "reviews/boundary.md"
       ]
     },
     {
@@ -1813,7 +1822,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "In C085, when neither large target reaches the other by a permitted path, must infinitely many periodic terms still reach both?",
+      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
       "depends_on": [
         "A018",
         "C038",
@@ -1855,7 +1864,9 @@
         "C083",
         "C084",
         "C085",
-        "C086"
+        "C086",
+        "C087",
+        "C088"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1946,7 +1957,13 @@
         "formal/FrontierResearch/LinearMark.lean",
         "formal/FrontierResearch/LinearSuffix.lean",
         "results/linear.json",
-        "results/linear-paper.json"
+        "results/linear-paper.json",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryCode.lean",
+        "formal/FrontierResearch/BoundaryCover.lean",
+        "formal/FrontierResearch/BoundaryExamples.lean",
+        "results/boundary.json",
+        "results/boundary-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1964,7 +1981,8 @@
         "reviews/balls.md",
         "reviews/sources.md",
         "reviews/separator.md",
-        "reviews/linear.md"
+        "reviews/linear.md",
+        "reviews/boundary.md"
       ]
     },
     {
@@ -3930,6 +3948,88 @@
       ],
       "reviews": [
         "reviews/linear.md"
+      ]
+    },
+    {
+      "id": "A041",
+      "title": "Look for representatives one parallel step from the deleted terms",
+      "path": "research/approaches/A041.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "depends_on": [
+        "C030",
+        "C033",
+        "C038",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BoundaryStep.lean",
+        "formal/FrontierResearch/BoundaryCover.lean",
+        "formal/FrontierResearch/BoundaryCriterion.lean",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryCode.lean",
+        "formal/FrontierResearch/BoundaryExamples.lean",
+        "results/boundary.json",
+        "results/boundary-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/boundary.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "One parallel round from a finite deletion gives a finite cover",
+      "path": "research/claims/C087.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "depends_on": [
+        "A041",
+        "C030",
+        "C033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BoundaryStep.lean",
+        "formal/FrontierResearch/BoundaryCover.lean",
+        "formal/FrontierResearch/BoundaryCode.lean",
+        "results/boundary.json",
+        "results/boundary-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/boundary.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "Finite avoidance in a class is equivalent to a pair test on one parallel image",
+      "path": "research/claims/C088.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "depends_on": [
+        "A041",
+        "C087",
+        "C030",
+        "C038",
+        "C039",
+        "C083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BoundaryCriterion.lean",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryExamples.lean",
+        "results/boundary.json",
+        "results/boundary-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/boundary.md"
       ]
     }
   ]

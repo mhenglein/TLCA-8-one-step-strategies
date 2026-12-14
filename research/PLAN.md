@@ -97,6 +97,12 @@ Next, test whether two active origins in a trapped class can have disjoint sets 
 
 [Issue 105](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/105) found a [counterexample to this repair](claims/C086.md) where the redex already exists. See the [independent readings](../reviews/linear.md). Next consider the restricted directed test when neither large target reaches the other. Study the first point on the approach to the deletion from which a return to the starting target is impossible. A disproof of [Q006](questions/Q006.md) would still leave [Q005](questions/Q005.md) open.
 
+## One parallel round from a finite deletion
+
+[A041](approaches/A041.md) tested a two-round list in [issue 107](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/107). Reversing a crossing gives a [one-round cover](claims/C087.md). [C088](claims/C088.md) makes the pair test equivalent to (E) in each class with infinitely many periodic terms. See [the two readings](../reviews/boundary.md).
+
+The next question is whether two eligible members of this finite list can have disjoint sets of surviving periodic predecessors. Both have infinite mutual return sets. If either reaches the other, it is a common predecessor. Focus on the case with no path in either direction. Listing the parallel outcomes does not decide which ones qualify. Keep this test separate from selecting one program for [Q005](questions/Q005.md).
+
 ## Article and working paper editions
 
 [Issue 46](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/46) applies the [permanent publication rules](../AGENTS.md#publication-standard) after the investigation in [issue 45](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/45) reached a safe checkpoint. Keep editable LaTeX, the bibliography and style, the matching PDFs at both stable paths and the downloadable source package together on main for every revision. Check the [main paper](../paper/one-step.tex) and [working paper](../paper/contractions.tex) including their appendices against the previous edition, declarations and original statements. Require independent readings, clean source and package builds, visual inspection of every page, repository checks and public readback. Keep conditional results distinct from an answer to [Q005](questions/Q005.md).

@@ -27,12 +27,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md).
 
-**[Theorem 27.1](output/pdf/contractions.pdf#page=58) gives an equivalent test.** Delete any finite set of terms. For each target, collect the surviving periodic terms that can reach it without touching the deletion. If two convertible targets each have infinitely many such predecessors, [must they have one in common](research/claims/C083.md)? The targets can be any terms, including open ones.
-
-**[Section 28](output/pdf/contractions.pdf#page=59) narrows the test to one missing contraction.** Raise a lower bound on term size by removing one exit at a time. It suffices to [check certain paths that used that exit](research/claims/C084.md). An [erasing step can give a detour](research/claims/C085.md), unless it reveals the function needed for the missing contraction. A [new example](research/claims/C086.md) shows why a detour may need to start earlier. Even when a redex survives any prescribed number of steps, every choice along that stretch can lead to the same missing contraction. The general test is open.
+**[Theorem 29.1](output/pdf/contractions.pdf#page=64) reduces this condition to pairs on a finite list.** From each forbidden term, list the results of contracting any selection of its redexes in parallel. A periodic term on this list qualifies if it can reach and return from infinitely many periodic terms by ordinary contractions avoiding the deletion. Must any two qualifying terms in the same class have [a surviving periodic predecessor in common](research/claims/C088.md)? Lean verifies [the program that computes the list](research/claims/C087.md). The program leaves eligibility and the pair condition undecided.
 
 <details>
-<summary>Other sufficient conditions, examples and limits in Sections 13–26</summary>
+<summary>Other tests, examples and limits in Sections 13–28</summary>
+
+**[Theorem 27.1](output/pdf/contractions.pdf#page=58) gives an equivalent test.** Delete any finite set of terms. For each target, collect the surviving periodic terms that can reach it without touching the deletion. If two convertible targets each have infinitely many such predecessors, [must they have one in common](research/claims/C083.md)? The targets can be any terms, including open ones.
+
+**[Section 28](output/pdf/contractions.pdf#page=59) narrows the test to one missing contraction.** Raise a lower bound on term size by removing one exit at a time. It suffices to [check certain paths that used that exit](research/claims/C084.md). An [erasing step can give a detour](research/claims/C085.md), unless it reveals the function needed for the missing contraction. An [example](research/claims/C086.md) shows why a detour may need to start earlier. Even when a redex survives any prescribed number of steps, every choice along that stretch can lead to the same missing contraction. The general test is open.
 
 [Sections 13–15](output/pdf/contractions.pdf#page=20) reduce the test to closed periodic root redexes and prove it for several families. [Section 18](output/pdf/contractions.pdf#page=35) shows that it suffices to check redexes that return in exactly two weak head steps. Weak head reduction contracts at the root when possible and otherwise follows the left side. The period of parallel development remains unrestricted.
 
@@ -62,10 +64,12 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/linear.json) · [Paper checks](results/linear-paper.json) · [Section 28.2 review](reviews/linear.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/boundary.json) · [Paper checks](results/boundary-paper.json) · [Section 29 review](reviews/boundary.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 <details>
 <summary>Earlier checks and reviews</summary>
+
+[Proof checks](results/linear.json) · [Paper checks](results/linear-paper.json) · [Section 28.2 review](reviews/linear.md)
 
 [Proof checks](results/separator.json) · [Paper checks](results/separator-paper.json) · [Section 28 review](reviews/separator.md)
 
