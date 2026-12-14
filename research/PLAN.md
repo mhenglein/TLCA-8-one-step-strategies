@@ -75,7 +75,9 @@ Next isolate a property of actual beta steps that keeps later connections availa
 
 [A028](approaches/A028.md) answers [issue 79](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/79) under a precise root hypothesis. See [the extraction](claims/C058.md) and [exposure at a least failure](claims/C059.md). [A029](approaches/A029.md) answers [issue 80](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/80) by [uniform access](claims/C060.md), [reduction to a finite trap](claims/C061.md) and [a counterexample to the converse](claims/C062.md). [Issue 81](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/81) records the [independent reviews](../reviews/trap.md).
 
-Next, fix a finite deletion and examine the last weak head step before it is hit. Can one lift an internal growth path through that step, using a part of the source to keep all intermediates outside the deletion? Check erasure, duplication and a late change of function. The pair in C062 supports this approach. A proof needs to cover every periodic target apart from a finite list, for a single surviving periodic start.
+[A030](approaches/A030.md) answers [issue 83](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/83) with a [finite list](claims/C063.md) and the [pair criterion](claims/C064.md). The list can omit [infinitely many active origins](claims/C065.md). [A031](approaches/A031.md) answers [issue 82](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/82) with [arbitrarily long forced suffixes](claims/C066.md), even in classes satisfying avoidance. [Issue 84](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/84) covers [review](../reviews/origins.md), verification and integration.
+
+Next, test whether two active origins in a trapped class can have disjoint sets of periodic predecessors after a finite deletion. Try to transport a path to the second origin through a long internal expansion at the first. Keep an actual path avoiding the deletion, including its endpoints. A failure of the pair criterion would refute Q006 and leave Q005 open.
 
 ## Article and working paper editions
 

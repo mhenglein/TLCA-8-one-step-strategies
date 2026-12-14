@@ -1,0 +1,65 @@
+{
+  "revision": "a26c8c41b8527b81a00331066d76b1c84b55f441",
+  "date": "2026-12-14",
+  "scope": "Working paper Sections 21 and 22. Reduction to pairs of active origins in trapped classes and arbitrarily long forced final segments as the class varies. Q005 and Q006 remain open.",
+  "baseline": "820a49a2dd96e9ad95ca5c450639d6fe992bb66e",
+  "commands": [
+    "git archive a26c8c41b8527b81a00331066d76b1c84b55f441 | tar -x -C <empty-directory>",
+    "python3 paper/build.py --check",
+    "unzip -q output/latex/TLCA-8-sources.zip -d <another-empty-directory>",
+    "cd <another-empty-directory> && python3 paper/build.py",
+    "Compare the two PDFs and source ZIP byte for byte with the checked revision."
+  ],
+  "tectonic": "0.17.0",
+  "python": "3.12.16",
+  "pypdf": "6.12.2",
+  "source_date_epoch": 1797120000,
+  "timezone": "UTC",
+  "papers": {
+    "one-step": {
+      "pages": 13,
+      "old_distinct_urls": 86,
+      "retained": 86,
+      "url_annotations": 133,
+      "distinct_urls": 86,
+      "pinned_declarations": 19,
+      "internal": 44
+    },
+    "contractions": {
+      "pages": 63,
+      "old_distinct_urls": 533,
+      "retained": 533,
+      "url_annotations": 641,
+      "distinct_urls": 570,
+      "pinned_declarations": 453,
+      "internal": 316
+    }
+  },
+  "checks": [
+    "PASS clean source archive and standalone LaTeX package, both PDFs and source ZIP byte-identical",
+    "PASS final TeX and BibTeX logs, A4, metadata, extracted text, annotations and internal destinations",
+    "PASS all 13 main and 63 working paper pages rendered with pdftoppm and inspected. The main PDF is byte-identical. Working paper page 1 and pages 3 through 42 have unchanged renderings. Checked the introduction, Sections 21 and 22, declaration index and appendix pagination.",
+    "PASS every previous PDF URL retained. All 14 non-repository document locations returned HTTP 200 on 14 December 2026.",
+    "PASS all 472 pinned Lean declaration lines read back at their revisions. Live appendix links updated."
+  ],
+  "standalone_files": 10,
+  "distinct_pinned_declarations": 472,
+  "source_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "output/latex/TLCA-8-sources.zip": "b58cc2e9b9e2ba02bf716c70d97877ea5c17ec969fedd27116047ea5861980c0",
+    "output/pdf/contractions.pdf": "58eda6c3c3eb7311e7cf511bb14037b2e02cd78f0e73744e2d0a2525d3e87d10",
+    "output/pdf/one-step.pdf": "a42278d111dfec3a655134a4a3675296d6ab9cfb9b514d932910d1ea812a519e",
+    "paper/README.md": "8473a414d95ede76501c911bcca92b6d40c5672e6b0fd70a11de7fd702df2a44",
+    "paper/build.py": "a9bf584d63c32ef2ee89d5d7ae968873fb6346c8edce1207b96d94c63523390b",
+    "paper/contractions-appendix.tex": "a6a778c56f205e19777c491970378aa59439d7479d195ef3a116fc357c34ee17",
+    "paper/contractions.tex": "0883e626494d026f3a69fee1f0c7cfbf63662eb9e3f186da416875d0fd9ffb98",
+    "paper/one-step-appendix.tex": "bb7aeeeac0a6158232b56dd82f3c241f879ba65aee682f9c8b6f83fa1259db30",
+    "paper/one-step.tex": "ccbf74b40941a74ad4ba463018a63581cfd0b9d21d5bb248172b67c59b9e0b9f",
+    "paper/references.bib": "3b73745045d8ec0a9ae4979e92cdbd9a35c04c15705e83adb1bb360d54174649",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "paper/tlca8.sty": "1ea4e6e42548c0f6d16f35698d14845387188647eeec42e7433faf2ef76a652e"
+  },
+  "reviews": [
+    "reviews/origins.md"
+  ]
+}

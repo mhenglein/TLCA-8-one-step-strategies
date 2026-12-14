@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Prove avoidance for trapped classes with closed periodic root redexes, compare closed fixed points or rule out all strategies.",
+      "next_step": "Prove the pair test in C064, compare closed fixed points, construct a different program or rule out all strategies.",
       "depends_on": [
         "A005",
         "C014",
@@ -576,7 +576,11 @@
         "C059",
         "C060",
         "C061",
-        "C062"
+        "C062",
+        "C063",
+        "C064",
+        "C065",
+        "C066"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -664,7 +668,13 @@
         "formal/FrontierResearch/TrapCriterion.lean",
         "formal/FrontierResearch/TrapExample.lean",
         "results/trap.json",
-        "results/trap-paper.json"
+        "results/trap-paper.json",
+        "formal/FrontierResearch/OriginsActive.lean",
+        "formal/FrontierResearch/OriginsPair.lean",
+        "formal/FrontierResearch/OriginsExample.lean",
+        "formal/FrontierResearch/ForcedExample.lean",
+        "results/origins.json",
+        "results/origins-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -687,7 +697,8 @@
         "reviews/sync.md",
         "reviews/passage.md",
         "reviews/delay.md",
-        "reviews/trap.md"
+        "reviews/trap.md",
+        "reviews/origins.md"
       ]
     },
     {
@@ -1723,7 +1734,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A018",
         "C038",
@@ -1750,7 +1761,11 @@
         "C059",
         "C060",
         "C061",
-        "C062"
+        "C062",
+        "C063",
+        "C064",
+        "C065",
+        "C066"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1800,7 +1815,13 @@
         "formal/FrontierResearch/TrapCriterion.lean",
         "formal/FrontierResearch/TrapExample.lean",
         "results/trap.json",
-        "results/trap-paper.json"
+        "results/trap-paper.json",
+        "formal/FrontierResearch/OriginsActive.lean",
+        "formal/FrontierResearch/OriginsPair.lean",
+        "formal/FrontierResearch/OriginsExample.lean",
+        "formal/FrontierResearch/ForcedExample.lean",
+        "results/origins.json",
+        "results/origins-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1811,7 +1832,8 @@
         "reviews/sync.md",
         "reviews/passage.md",
         "reviews/delay.md",
-        "reviews/trap.md"
+        "reviews/trap.md",
+        "reviews/origins.md"
       ]
     },
     {
@@ -1976,7 +1998,7 @@
       "path": "research/approaches/A021.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "See C044 for the detour in the example L P\u2080 and C045 for the two remaining cases.",
+      "next_step": "See C044 for the detour in the example L P₀ and C045 for the two remaining cases.",
       "depends_on": [
         "C041",
         "C042"
@@ -2013,7 +2035,7 @@
       "path": "research/claims/C043.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "See C044 for the detour in the example L P\u2080 and C045 for the two remaining cases.",
+      "next_step": "See C044 for the detour in the example L P₀ and C045 for the two remaining cases.",
       "depends_on": [
         "A021",
         "C041"
@@ -2388,7 +2410,7 @@
       "path": "research/approaches/A026.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "C038",
         "C040",
@@ -2431,7 +2453,7 @@
       "path": "research/claims/C052.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A026",
         "C049"
@@ -2460,7 +2482,7 @@
       "path": "research/claims/C053.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A026",
         "C052"
@@ -2489,7 +2511,7 @@
       "path": "research/claims/C054.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A026",
         "C038",
@@ -2626,7 +2648,7 @@
       "path": "research/approaches/A028.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "C040",
         "C046",
@@ -2657,7 +2679,7 @@
       "path": "research/claims/C058.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A028",
         "C052"
@@ -2685,7 +2707,7 @@
       "path": "research/claims/C059.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A028",
         "C040",
@@ -2710,7 +2732,7 @@
       "path": "research/approaches/A029.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "C038",
         "C040",
@@ -2741,7 +2763,7 @@
       "path": "research/claims/C060.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A029",
         "C046",
@@ -2772,7 +2794,7 @@
       "path": "research/claims/C061.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A029",
         "C038",
@@ -2798,7 +2820,7 @@
       "path": "research/claims/C062.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
       "depends_on": [
         "A029",
         "C061"
@@ -2815,6 +2837,175 @@
       ],
       "reviews": [
         "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "Returning to finitely many origins",
+      "path": "research/approaches/A030.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "C038",
+        "C043",
+        "C047",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginsActive.lean",
+        "formal/FrontierResearch/OriginsBound.lean",
+        "formal/FrontierResearch/OriginsCover.lean",
+        "formal/FrontierResearch/OriginsExample.lean",
+        "formal/FrontierResearch/OriginsInside.lean",
+        "formal/FrontierResearch/OriginsLoop.lean",
+        "formal/FrontierResearch/OriginsPair.lean",
+        "formal/FrontierResearch/OriginsPass.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "A finite list of origins serving almost all periodic terms",
+      "path": "research/claims/C063.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "A030",
+        "C043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginsInside.lean",
+        "formal/FrontierResearch/OriginsBound.lean",
+        "formal/FrontierResearch/OriginsPass.lean",
+        "formal/FrontierResearch/OriginsLoop.lean",
+        "formal/FrontierResearch/OriginsCover.lean",
+        "formal/FrontierResearch/OriginsActive.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "Finite avoidance is equivalent to reaching two active origins at a time",
+      "path": "research/claims/C064.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "A030",
+        "C063",
+        "C061",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OriginsActive.lean",
+        "formal/FrontierResearch/OriginsPair.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "C065",
+      "title": "One deletion can leave infinitely many active origins",
+      "path": "research/claims/C065.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "A030",
+        "C062",
+        "C064"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TrapExample.lean",
+        "formal/FrontierResearch/OriginsExample.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "A031",
+      "title": "Forced final contractions before a trap",
+      "path": "research/approaches/A031.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "C041",
+        "C043",
+        "C062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ForcedAvoid.lean",
+        "formal/FrontierResearch/ForcedBase.lean",
+        "formal/FrontierResearch/ForcedExample.lean",
+        "formal/FrontierResearch/ForcedGrowth.lean",
+        "formal/FrontierResearch/ForcedLayers.lean",
+        "formal/FrontierResearch/ForcedPeel.lean",
+        "formal/FrontierResearch/ForcedShape.lean",
+        "formal/FrontierResearch/ForcedSpine.lean",
+        "formal/FrontierResearch/ForcedSuffix.lean",
+        "formal/FrontierResearch/ForcedTrap.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "C066",
+      "title": "Arbitrarily long forced final segments can coexist with avoidance",
+      "path": "research/claims/C066.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?",
+      "depends_on": [
+        "A031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ForcedSpine.lean",
+        "formal/FrontierResearch/ForcedBase.lean",
+        "formal/FrontierResearch/ForcedLayers.lean",
+        "formal/FrontierResearch/ForcedPeel.lean",
+        "formal/FrontierResearch/ForcedShape.lean",
+        "formal/FrontierResearch/ForcedTrap.lean",
+        "formal/FrontierResearch/ForcedGrowth.lean",
+        "formal/FrontierResearch/ForcedAvoid.lean",
+        "formal/FrontierResearch/ForcedSuffix.lean",
+        "formal/FrontierResearch/ForcedExample.lean",
+        "results/origins.json",
+        "results/origins-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/origins.md"
       ]
     }
   ]

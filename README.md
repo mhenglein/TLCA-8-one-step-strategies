@@ -35,12 +35,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[Section 20](output/pdf/contractions.pdf#page=40) gives a different restriction.** If finite avoidance fails anywhere, it fails in a class with a closed periodic root redex and a [finite trap](research/claims/C061.md). After any path avoiding the trap from a periodic start, weak head steps must hit it. Even a [one-term trap](research/claims/C062.md) can coexist with avoidance.
 
-**What remains.** Prove the [finite deletion condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
+[Section 21](output/pdf/contractions.pdf#page=43) reduces that condition to [pairs](research/claims/C064.md). Take two terms that each have return paths through infinitely many periodic terms, with the step rules in [the definition](research/claims/C063.md). Can one surviving periodic start reach both? [Section 22](output/pdf/contractions.pdf#page=45) shows that arbitrarily many final steps can be forced as the class varies.
+
+**What remains.** Prove the [pair condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/trap.json) · [Paper checks](results/trap-paper.json) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/origins.json) · [Paper checks](results/origins-paper.json) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

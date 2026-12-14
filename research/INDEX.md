@@ -108,7 +108,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A026: Repeated passage of an argument](../research/approaches/A026.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [A027: A common position on nonrepeating weak head paths](../research/approaches/A027.md) (completed)
   - Owner: Codex TLCA-8 / Q005
@@ -116,11 +116,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A028: A whole argument on a finite marked cycle](../research/approaches/A028.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [A029: A finite trap after every allowed detour](../research/approaches/A029.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [A030: Returning to finitely many origins](../research/approaches/A030.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [A031: Forced final contractions before a trap](../research/approaches/A031.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 ## Claims
 
@@ -330,15 +338,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A repeatedly passed variable stays independent](../research/claims/C052.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C053: Separate reductions and smaller witnesses of failure](../research/claims/C053.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C054: Exact weak head period two suffices to test finite avoidance](../research/claims/C054.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C055: Infinitely many fixed predecessors on a nonrepeating weak head path](../research/claims/C055.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -354,23 +362,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C058: A recurring argument in a finite marked reduction graph](../research/claims/C058.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C059: Exposure of a single marker at a least failure](../research/claims/C059.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C060: Uniform access in a least failure without a restriction on weak head paths](../research/claims/C060.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C061: Finite avoidance reduces to closed root redexes with a finite trap](../research/claims/C061.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 - [C062: A singleton trap can coexist with finite avoidance](../research/claims/C062.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [C063: A finite list of origins serving almost all periodic terms](../research/claims/C063.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [C064: Finite avoidance is equivalent to reaching two active origins at a time](../research/claims/C064.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [C065: One deletion can leave infinitely many active origins](../research/claims/C065.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
+
+- [C066: Arbitrarily long forced final segments can coexist with avoidance](../research/claims/C066.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
 ## Experiments
 
@@ -396,8 +420,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Prove avoidance for trapped classes with closed periodic root redexes, compare closed fixed points or rule out all strategies.
+  - Next: Prove the pair test in C064, compare closed fixed points, construct a different program or rule out all strategies.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+  - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
