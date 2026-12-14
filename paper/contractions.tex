@@ -4901,6 +4901,18 @@ passes at stage zero with $p=1$ by the empty layer. The proposal
 $p=1$ for $I\,I$ fails at every stage since $d(I\,I)=I$.
 \end{example}
 
+\begin{remark}\label{rem:layer}
+Each periodic target $t$ in the class outside $\mathcal B_{n+1}$
+is individually reachable outside $\mathcal B_n$ from \emph{some}
+member of $\Sigma_n$. On a periodic parallel path from $x$ to $t$,
+take the last vertex in $\mathcal B_{n+1}$. It cannot lie in
+$\mathcal B_n$, since its successor would then still be in
+$\mathcal B_{n+1}$. It is therefore in $\Sigma_n$. Each remaining
+edge serializes safely by \cref{lem:boundaryserial}. This argument
+allows the start to depend on the target. In \eqref{eq:sphere} one
+start must serve the whole outer layer.
+\end{remark}
+
 A failed stage gives no negative answer. We have no proof that every
 valid triple admits a certificate. A valid triple with no accepting
 stage would refute the sufficient condition (E) in its class and
@@ -4911,7 +4923,7 @@ would leave \eqref{eq:join} open.
 The \repo{research/questions/Q005.md}{precise question} remains open.
 Lean checks the thirty-three principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
-The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
+The graph criterion of \cref{rem:ends}, \cref{cor:untagged,prop:keyhead} and \cref{rem:layer}
 are ordinary deductions on paper. The individual detour via
 $M_2\,P_1$ illustrates the checked general proof.
 The historical attributions come from the \repo{sources/README.md}{source notes}.
