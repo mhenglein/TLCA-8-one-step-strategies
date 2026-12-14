@@ -22,7 +22,9 @@ blocks of accessible iterates prevents the choices from separating two orbits
 on a cycle. A total test for conversion on closed fixed points of complete
 development would suffice to remove the bound on the number of cycles.
 A second sufficient condition asks for paths around finite sets of terms.
-We verify it in classes with infinitely many cycles.
+We verify it in classes with infinitely many cycles. It suffices to
+enumerate one periodic representative per failing class, allowing
+other classes but no duplicate representatives.
 We give a separate equivalent formulation of the general question using only
 closed terms and show why a computable deadline for meeting is impossible.
 \end{abstract}
@@ -99,18 +101,18 @@ advance an unbounded counter encoded by the first component. A different
 construction works by counting cycles of $d(x)=\dev x$. A term is periodic
 when $d^p(x)=x$ for some $p>0$. Its distinct iterates form a cycle.
 
-For every fixed $m\ge 1$, one cofinal strategy joins all convertible pairs
-in every class with at most $m$ cycles, and all convertible tagged pairs
-(\cref{thm:cycles}). To see why the number of cycles matters, shift a path
-of parallel reductions to remove every repeated visit to a cycle.
-At most $m-1$ edges then suffice to enter a prescribed cycle.
-\Cref{thm:fixed} replaces the search for a general bound by comparison of
-closed fixed points. We have no such comparison, and we have no proof
-that every strategy satisfying \eqref{eq:join} must provide one.
+For each $m\ge 1$, one cofinal strategy joins convertible pairs in all
+tagged classes and all classes with at most $m$ cycles (\cref{thm:cycles}).
+In the latter, removing repeated visits from a parallel path leaves at
+most $m-1$ edges to enter a prescribed cycle. Comparing closed fixed
+points would give a general bound (\cref{thm:fixed}). We know neither
+such a comparison nor a proof that \eqref{eq:join} requires one.
 
-By \cref{thm:escape}, where periodic terms are infinite in number,
-it suffices that after each finite deletion one survivor among them
-reaches almost all others (\cref{ex:infinite,prop:chain}).
+With infinitely many periodic terms, it suffices that after each
+finite deletion one survivor reaches almost all others
+(\cref{thm:escape,ex:infinite,prop:chain}). Even if this fails,
+\cref{thm:anchors} needs only a computably enumerable partial
+transversal covering the failures.
 For closed periodic root redexes test weak head period two or,
 separately, pairs in trapped classes
 (\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins}). See also
@@ -3331,11 +3333,148 @@ periodic predecessor outside the deletion. The pair test is an
 existence statement. We have neither a decision procedure for it
 nor a proof that its failure would prevent a strategy.
 
+\section{One representative for each failure}\label{sec:anchors}
+
+The comparison in \cref{sec:block} concerns every pair of periodic terms.
+The avoidance hypothesis in \cref{sec:ends} concerns every class with
+infinitely many periodic terms. We can divide the work between them.
+Call a class a \emph{failure} if it contains infinitely many periodic terms
+and fails \emph{(E)} of \cref{def:escape}. No such class is known here.
+
+\begin{theorem}\label{thm:anchors}
+Suppose a computably enumerable set $A$ of periodic terms contains
+at most one term in each conversion class and meets every failure.
+Then a single total recursive cofinal strategy satisfies \eqref{eq:join}.
+\end{theorem}
+
+The set $A$ is a partial transversal. It can meet other classes too.
+We need neither a test for failure nor a decision procedure for membership
+in $A$. The empty set gives \cref{thm:escape} under its hypothesis.
+At the other extreme, if $A$ meets all repeating classes, it gives a
+conversion test on periodic inputs. Enumerate $A$ and conversion witnesses
+in parallel until both inputs have representatives, then compare those
+representatives for equality. This last argument gives no such test
+on classes that $A$ may miss.
+
+\subsection{Mixing two kinds of evidence}
+
+Use a safe table with allowed relation $P$ as in \cref{def:safe}.
+Write $u\leadsto v$ for a fixed path, possibly empty. Call a key
+\emph{ready} if it satisfies the two local requirements of
+\cref{sec:ends}. At every key $u$ require either readiness or
+\begin{equation}\label{eq:fixedname}
+       \exists\, t\in A\;\exists\,z
+       \qquad u\leadsto z \quad\text{and}\quad t\leadsto z .
+\end{equation}
+A fixed path can end at a key even if that key already has a successor.
+
+\begin{lemma}\label{lem:mixed}
+In a table satisfying this rule, any finite family in one class
+has a common destination by allowed paths.
+\end{lemma}
+\begin{proof}
+Call a start $x$ clear if all keys reachable from it by allowed paths
+are ready. For such a start the proof of \cref{lem:almost} still shows
+that $x$ shares a destination with every periodic term of its class.
+Indeed, the proof consults a key only on an allowed path from $x$ or
+uses the ball of a key already reached that way. In a repeating class
+the proof of \cref{lem:ready} likewise gives an allowed path from $x$
+to some periodic term. Hence two clear starts in that class can meet.
+In a nonrepeating class every key must be ready and the original
+late-iterate argument applies.
+
+Otherwise take a start $x$ reaching a key without readiness.
+By \eqref{eq:fixedname} there are $t\in A$ and $z$ with
+$x\,P^*z$ and $t\leadsto z$. A second start $y$ in the class
+shares a destination $w$ with $t$. For clear $y$ this was just proved.
+For any other $y$ use its reachable key and \eqref{eq:fixedname}.
+The representative must be the very same $t$, by uniqueness.
+
+Sharing alone need not be transitive. Here the path $t\leadsto z$
+is fixed. The allowed path $t\,P^*w$ therefore agrees with it until
+one path ends. The endpoint reached first has an allowed path to the
+other, including when one path is empty. Thus $x$ and $y$ can meet.
+Repeat the pair argument at the common destination already obtained.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:anchors}]
+Consider a request to serve $x$ and fix a meeting for $x\conv y$.
+If their class contains $t\in A$, apply \cref{lem:mixed} to $x,y,t$
+and all old keys in the class. Install the paths backwards to their
+common endpoint $w$ as in \cref{sec:ends}. Preserve old entries and
+reuse any suffix already installed to $w$. Thus every old or new key
+in the class and $t$ itself have fixed paths to $w$.
+
+As a reduct of the periodic term $t$, the term $w$ is recurrent.
+In particular $\dev{u}\red w$ for every key $u$ in the class and
+$\dev{x}\red w$. This gives safety and the required service path.
+If $x$ is reducible and still unassigned, then $x=w$ and we assign
+any contraction there. The paths can still stop at $w$, so all keys
+in the class now satisfy \eqref{eq:fixedname}.
+
+If there is no representative, every key in the class is ready.
+The proof of \cref{thm:escape} applies within this class. In particular,
+the finite exception set in \cref{lem:almost} need only use the balls
+and skipped terms of keys in this class. If there are infinitely many
+periodic terms, the hypothesis on $A$ supplies (E). In both cases of
+the construction all paths in other classes retain their evidence.
+
+Start with the empty table. Use the schedule of \cref{app:commitments},
+searching for finite witnesses of either alternative at each key.
+For \eqref{eq:fixedname} include a return time for $t$.
+Take computable enumerability to mean that a total recursive Boolean
+test on $(t,k)$ accepts at some $k$ exactly when $t\in A$.
+Test all $k$ up to the current depth. Once successful, this test
+stays successful, as required in \cref{sec:block}. Increase the bound on all
+witnesses together. The case split proves termination without ever
+asking whether a class has a representative. The fixed paths persist,
+so replay of the schedule yields the claimed strategy.
+\end{proof}
+
+\begin{corollary}\label{cor:few}
+It suffices that $A$ miss only finitely many failures.
+Consequently, if no strategy satisfies \eqref{eq:join}, every computably
+enumerable partial transversal of periodic terms misses infinitely
+many failures.
+\end{corollary}
+\begin{proof}
+From each missed failure choose one periodic term. Adjoin those finitely
+many constants to the enumeration. Uniqueness is preserved. The argument
+does not compute the missing constants from an index for $A$.
+\end{proof}
+
+Finiteness of the entire collection of failures would already force it
+to be empty. Indeed, given a periodic term $u$ in one failure, prefix it
+with any number of abstractions. Reduction and development under these
+binders give copies of the periodic terms and preserve failure, by
+stripping the same binders from any proposed avoiding paths. The copies
+belong to distinct classes. A reduct of a periodic term can only have
+the same number of leading abstractions, since it can reduce back and
+contractions cannot remove a leading abstraction. Thus the point of
+\cref{cor:few} is the allowance for an infinite partial transversal.
+
+\begin{example}\label{ex:names}
+Let $P_n$ be as in \cref{prop:chain} and put
+$U_n=\lambda z.z\,\Omega\,P_n$. The $U_n$ are distinct fixed points
+of $d$, with $U_{n+1}\to U_n$ and $U_n\to U_n$.
+Take $A=\{U_0\}$ and fix the self-loop at $U_0$. This table is safe
+and satisfies \eqref{eq:fixedname} by empty paths. It cannot be ready,
+since $U_0$ cannot reach any $U_{n+1}$ by allowed paths, contrary to
+\cref{lem:almost}. Conversely, if we allowed both $U_0$ and $U_1$ as
+representatives, we could fix both self-loops. Both local tests
+\eqref{eq:fixedname} would pass and the two orbits could never meet.
+This tests the table rule alone, without assuming coverage of failures.
+\end{example}
+
+The outstanding question for \cref{thm:anchors} is whether such a
+partial transversal exists. We have no converse from a strategy to
+a transversal.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-three principal theorems and the indicated examples.
-\Cref{thm:escape} has an explicit unproved premise.
+Lean checks the twenty-four principal theorems and the indicated examples.
+The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
 $M_2\,P_1$ illustrates the checked general proof.
@@ -3343,7 +3482,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/origins.json}{recorded replay} extends the checks for
+The \repo{results/anchors.json}{recorded replay} extends the checks for
+\repo{results/origins.json}{pairs of origins},
 \repo{results/trap.json}{finite traps},
 \repo{results/delay.json}{the common position},
 \repo{results/passage.json}{independent arguments},
@@ -3357,7 +3497,7 @@ The \repo{results/origins.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1446 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1484 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -4036,6 +4176,37 @@ See \lean{ForcedSpine}{39}{Only contraction},
 The formal uniqueness claim concerns the resulting term.
 The positions and the instance in \cref{ex:threepeel} are read
 directly from the syntax.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{6ebcf9574333c5eb6f83637a395fdef29da98ab3}
+\paragraph{Periodic representatives.}
+For \cref{sec:anchors} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{6ebcf95}}.
+For \cref{thm:anchors} see
+\lean{EndMeet}{56}{Local sharing},
+\lean{EndMeet}{78}{Periodic access},
+\lean{AnchorMeet}{12}{Uniqueness},
+\lean{AnchorMeet}{17}{Coverage},
+\lean{AnchorMeet}{20}{Table rule},
+\lean{AnchorMeet}{38}{Fixed prefix},
+\lean{AnchorMeet}{67}{Pair meeting},
+\lean{AnchorInstall}{38}{Installation},
+\lean{AnchorExtend}{18}{Local finite exceptions},
+\lean{AnchorExtend}{65}{Extension},
+\lean{AnchorProgram}{14}{Enumeration test},
+\lean{AnchorProgram}{88}{Numerical equivalence} and
+\lean{AnchorProgram}{60}{Program}.
+A test on paired codes applies to all computable input families
+by composition. Conversely, apply the uniform test to the two projections
+of a pair. Lean permits arbitrary answers on nonperiodic terms and
+intersects the predicate with periodicity at each use. See
+\lean{AnchorFinite}{34}{Finite additions} and
+\lean{AnchorFinite}{65}{Obstruction} for \cref{cor:few}, and
+\lean{AnchorControls}{72}{One loop} and
+\lean{AnchorControls}{83}{Two loops} for \cref{ex:names}.
+The observations about a transversal meeting all repeating classes and
+infinitely many copies under binders are deductions on paper.
 \endgroup
 
 \subsection{Supporting records}
