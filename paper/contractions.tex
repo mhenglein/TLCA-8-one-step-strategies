@@ -4515,8 +4515,10 @@ periodic predecessors of $s,t$ by permitted paths.
 \begin{proof}
 Use the layer $e(X)=\lambda z.z\,z\,X$ and the selector
 $K=\lambda s v.v\,s$ from \cref{prop:forced} with $h=3$.
+Here $e^j(X)$ wraps $X$ in $j$ such layers.
 For a term $f$ put $f^0(X)=X$, $f^{i+1}(X)=f\,(f^i(X))$.
-With fresh binders set
+Use fresh binders, with $y$ absent from $A$.
+Set
 \[
 \begin{aligned}
  H&=\lambda g y.g\,y, & G_h&=\lambda x.e(x\,h\,x), & G&=G_H,\\
@@ -4558,11 +4560,15 @@ Complete development gives
    B\xmapsto{d} H^r(G)\,A \xmapsto{d} L_r\,A
         \xmapsto{d} e(B).
 \]
-The second equality uses $r>0$ and $d(H^i(G))=L_i$ by induction.
-For the last, $d(L_i)=G$ for every $i$. Indeed $L_i$ is an
-abstraction, so developing $L_i\,y$ substitutes $y$ into the
-developed body. Abstracting over $y$ returns $d(L_i)$.
-Likewise $d(L_i\,A)$ substitutes $A$ into the body of $G$.
+Indeed $d(G)=G=L_0$, and
+$d(H^{i+1}(G))=\lambda y.d(H^i(G))\,y=L_{i+1}$ by induction.
+Since $r>0$, $H^r(G)$ is an application. The second round
+therefore keeps the outer application.
+Also $d(L_0)=G$ and $d(L_{i+1})=d(L_i)$. To see the latter,
+develop $L_i\,y$ under the binder. Since $L_i$ is an abstraction,
+this substitutes $y$ into the developed body. Abstracting over $y$
+recovers $d(L_i)$. Thus $d(L_i\,A)$ substitutes $A$ into the
+body of $G$, giving $e(A\,H\,A)=e(B)$.
 Since development commutes with $e$, the three outer steps of
 \cref{prop:forced} give $d^3(T_j)=e^{j-1}(d^3 B)\,K=T_j$.
 
