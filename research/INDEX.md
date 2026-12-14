@@ -100,7 +100,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A024: Descent through a single large subterm](../research/approaches/A024.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [A025: Paths near a development orbit](../research/approaches/A025.md) (completed)
   - Owner: Codex TLCA-8 / Q005
@@ -176,7 +176,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A043: Can two shortest paths witness a failure of finite avoidance?](../research/approaches/A043.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?
+  - Next: C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+
+- [A045: Can weak head reduction always escape a finite deletion?](../research/approaches/A045.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
+
+- [A046: Two distinguishable stacks with slow growth](../research/approaches/A046.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
 
 ## Claims
 
@@ -362,11 +370,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C046: Uniform access from late weak head positions](../research/claims/C046.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [C047: A finite prefix at every member of a failing class](../research/claims/C047.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [C048: Access to one weak head path at bounded orbit distance](../research/claims/C048.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -398,15 +406,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C055: Infinitely many fixed predecessors on a nonrepeating weak head path](../research/claims/C055.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [C056: A detour from the fixed predecessors](../research/claims/C056.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [C057: Bounded orbit distance is not necessary for finite avoidance](../research/claims/C057.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+  - Next: C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
 
 - [C058: A recurring argument in a finite marked reduction graph](../research/claims/C058.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -542,7 +550,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C091: A beta class with a shortest line and finite avoidance](../research/claims/C091.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?
+  - Next: C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+
+- [C092: Two terms trap nonrepeating weak head paths after every allowed detour](../research/claims/C092.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
+
+- [C093: A beta class whose entire cycle graph is the integer line](../research/claims/C093.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
 
 ## Experiments
 
@@ -572,4 +588,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?
+  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?

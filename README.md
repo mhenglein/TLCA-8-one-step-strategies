@@ -31,6 +31,8 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 [Lean verifies each stage of this search](research/claims/C089.md). [Each later target has some start](output/pdf/contractions.pdf#page=67). Must the search succeed for **a single start serving a whole layer**, or an empty layer, at every centre and radius? A proof would solve the contraction-only question. One failed stage is inconclusive.
 
+**Two shortcuts fail.** The [graph of periodic cycles can be the integer line](research/claims/C093.md). Removing one vertex separates the two tails. In another class [two terms catch every weak head path](research/claims/C092.md) after any permitted detour, even though those paths never repeat. Ordinary contractions still pass the layer test at every radius in both examples.
+
 <details>
 <summary>Other tests, examples and limits in Sections 13–29</summary>
 
@@ -68,7 +70,7 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/sphere.json) · [Paper checks](results/sphere-paper.json) · [Section 30 review](reviews/sphere.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Latest proof checks](results/layers.json) · [Section 30 proof checks](results/sphere.json) · [Paper checks](results/sphere-paper.json) · [Section 30 review](reviews/sphere.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 <details>
 <summary>Earlier checks and reviews</summary>

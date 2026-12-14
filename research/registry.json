@@ -603,7 +603,9 @@
         "C086",
         "C087",
         "C088",
-        "C089"
+        "C089",
+        "C092",
+        "C093"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -759,7 +761,19 @@
         "formal/FrontierResearch/SphereCode.lean",
         "formal/FrontierResearch/SphereExamples.lean",
         "results/sphere.json",
-        "results/sphere-paper.json"
+        "results/sphere-paper.json",
+        "research/claims/C092.md",
+        "formal/FrontierResearch/LayersTrapStack.lean",
+        "formal/FrontierResearch/LayersTrapEscape.lean",
+        "formal/FrontierResearch/LayersTrapCatch.lean",
+        "formal/FrontierResearch/LayersTrapDrift.lean",
+        "results/layers.json",
+        "research/claims/C093.md",
+        "formal/FrontierResearch/LayersLineStack.lean",
+        "formal/FrontierResearch/LayersLineValue.lean",
+        "formal/FrontierResearch/LayersLineCycle.lean",
+        "formal/FrontierResearch/LayersLineDistance.lean",
+        "formal/FrontierResearch/LayersLineEscape.lean"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -794,7 +808,9 @@
         "reviews/separator.md",
         "reviews/linear.md",
         "reviews/boundary.md",
-        "reviews/sphere.md"
+        "reviews/sphere.md",
+        "reviews/layers-trap.md",
+        "reviews/layers-line.md"
       ]
     },
     {
@@ -1830,7 +1846,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?",
+      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
       "depends_on": [
         "A018",
         "C038",
@@ -1877,7 +1893,9 @@
         "C088",
         "C089",
         "C090",
-        "C091"
+        "C091",
+        "C092",
+        "C093"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1982,7 +2000,19 @@
         "results/sphere.json",
         "results/sphere-paper.json",
         "research/claims/C090.md",
-        "research/claims/C091.md"
+        "research/claims/C091.md",
+        "research/claims/C092.md",
+        "formal/FrontierResearch/LayersTrapStack.lean",
+        "formal/FrontierResearch/LayersTrapEscape.lean",
+        "formal/FrontierResearch/LayersTrapCatch.lean",
+        "formal/FrontierResearch/LayersTrapDrift.lean",
+        "results/layers.json",
+        "research/claims/C093.md",
+        "formal/FrontierResearch/LayersLineStack.lean",
+        "formal/FrontierResearch/LayersLineValue.lean",
+        "formal/FrontierResearch/LayersLineCycle.lean",
+        "formal/FrontierResearch/LayersLineDistance.lean",
+        "formal/FrontierResearch/LayersLineEscape.lean"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -2003,7 +2033,9 @@
         "reviews/linear.md",
         "reviews/boundary.md",
         "reviews/sphere.md",
-        "reviews/lines.md"
+        "reviews/lines.md",
+        "reviews/layers-trap.md",
+        "reviews/layers-line.md"
       ]
     },
     {
@@ -2344,7 +2376,7 @@
       "path": "research/approaches/A024.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "C042",
         "C043",
@@ -2383,7 +2415,7 @@
       "path": "research/claims/C046.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class?",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "A024",
         "C042",
@@ -2422,7 +2454,7 @@
       "path": "research/claims/C047.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can a periodic start reach a clear weak head path after any finite deletion in an infinite nonrepeating class? Find detours in the repeating case or an example where every such route fails.",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "A024",
         "C043",
@@ -2742,7 +2774,7 @@
       "path": "research/claims/C055.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "A027"
       ],
@@ -2768,7 +2800,7 @@
       "path": "research/claims/C056.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "A027",
         "C046",
@@ -2792,7 +2824,7 @@
       "path": "research/claims/C057.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?",
+      "next_step": "C092 rules out a general escape to a clear weak head path. Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
       "depends_on": [
         "A027",
         "C048",
@@ -4118,7 +4150,7 @@
       "path": "research/approaches/A043.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?",
+      "next_step": "C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
       "depends_on": [
         "C025",
         "C030",
@@ -4174,7 +4206,7 @@
       "path": "research/claims/C091.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?",
+      "next_step": "C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
       "depends_on": [
         "A043",
         "C030",
@@ -4192,6 +4224,116 @@
       ],
       "reviews": [
         "reviews/lines.md"
+      ]
+    },
+    {
+      "id": "A045",
+      "title": "Can weak head reduction always escape a finite deletion?",
+      "path": "research/approaches/A045.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
+      "depends_on": [
+        "C042",
+        "C046",
+        "C055",
+        "C056",
+        "C061",
+        "C062",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LayersTrapStack.lean",
+        "formal/FrontierResearch/LayersTrapEscape.lean",
+        "formal/FrontierResearch/LayersTrapCatch.lean",
+        "formal/FrontierResearch/LayersTrapDrift.lean",
+        "results/layers.json"
+      ],
+      "reviews": [
+        "reviews/layers-trap.md"
+      ]
+    },
+    {
+      "id": "C092",
+      "title": "Two terms trap nonrepeating weak head paths after every allowed detour",
+      "path": "research/claims/C092.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
+      "depends_on": [
+        "A045",
+        "C042",
+        "C046",
+        "C055",
+        "C056",
+        "C061",
+        "C062",
+        "C089",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LayersTrapStack.lean",
+        "formal/FrontierResearch/LayersTrapEscape.lean",
+        "formal/FrontierResearch/LayersTrapCatch.lean",
+        "formal/FrontierResearch/LayersTrapDrift.lean",
+        "results/layers.json"
+      ],
+      "reviews": [
+        "reviews/layers-trap.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Two distinguishable stacks with slow growth",
+      "path": "research/approaches/A046.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "depends_on": [
+        "C030",
+        "C062",
+        "C089",
+        "C090",
+        "C091"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LayersLineStack.lean",
+        "formal/FrontierResearch/LayersLineValue.lean",
+        "formal/FrontierResearch/LayersLineCycle.lean",
+        "formal/FrontierResearch/LayersLineDistance.lean",
+        "formal/FrontierResearch/LayersLineEscape.lean",
+        "results/layers.json"
+      ],
+      "reviews": [
+        "reviews/layers-line.md"
+      ]
+    },
+    {
+      "id": "C093",
+      "title": "A beta class whose entire cycle graph is the integer line",
+      "path": "research/claims/C093.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "depends_on": [
+        "A046",
+        "C030",
+        "C062",
+        "C089",
+        "C090",
+        "C091",
+        "C087"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LayersLineStack.lean",
+        "formal/FrontierResearch/LayersLineValue.lean",
+        "formal/FrontierResearch/LayersLineCycle.lean",
+        "formal/FrontierResearch/LayersLineDistance.lean",
+        "formal/FrontierResearch/LayersLineEscape.lean",
+        "results/layers.json"
+      ],
+      "reviews": [
+        "reviews/layers-line.md"
       ]
     }
   ]
