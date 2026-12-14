@@ -1,3 +1,4 @@
+import FrontierResearch.SourcesExamples
 import FrontierResearch.BallsBoundary
 import FrontierResearch.ComponentExample
 import FrontierResearch.SidesExample
@@ -1703,3 +1704,27 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Balls.Tower.bounded
 #print axioms FrontierResearch.Balls.Tower.noSplit
 #print axioms FrontierResearch.Balls.Tower.strict
+#print axioms FrontierResearch.Sources.Pred.same
+#print axioms FrontierResearch.Sources.active
+#print axioms FrontierResearch.Sources.escape
+#print axioms FrontierResearch.Sources.infinite
+#print axioms FrontierResearch.Sources.hit
+#print axioms FrontierResearch.Sources.many
+#print axioms FrontierResearch.Sources.one
+#print axioms FrontierResearch.Sources.criterion
+#print axioms FrontierResearch.Sources.unbounded
+#print axioms FrontierResearch.Sources.sufficient
+#print axioms FrontierResearch.Sources.safe
+#print axioms FrontierResearch.Sources.simultaneous
+#print axioms FrontierResearch.Sources.global
+#print axioms FrontierResearch.Sources.common
+#print axioms FrontierResearch.Sources.Test.phase
+#print axioms FrontierResearch.Sources.Test.phaseH
+#print axioms FrontierResearch.Sources.Test.missing
+#print axioms FrontierResearch.Sources.Test.survives
+#print axioms FrontierResearch.Sources.Test.advance
+#print axioms FrontierResearch.Sources.Test.complete
+#print axioms FrontierResearch.Sources.Test.linked
+#print axioms FrontierResearch.Sources.Test.stop
+#print axioms FrontierResearch.Sources.Test.singleton
+#print axioms FrontierResearch.Sources.Test.disjoint
