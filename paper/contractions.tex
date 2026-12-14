@@ -3858,8 +3858,9 @@ outer application intact gives the first half of
 \[
                 t\Rightarrow^n q\Rightarrow^n d^n t .
 \]
-The second half follows by the iterated triangle. Its endpoint
-lies outside the displayed set, so $q\notin F\cup W_n(F)\cup P$. Both halves serialize safely,
+The second half follows by the iterated triangle. If
+$q\in F\cup W_n(F)\cup P$, this half would put $d^n t$ in the
+excluded set. Both halves serialize safely,
 since from any intermediate term the respective endpoint is at most
 $n$ parallel steps away. The cycle from $d^n t$ back to $t$ is safe
 as each development ends outside $B(F)$. Use the paths in
@@ -3914,15 +3915,129 @@ $B_1\,(I\,K)$ with $I=\lambda x.x$ reaches $z$ by growing two
 layers on the left and then contracting $I\,K$.
 \end{example}
 
-This example still satisfies (E). The argument leaves open how to
-find a common periodic predecessor when one component is confined, or
-when the two origins do not match. Even a single root contraction
+This example still satisfies (E). The argument leaves open the case
+of confined components and the case of origins that do not match.
+Even a single root contraction
 can change both component classes (\cref{prop:roots}).
+
+\subsection{What separation requires of the components}\label{sec:components}
+
+Recall that $s$ is recurrent if each of its reducts can return to
+$s$. Write $\mathcal R(u)$ for the recurrent terms convertible to
+$u$. If $s\in\mathcal R(u)$ and $v\conv u$, then $v\red s$.
+Indeed, confluence gives a common reduct of $v$ and $s$, which
+can return to $s$. Moreover, every reduct $t$ of $s$ belongs to
+$\mathcal R(u)$, since every reduct of $t$ can return to $s$
+and then continue to $t$. These two facts let us compare the
+sets $\mathcal R(f)$ and $\mathcal R(a)$ even when the original
+components $f$ and $a$ are themselves transient.
+
+\begin{theorem}\label{thm:components}
+Let $z=f\,a$ and $w$ be matching active applications for $F$.
+Suppose no periodic term outside $F$ reaches both avoiding $F$.
+Then $\mathcal R(f)$ meets $L$ and $\mathcal R(a)$ meets $R$.
+Moreover, up to exchanging the two positions,
+\begin{enumerate}
+\item $\mathcal R(a)$ is contained in $R$.
+\item There are infinite sets $A,B\subseteq\mathcal R(f)\setminus L$
+such that no member of either set can reach any member of the other
+by contractions avoiding $L$.
+\end{enumerate}
+\end{theorem}
+
+In particular one class has a finite nonempty set of recurrent terms
+and the other has infinitely many. We do not infer recurrence of the
+children of a periodic application. Instead we find applications with
+recurrent children by going far enough in the construction of
+\cref{thm:sides}.
+
+\begin{lemma}\label{lem:supply}
+Let $z=f\,a$ be active for $F$. Given a match $u\,v$ and any finite
+set $H$, there exist $u\red p$ and $v\red q$ with $p\,q\notin H$
+such that $z$ and $p\,q$ reach each other avoiding $F$.
+\end{lemma}
+
+\begin{proof}
+Choose $n$ above both bounds in the proof of \cref{thm:sides}.
+In choosing the served term $t=g\,b$, also exclude the cycles
+meeting $W_n(H)$. This still excludes only finitely many periodic
+terms. Take $p=d^n g$ and $q=d^n b$. The reverse chain
+$p\,q\Rightarrow^n d^n t$ ensures $p\,q\notin H$. The bounds
+give the component reductions. Only the paths between $z$ and
+$p\,q$ are required to avoid $F$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:components}]
+As in \cref{cor:confined}, neither origin can reach the other
+avoiding $F$. Suppose some $f\red c$ has $D(c)\cap L=\varnothing$.
+Apply \cref{lem:supply} at $z$ to the match $c\,a$ to obtain $p\,q$
+with $c\red p$ and $a\red q$. Since $z$ and $w$ match, $p\,q$
+matches $w$. Only now apply the lemma at $w$, with $p\,q$ as
+input. This chooses a new application $p'\,q'$ with $p\red p'$
+and $q\red q'$ that can return to $w$. Thus
+\[
+           z\red p\,q\red p\,q'\red p'\,q'\red w .
+\]
+The middle paths avoid $F$ since the left component stays in
+$D(c)$ and hence outside $L$. This is a contradiction. If instead
+$a\red c$ and $D(c)\cap R=\varnothing$, start with $f\,c$ and
+change the left component first. This gives the same contradiction.
+Neither argument has used confinement.
+
+Thus every reduct of $f$ reaches some point of $L$. Choose $f\red c$ minimizing
+the cardinality of $D(c)\cap L$. This set is finite and nonempty.
+Pick $s$ in it. Each reduct of $s$ reaches every member of the
+set, since the set of reachable points of $L$ can only shrink and
+was minimal. Hence $s$ is recurrent. The same proof on the right
+gives $r\in\mathcal R(a)\cap R$.
+
+Apply \cref{lem:supply} at each origin to $s\,r$ with arbitrary
+finite $H$. For each origin this gives infinitely many different
+applications that can reach it and return outside $F$. Both children
+are recurrent, since they are reducts of $s$ and $r$.
+
+Suppose \cref{cor:confined} confines the right components. They
+lie in $R$, so at each origin there are infinitely many distinct
+left components outside $L$. Let $A$ and $B$ consist of these
+left components for $z$ and $w$ respectively. For any such $p\,q$
+and any $y\in\mathcal R(a)$ we have $q\red y$. With $p$ fixed
+this gives a path to the match $p\,y$ avoiding $F$. Confinement
+therefore gives $y\in R$.
+
+If $p\in A$ reaches $p'\in B$ avoiding $L$, take the corresponding
+applications $p\,q$ and $p'\,q'$. The right components may differ,
+but $q\red q'$ by recurrence of $q'$ and confluence. Follow
+\[
+              z\red p\,q\red p\,q'\red p'\,q'\red w .
+\]
+The middle paths avoid $F$ because the left component stays
+outside $L$. This is impossible. Interchanging the origins rules
+out the reverse direction. If the left components are confined,
+exchange the roles of the two positions. The argument only lifts
+reductions inside an application and needs no symmetry of root
+contraction.
+\end{proof}
+
+\begin{example}\label{ex:component}
+For the origin $z=e^2(B_1)\,K$ in \cref{ex:sides}, the sole recurrent
+term convertible to $K$ is $K$ itself, since $K$ is normal.
+In contrast, every reduct of $e^2(B_1)$ retains both outer layers.
+In each layer the head is a bound variable applied to copies of
+itself, so all reductions take place inside the payload. Thus no
+such reduct equals the only member $e(B_0)$ of $L$, as $B_0$ is an
+application. By \cref{thm:components}, $z$ passes the pair test with
+every matching active application for this deletion, even though
+the left side fails in \cref{ex:sides}.
+\end{example}
+
+The theorem gives no converse. We have neither ruled out the two
+infinite families in general nor constructed separated origins.
+Origins with different component classes are outside its scope.
 
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-seven principal theorems and the indicated examples.
+Lean checks the twenty-eight principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -3931,7 +4046,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/sides.json}{recorded replay} extends the checks for
+The \repo{results/components.json}{recorded replay} extends the checks for
+\repo{results/sides.json}{access by components},
 \repo{results/transient.json}{closed representatives},
 \repo{results/names.json}{root representatives},
 \repo{results/anchors.json}{periodic representatives},
@@ -3949,7 +4065,7 @@ The \repo{results/sides.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1614 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1633 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -4757,6 +4873,34 @@ For \cref{ex:sides} see
 \lean{SidesExample}{58}{Left fails},
 \lean{SidesExample}{67}{Right works} and
 \lean{SidesExample}{70}{Successful input}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{08a3fa1e5137088131037b4dbf3f275b931361d4}
+\paragraph{Recurrence of components.}
+For \cref{sec:components} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{08a3fa1}}.
+The \lean{ComponentSupply}{22}{returning matches} of \cref{lem:supply}
+use the enlarged exclusion set only to select the served term.
+For \cref{thm:components}, Lean uses
+\lean{ComponentSupply}{54}{finite descent} by induction on the
+deletion list. See
+\lean{ComponentHits}{23}{Passage},
+\lean{ComponentHits}{38}{Recurrent points},
+\lean{ComponentHits}{56}{Recurrent children},
+\lean{ComponentFamilies}{18}{Infinite family},
+\lean{ComponentFamilies}{22}{Incomparability},
+\lean{ComponentFamilies}{26}{Finite side},
+\lean{ComponentFamilies}{36}{Left family},
+\lean{ComponentFamilies}{53}{Right family},
+\lean{ComponentObstruction}{25}{Left path},
+\lean{ComponentObstruction}{34}{Right path} and
+\lean{ComponentObstruction}{43}{Conclusion}.
+For \cref{ex:component} see
+\lean{ComponentExample}{30}{Two layers},
+\lean{ComponentExample}{40}{Missing projection},
+\lean{ComponentExample}{47}{Normal argument} and
+\lean{ComponentExample}{60}{Common start}.
 \endgroup
 
 \subsection{Supporting records}
