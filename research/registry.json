@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Prove the pair test in C064, compare closed fixed points, construct a different program or rule out all strategies.",
+      "next_step": "Find a computably enumerable partial transversal for failures as in C067, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -580,7 +580,10 @@
         "C063",
         "C064",
         "C065",
-        "C066"
+        "C066",
+        "C067",
+        "C068",
+        "C069"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -674,7 +677,12 @@
         "formal/FrontierResearch/OriginsExample.lean",
         "formal/FrontierResearch/ForcedExample.lean",
         "results/origins.json",
-        "results/origins-paper.json"
+        "results/origins-paper.json",
+        "formal/FrontierResearch/AnchorProgram.lean",
+        "formal/FrontierResearch/AnchorFinite.lean",
+        "formal/FrontierResearch/AnchorControls.lean",
+        "results/anchors.json",
+        "results/anchors-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -698,7 +706,8 @@
         "reviews/passage.md",
         "reviews/delay.md",
         "reviews/trap.md",
-        "reviews/origins.md"
+        "reviews/origins.md",
+        "reviews/anchors.md"
       ]
     },
     {
@@ -3006,6 +3015,104 @@
       ],
       "reviews": [
         "reviews/origins.md"
+      ]
+    },
+    {
+      "id": "A032",
+      "title": "Give exceptional classes a common periodic representative",
+      "path": "research/approaches/A032.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "depends_on": [
+        "C027",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndMeet.lean",
+        "formal/FrontierResearch/AnchorMeet.lean",
+        "formal/FrontierResearch/AnchorInstall.lean",
+        "formal/FrontierResearch/AnchorExtend.lean",
+        "formal/FrontierResearch/AnchorProgram.lean",
+        "formal/FrontierResearch/AnchorFinite.lean",
+        "formal/FrontierResearch/AnchorControls.lean",
+        "results/anchors.json",
+        "results/anchors-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/anchors.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "A partial transversal covering the failures suffices",
+      "path": "research/claims/C067.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "depends_on": [
+        "A032",
+        "C038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/EndMeet.lean",
+        "formal/FrontierResearch/AnchorMeet.lean",
+        "formal/FrontierResearch/AnchorInstall.lean",
+        "formal/FrontierResearch/AnchorExtend.lean",
+        "formal/FrontierResearch/AnchorProgram.lean",
+        "results/anchors.json",
+        "results/anchors-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/anchors.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "Finitely many missed classes can be added",
+      "path": "research/claims/C068.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "depends_on": [
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/AnchorFinite.lean",
+        "formal/FrontierResearch/EndSealControls.lean",
+        "results/anchors.json",
+        "results/anchors-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/anchors.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "One fixed loop can be admitted while two can separate orbits",
+      "path": "research/claims/C069.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "depends_on": [
+        "A032",
+        "C039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/AnchorControls.lean",
+        "results/anchors.json",
+        "results/anchors-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/anchors.md"
       ]
     }
   ]

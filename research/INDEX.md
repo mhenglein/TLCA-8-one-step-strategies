@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
+- [A032: Give exceptional classes a common periodic representative](../research/approaches/A032.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -396,6 +400,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two active origins in a trapped class have disjoint sets of surviving periodic predecessors after the same finite deletion?
 
+- [C067: A partial transversal covering the failures suffices](../research/claims/C067.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+
+- [C068: Finitely many missed classes can be added](../research/claims/C068.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+
+- [C069: One fixed loop can be admitted while two can separate orbits](../research/claims/C069.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+
 ## Experiments
 
 No records yet.
@@ -420,7 +436,7 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Prove the pair test in C064, compare closed fixed points, construct a different program or rule out all strategies.
+  - Next: Find a computably enumerable partial transversal for failures as in C067, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
