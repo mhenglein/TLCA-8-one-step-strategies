@@ -4618,8 +4618,8 @@ For a finite set $F$ put
 \[
    J(F)=\{y:\text{some }x\in F\text{ satisfies }x\Rightarrow y\}.
 \]
-This includes $F$ by reflexivity. One total recursive program lists
-$J(F)$, allowing repetitions. Recurse on the syntax of each input.
+This finite set includes $F$ by reflexivity. One total recursive
+program lists $J(F)$ on numerical list codes, allowing repetitions. Recurse on the syntax of each input.
 Keep a variable, descend under a binder and combine the two lists at
 an application. For an original redex $(\lambda x.M)N$, also list
 $M'[N'/x]$ for every $M\Rightarrow M'$ and $N\Rightarrow N'$.
@@ -4654,14 +4654,15 @@ Call a periodic $y$ \emph{clear} if $d^i y\notin J(F)$ for every $i\ge0$.
 Only finitely many periodic terms fail this condition, since the finite
 set $J(F)$ meets only finitely many cycles of complete development.
 
-\begin{lemma}\label{lem:crossing}
-If $x\Rightarrow y$ with $x$ periodic and $y$ clear, then $x\sim_F y$.
+\begin{lemma}\label{lem:boundaryserial}
+If $a\Rightarrow b$, then $a\leadsto_F b$ whenever
+$b\notin J(F)$ or $da\notin J(F)$.
 \end{lemma}
 \begin{proof}
-Consider any $a\Rightarrow b$. We can serialize the step so each
-intermediate $w$ satisfies $a\Rightarrow w$. We can also arrange that
-each $w$ satisfies $w\Rightarrow b$. For both statements use induction
-under binders and process the two parts of an application from left to
+We can serialize the edge so each intermediate $w$ satisfies
+$a\Rightarrow w$. We can also arrange that each $w$ satisfies
+$w\Rightarrow b$. For both statements induct on the parallel step.
+Descend under binders and process the two parts of an application from left to
 right. For a selected root redex first process the body, then the
 argument and finally the root. A partial result before the last step
 keeps the root and uses only part of the original selection.
@@ -4669,19 +4670,23 @@ The remaining work under the root and the root itself form one parallel
 step to the result. This order also works if the root erases or copies
 its argument. The endpoint cases follow by reflexivity and the given edge.
 
-Consequently $a\leadsto_F b$ if $b\notin J(F)$, by the second
-serialization. It also holds if $da\notin J(F)$, by the first.
-Indeed, a forbidden $w$ with $a\Rightarrow w$ would satisfy
-$w\Rightarrow da$ by the triangle.
+If $b\notin J(F)$ use the path with $w\Rightarrow b$, so $w\notin F$.
+If $da\notin J(F)$ use the path with $a\Rightarrow w$. The
+triangle gives $w\Rightarrow da$, again excluding $w\in F$.
+\end{proof}
 
-The first sufficient condition gives $x\leadsto_F y$. Choose any
-positive period $p$ of $x$. Develop $y$ through $p-1$ rounds, safe
+\begin{lemma}\label{lem:crossing}
+If $x\Rightarrow y$ with $x$ periodic and $y$ clear, then $x\sim_F y$.
+\end{lemma}
+\begin{proof}
+Since $y\notin J(F)$, \cref{lem:boundaryserial} gives $x\leadsto_F y$.
+Choose a positive period $p$ of $x$. Develop $y$ through $p-1$ rounds, safe
 by clearness. Preservation of parallel reduction and the triangle give
 \[
      d^{p-1}x\Rightarrow d^{p-1}y\Rightarrow d^p x=x .
 \]
-The last edge serializes safely by the second sufficient condition,
-since $d^p y\notin J(F)$. This proves the return without assuming
+For the last edge use \cref{lem:boundaryserial} with
+$a=d^{p-1}y$, so $da=d^p y\notin J(F)$. This proves the return without assuming
 that $p$ is a period of $y$.
 \end{proof}
 
@@ -4719,8 +4724,8 @@ representatives.
 Assume (E) and fix $F$ as in assertion 2. Let $D$ be the finite
 exception set of \cref{lem:boundarycover}. Apply (E) to $F\cup D$.
 Its periodic start lies outside $D$, so some eligible $s$ for $F$
-reaches it outside $F$. If $P_F(z)$ is infinite, choose a member
-outside the finite exceptions of this application of (E).
+reaches it outside $F$. For any $z\in C$ with $P_F(z)$ infinite, choose
+a member outside $D$ and the finite exceptions of this application of (E).
 Reach that member and continue to $z$. Only $F$ needs to be avoided
 on the final path. This gives the stronger assertion 2, since eligible
 terms have infinitely many periodic predecessors.
@@ -4731,13 +4736,13 @@ If $C\cap J(F)$ has no periodic member, start at any periodic term
 and use the first case of \cref{lem:boundarycover}. Assertion 2 also
 implies assertion 3 directly.
 
-Assume assertion 3. Fix $F$ as in assertion 2. At least one eligible
-term exists by the cover and infinitude. Given two eligible terms
+Assume assertion 3. Fix $F$ as in assertion 2 and let $D$ be the
+exceptions in \cref{lem:boundarycover} for $F$. Infinitude gives at least one eligible term. Given two eligible terms
 $s,t$, we want an \emph{eligible} common predecessor. To prevent the
 common predecessor from being exceptional, put $F'=F\cup D$.
-As $J(F)\subseteq J(F')$, the second case of the cover applies again.
+As $J(F)\subseteq J(F')$, the cover applies again with exceptions $D'$.
 Among the infinitely many periodic $w$ with $s\sim_F w$, choose
-one outside the new finite exception set. Its representative $s'$ for
+one outside $D'$. Its representative $s'$ for
 $F'$ reaches it outside $F'$, hence $s'\leadsto_F s$. Obtain $t'$
 in the same way.
 
@@ -4750,8 +4755,8 @@ all earlier targets. The final start proves assertion 2.
 \end{proof}
 
 \begin{example}\label{ex:boundary}
-In \cref{prop:chain} take $F=\{P_0\}$. Only $P_0,P_1$ are periodic
-in $J(F)$. The first is deleted, so the second is the unique eligible
+In \cref{prop:chain} take $F=\{P_0\}$. By the edge formula there,
+only $P_0,P_1$ are periodic in $J(F)$. The first is deleted, so the second is the unique eligible
 term by (E) and \cref{thm:boundary}. Yet each ordinary successor of
 $P_0$ is nonperiodic. Contracting in the argument gives $K\,I$, in
 the body gives $H\,A_1$ and at the root gives $J\,A_2$, in the
@@ -5761,7 +5766,7 @@ See \lean{BoundaryCode}{42}{Parallel outcomes},
 \lean{BoundaryCode}{64}{List program},
 \lean{BoundaryCode}{67}{Every input} and
 \lean{BoundaryCode}{80}{Totality}.
-For \cref{lem:crossing,lem:boundarycover} see
+For \cref{lem:boundaryserial,lem:crossing,lem:boundarycover} see
 \lean{BoundaryStep}{39}{Prefixes},
 \lean{BoundaryStep}{54}{Safe source},
 \lean{BoundaryStep}{60}{Safe target},
