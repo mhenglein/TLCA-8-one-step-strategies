@@ -784,7 +784,10 @@
         "formal/FrontierResearch/LayersSearch.lean",
         "formal/FrontierResearch/LayersControls.lean",
         "formal/FrontierResearch/LayersCertificate.lean",
-        "results/layers-joining.json"
+        "results/layers-joining.json",
+        "results/layers-paper.json",
+        "paper/contractions-grid.tex",
+        "paper/contractions-examples.tex"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -822,7 +825,8 @@
         "reviews/sphere.md",
         "reviews/layers-trap.md",
         "reviews/layers-line.md",
-        "reviews/layers-proof.md"
+        "reviews/layers-proof.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -2035,7 +2039,10 @@
         "formal/FrontierResearch/LayersSearch.lean",
         "formal/FrontierResearch/LayersControls.lean",
         "formal/FrontierResearch/LayersCertificate.lean",
-        "results/layers-joining.json"
+        "results/layers-joining.json",
+        "results/layers-paper.json",
+        "paper/contractions-grid.tex",
+        "paper/contractions-examples.tex"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -2059,7 +2066,8 @@
         "reviews/lines.md",
         "reviews/layers-trap.md",
         "reviews/layers-line.md",
-        "reviews/layers-proof.md"
+        "reviews/layers-proof.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -4300,10 +4308,15 @@
         "formal/FrontierResearch/LayersTrapEscape.lean",
         "formal/FrontierResearch/LayersTrapCatch.lean",
         "formal/FrontierResearch/LayersTrapDrift.lean",
-        "results/layers.json"
+        "results/layers.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/layers-paper.json",
+        "paper/contractions-examples.tex"
       ],
       "reviews": [
-        "reviews/layers-trap.md"
+        "reviews/layers-trap.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -4354,10 +4367,15 @@
         "formal/FrontierResearch/LayersLineCycle.lean",
         "formal/FrontierResearch/LayersLineDistance.lean",
         "formal/FrontierResearch/LayersLineEscape.lean",
-        "results/layers.json"
+        "results/layers.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/layers-paper.json",
+        "paper/contractions-examples.tex"
       ],
       "reviews": [
-        "reviews/layers-line.md"
+        "reviews/layers-line.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -4520,10 +4538,16 @@
       "evidence": [
         "research/claims/C098.md",
         "research/claims/C099.md",
-        "results/layers-joining.json"
+        "results/layers-joining.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/layers-paper.json",
+        "paper/contractions-grid.tex",
+        "paper/contractions-examples.tex"
       ],
       "reviews": [
-        "reviews/layers-proof.md"
+        "reviews/layers-proof.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -4573,10 +4597,15 @@
         "formal/FrontierResearch/LayersTimeMarks.lean",
         "formal/FrontierResearch/LayersTimeSub.lean",
         "formal/FrontierResearch/LayersResult.lean",
-        "results/layers-joining.json"
+        "results/layers-joining.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/layers-paper.json",
+        "paper/contractions-grid.tex"
       ],
       "reviews": [
-        "reviews/layers-proof.md"
+        "reviews/layers-proof.md",
+        "reviews/layers-paper.md"
       ]
     },
     {
@@ -4601,10 +4630,15 @@
         "formal/FrontierResearch/StrictSchedule.lean",
         "formal/FrontierResearch/StrictProgram.lean",
         "formal/FrontierResearch/EndProgram.lean",
-        "results/layers-joining.json"
+        "results/layers-joining.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf",
+        "results/layers-paper.json",
+        "paper/contractions-grid.tex"
       ],
       "reviews": [
-        "reviews/layers-proof.md"
+        "reviews/layers-proof.md",
+        "reviews/layers-paper.md"
       ]
     }
   ]

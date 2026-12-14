@@ -1,0 +1,85 @@
+{
+  "revision": "1b19e68771a5abf8a29e3d63167f263be2ad6dac",
+  "baseline": "f353328bfaa49e9ca29a7f70b2e15dbea6171231",
+  "date": "2026-12-14",
+  "scope": "Both articles and appendices. Theorem 1.2 states contraction-only joining. Sections 31–35 prove finite avoidance and effectiveness. Section 36 gives two examples. Section 37 links the declarations.",
+  "commands": [
+    "In a clean checkout at the recorded revision, install paper/requirements.txt with Python 3.12 and put Tectonic 0.17.0 on PATH.",
+    "python3.12 scripts/reproduce.py --output <fresh-directory-outside-this-checkout>",
+    "python3.12 paper/build.py --check",
+    "unzip -q output/latex/TLCA-8-sources.zip -d <empty-directory>",
+    "From the unpacked root run python3.12 paper/build.py and compare both PDFs and the ZIP byte for byte with the revision.",
+    "pdftoppm -png -r 92 output/pdf/<article>.pdf <render-prefix>"
+  ],
+  "python": "3.12.4",
+  "pypdf": "6.12.2",
+  "tectonic": "0.17.0",
+  "pdftoppm": "26.11.0",
+  "source_date_epoch": 1797120000,
+  "timezone": "UTC",
+  "papers": {
+    "one-step": {
+      "pages": 13,
+      "old_pages": 13,
+      "retained_urls": 86,
+      "distinct_urls": 89,
+      "url_annotations": 139,
+      "pinned_declarations": 21,
+      "internal": 44
+    },
+    "contractions": {
+      "pages": 97,
+      "old_pages": 86,
+      "retained_urls": 821,
+      "distinct_urls": 881,
+      "url_annotations": 985,
+      "pinned_declarations": 734,
+      "internal": 583
+    }
+  },
+  "standalone_files": 12,
+  "distinct_pinned_declarations": 753,
+  "new_pins": 52,
+  "distinct_repository_urls": 929,
+  "external_document_locations": 15,
+  "existing_contraction_page_links": 266,
+  "retargeted_page_links": 97,
+  "retargeted_files": 49,
+  "checks": [
+    "PASS earlier edition rebuilt byte for byte before editing. All earlier LaTeX labels and PDF URLs retained.",
+    "PASS clean checkout and standalone source package. Both PDFs and the source ZIP match byte for byte. No final TeX or BibTeX warnings.",
+    "PASS A4 format, author metadata, text extraction, copyable check commands and internal destinations. All 110 pages rendered and visually inspected.",
+    "PASS repository URLs resolved against local Git objects at the cited revisions. Each pinned Lean line begins a declaration. All external document locations returned HTTP 200 after redirects on 14 December 2026.",
+    "PASS research index and 34 repository tests on the clean manuscript commit. No experiments registered."
+  ],
+  "proof_dependency": {
+    "receipt": "results/layers-joining.json",
+    "revision": "98b098cfac05c5dad238f9448fd771db1f0f5856",
+    "formal_tree": "0e5353503da9d2a5a17383c18d62c6d00b7f0c7b",
+    "recorded_lean": "4.33.1",
+    "recorded_axiom_checks": 2284,
+    "matching_source_hashes": 37,
+    "comparison": "Only formal/README.md differs under formal/ from the recorded replay.",
+    "new_formal_run": "NOT_RUN"
+  },
+  "limits": "Internal editorial and mathematical review. No external peer review. Local paper commits only. Public verification of the new files awaits integration.",
+  "source_sha256": {
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "paper/README.md": "01f9960a54a8522b1eaba6901df10c8f955fd841915b45f1c11df910695f6ca3",
+    "paper/build.py": "5b2abbe7e60ea0e78adec07797521907432ce43d8d3f64e1a84036f0e2551667",
+    "paper/contractions-appendix.tex": "ea2f72ddec03ed398d1e3789ceee205dac85126bf67081fcc03f1ad8143e799a",
+    "paper/contractions-examples.tex": "30ec98b36c9075a1f686851b9e1d02b4fddcf6ae66189ff5cd4e025251d5ec6c",
+    "paper/contractions-grid.tex": "e86072d729123cb6c628260dc9fe32cbb5296ff39ace4653e02c4733443b7134",
+    "paper/contractions.tex": "fff986f37d9b7e6ecb4f94e08a7ec16de07cf7841dd9e12c82f4444f630c78b9",
+    "paper/one-step-appendix.tex": "776cfe5945bb410708526aed412594de18e8e29efece93761ff742d44fd5ca28",
+    "paper/one-step.tex": "597eef57ebedf1652b331c4db8c5ddc9d4beb78cf6919e7105a679fc16d1c0ec",
+    "paper/references.bib": "e8cf3e5ea35af8b3cc211bcded4dac78309f02773040432cc2056de09bf67575",
+    "paper/requirements.txt": "fad1d5a7d1727991844b60e2dddfde32833e9ee0c60e1ec9a9316ae7dcb2a36f",
+    "paper/tlca8.sty": "1ea4e6e42548c0f6d16f35698d14845387188647eeec42e7433faf2ef76a652e"
+  },
+  "output_sha256": {
+    "output/pdf/one-step.pdf": "d6674af87dcab55bacb288e7f3c04fb533fe7f800ce9857861c80f3bca533daf",
+    "output/pdf/contractions.pdf": "f67766012a59f93a22b4e132f033b416aa79b19bf6cfc11a5880641a4e05e167",
+    "output/latex/TLCA-8-sources.zip": "ff19987ff3839c9162e089c16572cf828c4366bedec2781d11b92a42df6ead52"
+  }
+}

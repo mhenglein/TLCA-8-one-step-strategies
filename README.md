@@ -74,7 +74,7 @@ This proves that the [finite search](formal/FrontierResearch/LayersSearch.lean) 
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Latest proof checks](results/layers-joining.json) · [Line and trap checks](results/layers.json) · [Section 30 proof checks](results/sphere.json) · [Section 30 paper checks](results/sphere-paper.json) · [Section 30 review](reviews/sphere.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Latest proof checks](results/layers-joining.json) · [Paper checks](results/layers-paper.json) · [Paper review](reviews/layers-paper.md) · [Line and trap checks](results/layers.json) · [Section 30 proof checks](results/sphere.json) · [Section 30 paper checks](results/sphere-paper.json) · [Section 30 review](reviews/sphere.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 <details>
 <summary>Earlier checks and reviews</summary>

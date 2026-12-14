@@ -16,7 +16,7 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 The longer [ordinary proof](research/claims/C097.md) uses the integer labels of C094 and the [restricted grid](research/claims/C096.md). The Lean argument starts with two finite paths. The separate [closed fixed-point comparison question](research/claims/C036.md) stays open. No practical runtime estimate or priority claim is made.
 
-The [revised contraction paper](output/pdf/contractions.pdf) gives the answer in Theorem 1.2. [Sections 31–34](output/pdf/contractions.pdf#page=67) prove the grid bound and finite avoidance. [Section 35](output/pdf/contractions.pdf#page=75) gives the two total programs. [Section 36](output/pdf/contractions.pdf#page=76) works out the integer line and the two-term trap. The [verification map](output/pdf/contractions.pdf#page=84) identifies the declarations. The [companion article](output/pdf/one-step.pdf) retains the original step convention.
+The [revised contraction paper](output/pdf/contractions.pdf) gives the answer in Theorem 1.2. [Sections 31–34](output/pdf/contractions.pdf#page=67) prove the grid bound and finite avoidance. [Section 35](output/pdf/contractions.pdf#page=75) gives the two total programs. [Section 36](output/pdf/contractions.pdf#page=76) works out the integer line and the two-term trap. The [verification map](output/pdf/contractions.pdf#page=84) identifies the declarations. The [companion article](output/pdf/one-step.pdf) retains the original step convention. The [review](reviews/layers-paper.md) and [publication checks](results/layers-paper.json) cover both articles at local manuscript revision `1b19e68`.
 
 ## History of the investigation
 
