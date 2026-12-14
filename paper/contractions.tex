@@ -2876,15 +2876,15 @@ restriction are separate. Our proof of one does not impose the other.
 
 \subsection{Finding a whole argument}
 
-Suppose $x$ is a least witness. Some phase of $x$ is a root redex.
-Indeed the proof of \cref{lem:parts} rules out a variable, an
-abstraction and an application whose root is preserved at every
-phase. Every term convertible to $x$ reduces to $x$ by recurrence,
-hence reaches a root redex. Its weak head path must therefore
-reach a root redex as well. Factor the reduction by \cref{lem:factor}.
-An internal suffix cannot create a lambda on the left of the outermost
-application. In particular this argument applies again after every
-weak head prefix.
+Suppose $x$ is a least witness. Its class contains a periodic root
+redex. Indeed the proof of \cref{lem:parts} rules out a variable,
+an abstraction and an application whose root is preserved at every
+phase. Every term convertible to $x$ reduces to this representative
+by recurrence. Factor this reduction by \cref{lem:factor}. The weak
+head prefix must already reach a root redex, since the internal
+suffix preserves the outer application and cannot create a lambda
+on its left. After any further weak head steps the term is still
+convertible to $x$, so the same argument applies again.
 
 Choose the free index of the marker $p$ above all the other free
 indices. By a filling of a term $M$ with one free $p$ we mean replacement of
@@ -3040,7 +3040,7 @@ have sizes at least $N$. By \cref{thm:tall} this start would reach
 almost all periodic targets outside $F$, a contradiction. Hence
 $L$ is a trap.
 
-Take the periodic root phase of $x$ and close it one free variable
+Take a periodic root redex in the class and close it one free variable
 at a time as in \cref{thm:heads}. Each substitution $\sigma$
 preserves infinitude and reflects avoidance. It also carries the
 trap to $\sigma L$. Every new periodic start has a periodic preimage.
@@ -3731,7 +3731,7 @@ For \cref{thm:tall}, see
 \lean{TrapAccess}{43}{Small positions}.
 For \cref{thm:traptest,prop:trapped}, see
 \lean{TrapCriterion}{16}{Finite trap},
-\lean{TrapCriterion}{30}{Root phase},
+\lean{TrapCriterion}{30}{Root representative},
 \lean{TrapCriterion}{49}{Closing},
 \lean{TrapCriterion}{73}{Equivalence},
 \lean{TrapCriterion}{83}{Sufficiency},
