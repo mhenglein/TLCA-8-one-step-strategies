@@ -1,3 +1,4 @@
+import FrontierResearch.OriginsExample
 import FrontierResearch.TrapExample
 import FrontierResearch.MarkerControls
 import FrontierResearch.DelayCommon
@@ -1353,3 +1354,53 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Trap.detour
 #print axioms FrontierResearch.Trap.escape
 #print axioms FrontierResearch.Trap.exampleClass
+#print axioms FrontierResearch.Origins.lift
+#print axioms FrontierResearch.Origins.left
+#print axioms FrontierResearch.Origins.serial
+#print axioms FrontierResearch.Origins.inside
+#print axioms FrontierResearch.Origins.out
+#print axioms FrontierResearch.Origins.toPhase
+#print axioms FrontierResearch.Origins.tail
+#print axioms FrontierResearch.Origins.along
+#print axioms FrontierResearch.Origins.finiteLimit
+#print axioms FrontierResearch.Origins.bound
+#print axioms FrontierResearch.Origins.pending
+#print axioms FrontierResearch.Origins.start
+#print axioms FrontierResearch.Origins.before
+#print axioms FrontierResearch.Origins.outside
+#print axioms FrontierResearch.Origins.prepend
+#print axioms FrontierResearch.Origins.pass
+#print axioms FrontierResearch.Origins.longer
+#print axioms FrontierResearch.Origins.narrow
+#print axioms FrontierResearch.Origins.enlarge
+#print axioms FrontierResearch.Origins.move
+#print axioms FrontierResearch.Origins.Loop.next
+#print axioms FrontierResearch.Origins.found
+#print axioms FrontierResearch.Origins.prior
+#print axioms FrontierResearch.Origins.finite
+#print axioms FrontierResearch.Origins.Round.toTarget
+#print axioms FrontierResearch.Origins.Round.toOrigin
+#print axioms FrontierResearch.Origins.Loop.round
+#print axioms FrontierResearch.Origins.cover
+#print axioms FrontierResearch.Origins.remove
+#print axioms FrontierResearch.Origins.activeCover
+#print axioms FrontierResearch.Origins.any
+#print axioms FrontierResearch.Origins.Active.from
+#print axioms FrontierResearch.Origins.Active.hit
+#print axioms FrontierResearch.Origins.relax
+#print axioms FrontierResearch.Origins.Active.refine
+#print axioms FrontierResearch.Origins.required
+#print axioms FrontierResearch.Origins.combine
+#print axioms FrontierResearch.Origins.list
+#print axioms FrontierResearch.Origins.escape
+#print axioms FrontierResearch.Origins.localTest
+#print axioms FrontierResearch.Origins.criterion
+#print axioms FrontierResearch.Origins.sufficient
+#print axioms FrontierResearch.Origins.Example.clear
+#print axioms FrontierResearch.Origins.Example.peel
+#print axioms FrontierResearch.Origins.Example.growLeft
+#print axioms FrontierResearch.Origins.Example.growRight
+#print axioms FrontierResearch.Origins.Example.grow
+#print axioms FrontierResearch.Origins.Example.round
+#print axioms FrontierResearch.Origins.Example.active
+#print axioms FrontierResearch.Origins.Example.control
