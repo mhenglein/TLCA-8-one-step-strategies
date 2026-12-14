@@ -8,7 +8,7 @@
 
 \title{Can two contraction orbits always meet?}
 \author{TLCA 8 project\thanks{AI-assisted working paper. The general question remains open here.}}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -111,9 +111,10 @@ that every strategy satisfying \eqref{eq:join} must provide one.
 By \cref{thm:escape}, in each class with infinitely many periodic terms it
 suffices that after any finite deletion one surviving periodic term can
 reach almost all the others. See \cref{prop:chain} for \cref{ex:infinite}.
-Only classes containing a closed periodic root redex need checking
-(\cref{thm:heads}). \Cref{thm:limited} constrains failures.
-\Cref{thm:touch} uses just one weak head path.
+Only closed periodic root redexes of weak head period
+two need checking (\cref{thm:heads,thm:tworoots}). \Cref{thm:limited} constrains
+failures. \Cref{thm:delay} shows that avoidance can hold even when
+\cref{thm:touch} does not apply.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -2427,10 +2428,430 @@ holds in the nonrepeating case with infinitely many periodic terms.
 Failure of this particular test would leave both (E) and the
 strategy question undecided.
 
+\section{An argument passed repeatedly}\label{sec:passage}
+
+A short weak head cycle may carry the entire difficulty of (E).
+For example, put
+\[
+ Z=\lambda a x.x\,a\,x,\qquad
+ U(a)=Z\,a\,Z,\qquad V(a)=(\lambda x.x\,a\,x)\,Z ,
+\]
+with $x$ fresh for $a$. The weak head steps are
+$U(a)\to_h V(a)\to_h U(a)$. The second contracts the root.
+The argument $a$ can change internally, but the surrounding term
+never applies it to anything. We shall prove that (E) for the class
+of $U(a)$ is equivalent to (E) for the class of $a$. In particular
+even testing closed periodic root redexes of weak head period
+exactly two would settle the global condition.
+
+The reason for independence in this example extends to other terms.
+The test uses a fresh variable in place of the argument. One must
+track that variable even along paths that leave the weak head path.
+
+\subsection{Persistence under arbitrary contractions}
+
+Give $q$ a free index above the other free indices of $x$.
+We write $x[a]$ for capture-free substitution
+of $a$ for $q$ in $x$. Any other free variable of $x$ may also occur in
+$a$, and $a$ may itself contain $q$. Substitution acts just once.
+We say that a weak head step \emph{passes} $q$ if its source has form
+\[
+                     (\lambda z.b)\,q\,a_1\cdots a_j,
+                     \qquad j\ge 0 ,
+\]
+and it contracts the indicated redex. Thus $q$ is the whole
+argument.
+
+\begin{theorem}\label{thm:passage}
+Suppose that $q$ occurs free exactly once in every reduct of $x$,
+including $x$, and the weak head path from $x$ passes $q$ infinitely
+often. Then the weak head path from every reduct passes $q$ infinitely
+often. In no reduct can this occurrence be the function of an
+application.
+\end{theorem}
+
+\begin{proof}
+It suffices for the first assertion to pass from $x$ to one immediate
+reduct $y$. We project the weak head steps from $x$ through a parallel
+reduction to $y$. A projected step may disappear. We need a restriction
+on which passages can disappear successively.
+
+For a set $S$ of variables let $\Rightarrow_S$ be parallel reduction
+with the following restrictions. Choose bound names fresh.
+\begin{enumerate}
+\item In a redex contracted by the parallel rule the argument before
+reduction cannot be a bare member of $S$.
+\item When this rule contracts $(\lambda z.b)\,a$, use
+$S\cup\{z\}$ in the derivation for $b$ and $S$ for $a$.
+In the ordinary abstraction rule keep $S$ unchanged.
+\end{enumerate}
+Variables and ordinary applications have the usual rules.
+Every single contraction is a step of $\Rightarrow_{\varnothing}$,
+since all its proper subderivations inside the selected redex can
+be identities.
+
+We use substitution in the following form. If $v\Rightarrow_S w$,
+$\sigma(i)\Rightarrow_T\tau(i)$ for every variable $i$, and
+$\sigma(i)\in T$ implies $i\in S$ whenever $\sigma(i)$ is a bare
+variable, then
+\[
+                    v[\sigma]\Rightarrow_T w[\tau].
+\]
+Induct on the derivation. In the contracting case an argument that
+becomes a bare member of $T$ must itself have been a variable in $S$.
+Under the binder extend both substitutions by the identity on its
+fresh name, adding that name to both sets in the contracting case.
+The condition on variables is preserved. Capture-free composition
+then gives the required contractum. In particular one may drop
+protections, or add protection for a name absent from the free
+variables of the source.
+
+Suppose $v\Rightarrow_S w$ and $v\to_h v'$. For $S=\varnothing$,
+or $S=\{q\}$ when this step does not pass $q$, there is a diagram
+\[
+ \begin{array}{ccc}
+ v&\Rightarrow_S&w\\
+ \big\downarrow{\scriptstyle h}&&\big\downarrow{\scriptstyle 0\text{ or }1}\\
+ v'&\Rightarrow_S&w'.
+ \end{array}
+\]
+In fact, follow the application spine to the active redex. If the
+parallel step contracts it, take $w'=w$. Substitute the parallel
+argument reduction in the body derivation, where the bound variable
+was protected. Otherwise take the corresponding weak head step in
+$w$. Now the binder was unprotected, and substitution is valid
+because the supplied argument is not a bare protected variable.
+The trailing arguments retain their parallel reductions.
+
+At a passage of $q$ the corresponding step, if taken, also passes
+$q$. If it disappears, the new horizontal reduction can protect
+$q$. Indeed the body and all trailing arguments lacked a free $q$
+by uniqueness. Protect $q$ there, then substitute it for the
+already protected bound variable. This restriction persists to
+the next passage. That passage cannot disappear. After a surviving
+passage we may forget the restriction and repeat.
+
+Thus we project arbitrarily many surviving passages onto the
+deterministic weak head path from $y$. Each surviving passage
+uses one step, so every finite prefix is eventually passed. Uniqueness
+of the free occurrence is inherited by all reducts. Induction on the
+number of ordinary contractions proves persistence.
+
+Finally, if a free occurrence of $q$ is the function in $q\,b$,
+substitution for an enclosing binder leaves an application headed by
+$q$. A weak head step cannot contract that application or remove
+its first argument while retaining its head. More explicitly, at
+the active redex an applied occurrence in the body retains its
+argument, and one in the input is copied with its argument or erased.
+A trailing occurrence is unchanged. Hence if all occurrences are
+applied they remain so. Uniqueness makes this incompatible with a
+later passage.
+\end{proof}
+
+\begin{example}\label{ex:passage}
+One passage does not suffice. The only step of $(\lambda z.z\,I)\,q$
+gives $q\,I$. The occurrence stays unique, but filling the latter
+term with $I$ creates a redex although neither $q\,I$ nor $I$ can
+step. Conversely $U(q)\,(q\,I)$ passes $q$ infinitely often while
+the second occurrence already has an argument.
+\end{example}
+
+\subsection{Two independent reductions}
+
+\begin{lemma}\label{lem:passproduct}
+Under the hypotheses of \cref{thm:passage}, for every $a$,
+\begin{align*}
+ D(x[a])&=\{u[b]\mid u\in D(x),\ b\in D(a)\},\\
+ d^n(x[a])&=(d^n x)[d^n a]\qquad(n\ge 0),\\
+ T(x[a])&=\{u[b]\mid u\in T(x),\ b\in T(a)\}.
+\end{align*}
+Every contraction from a displayed filling in the first line can
+be made in one of its two coordinates, and conversely.
+\end{lemma}
+
+\begin{proof}
+In a fixed representation $u[b]$, the unique occurrence gives one
+copy of $b$. No redex can have its lambda supplied by that copy
+and its application supplied by $u$, by \cref{thm:passage}.
+Contractions inside the copy therefore correspond to contractions
+of $b$, including when its free indices are shifted under binders.
+Indeed renaming preserves syntax constructors and commutes with
+contraction, so a contraction in a renamed term reflects to the
+same position in the original. All remaining contractions come
+from $u$ and commute with substitution. In particular, a surrounding
+step taking the marked variable as argument can neither erase nor
+duplicate it, by uniqueness in the reduct. This proves the first line
+by following any path and, conversely, lifting paths in the two
+coordinates. The same absence of a new redex across the boundary
+proves the second line by induction on the term for one round,
+using substitution composition in the redex case, then by iteration.
+
+Any two periodic representatives can be reached independently,
+since every periodic term is reached from every convertible term.
+The product of two positive return times returns their filling.
+For the converse, write a periodic target $t=u[b]$ by the first line.
+We have no cancellation law for these fillings. At arbitrarily late
+returns of $t$ we have
+\[
+               |d^n u|+|d^n b|= |t|+1 ,
+\]
+since a single variable was replaced. Each coordinate thus visits
+a finite set infinitely often. The free variables of the two
+coordinates stay within the respective finite supports of $x$ and $a$.
+The size bound then leaves only finitely many such terms. Each deterministic development orbit is eventually
+periodic. At any sufficiently late return of $t$ both coordinates
+are periodic, which proves the last line.
+\end{proof}
+
+\begin{theorem}\label{thm:passdescent}
+Keep the hypotheses of \cref{thm:passage}. If $T(x[a])$ is infinite
+and its class fails \emph{(E)}, exactly one of $T(x),T(a)$ is
+infinite and that coordinate also fails \emph{(E)}.
+If $T(x)$ is finite or $a$ is closed, every $t\in T(x[a])$ then
+has a strictly smaller periodic witness of failure in the infinite
+coordinate.
+\end{theorem}
+
+\begin{proof}
+Both sets are nonempty and at least one is infinite by
+\cref{lem:passproduct}. Given a finite forbidden set $F$, take $N$
+larger than all its term sizes. Each coordinate has only finitely
+many reducts of size less than $N$. Either coordinate of size at
+least $N$ keeps the filling outside $F$, since $|u[b]|=|u|+|b|-1$.
+
+If both periodic sets are infinite, start with two periodic terms
+of size at least $N$. Except for finitely many fillings, every
+target $u[b]$ has a coordinate of size at least $N$. If $u$ is
+large, move to $u$ with the large starting argument fixed, then
+change the argument to $b$. If $b$ is large, reverse the order.
+Both moves are possible by recurrence and both avoid $F$.
+
+If just one set is infinite and its class satisfies (E), forbid the small
+reducts in that coordinate. Use the resulting periodic start there
+and any periodic start in the other. Move the finite coordinate
+first, then follow the avoiding path in the infinite one. The
+exceptional targets are contained in the image of a finite product,
+since the other periodic set is finite. This proves the first claim.
+
+Write $t=u[b]$ with both coordinates periodic. The path from $u$
+still passes $q$, so $u$ is larger than a variable. Thus $|b|<|t|$,
+as needed if $T(x)$ is finite. When $a$ is closed, its reduct $b$
+is closed and also larger than a variable, giving $|u|<|t|$ as well.
+\end{proof}
+
+\subsection{An exact two-step test}
+
+\begin{theorem}\label{thm:tworoots}
+For every $a$, the classes of $U(a)$ and $a$ satisfy \emph{(E)}
+simultaneously, and $T(U(a))$ is infinite if and only if $T(a)$ is.
+Consequently the global hypothesis of \cref{thm:escape} is equivalent
+to its restriction to classes containing a closed periodic root
+redex of exact weak head period two.
+\end{theorem}
+
+\begin{proof}
+The terms $U(q)$ and $V(q)$ have exactly one contraction each,
+to one another. Each contains one free $q$. The step out of $U(q)$
+passes $q$. The step out of $V(q)$ contracts the root redex with
+argument $Z$. For this variable input the two terms alternate also under $d$. In general,
+\[
+                 d(U(b))=V(db),\qquad d(V(b))=U(db).
+\]
+Thus by the periodic representatives in \cref{lem:passproduct},
+the periodic terms in the class of $U(a)$ are precisely
+$U(b),V(b)$ for $b\in T(a)$. The shapes are disjoint, and in
+either shape $b$ can be read back uniquely. In $V(b)$ undo the
+index shift under the fresh binder. This proves the assertion
+about infinitude. The forward construction of avoiding paths from
+the argument to the filling is the finite-coordinate construction
+of \cref{thm:passdescent}. For finite $T(a)$, condition (E) as
+defined in \cref{def:escape} is false on both sides by deletion of
+all periodic terms. The global hypothesis concerns only infinite
+periodic sets.
+
+Conversely, for a deletion $F$ in the argument forbid both shapes
+over each member of $F$. Read the argument of the surviving start
+and project the path to each accessible $U(b)$. By
+\cref{lem:passproduct} each step either changes only the shape or
+projects to an argument contraction. Dropping shape changes gives
+an avoiding path. Only finitely many $b$ are lost.
+
+By \cref{thm:heads} we may start with a closed periodic root redex
+$a$. Then $V(a)$ is a closed periodic root redex in the class of
+$U(a)$, and the two distinct shapes give exact weak head period
+two. Apply the restricted hypothesis there and project back.
+The converse is immediate.
+\end{proof}
+
+\begin{example}\label{ex:headprefix}
+A periodic term in a class with a weak head cycle need not start
+on that cycle. With $R,G$ as in \cref{thm:tagged}, put
+$H=(\lambda y.y\,(R\,R\,y))\,I$. We have
+\[
+              G\to_h H\to_h I\,G\to_h G,\qquad
+              d(H)=I\,H=d(I\,H).
+\]
+Thus $I\,H$ is fixed under development but its first weak head
+step takes it to $H$, from which it never returns.
+\end{example}
+
+The two-step test leaves the period of complete development
+unrestricted. It reduces the scope of the sufficient condition.
+It does not establish that condition or give a converse to
+\cref{thm:escape}.
+
+\section{Infinitely many fixed points pass one position}\label{sec:delay}
+
+Two sufficient tests for (E) fail together. The example separates
+what can be done by ordinary contractions from what can be done
+by following a weak head path or staying close to a development orbit.
+
+\begin{theorem}\label{thm:delay}
+There is a closed root redex $t_0$ fixed by $d$ whose weak head
+path runs forever without repetition and for which the following hold.
+\begin{enumerate}
+\item Its class contains infinitely many fixed points of $d$.
+Every fixed point in that class visits one common term by weak head
+steps.
+\item Its class satisfies \emph{(E)}.
+\item For every $u\conv t_0$ and every $m$, only finitely many
+$t\in T(t_0)$ satisfy $\delta(t,y)\le m$ for even one position $y$
+on the weak head path from $u$.
+\end{enumerate}
+\end{theorem}
+
+In particular, the hypothesis of \cref{thm:intercept} fails.
+The last assertion rules out even the endpoint requirement of
+\cref{thm:touch}. The finite exceptional set may depend on $u$ and
+$m$. We use two terms that repeatedly exchange the function and
+argument positions. Each exchange removes a layer. Developing the
+interior of both terms at once restores the layers, whereas weak
+head reduction lets an identity chain grow.
+
+\subsection{A common position}
+
+Let $e(v)=\lambda y.y\,v$ with $y$ fresh, and let
+$a_0=I$, $a_{i+1}=a_i\,I$. Define the closed terms
+\[
+ \begin{aligned}
+ R&=\lambda xz.e(z\,(x\,I)\,z), & B_i&=R\,a_i\,R,\\
+ D_i&=(\lambda z.e(z\,a_i\,z))\,R, & C_i&=D_{i+1}.
+ \end{aligned}
+\]
+Write $\bar i=\max(i-1,0)$. Then
+\begin{gather}
+ B_i\to_h C_i\to_h e(B_{i+1}), \label{eq:growing}\\
+ d B_i=C_{\bar i},\qquad d C_i=e(B_i),\qquad d D_i=e(B_{\bar i}).
+ \label{eq:shrinking}
+\end{gather}
+Indeed $R$ is normal and $d a_i=a_{\bar i}$. In particular, when
+contracting $C_0$ by a complete development we also contract the
+$I\,I$ under the binder. The ordinary weak head step leaves it intact.
+
+Put
+\[
+ t_n=e^{n+1}(C_0)\,e^{n+1}(B_0),\qquad
+ s_n=e^{n+1}(B_0)\,e^n(C_0).
+\]
+The rule $d(e(v)\,w)=(dw)\,(dv)$ and \eqref{eq:shrinking}
+show that all these terms are fixed. In contrast, $e(v)\,w\to_h w\,v$,
+so
+\[
+            t_{n+1}\to_h s_{n+1}\to_h t_n,\qquad
+            t_0\to_h s_0\to_h C_0\,B_0 .
+\]
+Thus infinitely many distinct fixed points pass $t_0$ itself.
+From $C_0\,B_0$ the path goes through $B_0\,B_1$ to $B_1\,B_1$.
+For any $w$ we have $B_i\,w\to_h^3 w\,B_{i+1}$ by
+\eqref{eq:growing}. Two such moves take $B_i\,B_i$ to
+$B_{i+1}\,B_{i+1}$. The sizes are unbounded, so this deterministic
+path never repeats.
+
+To prove that \emph{every} fixed point in the class passes
+$C_0\,B_0$, take components generated by
+\[
+                        v ::= B_i\mid D_i\mid e(v).
+\]
+Each reduct of $t_0$ is an application of two components.
+Indeed contraction in $a_i$ shortens a nonempty chain by one,
+a step out of $B_i$ can also yield $C_i$, and the root step of
+$D_i$ gives $e(B_i)$. These possibilities exhaust the steps
+inside components by normality of $R$ and induction through $e$.
+At the root of the pair one can only exchange components by
+removing an $e$. This explains the need to allow $D_0$ as well.
+
+Every convertible fixed point is a reduct of $t_0$ by recurrence.
+Its first component must be $e(v)$, since otherwise development
+changes the first component from a $B_i$ to a $C_j$ or from a
+$D_i$ to a lambda. Consequently the fixed point has the form
+$e(v)\,(dv)$ with $d^2v=e(v)$. Strip the leading $e$'s from $v$,
+since $d$ commutes with $e$. For $B_i$ the equation requires
+$\bar i=i$. For $D_i$ it requires $\overline{\bar i}+1=i$.
+The chain lengths are determined by syntax. The only possibilities
+are $B_0$ and $D_1=C_0$ respectively. This gives exactly $s_n$
+and $t_n$. The classification concerns only fixed points of $d$.
+
+\subsection{Avoiding the common position}
+
+Fix a finite forbidden set $F$ and take $N$ larger than the sizes
+in $F$. By \cref{thm:uniform}, choose $k\ge\max(1,N)$ so late
+that $B_k\,B_k$ reaches almost every periodic target while avoiding
+$F$. Indeed the weak head path from $t_0$ eventually misses $F$
+and visits these pairs for arbitrarily large $k$.
+
+For any $n\ge N$, keep the outer layers of $t_n$ while using
+\eqref{eq:growing} inside them. Both $C_0$ and $B_0$ reduce to
+$e^k(B_k)$, since $B_0\to_h C_0$ and the next step puts one
+layer around $B_1$. This gives
+\[
+ t_n\red e^{n+1+k}(B_k)\,e^{n+1+k}(B_k)
+       \to_h^{2(n+1+k)} B_k\,B_k.
+\]
+During the first part the original layers suffice to avoid $F$.
+During the second, even one $B_k$ has size at least $N$.
+This proves (E), including when the common position has been deleted.
+
+\subsection{Why bounded distance fails}
+
+Put $P_{i,j}=e(B_i)\,C_j$ and $Q_{i,j}=e(B_i)\,e(B_j)$ locally.
+By \eqref{eq:shrinking},
+\[
+ dP_{i,j}=P_{j,\bar i},\qquad
+ d^2P_{i,j}=P_{\bar i,\bar j},\qquad d^2Q_{i,j}=Q_{\bar i,\bar j}.
+\]
+For the last equality the intervening term is
+$e(C_{\bar j})\,C_{\bar i}$. Every position of the weak head
+path from $t_0$ is $t_0$, $P_{0,0}$, or one of
+\[
+                 B_i\,B_j,\qquad C_i\,B_j,\qquad e(B_i)\,B_j .
+\]
+This list is closed under the designated steps by \eqref{eq:growing}.
+In one round the middle form reaches $P_{i,\bar j}$. The other
+two reach applications of two $C$'s, hence a $Q$ in the following
+round. Thus every position has a development iterate in
+$S=\{t_0,P_{0,0},Q_{0,0}\}$, even though the positions have unbounded
+size.
+
+Fix $u\conv t_0$. Since $t_0$ is recurrent, choose a reduction
+$u\red t_0$ of length $r$. Project any weak head prefix from $u$
+ending at $y$ through these $r$ steps as in \cref{prop:transport}.
+Each ordinary step is parallel, and each projection leaves one
+parallel step between the endpoints. Hence $y\Rightarrow^r z$ for
+some weak head position $z$ from $t_0$. We have $\delta(z,S)=0$,
+where distance to a finite nonempty set denotes the minimum.
+If $\delta(t,y)\le m$, then $\delta(t,S)\le m+r$.
+\Cref{lem:range} proves the last assertion of \cref{thm:delay}.
+
+Thus even when all fixed points pass one term, ordinary paths may
+leave every fixed distance bound and avoid a deletion. It remains
+open whether in a nonrepeating class some finite $F$ can force
+every position accessible outside $F$ from any surviving periodic
+start to have a weak head path that visits $F$.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the sixteen principal theorems and the indicated examples.
+Lean checks the twenty principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -2439,7 +2860,9 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/sync.json}{recorded replay} extends the checks for
+The \repo{results/delay.json}{recorded replay} extends the checks for
+\repo{results/passage.json}{independent arguments},
+\repo{results/sync.json}{distance between orbits},
 \repo{results/context.json}{uniform access},
 \repo{results/detour.json}{detours},
 \repo{results/lift.json}{finite internal families},
@@ -2449,7 +2872,7 @@ The \repo{results/sync.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1063 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1239 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -2942,6 +3365,79 @@ For \cref{thm:history,ex:reverse}, see
 \lean{SyncControls}{24}{One development},
 \lean{SyncControls}{29}{Distinct terms} and
 \lean{SyncControls}{49}{Predecessors}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{d883e4074c94df49c2772b995593ef1100113755}
+For \cref{sec:passage} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{d883e40}}.
+For \cref{thm:passage,ex:passage}, see
+\lean{PassVisit}{14}{Uniqueness},
+\lean{PassProject}{13}{Argument},
+\lean{PassOften}{11}{Repetition},
+\lean{PassGuard}{18}{Protected parallel steps},
+\lean{PassSub}{37}{Substitution},
+\lean{PassProject}{45}{Projection},
+\lean{PassVisit}{34}{Passage},
+\lean{PassOften}{74}{Persistence},
+\lean{PassIsolate}{66}{Visibility},
+\lean{PassSlot}{41}{Position},
+\lean{PassControls}{26}{Single passage} and
+\lean{PassControls}{50}{Two occurrences}.
+For \cref{lem:passproduct,thm:passdescent}, see
+\lean{PassSeparate}{46}{Step separation},
+\lean{PassPath}{15}{Path separation},
+\lean{PassPath}{24}{Lifting},
+\lean{PassRound}{58}{Development},
+\lean{PassPath}{39}{Periodic fillings},
+\lean{PassMember}{48}{Periodic representatives},
+\lean{PassProduct}{15}{Finite surroundings},
+\lean{PassProduct}{34}{Finite argument set},
+\lean{PassProduct}{51}{Two infinite sets},
+\lean{PassDescent}{20}{Alternatives},
+\lean{PassDescent}{30}{Descent} and
+\lean{PassDescent}{40}{Closed argument}.
+For \cref{thm:tworoots,ex:headprefix}, see
+\lean{PassCycle}{24}{Two states},
+\lean{PassCycle}{37}{Single occurrence},
+\lean{PassCycle}{44}{Repeated passage},
+\lean{PassCycle}{54}{Two steps},
+\lean{PassRead}{22}{Reading both shapes},
+\lean{PassRead}{32}{Path projection},
+\lean{PassRead}{45}{Avoidance},
+\lean{PassRead}{56}{Infinitude},
+\lean{PassCriterion}{34}{Reduction},
+\lean{PassCriterion}{43}{Sufficiency} and
+\lean{PassControls}{70}{Transient prefix}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{bac2426b255f9ef54890f4a146fb9aee7c91aec3}
+For \cref{thm:delay} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{bac2426}}.
+For the construction and the common position, see
+\lean{DelayCore}{54}{First step},
+\lean{DelayCore}{59}{Second step},
+\lean{DelayCore}{69}{Development},
+\lean{DelayFixed}{34}{Fixed points},
+\lean{DelayFixed}{67}{Predecessors},
+\lean{DelayDrift}{37}{Nonrepetition},
+\lean{DelayDrift}{49}{Closed example},
+\lean{DelayShape}{84}{Components},
+\lean{DelayForm}{30}{Reducts},
+\lean{DelayForm}{65}{Equation},
+\lean{DelayCommon}{32}{Classification} and
+\lean{DelayCommon}{48}{Common position}.
+For the remaining assertions, see
+\lean{DelayDrift}{55}{Late pairs},
+\lean{DelayAvoid}{59}{Avoiding path},
+\lean{DelayAvoid}{72}{Finite deletion},
+\lean{DelayOrbits}{30}{First family},
+\lean{DelayOrbits}{37}{Second family},
+\lean{DelayRange}{64}{Finite list},
+\lean{DelayRange}{76}{All trajectories},
+\lean{DelayLimit}{17}{Endpoint bound} and
+\lean{DelayLimit}{32}{Separation}.
 \endgroup
 
 \subsection{Supporting records}
