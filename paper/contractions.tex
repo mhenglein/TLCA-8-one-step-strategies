@@ -108,13 +108,13 @@ At most $m-1$ edges then suffice to enter a prescribed cycle.
 closed fixed points. We have no such comparison, and we have no proof
 that every strategy satisfying \eqref{eq:join} must provide one.
 
-By \cref{thm:escape}, in each class with infinitely many periodic terms it
-suffices that after any finite deletion one surviving periodic term can
-reach almost all the others. See \cref{prop:chain} for \cref{ex:infinite}.
-Among closed periodic root redexes it suffices to test those of weak
-head period two, or alternatively those in classes with a finite trap
-(\cref{thm:heads,thm:tworoots,thm:traptest}). For limits of the tests
-see \cref{thm:limited,thm:delay,prop:trapped}.
+By \cref{thm:escape}, where periodic terms are infinite in number,
+it suffices that after each finite deletion one survivor among them
+reaches almost all others (\cref{ex:infinite,prop:chain}).
+For closed periodic root redexes test weak head period two or,
+separately, pairs in trapped classes
+(\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins}). See also
+\cref{thm:limited,thm:delay,prop:trapped,prop:forced}.
 
 \section{Cofinality and finite choices}\label{sec:tables}
 
@@ -3095,10 +3095,229 @@ has repeating weak head paths. It leaves open even the existence of
 a trap in a recurrent class with a nonrepeating weak head path and
 infinitely many periodic terms.
 
+\section{Two origins at a time}\label{sec:origins}
+
+In a trapped class one can replace the demand to reach almost all
+periodic terms by a demand to reach two terms. The two terms need
+not be periodic. Each must lie on return paths through infinitely
+many periodic terms. The key is to choose a finite list of such
+terms \emph{after} fixing the deletion.
+
+\begin{definition}\label{def:round}
+Fix a conversion class and write $T$ for its periodic terms. Call
+the class \emph{caught} if some finite $L$ meets the weak head
+path from each $t\in T$. A trap implies this by the empty detour.
+Fix a finite deletion $F$. An \emph{origin} $z$ serves $t\in T$
+if for some $j\ge 0$ there are paths
+\[
+         z\to_i^*t\red d^jt\to_h^*z
+\]
+avoiding $F$, including their endpoints. The middle path uses
+ordinary contractions. Call $z$ \emph{active} for $F$ if it serves
+infinitely many distinct members of $T$.
+\end{definition}
+
+\begin{theorem}\label{thm:pairtest}
+In a caught class with infinite $T$, condition \emph{(E)} is
+equivalent to the following statement. For every finite $F$ and
+every two active origins $z,w$ for $F$ there exists $s\in T\setminus F$
+with paths to both $z$ and $w$ avoiding $F$.
+\end{theorem}
+
+The paths may differ. The test asks for a common predecessor,
+whereas confluence supplies a common successor. We first prove a
+finiteness assertion about the origins that suffice.
+
+\subsection{A finite list of origins}
+
+\begin{lemma}\label{lem:origins}
+In a caught class, for each finite $F$ there is a finite list of
+active origins serving all but finitely many terms of $T$ between them.
+\end{lemma}
+
+\begin{proof}
+Take $L$ as in \cref{def:round} and put $J=L\cup B(F)$.
+The finite union of balls $B(F)$ from \cref{sec:ends} contains
+$F$ and every parallel reduct of a member of $F$.
+Discard the finitely many periodic terms whose
+development cycles meet $J$. Indeed a cycle meeting $J$ is the
+orbit of one of its members in $J$.
+
+Fix a remaining $t$. From a phase $a=d^jt$ keep a weak head prefix
+$a\to_h^n z$ avoiding $J$ and a path $z\to_i^*t$ avoiding $F$.
+Begin at $a=z=t$ with both paths empty. Stop when
+\begin{equation}\label{eq:seen}
+        f\Rightarrow v\to_h^* z\qquad\text{for some }f\in J .
+\end{equation}
+Otherwise take the preceding phase $b$ with $db=a$. It lies outside
+$J$ and its weak head path meets $L$, so it has a weak head step.
+By \cref{lem:longer} obtain a strictly longer prefix from $b$ to
+$z'$ with $z'\Rightarrow_i z$. No source on that prefix belongs to
+$J$. Such a source would project in parallel to a position $v$ of
+the old prefix, giving \eqref{eq:seen}. Its endpoint $z'$ also
+lies outside $J$, by taking $v=z$.
+
+Serialize $z'\Rightarrow_i z$ internally, keeping a parallel step
+to $z$ from each intermediate term. Under a lambda serialize the
+body. In an application first serialize the internal step in the
+function, then serialize the argument. The unchanged component
+retains its parallel step in the first part, and the completed
+component uses reflexivity in the second. Since $z\notin B(F)$
+no source belongs to $F$. Prepend this path to the old internal
+return. This proves the induction step.
+
+The lengths of prefixes missing $J$ are bounded over the finitely
+many phases of this $t$, since each deterministic trajectory visits
+$L$. Hence we stop. The phase $a$ can be reached from $t$ outside
+$F$ by serializing the developments, as their endpoints miss $B(F)$.
+Thus $z$ serves $t$.
+
+Only finitely many $z$ can occur. In \eqref{eq:seen} there are
+finitely many choices of $v$. The weak head path from $z$ still
+visits $J$, since the prefix from $a$ avoided $J$. On the path
+from a fixed $v$, either only finitely many distinct terms occur,
+or none repeats and only finitely many positions can still visit
+$J$. This gives a single finite list, independent of $t$.
+Each inactive entry serves only finitely many targets. Omit these
+entries and add their targets to the exceptions.
+\end{proof}
+
+\subsection{Enlarging the deletion}
+
+\begin{proof}[Proof of \cref{thm:pairtest}]
+Given (E), its periodic start reaches at least one term served by
+each active origin, hence reaches the origin by the return path.
+
+Conversely assume the pair test. Fix $F$. We show that for any two
+active $z,w$ there is an \emph{active} $r$ reaching both outside $F$.
+The start in the test could itself be one of the exceptions in
+\cref{lem:origins}. Let $A$ be the finite set of these exceptions
+for $F$ and apply the lemma again with $F'=F\cup A$.
+
+Among the infinitely many terms served by $z$ for $F$, choose one
+served by an active $z'$ for $F'$. Going out from $z'$ to that term
+and back to $z$ gives a path avoiding $F$. Obtain $w'$ similarly.
+The pair test at $F'$ gives a periodic $s$ outside $A$ reaching both
+$z'$ and $w'$. By the first list, $s$ is served by some origin $r$
+active for $F$. Concatenation proves the assertion.
+
+The first list is nonempty since $T$ is infinite. Combine its entries
+two at a time by the assertion, retaining an active origin reaching
+all entries already considered. From any periodic term served by the
+last origin, return to it, reach the list and then reach all targets
+outside $A$. This is (E).
+\end{proof}
+
+\begin{corollary}\label{cor:origins}
+The global hypothesis of \cref{thm:escape} is equivalent to the
+pair test in every class with infinite $T$, a finite trap and a
+closed periodic root redex.
+\end{corollary}
+\begin{proof}
+Combine \cref{thm:traptest,thm:pairtest}.
+\end{proof}
+
+\begin{example}\label{ex:origins}
+For $F=\{B\,B\}$ in \cref{prop:trapped}, every $t_n$ is active.
+Grow the two stacks internally from $t_n$ to $t_{n+k}$, then
+peel $k$ layers from each by weak head steps. The outer layers
+of $t_n$ keep the path away from $B\,B$. Here $j=0$ suffices.
+The sizes are unbounded as $k$ varies. Thus the list in
+\cref{lem:origins} need not include all active origins.
+\end{example}
+
+\section{When the final steps are forced}\label{sec:forced}
+
+A tempting way to connect two origins is to follow a path into a
+trap and move the growth after the hit back to a point just before
+it. No fixed number of final steps suffices in general.
+
+\begin{proposition}\label{prop:forced}
+For each $h\ge 3$ there is a closed periodic root redex $f$ whose
+class has a singleton trap $\{f\}$ and satisfies \emph{(E)}.
+Infinitely many periodic terms are reachable internally from $f$.
+From periodic starts of arbitrarily large size one can reach the
+same $u\ne f$ by weak head steps avoiding $f$. At $u$ the next
+$h-1$ ordinary steps are forced and end at $f$. No term other
+than $f$ reachable internally from $f$ can be reached from $u$
+while avoiding $f$.
+\end{proposition}
+
+\begin{proof}
+Write $X^{[r]}$ for $r$ copies of $X$ applied left to right, $r\ge1$.
+With fresh binders put
+\[
+ \begin{aligned}
+ e(X)&=\lambda y.y^{[h-1]}\,X, &
+ R&=\lambda x_1\ldots x_h.e(x_h^{[h+1]}),\\
+ K&=\lambda s_1\ldots s_{h-2}v.v\,s_{h-2}, &
+ B_0&=R^{[h+1]} .
+ \end{aligned}
+\]
+Let $B_i$ be the result of $i$ weak head steps from $B_0$ for
+$0\le i<h$. Its leading abstraction still expects $h-i$ copies
+of $R$. There is just one redex at each stage, so both weak head
+reduction and $d$ follow
+\[
+ B_0\to_h B_1\to_h\cdots\to_h B_{h-1}\to_h e(B_0).
+\]
+Since $d$ commutes with $e$, we have $d^h B_i=e(B_i)$.
+
+Write $m=h-3$, $S=\lambda s v.v\,s$ and $K_j=\lambda s_1\ldots
+s_j.S$ for $0\le j\le m$, so $K_0=S$ and $K_m=K$. Put
+\[
+ Q_j(X)=K_j\,\underbrace{K\cdots K}_{j+1}\,X,\qquad
+ P(X)=(\lambda v.v\,K)\,X .
+\]
+For closed $X$ the $h$ steps removing one layer are
+\[
+ e(X)\,K\to_h Q_m(X)\to_h\cdots\to_h Q_0(X)
+       \to_h P(X)\to_h X\,K .
+\]
+When $m=0$ there is just one $Q$ position. Each development advances
+one step of this display and develops the payload $X$ once.
+In particular $d^h(e(X)\,K)=(d^h X)\,K$. Hence the terms
+\[
+                t_{n,i}=e^n(B_i)\,K\qquad(n\ge1)
+\]
+are periodic. Set $f=t_{1,0}$ and $u=B_1\,K$. Reducing $B_0$
+inside the layer of $f$ builds every $t_{n,0}$ internally.
+
+From $t_{n,1}$ remove $n$ layers to reach $u$. No intermediate
+term is $f$. The $Q$ positions have an application on the left,
+$P$ has a different body, and no remaining stack over $B_1$ equals
+$B_0$ since $B_1$ has fewer arguments and a positive stack is an
+abstraction. The steps from $u$ through $B_{h-1}\,K$ to $f$ are
+the only possible contractions until $f$. None of their sources is
+a root redex. Internal steps from $f$ preserve a root redex, proving
+the inaccessibility assertion.
+
+For the trap, every reduct of $f$ is $X\,K$, $Q_j(X)$ or $P(X)$
+where $X=e^n(B_i)$ with $n\ge0$. Indeed $K$ is normal and the only
+steps besides the indicated outer steps advance the base inside
+a stack. Weak head steps remove the layers, then proceed from
+$B_i\,K$ to $f$ in $h-i$ steps. Recurrence of each periodic start
+makes it a reduct of $f$. This proves the trap assertion.
+
+Finally let $N$ exceed all sizes in a finite deletion. From
+$t_{N+1,0}$ build any desired stack $X$ in place of the innermost
+$B_0$, then remove the $N+1$ outer layers. To reach $Q_j(X)$ or
+$P(X)$, build $e(X)$ instead and remove the last layer only in part.
+If $X$ has size at least $N$, the old layers protect the growth
+and $X$ protects the rest of the path. Only finitely many displayed
+forms have smaller stacks, proving (E).
+\end{proof}
+
+The class may depend on $h$. These examples leave open whether
+the two active origins in \cref{cor:origins} always admit a common
+periodic predecessor outside the deletion. The pair test is an
+existence statement. We have neither a decision procedure for it
+nor a proof that its failure would prevent a strategy.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-two principal theorems and the indicated examples.
+Lean checks the twenty-three principal theorems and the indicated examples.
 \Cref{thm:escape} has an explicit unproved premise.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -3107,7 +3326,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/trap.json}{recorded replay} extends the checks for
+The \repo{results/origins.json}{recorded replay} extends the checks for
+\repo{results/trap.json}{finite traps},
 \repo{results/delay.json}{the common position},
 \repo{results/passage.json}{independent arguments},
 \repo{results/sync.json}{distance between orbits},
@@ -3120,7 +3340,7 @@ The \repo{results/trap.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1319 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1446 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -3744,6 +3964,54 @@ For \cref{thm:traptest,prop:trapped}, see
 \lean{TrapExample}{31}{Detour},
 \lean{TrapExample}{40}{Avoidance} and
 \lean{TrapExample}{52}{Counterexample}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{97ac31cbde8df88f75271e859045b1d6d2055952}
+\paragraph{Active origins and forced contractions.}
+For \cref{sec:origins,sec:forced} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{97ac31c}}.
+For \cref{def:round,lem:origins}, see
+\lean{OriginsCover}{39}{Return paths},
+\lean{OriginsActive}{14}{Activity},
+\lean{OriginsInside}{29}{Internal serialization},
+\lean{OriginsBound}{14}{Prefixes},
+\lean{OriginsBound}{47}{Length bound},
+\lean{OriginsPass}{43}{Extension},
+\lean{OriginsLoop}{37}{Previous phase},
+\lean{OriginsLoop}{47}{Stopping},
+\lean{OriginsCover}{27}{Finiteness},
+\lean{OriginsCover}{56}{Cover} and
+\lean{OriginsActive}{31}{Active list}.
+For \cref{thm:pairtest,cor:origins,ex:origins}, see
+\lean{OriginsPair}{14}{Pair test},
+\lean{OriginsActive}{61}{Enlargement},
+\lean{OriginsPair}{25}{Combination},
+\lean{OriginsPair}{34}{Induction},
+\lean{OriginsPair}{59}{Local equivalence},
+\lean{OriginsPair}{68}{Global equivalence},
+\lean{OriginsPair}{73}{Sufficiency},
+\lean{OriginsExample}{55}{Active family} and
+\lean{OriginsExample}{63}{Control}.
+
+For \cref{prop:forced}, Lean uses $m=h-3$ and denotes $B_i$ by
+\texttt{U} with second argument $h-1-i$. The layer count for
+\texttt{point} is one more than its second argument.
+See \lean{ForcedSpine}{39}{Only contraction},
+\lean{ForcedBase}{35}{Layer},
+\lean{ForcedBase}{38}{Base phases},
+\lean{ForcedLayers}{60}{Growth},
+\lean{ForcedPeel}{16}{Intermediate positions},
+\lean{ForcedPeel}{65}{Period},
+\lean{ForcedShape}{70}{All reducts},
+\lean{ForcedTrap}{41}{Trap},
+\lean{ForcedGrowth}{22}{Internal targets},
+\lean{ForcedAvoid}{33}{Avoidance},
+\lean{ForcedSuffix}{16}{Forced suffix},
+\lean{ForcedSuffix}{21}{Obstruction},
+\lean{ForcedSuffix}{49}{Length},
+\lean{ForcedSuffix}{77}{Approach} and
+\lean{ForcedExample}{16}{Combined statement}.
 \endgroup
 
 \subsection{Supporting records}
