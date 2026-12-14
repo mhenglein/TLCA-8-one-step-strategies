@@ -55,11 +55,13 @@ def inspect(path):
         raise ValueError(f"Missing title or unexpected author in {path.name}")
     destinations = pdf.named_destinations
     internal, external = 0, set()
+    pages = []
     for number, page in enumerate(pdf.pages, 1):
         box = page.mediabox
         if abs(float(box.width) - 595.28) > 1 or abs(float(box.height) - 841.89) > 1:
             raise ValueError(f"Expected A4 in {path.name} on page {number}")
         text = page.extract_text().strip()
+        pages.append(text)
         if len(text) <= len(str(number)) or "\ufffd" in text or "??" in text:
             raise ValueError(f"Check text in {path.name} on page {number}")
         for ref in page.get("/Annots", []):
@@ -73,6 +75,8 @@ def inspect(path):
                 external.add(action["/URI"])
             else:
                 raise ValueError(f"Unexpected PDF action {action['/S']}")
+    if "python3 paper/build.py --check" not in " ".join(" ".join(pages).split()):
+        raise ValueError(f"Check the copyable build command in {path.name}")
     if not internal or not any(".lean#L" in url for url in external):
         raise ValueError(f"Missing references or Lean declaration links in {path.name}")
     print(f"{path.name} has {len(pdf.pages)} pages, {internal} internal links and "

@@ -22,9 +22,9 @@ blocks of accessible iterates prevents the choices from separating two orbits
 on a cycle. A total test for conversion on closed fixed points of complete
 development would suffice to remove the bound on the number of cycles.
 A second sufficient condition asks for paths around finite sets of terms.
-We verify it in classes with infinitely many cycles. It suffices to
-enumerate one periodic representative per failing class, allowing
-other classes but no duplicate representatives.
+We verify it in classes with infinitely many cycles. For failures
+it suffices to enumerate periodic root redexes, with at most one
+per class and one in each failure that contains such a redex.
 We give a separate equivalent formulation of the general question using only
 closed terms and show why a computable deadline for meeting is impossible.
 \end{abstract}
@@ -112,7 +112,8 @@ With infinitely many periodic terms, it suffices that after each
 finite deletion one survivor reaches almost all others
 (\cref{thm:escape,ex:infinite,prop:chain}). Even if this fails,
 \cref{thm:anchors} needs only a computably enumerable partial
-transversal covering the failures.
+transversal covering the failures. It suffices to select periodic
+root redexes (\cref{thm:names}).
 For closed periodic root redexes test weak head period two or,
 separately, pairs in trapped classes
 (\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins}). See also
@@ -3471,10 +3472,155 @@ The outstanding question for \cref{thm:anchors} is whether such a
 partial transversal exists. We have no converse from a strategy to
 a transversal.
 
+\section{Representatives at the root}\label{sec:names}
+
+Which representatives must we find? The reduction in \cref{lem:parts}
+can change the class. For an enumeration we must also reconstruct a unique
+term in the original class. A finite factor of an application can cause
+a problem even when we only want to cover infinite sets of periodic terms.
+
+\begin{theorem}\label{thm:names}
+The following statements are equivalent.
+\begin{enumerate}
+\item A computably enumerable set of periodic terms meets every failure
+and contains at most one term per conversion class.
+\item A computably enumerable set of periodic root redexes meets every
+failure containing a periodic root redex and contains at most one term
+per conversion class.
+\end{enumerate}
+Either statement implies the existence of a strategy as in
+\cref{thm:anchors}. The terms in both statements may be open.
+\end{theorem}
+
+For the forward direction, follow each reported term $t$ through its
+development cycle. Report the first root redex encountered, counting
+$t$ itself, or nothing if there is none. If the class contains a periodic
+root redex this search succeeds. Indeed a variable or abstraction cannot
+reduce to such a term. An application with no root phase has a function
+that cannot reduce to an abstraction, by \cref{lem:parts}. It cannot
+reach a root redex either. Every periodic target in the class is
+reachable. Taking the first phase preserves uniqueness.
+
+\subsection{Adding the finite cases}
+
+For the converse let $R$ be a set as in the second statement. A name
+will mean a selected periodic representative. We first need root names
+also when $T(x)$ is finite and contains a root redex. In such a class $R$
+may already give a different name, perhaps very late.
+
+\begin{lemma}\label{lem:priority}
+One can effectively obtain a computably enumerable set $S$ of periodic
+root redexes with at most one name per class, meeting every class
+containing a periodic root redex where \emph{(E)} is false.
+\end{lemma}
+\begin{proof}
+Enumerate $R$ in parallel with the exact finite lists of \cref{sec:block}.
+For clarity, require that each entry be periodic, reach every entry by
+contractions and have its development on the list. Also require that
+each term in $B(u)$, for each entry $u$, have some development iterate
+on the list. This suffices since the ball contains every parallel
+successor. Conversely every term in the ball of an entry in a repeating
+class eventually develops to a periodic member of that class. Thus every
+finite nonempty $T(x)$ admits a report. Disregard empty lists.
+
+At each stage test finitely many lists with bounded witnesses. For a
+given term we can also test a report from $R$ at any specified stage,
+as in \cref{sec:anchors}. Put a term into $S$ by either rule below.
+\begin{enumerate}
+\item Accept a report $t\in R$ at stage $k$ if no finite list reported
+at a stage $j<k$ contained $t$.
+\item For a list reported at stage $i$ with at least one root redex,
+accept its root redex of least code if none of its entries was reported
+in $R$ at any stage $j\le i$.
+\end{enumerate}
+Both checks use only a finite prefix of the reports. If the two rules
+gave names in the same class, the list would contain the first name.
+For $i<k$ this violates the first rule, and for $k\le i$ it violates
+the second. Within each rule uniqueness follows from the hypothesis
+on $R$ or from equality of the sets certified in one class.
+
+No finite list affects an infinite $T(x)$. For a finite $T(x)$ with a
+root redex, consider the first stage reporting either kind of evidence
+in its class. An original name wins a tie. Otherwise the list supplies
+a name. This proves coverage since a finite $T(x)$ always fails
+\emph{(E)} by deletion of the entire set.
+\end{proof}
+
+\begin{example}\label{ex:priority}
+Use $T=X\,X\,X\,Y$ with $j=0$ in \cref{sec:cost}. Its six phases
+exhaust its reducts, and $T_2$ and $T_5$ are distinct root redexes.
+Let $y$ be the root redex of least code and let $x$ be a different
+one. For the local test use the singleton $\{x\}$. If $x$ is reported
+at stage zero, the rules select only $x$ in this class. Delay the same
+report until after a finite list appears and they select only $y$.
+The choice can depend on the enumeration. Taking the union of the
+two sources without the stage tests would give both names.
+\end{example}
+
+\subsection{Reassembling the names}
+
+Starting with $S$, include every variable and close under abstraction
+and under formation of $f\,u$ from two names whenever $f$ is not an
+abstraction. Call the result $N$. For a given term and stage, accept
+a variable, test the body of an abstraction, test a root redex directly
+in the enumeration of $S$, and otherwise test both children.
+Use the same stage for every test, retaining all earlier successes.
+The tree is finite, so each derivation of membership eventually passes.
+
+\begin{proof}[Completion of the proof of \cref{thm:names}]
+Every name is periodic. This is immediate except for the application
+rule. Its function $f$ is a periodic nonabstraction by induction, so
+no reduct of $f$ can be an abstraction. Apply the product description
+in \cref{lem:parts}. In particular, a name from this rule cannot be
+convertible to a periodic root redex.
+
+Thus two convertible names are built by the same outer rule. For
+a root redex use uniqueness in $S$. A variable can reach only itself.
+For two abstractions, strip their binders. For two applications built
+by the product rule, split a path between them into paths in the two
+positions. In each case the corresponding smaller names are convertible,
+so induction gives equality.
+
+We prove a little more than coverage of failures. For every periodic
+$x$ whose class fails \emph{(E)}, we find a name in its class by induction
+on $x$. A variable is already named. Under an abstraction the body
+is periodic and must fail \emph{(E)}, since avoiding paths lift under
+the binder. Abstract the name given by induction.
+
+If $x=f\,u$ has a root phase, use \cref{lem:priority}. Otherwise both
+components are periodic and the product description applies. Neither
+component satisfies \emph{(E)}. Indeed a component satisfying it has
+infinitely many periodic terms. If the other component also has
+infinitely many, the rectangle argument of \cref{lem:parts} gives
+\emph{(E)} for the product. With a finite partner the one-coordinate
+argument there gives the same conclusion. Both contradict the premise.
+Now apply induction to both components. The name of $f$ is reachable
+from $f$, so it is not an abstraction. The application rule gives the
+required name, completing the proof.
+\end{proof}
+
+\begin{example}\label{ex:sibling}
+Suppose $x$ belongs to a failure. Then $\Omega\,x$ belongs to a failure
+too. Its periodic terms are exactly $\Omega\,t$ with $t\in T(x)$.
+Forbid all $\Omega\,v$ with $v$ in a proposed deletion for $x$.
+Project any avoiding paths onto the argument, dropping the self-steps
+in $\Omega$. This would give \emph{(E)} for $x$ if it held for the
+product. If the root list omits $\Omega$, the constructor rules alone
+cannot name this product. The function $\Omega$ is itself a root redex
+and the only member of its periodic set.
+\end{example}
+
+The equivalence concerns the two enumerations. We do not know how to
+construct either unconditionally or how to obtain one from a strategy.
+The closing step in \cref{sec:heads} chooses a marker using the size of
+a particular term. Different terms in one class may therefore give
+different closed classes. That argument alone does not let us restrict
+the enumeration to closed inputs.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-four principal theorems and the indicated examples.
+Lean checks the twenty-five principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -3483,7 +3629,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/anchors.json}{recorded replay} extends the checks for
+The \repo{results/names.json}{recorded replay} extends the checks for
+\repo{results/anchors.json}{periodic representatives},
 \repo{results/origins.json}{pairs of origins},
 \repo{results/trap.json}{finite traps},
 \repo{results/delay.json}{the common position},
@@ -3498,11 +3645,11 @@ The \repo{results/anchors.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1484 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1541 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
-\texttt{python3 paper/build.py --check}.
+\texttt{python3 paper/build.py -{}-check}.
 
 For \cref{thm:cycles}, \texttt{CycleBound} at $n$ permits a list of at most
 $n+1$ cycle representatives. Take $n=m-1$ in \texttt{Phase.cycles}.
@@ -4208,6 +4355,35 @@ intersects the predicate with periodicity at each use. See
 \lean{AnchorControls}{83}{Two loops} for \cref{ex:names}.
 The observations about a transversal meeting all repeating classes and
 infinitely many copies under binders are deductions on paper.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{812a1fd89dfe87638c0f83dd1a11597817cbdab7}
+\paragraph{Names at the root.}
+For \cref{sec:names} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{812a1fd}}.
+The \lean{NamesEquivalence}{51}{equivalence} and
+\lean{NamesEquivalence}{62}{strategy implication} use
+\lean{NamesChoice}{18}{root names} and
+\lean{NamesChoice}{20}{coverage}. For extraction see
+\lean{NamesFirst}{27}{First phase},
+\lean{NamesFirst}{55}{Uniqueness},
+\lean{NamesFirst}{61}{Coverage} and
+\lean{NamesEquivalence}{26}{Program}.
+For \cref{lem:priority} see
+\lean{NamesCertificate}{21}{Exact lists},
+\lean{NamesCertificate}{28}{Existence},
+\lean{NamesChoice}{69}{Two rules},
+\lean{NamesChoice}{90}{Uniqueness},
+\lean{NamesCover}{43}{Coverage} and
+\lean{NamesTests}{91}{Numerical test}.
+The \lean{NamesBuild}{25}{constructor rules} give
+\lean{NamesBuild}{73}{unique names},
+\lean{NamesLift}{35}{structural coverage} and
+\lean{NamesProgram}{67}{an effective test}.
+See also \lean{NamesControls}{47}{Timing} and
+\lean{NamesWrapper}{45}{Finite sibling} for
+\cref{ex:priority,ex:sibling}.
 \endgroup
 
 \subsection{Supporting records}
