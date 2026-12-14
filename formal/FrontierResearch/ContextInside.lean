@@ -10,12 +10,12 @@ variable {x y z u v a b t f g : Tm} {n m k i j o : Nat} {l : List Tm}
 
 variable {F J : Tm → Tm}
 
-variable {h d r : Nat} {s : Tm}
+variable {h r : Nat} {P : Nat → Tm → Prop} {s : Tm}
 
-theorem Bad.inside (e : Bad l d k F J) (c : Frame o h k F) (g : Frame o h k J)
-    (p : Along r F J) (i : Nat) :
-    ∃ s u v, Trouble l d k F J i s u v ∧ Path Inner u v := by
-  obtain ⟨K,m,t,o⟩ := e.probe c g p
+theorem Bad.inside (e : Bad l P k F J) (c : Frame o h k F) (g : Frame o h k J)
+    (p : Along r F J) (a : Forces l P) (i : Nat) :
+    ∃ s u v, Trouble l P k F J i s u v ∧ Path Inner u v := by
+  obtain ⟨K,m,t,o⟩ := e.probe c g p a
   obtain ⟨b,a⟩ := limit l
   obtain ⟨n,j,q⟩ := enlarge K k (i+b)
   obtain ⟨s,u,v,w⟩ := e n
@@ -30,7 +30,7 @@ theorem Bad.inside (e : Bad l d k F J) (c : Frame o h k F) (g : Frame o h k J)
   have ib := Nat.le_trans (Nat.le_add_right i b) j
   have ix := Nat.le_trans (Nat.le_add_right i b) (big x y)
   exact ⟨s,x,v,⟨Seal.within w.scope (headRed y),ix,Nat.le_trans ib w.far,
-    insideRed z,reach,protectedPrefix t o w.tall y ib ix,w.remote.smaller ib,w.hit⟩,z⟩
+    insideRed z,reach,protectedPrefix t o w.tall y ib ix,w.remote.smaller ib,fun j e => w.test j (Nat.le_trans e ib)⟩,z⟩
 
 theorem parts (p : Path Inner (x ⬝ a) v) :
     ∃ y b, v = y ⬝ b ∧ G.Red x y ∧ G.Red a b := by
@@ -48,7 +48,7 @@ theorem insideLam (p : Path Inner (lam x) v) :
   cases e with
   | lam j => exact ⟨_,rfl,g.trans (.one (Ray.edge j))⟩
 
-theorem Trouble.blocked (e : Trouble l d k F J n s u v) (c : Frame o h k F)
+theorem Trouble.blocked (e : Trouble l P k F J n s u v) (c : Frame o h k F)
     (p : Along r F J) (b : ∀ y ∈ l, size y < i) (a : r ≤ n) (q : High i u v) :
     False :=
   (e.remote _ _ (Nat.zero_le _) (.nil _)).2 r _ a (p v)

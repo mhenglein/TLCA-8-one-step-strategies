@@ -47,7 +47,7 @@ theorem threshold (l : List Tm) (o : Nat) :
   obtain ⟨d,a⟩ := limit (l.flatMap targets)
   obtain ⟨n,b⟩ := free (good l d o o id id 0 Frame.start Frame.start fun x => Span.nil x)
   refine ⟨n,fun s t c r g w y i p => ?_⟩
-  exact b s s t ⟨c,g.self,w.size,r,.nil _,g,w,y,p,Nat.le_of_lt (a _ i)⟩
+  exact b s s t ⟨c,g.self,w.size,r,.nil _,g,w,fun _ _ => ⟨y,p,Nat.le_of_lt (a _ i)⟩⟩
 
 theorem late {s : Tm} (p : Periodic t) (w : Drifts t)
     (c : ClosedAt o s) (r : G.Red s t) (a : ClearCycle (exceptions l o n) t)

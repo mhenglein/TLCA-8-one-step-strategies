@@ -10,12 +10,12 @@ variable {x y z u v a b t f g : Tm} {n m k i j : Nat} {l : List Tm}
 
 variable {F J : Tm → Tm}
 
-variable {h d r : Nat} {s : Tm}
+variable {h r : Nat} {P : Nat → Tm → Prop} {s : Tm}
 
-def FreeFrom (l : List Tm) (d k : Nat) (F J : Tm → Tm) (n : Nat) :=
-  ∀ s u v, ¬ Trouble l d k F J n s u v
+def FreeFrom (l : List Tm) (P : Nat → Tm → Prop) (k : Nat) (F J : Tm → Tm) (n : Nat) :=
+  ∀ s u v, ¬ Trouble l P k F J n s u v
 
-theorem free (e : ¬ Bad l d k F J) : ∃ n, FreeFrom l d k F J n := by
+theorem free (e : ¬ Bad l P k F J) : ∃ n, FreeFrom l P k F J n := by
   apply Classical.byContradiction
   intro a
   apply e
@@ -23,8 +23,8 @@ theorem free (e : ¬ Bad l d k F J) : ∃ n, FreeFrom l d k F J n := by
   apply Classical.byContradiction
   exact fun b => a ⟨n,fun s u v t => b ⟨s,u,v,t⟩⟩
 
-theorem FreeFrom.grow (e : FreeFrom l d k F J n) (p : n ≤ m) :
-    FreeFrom l d k F J m := fun _ _ _ t => e _ _ _ (t.less p)
+theorem FreeFrom.grow (e : FreeFrom l P k F J n) (p : n ≤ m) :
+    FreeFrom l P k F J m := fun _ _ _ t => e _ _ _ (t.less p)
 
 theorem overList {α} (a : List α) (P : α → Nat → Prop)
     (grow : ∀ x i j, i ≤ j → P x i → P x j)
@@ -42,10 +42,10 @@ theorem overList {α} (a : List α) (P : α → Nat → Prop)
 /-- When the sibling is bounded at both ends there are only
 finitely many smaller problems at the next depth. -/
 theorem uniform (A B : Tm → Tm → Tm) (b : Nat)
-    (e : ∀ x y, ClosedAt k x → G.Red x y → ¬ Bad l d k (A x) (B y)) :
+    (e : ∀ x y, ClosedAt k x → G.Red x y → ¬ Bad l P k (A x) (B y)) :
     ∃ n, ∀ x y, ClosedAt k x → G.Red x y → size x ≤ b → size y ≤ b →
-      FreeFrom l d k (A x) (B y) n := by
-  let P := fun x y n => ClosedAt k x → G.Red x y → FreeFrom l d k (A x) (B y) n
+      FreeFrom l P k (A x) (B y) n := by
+  let P := fun x y n => ClosedAt k x → G.Red x y → FreeFrom l P k (A x) (B y) n
   obtain ⟨n,f⟩ := overList (terms k b)
     (fun x n => ∀ y ∈ terms k b, P x y n)
     (fun _ _ _ a u y m c r => (u y m c r).grow a) fun x =>

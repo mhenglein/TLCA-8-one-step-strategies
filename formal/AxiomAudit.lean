@@ -1,3 +1,4 @@
+import FrontierResearch.TrapExample
 import FrontierResearch.MarkerControls
 import FrontierResearch.DelayCommon
 import FrontierResearch.PassControls
@@ -1308,3 +1309,47 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Marker.depths
 #print axioms FrontierResearch.Marker.exampleArgument
 #print axioms FrontierResearch.Marker.parked
+#print axioms FrontierResearch.Context.hitForces
+#print axioms FrontierResearch.Context.goodFor
+#print axioms FrontierResearch.Trap.residual
+#print axioms FrontierResearch.Trap.outside
+#print axioms FrontierResearch.Trap.through
+#print axioms FrontierResearch.Trap.next
+#print axioms FrontierResearch.Trap.short
+#print axioms FrontierResearch.Trap.reject
+#print axioms FrontierResearch.Trap.retain
+#print axioms FrontierResearch.Trap.small
+#print axioms FrontierResearch.Trap.carry
+#print axioms FrontierResearch.Trap.linear
+#print axioms FrontierResearch.Trap.finite
+#print axioms FrontierResearch.Trap.force
+#print axioms FrontierResearch.Trap.test
+#print axioms FrontierResearch.Trap.access
+#print axioms FrontierResearch.Trap.low
+#print axioms FrontierResearch.Trap.trapped
+#print axioms FrontierResearch.Trap.rootPhase
+#print axioms FrontierResearch.Trap.sealTrap
+#print axioms FrontierResearch.Trap.close
+#print axioms FrontierResearch.Trap.criterion
+#print axioms FrontierResearch.Trap.sufficient
+#print axioms FrontierResearch.Trap.headB
+#print axioms FrontierResearch.Trap.headC
+#print axioms FrontierResearch.Trap.closedB
+#print axioms FrontierResearch.Trap.closedC
+#print axioms FrontierResearch.Trap.fixed
+#print axioms FrontierResearch.Trap.member
+#print axioms FrontierResearch.Trap.infinite
+#print axioms FrontierResearch.Trap.Stack.closed
+#print axioms FrontierResearch.Trap.Stack.step
+#print axioms FrontierResearch.Trap.shape
+#print axioms FrontierResearch.Trap.reset
+#print axioms FrontierResearch.Trap.finalPair
+#print axioms FrontierResearch.Trap.catchPair
+#print axioms FrontierResearch.Trap.allPaths
+#print axioms FrontierResearch.Trap.singleTrap
+#print axioms FrontierResearch.Trap.grow
+#print axioms FrontierResearch.Trap.expand
+#print axioms FrontierResearch.Trap.peel
+#print axioms FrontierResearch.Trap.detour
+#print axioms FrontierResearch.Trap.escape
+#print axioms FrontierResearch.Trap.exampleClass
