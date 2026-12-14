@@ -23,7 +23,7 @@ on a cycle. A total test for conversion on closed fixed points of complete
 development would suffice to remove the bound on the number of cycles.
 A second sufficient condition asks for paths around finite sets of terms.
 We verify it in classes with infinitely many cycles. For failures
-it suffices to enumerate periodic root redexes, with at most one
+it suffices to enumerate closed periodic root redexes, with at most one
 per class and one in each failure that contains such a redex.
 We give a separate equivalent formulation of the general question using only
 closed terms and show why a computable deadline for meeting is impossible.
@@ -112,8 +112,8 @@ With infinitely many periodic terms, it suffices that after each
 finite deletion one survivor reaches almost all others
 (\cref{thm:escape,ex:infinite,prop:chain}). Even if this fails,
 \cref{thm:anchors} needs only a computably enumerable partial
-transversal covering the failures. It suffices to select periodic
-root redexes (\cref{thm:names}).
+transversal covering the failures. It suffices to select closed periodic
+root redexes (\cref{thm:names,thm:vacant}).
 For closed periodic root redexes test weak head period two or,
 separately, pairs in trapped classes
 (\cref{thm:heads,thm:tworoots,thm:traptest,cor:origins}). See also
@@ -3617,10 +3617,155 @@ a particular term. Different terms in one class may therefore give
 different closed classes. That argument alone does not let us restrict
 the enumeration to closed inputs.
 
+\section{Choosing representatives on closed terms}\label{sec:vacant}
+
+\begin{theorem}\label{thm:vacant}
+The two conditions in \cref{thm:names} are equivalent to the following
+one. A computably enumerable set of closed periodic root redexes
+contains at most one term per conversion class and meets every failure
+containing a closed periodic root redex.
+\end{theorem}
+
+We need a closing substitution that agrees across a whole set $T(x)$.
+The obstruction is that a reduct may acquire literal copies of the
+very term we use to mark a free variable. We allow such copies if
+they can be erased. A finite test will decide this even when new
+copies keep appearing.
+
+\subsection{An exact test for erasure}
+
+Write $h(x)$ for the least closing depth. Number free indices from
+zero. For $h(x)\le K$ reserve the fresh variable $c$ of index $K$.
+Let $M$ be closed, a nonabstraction fixed by $d$, with no contraction
+changing it. Say that $M$ \emph{passes} at $(x,K)$ if
+\begin{equation}\label{eq:vacant}
+ \forall w\quad w[c:=M]=x\ \Longrightarrow\
+     \exists v\quad w\red v\ \text{ and }\ h(v)\le K.
+\end{equation}
+Thus we test every way of marking some of the copies, including none.
+
+\begin{lemma}\label{lem:vacant}
+For periodic $x$ the answer is the same on all of $T(x)$.
+Given any $p>0$ with $d^p x=x$, the test is decidable.
+\end{lemma}
+\begin{proof}
+If $x\red y$ and $M$ passes at $(y,K)$, lift the path from any
+preimage of $x$ as in \cref{sec:heads}. At the resulting preimage
+of $y$ append the reduction supplied by \eqref{eq:vacant}.
+This proves the assertion for $x$. Periodic members of the class
+reach one another, so they also have the same closing depth.
+
+Build a finite list by recursing on $x$. At each node allow the
+variable $c$ or retain the constructor and combine all choices below it.
+Under a binder increase the index used for $c$ by one. Keep the original
+variable as an option at a leaf. Every preimage occurs, by induction
+on that preimage. Let $N$ be the length before filtering by $w[c:=M]=x$.
+
+For a genuine preimage $w$, all $d^{ip}w$ are preimages by commutation.
+Among the first $N+1$ of them two agree, so $d^{Np}w$ is periodic.
+Consequently
+\[
+ (\exists v\quad w\red v,\ h(v)\le K)
+ \quad\Longleftrightarrow\quad h(d^{Np}w)\le K .
+\]
+Indeed every such $v$ reduces to the periodic term $d^{Np}w$ by
+recurrence and confluence. Reduction never increases closing depth.
+The converse uses the development path itself.
+\end{proof}
+
+\begin{example}\label{ex:regenerate}
+Put $M=\Omega\,\Omega$ and
+\[
+ \begin{aligned}
+ D&=\lambda d z x.d\,d\,z\,(z\,z),&
+ L&=\lambda z x.D\,D\,z\,(z\,z),\\
+ H&=L\,\Omega,&
+ V&=(\lambda x.H\,M)\,M .
+ \end{aligned}
+\]
+We have $d(H)=\lambda x.H\,M$ and $d(V)=V$. Yet $M$ passes at
+$(V,0)$. There is no $M$ in $H$. Any preimage has the form
+$(\lambda x.H\,u)\,v$ with $u,v$ each $M$ or $c$, and reduces by
+\[
+ (\lambda x.H\,u)\,v\to H\,u
+ \to(\lambda x.D\,D\,\Omega\,M)\,u\to D\,D\,\Omega\,M .
+\]
+The final term is closed. In contrast $M$ fails at $(M,0)$ since
+the preimage $c$ is normal.
+\end{example}
+
+\subsection{A common substitution}
+
+Take $M_0=\Omega\,\Omega$ and $M_{i+1}=\Omega\,M_i$. They have the
+properties required above and none is a root redex. For periodic $x$
+of depth at most $K$ take the least $i$ for which $M_i$ passes.
+It suffices to search through $|x|$ since $|M_i|>i$ and at $i=|x|$
+the only preimage is $x$. By \cref{lem:vacant} the least index
+is independent of the periodic member and of the period supplied.
+
+For $K=k+1$ substitute the chosen $M_i$ for the variable $a$ of index
+$k$, one below the fresh index. Write $\sigma$ for this substitution.
+It commutes with development and preserves and reflects being a root
+redex. Indeed the inserted term is neither a lambda nor a root redex.
+
+\begin{lemma}\label{lem:common}
+The substitution $\sigma$ maps $T(x)$ bijectively to $T(\sigma x)$.
+If the class of $x$ is a failure, so is the class of $\sigma x$.
+\end{lemma}
+\begin{proof}
+Only one use of the size bound in \cref{lem:recover} needs replacing.
+For a reduct $u$ of $x$, mark every literal $M_i$ in $u$ with $c$ to
+get $w$, and lift the return to $x$. The endpoint $w'$ now need only
+satisfy $w'[c:=M_i]=x$. By \eqref{eq:vacant}, continue to $v$ with
+$h(v)\le K$. Project the combined path $w\red v$ as before to obtain
+$v\red d^j w$ for some $j$. The variable $c$ is thus absent from
+every $d^n w$ for $n\ge j$. Substitution of $M_i$ or $a$ for $c$
+gives identical late iterates. The reading identity $R(\sigma u)=R(u)$
+still holds since an inserted copy cannot lie strictly inside another
+copy of the same size. This recovers eventual equality and the
+bijection exactly as in \cref{lem:recover}. The correction of avoiding
+paths in \cref{sec:heads} uses only this equality, the bijection,
+lifting and commutation. Hence \emph{(E)} still reflects along
+$\sigma$, proving the assertion about failures.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:vacant}]
+Start with $K=h(x)$ and repeat the substitution down to $K=0$,
+decreasing the bound by one even at an unused index. The same positive
+return time works throughout. The resulting term $C(x)$ is closed.
+At each step any two inputs from one periodic class use the same
+marker, and their images remain in one periodic class.
+By \cref{lem:common}, $C$ induces a bijection on the two periodic
+sets, carries failures to failures and preserves and reflects root
+redexes. We require injectivity only within a given class.
+
+Given a set $A$ as in the theorem, enumerate all root
+redexes $x$ with a witnessed positive return and $C(x)\in A$.
+This is a computably enumerable test by \cref{lem:vacant}, using
+bounded calculations for each proposed period and enumeration stage.
+Two convertible outputs have equal images by uniqueness in $A$, so
+are equal. For any failure containing a periodic root redex, its
+closed image has a name in $A$. The periodic preimage of that name
+is a root redex and is reported. Conversely restrict the root list
+of \cref{thm:names} to closed terms. Depth is constant on $T(x)$,
+so every required class is still covered.
+\end{proof}
+
+\begin{example}\label{ex:close}
+Let $a$ have free index zero, $B=\lambda b x.b\,b\,a$ and
+$U=(\lambda x.B\,B\,a)\,a$. Then $d(U)=U$ and $U$ contains no
+$M_0$. The first marker passes at $(U,1)$, so $C(U)=U[a:=M_0]$
+is a closed root redex fixed by $d$.
+\end{example}
+
+The missing step in this approach is to enumerate the closed
+representatives. The proof gives no converse from a strategy to
+such an enumeration.
+
 \section{Formal verification and reproducibility}\label{sec:verification}
 
 The \repo{research/questions/Q005.md}{precise question} remains open.
-Lean checks the twenty-five principal theorems and the indicated examples.
+Lean checks the twenty-six principal theorems and the indicated examples.
 The hypotheses of \cref{thm:escape,thm:anchors} remain unproved.
 The graph criterion of \cref{rem:ends}, \cref{cor:untagged} and \cref{prop:keyhead}
 are ordinary deductions on paper. The individual detour via
@@ -3629,7 +3774,8 @@ The historical attributions come from the \repo{sources/README.md}{source notes}
 The companion paper supplies the cofinal strategy used throughout.
 
 Run \texttt{./formal/check.sh} in the repository with Lean 4.33.1 and Python 3.
-The \repo{results/names.json}{recorded replay} extends the checks for
+The \repo{results/transient.json}{recorded replay} extends the checks for
+\repo{results/names.json}{root representatives},
 \repo{results/anchors.json}{periodic representatives},
 \repo{results/origins.json}{pairs of origins},
 \repo{results/trap.json}{finite traps},
@@ -3645,7 +3791,7 @@ The \repo{results/names.json}{recorded replay} extends the checks for
 \repo{results/roots.json}{component counterexample} and the
 \repo{results/fixed.json}{earlier audit}, which includes the original
 four answers. It checks the
-\repo{formal/audit.json}{exact axiom inventories} of 1541 declarations and
+\repo{formal/audit.json}{exact axiom inventories} of 1590 declarations and
 replays the proofs in a fresh kernel. Individual dependencies are subsets of
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 The \repo{paper/README.md}{build instructions} give the independent PDF check
@@ -4384,6 +4530,43 @@ The \lean{NamesBuild}{25}{constructor rules} give
 See also \lean{NamesControls}{47}{Timing} and
 \lean{NamesWrapper}{45}{Finite sibling} for
 \cref{ex:priority,ex:sibling}.
+\endgroup
+
+\begingroup
+\renewcommand{\proofrev}{6221550df773e4406a9a9589471caf385fd17720}
+\paragraph{Closed representatives.}
+For \cref{sec:vacant} see
+\href{\project/tree/\proofrev/formal}{revision \texttt{6221550}}.
+The \lean{TransientProgram}{75}{criterion} and
+\lean{TransientProgram}{78}{strategy implication} use
+\lean{TransientProgram}{61}{closed representatives}.
+For \cref{lem:vacant} see
+\lean{EndSealEqual}{15}{Erasure},
+\lean{TransientFibre}{43}{Invariance},
+\lean{TransientFibre}{21}{Finite list},
+\lean{TransientFibre}{49}{Repetition},
+\lean{TransientFibre}{65}{Cutoff} and
+\lean{TransientSelect}{46}{Test}.
+See \lean{TransientLiteral}{66}{Regeneration} and
+\lean{TransientControls}{27}{Contrast} for \cref{ex:regenerate}.
+For \cref{lem:common} see
+\lean{TransientStep}{17}{Common choice},
+\lean{EndSealEqual}{24}{Size case},
+\lean{EndSealEqual}{39}{Erasure after lifting},
+\lean{EndSealEqual}{60}{Eventual equality},
+\lean{EndSealEqual}{71}{Injectivity} and
+\lean{EndSealEqual}{86}{Surjectivity}.
+The \lean{TransientClose}{16}{iteration} gives
+\lean{TransientClose}{25}{root reflection},
+\lean{TransientClose}{35}{injectivity in one class},
+\lean{TransientClose}{45}{transfer of failure} and
+\lean{TransientClose}{53}{periodic preimages}.
+See \lean{TransientNames}{29}{Uniqueness},
+\lean{TransientNames}{35}{Coverage},
+\lean{TransientCode}{59}{Numerical test},
+\lean{TransientProgram}{32}{Closing program},
+\lean{TransientProgram}{43}{Enumeration} and
+\lean{TransientControls}{36}{Open example} (\cref{ex:close}).
 \endgroup
 
 \subsection{Supporting records}
