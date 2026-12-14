@@ -1,4 +1,4 @@
-# Check all four statements
+# Check the four statements and the contraction-only strategy
 
 With Lean 4.33.1 and Python 3 installed, run from the repository root.
 
@@ -8,7 +8,17 @@ With Lean 4.33.1 and Python 3 installed, run from the repository root.
 
 The script copies source to a new temporary directory, compiles with warnings as errors, checks the [exact axiom inventory](audit.json) and runs `leanchecker --fresh`. There are no external Lean libraries. CI runs this same [standalone verifier](verify.py). It rejects unreachable proof files. The [independent statement](FrontierResearch/Contracts.lean) spells out the graph of each program and the conversion relation.
 
-## Read the result
+## Joining by contractions alone · 14 December 2026
+
+Import `FrontierResearch.LayersResult` for the solution. [Layers.contractOnly](FrontierResearch/LayersResult.lean) gives a unary program computing the graph of the named function `Layers.joinStep` on term codes. The same theorem gives the single-step rule, cofinality and ordinary common reduct with two iteration equalities for every convertible pair. `Layers.joining` has type [ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean). Neither takes hypotheses.
+
+* [Layers.grids](FrontierResearch/LayersBuild.lean) proves the [grid lemma](FrontierResearch/LayersGrid.lean) via [independent budgets](FrontierResearch/LayersFork.lean), [commutation](FrontierResearch/LayersComm.lean), [timing](FrontierResearch/LayersTime.lean), [size observation](FrontierResearch/LayersObs.lean) and [the key bound](FrontierResearch/LayersSep.lean).
+* [Layers.ofGrids](FrontierResearch/LayersGeo.lean) proves [Ends.EscapeCondition](FrontierResearch/EndAvoid.lean) using [the pair criterion](FrontierResearch/BoundaryPair.lean). Finite exceptions can include all forbidden destinations.
+* [Layers.layers](FrontierResearch/LayersResult.lean) proves eventual acceptance at every valid triple. [Search.first](FrontierResearch/LayersSearch.lean) computes the least accepting stage. [Certificate.get](FrontierResearch/LayersCertificate.lean) computes a cutoff and an optional start serving every periodic target beyond that cutoff. A zero cutoff rejects an invalid period. With a valid return and no start, the deleted ball contains every periodic member of the class. [Controls](FrontierResearch/LayersControls.lean) include the infinite identity chain.
+
+[Ordinary proof](../research/claims/C098.md) · [Algorithm](../research/claims/C099.md) · [Review](../reviews/layers-proof.md) · [Clean replay](../results/layers-joining.json)
+
+## Read the four original results
 
 [Strategy.A, oneStep and cofinal](FrontierResearch/Strategy.lean) solve the first statement on all untyped terms. Unbound de Bruijn indices represent free variables. [Step](FrontierResearch/Beta.lean) is exactly one contextual contraction. Multi is its reflexive transitive closure. The proofs cover self-steps, normal inputs and reductions beneath abstractions.
 
@@ -50,14 +60,14 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Recurrent components
 
-[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../output/pdf/contractions.pdf#page=73) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
+[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the contraction-only question, answered by [Layers.joining](FrontierResearch/LayersResult.lean). The [proof note](../output/pdf/contractions.pdf#page=73) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
 
 * [DirectedBeta.uniform](FrontierResearch/DirectedBeta.lean) excludes failures in classes with no nontrivial recurrent component. [StrictSchedule.runRule](FrontierResearch/StrictProgram.lean) allows an additional certified condition on tables. The old theorem remains a corollary.
 * [ProtectBeta.numerical](FrontierResearch/ProtectBeta.lean) takes any total recursive binary radius. Its output is a single total recursive cofinal contraction strategy with a precisely bounded guarantee. The theorems `bounded` and `fourControl` give positive controls.
 * [Switch.against and Switch.far](FrontierResearch/SwitchDiagonal.lean) supply closed recurrent forks outside any proposed total correct comparison or computable radius. The [finite unfolding argument](FrontierResearch/SwitchPrefix.lean) covers arbitrary contextual steps.
 * [Barrier.Numeric.counterexample](FrontierResearch/BarrierNat.lean) refutes the general graph claim on numbers. Its one-step relation uses [graph edges](FrontierResearch/Barrier.lean), not the constructors of [Beta.Step](FrontierResearch/Beta.lean).
 
-## Equivalent form of the open question
+## Equivalent form of the contraction-only question
 
 [Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../output/pdf/contractions.pdf#page=80) and [combined verification](../results/forks.json).
 
@@ -91,7 +101,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 [Origin.invariant](FrontierResearch/OriginKeep.lean) concerns constructor labels surviving all complete developments. [Origin.exactTest](FrontierResearch/OriginPalette.lean) uses a finite palette and a supplied positive return time. [Origin.limit](FrontierResearch/OriginLimit.lean) separates the test from conversion even on closed untagged fixed forks. See [Theorem 10.1 and the counterexample](../output/pdf/contractions.pdf#page=14) and [combined replay](../results/fixed.json).
 
-[Root.counterexample](FrontierResearch/RootPair.lean#L66) exhibits two closed, untagged proper forks fixed by complete development. One root step connects them. [Root.left and Root.right](FrontierResearch/RootPair.lean#L40) separate both pairs of components by confluence and recurrence. See [Proposition 11.3](../output/pdf/contractions.pdf#page=16) and [combined replay](../results/roots.json). The general contraction-only strategy remains open.
+[Root.counterexample](FrontierResearch/RootPair.lean#L66) exhibits two closed, untagged proper forks fixed by complete development. One root step connects them. [Root.left and Root.right](FrontierResearch/RootPair.lean#L40) separate both pairs of components by confluence and recurrence. See [Proposition 11.3](../output/pdf/contractions.pdf#page=16) and [combined replay](../results/roots.json). The general strategy follows from [Layers.avoidance](FrontierResearch/LayersResult.lean).
 
 ## Finite avoidance
 
@@ -101,7 +111,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Closed periodic root redexes
 
-[Root.criterion](FrontierResearch/EndRoot.lean#L104) reduces the finite avoidance condition to classes with a periodic root redex. [Seal.criterion](FrontierResearch/EndSealRoot.lean#L27) adds closedness. The key step is [eventual equality](FrontierResearch/EndSealEqual.lean#L60) for two reducts of a periodic term with the same marked image. [Path lifting](FrontierResearch/EndSealPath.lean#L103) allows stationary steps, and [endpoint correction](FrontierResearch/EndSealEscape.lean#L43) excludes the full cycles of finitely many targets. [Controls](FrontierResearch/EndSealControls.lean) also test the change of class. The restricted premise remains unproved. See [C040](../research/claims/C040.md), [Section 13](../output/pdf/contractions.pdf#page=20), [review](../reviews/heads.md) and [fresh replay](../results/heads.json).
+[Root.criterion](FrontierResearch/EndRoot.lean#L104) reduces the finite avoidance condition to classes with a periodic root redex. [Seal.criterion](FrontierResearch/EndSealRoot.lean#L27) adds closedness. The key step is [eventual equality](FrontierResearch/EndSealEqual.lean#L60) for two reducts of a periodic term with the same marked image. [Path lifting](FrontierResearch/EndSealPath.lean#L103) allows stationary steps, and [endpoint correction](FrontierResearch/EndSealEscape.lean#L43) excludes the full cycles of finitely many targets. [Controls](FrontierResearch/EndSealControls.lean) also test the change of class. The restricted premise follows from the unrestricted result. See [C040](../research/claims/C040.md), [Section 13](../output/pdf/contractions.pdf#page=20), [review](../reviews/heads.md) and [fresh replay](../results/heads.json).
 
 ## Weak head paths
 
@@ -143,13 +153,13 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 [Origins.Round](FrontierResearch/OriginsCover.lean#L39) includes both endpoints. [Origins.Active](FrontierResearch/OriginsActive.lean#L14) quantifies over all finite lists of exceptions. In a caught class [activeCover](FrontierResearch/OriginsActive.lean#L31) gives a finite cover up to finitely many exceptions. [Origins.combine](FrontierResearch/OriginsPair.lean#L25) asks for a common start after enlarging the deletion. An active origin serving this start reaches both old origins. See the [local equivalence](FrontierResearch/OriginsPair.lean#L59), [global criterion](FrontierResearch/OriginsPair.lean#L68), [conditional strategy](FrontierResearch/OriginsPair.lean#L73) and [controls](FrontierResearch/OriginsExample.lean#L63).
 
-[Forced.counterexample](FrontierResearch/ForcedExample.lean#L16) gives a separate class for each length m + 2. The [only contractions](FrontierResearch/ForcedSuffix.lean#L49) lead to the singleton trap, yet the class [satisfies avoidance](FrontierResearch/ForcedAvoid.lean#L33). See [Sections 21–22](../output/pdf/contractions.pdf#page=43), [review](../reviews/origins.md) and [combined replay](../results/origins.json). The pair premise and the strategy question remain open.
+[Forced.counterexample](FrontierResearch/ForcedExample.lean#L16) gives a separate class for each length m + 2. The [only contractions](FrontierResearch/ForcedSuffix.lean#L49) lead to the singleton trap, yet the class [satisfies avoidance](FrontierResearch/ForcedAvoid.lean#L33). See [Sections 21–22](../output/pdf/contractions.pdf#page=43), [review](../reviews/origins.md) and [combined replay](../results/origins.json). [Finite avoidance](../research/claims/C098.md) now supplies the pair premise and the strategy.
 
 ## One periodic representative per failure
 
 [Section 23](../output/pdf/contractions.pdf#page=46) proves a sufficient condition for Q005. [Uniqueness](FrontierResearch/AnchorMeet.lean#L12) and [coverage](FrontierResearch/AnchorMeet.lean#L17) concern periodic terms. A [recognizer](FrontierResearch/AnchorProgram.lean#L14) gives a total recursive depth test. This is [equivalent](FrontierResearch/AnchorProgram.lean#L88) to one total Boolean program with an existential stage witness. The [program](FrontierResearch/AnchorProgram.lean#L60) uses this test without deciding avoidance or conversion. The old sharing and access theorems now follow from [local versions](FrontierResearch/EndMeet.lean#L52).
 
-[Finite additions](FrontierResearch/AnchorFinite.lean#L34) are existential. [One and two loops](FrontierResearch/AnchorControls.lean#L72) test the local rule. The global premise remains open. See [review](../reviews/anchors.md) and [replay](../results/anchors.json).
+[Finite additions](FrontierResearch/AnchorFinite.lean#L34) are existential. [One and two loops](FrontierResearch/AnchorControls.lean#L72) test the local rule. The empty list suffices since there are no failures. See [review](../reviews/anchors.md) and [replay](../results/anchors.json).
 
 ## Representatives at the root
 
@@ -159,7 +169,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Closing a periodic class
 
-[Section 25](../output/pdf/contractions.pdf#page=50) proves [Transient.criterion](FrontierResearch/TransientProgram.lean#L75) and the [strategy implication](FrontierResearch/TransientProgram.lean#L78). The list premise remains open. The program tests [every preimage](FrontierResearch/EndSealEqual.lean#L15) at a [finite cutoff](FrontierResearch/TransientFibre.lean#L65). With depth bound k + 1 the test uses the fresh index k + 1, and [substitution](FrontierResearch/TransientStep.lean#L45) uses k.
+[Section 25](../output/pdf/contractions.pdf#page=50) proves [Transient.criterion](FrontierResearch/TransientProgram.lean#L75) and the [strategy implication](FrontierResearch/TransientProgram.lean#L78). The empty list now suffices. The program tests [every preimage](FrontierResearch/EndSealEqual.lean#L15) at a [finite cutoff](FrontierResearch/TransientFibre.lean#L65). With depth bound k + 1 the test uses the fresh index k + 1, and [substitution](FrontierResearch/TransientStep.lean#L45) uses k.
 
 [The common choice](FrontierResearch/TransientStep.lean#L17) gives [periodic preimages](FrontierResearch/TransientClose.lean#L53) and [injectivity within each class](FrontierResearch/TransientClose.lean#L35). See [the program](FrontierResearch/TransientProgram.lean#L43), [controls](FrontierResearch/TransientControls.lean), [review](../reviews/transient.md) and [replay](../results/transient.json). The [size argument](FrontierResearch/EndSealEqual.lean#L24) still gives the hypotheses used in [Section 13](../research/claims/C040.md) and [Section 20](../research/claims/C061.md).
 
@@ -167,7 +177,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 [Section 26](../output/pdf/contractions.pdf#page=53) proves [Sides.oneSide](FrontierResearch/SidesChoice.lean#L72). For a fixed active application and finite deletion, [one test](FrontierResearch/SidesChoice.lean#L16) works for every match. The [component bound](FrontierResearch/SidesProject.lean#L16) is independent of the served term. [Returning safely](FrontierResearch/SidesProject.lean#L42) gives the [unbounded choice of rounds](FrontierResearch/SidesChoice.lean#L48).
 
-[Separation](FrontierResearch/SidesSeparation.lean#L44) confines the same side at both origins if they match. The [example](FrontierResearch/SidesExample.lean#L58) forces the right side. See the [review](../reviews/sides.md) and [replay](../results/sides.json). [Q005](../research/questions/Q005.md) and [Q006](../research/questions/Q006.md) remain open.
+[Separation](FrontierResearch/SidesSeparation.lean#L44) confines the same side at both origins if they match. The [example](FrontierResearch/SidesExample.lean#L58) forces the right side. See the [review](../reviews/sides.md) and [replay](../results/sides.json). [Q005](../research/questions/Q005.md) and [Q006](../research/questions/Q006.md) now have positive answers.
 
 ## Recurrence under separation
 
@@ -209,7 +219,7 @@ The controls give [one source for an infinite family](FrontierResearch/SourcesEx
 
 ## Finite certificates on two layers
 
-[Theorem 30.1](../output/pdf/contractions.pdf#page=66) uses [Sphere.localTest](FrontierResearch/SphereCriterion.lean#L84) for one periodic centre and [Sphere.exactCheck](FrontierResearch/SphereCheck.lean#L93) for all classes. The [strategy](FrontierResearch/SphereCheck.lean#L103) assumes [eventual acceptance on every valid triple](FrontierResearch/SphereCheck.lean#L91). This premise is open.
+[Theorem 30.1](../output/pdf/contractions.pdf#page=66) uses [Sphere.localTest](FrontierResearch/SphereCriterion.lean#L84) for one periodic centre and [Sphere.exactCheck](FrontierResearch/SphereCheck.lean#L93) for all classes. The [strategy](FrontierResearch/SphereCheck.lean#L103) assumes [eventual acceptance on every valid triple](FrontierResearch/SphereCheck.lean#L91). [Layers.accepts](FrontierResearch/LayersResult.lean) proves this premise.
 
 [Sphere.total](FrontierResearch/SphereCode.lean#L84) gives one recursive program for the [Boolean test](FrontierResearch/SphereCheck.lean#L62) on codes of (x,k,n,h). The return time is k+1. A [period bound](FrontierResearch/SphereList.lean#L62) computes the [exact layer](FrontierResearch/SphereList.lean#L80) on valid inputs. Lists can repeat entries. The [path search](FrontierResearch/SphereCheck.lean#L14) extends only from surviving vertices. The final vertex of each required path survives by layer membership. [Soundness](FrontierResearch/SphereCheck.lean#L66) and [eventual acceptance given a witness](FrontierResearch/SphereCheck.lean#L75) cover both directions. The paper spells out the length bound by induction and derives separate access for each target in Remark 30.4.
 

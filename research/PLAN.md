@@ -27,7 +27,11 @@ Start at d4411f7. [Uniform effectiveness](claims/C010.md) establishes the numeri
 
 [The lookup uses the self-request](claims/C010.md). The two follow-up questions have negative answers, with [a nonvacuous meeting](claims/C011.md) and [a finite example with two seeds](claims/C012.md). The standalone verifier checks an independently expanded theorem type. See [issue 20](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/20).
 
-The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cover the four original questions. The [abstract results](claims/C013.md) separate the hypotheses behind the three algorithms. The [contraction-only investigation](approaches/A005.md) rules out one shortcut and proves a conditional theorem. The [remaining question](questions/Q005.md) concerns how to avoid incompatible commitments. It is separate from all four original results.
+The [revised paper](../output/pdf/one-step.pdf) and [appendix](appendix.md) cover the four original questions. The [abstract results](claims/C013.md) separate the hypotheses behind the three algorithms. The [contraction-only investigation](approaches/A005.md) rules out one shortcut and proves a conditional theorem. The [separate question](questions/Q005.md) concerns how to avoid incompatible commitments. It is separate from all four original results.
+
+## Contraction-only result · 14 December 2026
+
+[Q006](questions/Q006.md) and [Q005](questions/Q005.md) have positive answers. [A044](approaches/A044.md), [A047](approaches/A047.md) and [A048](approaches/A048.md) give the route via integer labels and two colours. [A049](approaches/A049.md) proves the result directly with finite grids. See [C098](claims/C098.md) for the mathematical argument, [C099](claims/C099.md) for the effective construction and [the review](../reviews/layers-proof.md) for the checked scope. A distinct next question is [comparison on closed fixed points](claims/C036.md). The paper and earlier plans below predate this conclusion.
 
 ## Contraction-only investigation
 

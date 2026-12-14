@@ -172,27 +172,35 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A042: Search for finite evidence on two spheres](../research/approaches/A042.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
+  - Next: C099 computes a source for all sufficiently distant targets whenever the inner layer is nonempty.
 
 - [A043: Can two shortest paths witness a failure of finite avoidance?](../research/approaches/A043.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+  - Next: C098 and C090 rule out separation by ordinary paths even on the integer line.
 
 - [A044: Times on syntax links along periodic paths](../research/approaches/A044.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
+  - Next: C096 and C097 complete the ordinary argument. The direct formal proof is C098.
 
 - [A045: Can weak head reduction always escape a finite deletion?](../research/approaches/A045.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
+  - Next: C098 proves ordinary avoidance even when all accessible weak head paths are trapped.
 
 - [A046: Two distinguishable stacks with slow growth](../research/approaches/A046.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+  - Next: C098 and C090 rule out separation by ordinary paths even on the integer line.
 
-- [A047: Delaying contractions that depend on two groups of times](../research/approaches/A047.md) (active)
+- [A047: Delaying contractions that depend on two groups of times](../research/approaches/A047.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the two independent groups keep producing different cycles if their simultaneous development with mixed redexes frozen repeats?
+  - Next: C096 reduces the hypothetical failure to a simultaneous return. C097 rules it out.
+
+- [A048: Evaluating the two restricted developments separately](../research/approaches/A048.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: C097 proves the finite partition statement. A049 avoids the classification and explicit sort changes.
+
+- [A049: Finite grids from two bounded paths](../research/approaches/A049.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: C098 proves avoidance. C099 provides the strategy and the computable choice of a source.
 
 ## Claims
 
@@ -346,7 +354,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Finite avoidance suffices for contraction-only joining](../research/claims/C038.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Test the global premise Q006. The implication alone does not decide Q005.
+  - Next: C098 proves the premise and C099 exhibits the resulting strategy.
 
 - [C039: The periodic graph of the identity-chain class is a ray](../research/claims/C039.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -526,7 +534,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C083: Global finite avoidance is equivalent to intersection for arbitrary convertible targets](../research/claims/C083.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
+  - Next: The intersection is infinite by C098 and this equivalence.
 
 - [C084: A directed test for deleting one size-increasing step](../research/claims/C084.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -542,39 +550,55 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C087: One parallel round from a finite deletion gives a finite cover](../research/claims/C087.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+  - Next: C098 proves the pair condition without deciding eligibility.
 
 - [C088: Finite avoidance in a class is equivalent to a pair test on one parallel image](../research/claims/C088.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+  - Next: C098 proves the pair condition without deciding eligibility.
 
 - [C089: Finite avoidance is equivalent to eventual acceptance of a total stage test](../research/claims/C089.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
+  - Next: C099 computes a source for all sufficiently distant targets whenever the inner layer is nonempty.
 
 - [C090: Finite avoidance is equivalent to common access along shortest lines](../research/claims/C090.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?
+  - Next: C098 and C090 rule out separation by ordinary paths even on the integer line.
 
 - [C091: A beta class with a shortest line and finite avoidance](../research/claims/C091.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+  - Next: C098 and C090 rule out separation by ordinary paths even on the integer line.
 
 - [C092: Two terms trap nonrepeating weak head paths after every allowed detour](../research/claims/C092.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
+  - Next: C098 proves ordinary avoidance even when all accessible weak head paths are trapped.
 
 - [C093: A beta class whose entire cycle graph is the integer line](../research/claims/C093.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+  - Next: C098 and C090 rule out separation by ordinary paths even on the integer line.
 
 - [C094: Integer labels for periodic paths](../research/claims/C094.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
+  - Next: C096 and C097 complete the ordinary argument. The direct formal proof is C098.
 
 - [C095: Failure of finite avoidance forces opposite shifts of one block of coordinates](../research/claims/C095.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
+  - Next: C096 and C097 complete the ordinary argument. The direct formal proof is C098.
+
+- [C096: Failure of finite avoidance forces a simultaneous return with escaping axes](../research/claims/C096.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: C097 proves that neither single-colour orbit can escape.
+
+- [C097: Two independent round counts and a bounded observation](../research/claims/C097.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: See C098 for a direct uniform argument over bounded paths.
+
+- [C098: Finite avoidance holds in every β-class](../research/claims/C098.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Apply C038 and C089 as in C099. The proof does not need the classification of C094.
+
+- [C099: One computable joining strategy using only single β-contractions](../research/claims/C099.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can a total algorithm also decide conversion on closed fixed points of complete development, as in C036?
 
 ## Experiments
 
@@ -598,10 +622,10 @@ No records yet.
   - Owner: Codex TLCA-8 / confluence
   - Next: See C005 for the proof and limits.
 
-- [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
+- [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (resolved)
   - Owner: Codex TLCA-8
-  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove eventual acceptance in C089, compare closed fixed points, construct another program or refute the general strategy.
+  - Next: See C099. Can a total program decide conversion on closed fixed points of complete development as in C036?
 
-- [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
+- [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (resolved)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+  - Next: C098 establishes finite avoidance. C099 computes a cutoff and a source for deletions given by parallel balls.

@@ -524,8 +524,8 @@
       "title": "Can a total contraction strategy join every convertible pair?",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
-      "status": "open",
-      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove eventual acceptance in C089, compare closed fixed points, construct another program or refute the general strategy.",
+      "status": "resolved",
+      "next_step": "See C099. Can a total program decide conversion on closed fixed points of complete development as in C036?",
       "depends_on": [
         "A005",
         "C014",
@@ -605,7 +605,9 @@
         "C088",
         "C089",
         "C092",
-        "C093"
+        "C093",
+        "C098",
+        "C099"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -773,7 +775,16 @@
         "formal/FrontierResearch/LayersLineValue.lean",
         "formal/FrontierResearch/LayersLineCycle.lean",
         "formal/FrontierResearch/LayersLineDistance.lean",
-        "formal/FrontierResearch/LayersLineEscape.lean"
+        "formal/FrontierResearch/LayersLineEscape.lean",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "formal/FrontierResearch/LayersBuild.lean",
+        "formal/FrontierResearch/LayersGeo.lean",
+        "formal/FrontierResearch/LayersResult.lean",
+        "formal/FrontierResearch/LayersSearch.lean",
+        "formal/FrontierResearch/LayersControls.lean",
+        "formal/FrontierResearch/LayersCertificate.lean",
+        "results/layers-joining.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -810,7 +821,8 @@
         "reviews/boundary.md",
         "reviews/sphere.md",
         "reviews/layers-trap.md",
-        "reviews/layers-line.md"
+        "reviews/layers-line.md",
+        "reviews/layers-proof.md"
       ]
     },
     {
@@ -1792,7 +1804,7 @@
       "path": "research/claims/C038.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Test the global premise Q006. The implication alone does not decide Q005.",
+      "next_step": "C098 proves the premise and C099 exhibits the resulting strategy.",
       "depends_on": [
         "A018",
         "C025"
@@ -1845,8 +1857,8 @@
       "title": "Can a periodic start reach almost every periodic target after a finite deletion?",
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
-      "status": "open",
-      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "status": "resolved",
+      "next_step": "C098 establishes finite avoidance. C099 computes a cutoff and a source for deletions given by parallel balls.",
       "depends_on": [
         "A018",
         "C038",
@@ -1895,7 +1907,9 @@
         "C090",
         "C091",
         "C092",
-        "C093"
+        "C093",
+        "C098",
+        "C099"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -2012,7 +2026,16 @@
         "formal/FrontierResearch/LayersLineValue.lean",
         "formal/FrontierResearch/LayersLineCycle.lean",
         "formal/FrontierResearch/LayersLineDistance.lean",
-        "formal/FrontierResearch/LayersLineEscape.lean"
+        "formal/FrontierResearch/LayersLineEscape.lean",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "formal/FrontierResearch/LayersBuild.lean",
+        "formal/FrontierResearch/LayersGeo.lean",
+        "formal/FrontierResearch/LayersResult.lean",
+        "formal/FrontierResearch/LayersSearch.lean",
+        "formal/FrontierResearch/LayersControls.lean",
+        "formal/FrontierResearch/LayersCertificate.lean",
+        "results/layers-joining.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -2035,7 +2058,8 @@
         "reviews/sphere.md",
         "reviews/lines.md",
         "reviews/layers-trap.md",
-        "reviews/layers-line.md"
+        "reviews/layers-line.md",
+        "reviews/layers-proof.md"
       ]
     },
     {
@@ -3826,7 +3850,7 @@
       "path": "research/claims/C083.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?",
+      "next_step": "The intersection is infinite by C098 and this equivalence.",
       "depends_on": [
         "A038",
         "C038",
@@ -4038,7 +4062,7 @@
       "path": "research/claims/C087.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "next_step": "C098 proves the pair condition without deciding eligibility.",
       "depends_on": [
         "A041",
         "C030",
@@ -4063,7 +4087,7 @@
       "path": "research/claims/C088.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "next_step": "C098 proves the pair condition without deciding eligibility.",
       "depends_on": [
         "A041",
         "C087",
@@ -4091,7 +4115,7 @@
       "path": "research/approaches/A042.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
+      "next_step": "C099 computes a source for all sufficiently distant targets whenever the inner layer is nonempty.",
       "depends_on": [
         "C030",
         "C038",
@@ -4120,7 +4144,7 @@
       "path": "research/claims/C089.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
+      "next_step": "C099 computes a source for all sufficiently distant targets whenever the inner layer is nonempty.",
       "depends_on": [
         "A042",
         "C030",
@@ -4150,7 +4174,7 @@
       "path": "research/approaches/A043.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "next_step": "C098 and C090 rule out separation by ordinary paths even on the integer line.",
       "depends_on": [
         "C025",
         "C030",
@@ -4178,7 +4202,7 @@
       "path": "research/claims/C090.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?",
+      "next_step": "C098 and C090 rule out separation by ordinary paths even on the integer line.",
       "depends_on": [
         "A043",
         "C025",
@@ -4206,7 +4230,7 @@
       "path": "research/claims/C091.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "next_step": "C098 and C090 rule out separation by ordinary paths even on the integer line.",
       "depends_on": [
         "A043",
         "C030",
@@ -4232,7 +4256,7 @@
       "path": "research/approaches/A045.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
+      "next_step": "C098 proves ordinary avoidance even when all accessible weak head paths are trapped.",
       "depends_on": [
         "C042",
         "C046",
@@ -4259,7 +4283,7 @@
       "path": "research/claims/C092.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?",
+      "next_step": "C098 proves ordinary avoidance even when all accessible weak head paths are trapped.",
       "depends_on": [
         "A045",
         "C042",
@@ -4288,7 +4312,7 @@
       "path": "research/approaches/A046.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "next_step": "C098 and C090 rule out separation by ordinary paths even on the integer line.",
       "depends_on": [
         "C030",
         "C062",
@@ -4314,7 +4338,7 @@
       "path": "research/claims/C093.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?",
+      "next_step": "C098 and C090 rule out separation by ordinary paths even on the integer line.",
       "depends_on": [
         "A046",
         "C030",
@@ -4342,7 +4366,7 @@
       "path": "research/approaches/A044.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "next_step": "C096 and C097 complete the ordinary argument. The direct formal proof is C098.",
       "depends_on": [
         "C030",
         "C087",
@@ -4364,7 +4388,7 @@
       "path": "research/claims/C094.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "next_step": "C096 and C097 complete the ordinary argument. The direct formal proof is C098.",
       "depends_on": [
         "A044",
         "C030"
@@ -4383,7 +4407,7 @@
       "path": "research/claims/C095.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "next_step": "C096 and C097 complete the ordinary argument. The direct formal proof is C098.",
       "depends_on": [
         "A044",
         "C094",
@@ -4406,17 +4430,182 @@
       "title": "Delaying contractions that depend on two groups of times",
       "path": "research/approaches/A047.md",
       "owner": "Codex TLCA-8 / Q005",
-      "status": "active",
-      "next_step": "Can the two independent groups keep producing different cycles if their simultaneous development with mixed redexes frozen repeats?",
+      "status": "completed",
+      "next_step": "C096 reduces the hypothetical failure to a simultaneous return. C097 rules it out.",
       "depends_on": [
         "C093",
         "C094",
         "C095"
       ],
       "evidence": [
-        "research/approaches/A047.md"
+        "research/approaches/A047.md",
+        "research/claims/C096.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/layers-colours.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "Failure of finite avoidance forces a simultaneous return with escaping axes",
+      "path": "research/claims/C096.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "C097 proves that neither single-colour orbit can escape.",
+      "depends_on": [
+        "A047",
+        "C094",
+        "C095",
+        "C087"
+      ],
+      "evidence": [
+        "research/claims/C096.md",
+        "research/claims/C094.md",
+        "research/claims/C095.md"
+      ],
+      "reviews": [
+        "reviews/layers-colours.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "Evaluating the two restricted developments separately",
+      "path": "research/approaches/A048.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "C097 proves the finite partition statement. A049 avoids the classification and explicit sort changes.",
+      "depends_on": [
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md"
+      ],
+      "reviews": [
+        "reviews/layers-colours.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "Two independent round counts and a bounded observation",
+      "path": "research/claims/C097.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "See C098 for a direct uniform argument over bounded paths.",
+      "depends_on": [
+        "A048",
+        "C096"
+      ],
+      "evidence": [
+        "research/claims/C097.md",
+        "research/claims/C096.md"
+      ],
+      "reviews": [
+        "reviews/layers-colours.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "Finite grids from two bounded paths",
+      "path": "research/approaches/A049.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "C098 proves avoidance. C099 provides the strategy and the computable choice of a source.",
+      "depends_on": [
+        "C025",
+        "C030",
+        "C038",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "results/layers-joining.json"
+      ],
+      "reviews": [
+        "reviews/layers-proof.md"
+      ]
+    },
+    {
+      "id": "C098",
+      "title": "Finite avoidance holds in every β-class",
+      "path": "research/claims/C098.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Apply C038 and C089 as in C099. The proof does not need the classification of C094.",
+      "depends_on": [
+        "A049",
+        "C025",
+        "C030",
+        "C088"
+      ],
+      "evidence": [
+        "research/claims/C098.md",
+        "formal/FrontierResearch/LayersAlgebra.lean",
+        "formal/FrontierResearch/LayersBudget.lean",
+        "formal/FrontierResearch/LayersBuild.lean",
+        "formal/FrontierResearch/LayersClip.lean",
+        "formal/FrontierResearch/LayersComm.lean",
+        "formal/FrontierResearch/LayersCommSub.lean",
+        "formal/FrontierResearch/LayersDepth.lean",
+        "formal/FrontierResearch/LayersDepthBound.lean",
+        "formal/FrontierResearch/LayersDiamond.lean",
+        "formal/FrontierResearch/LayersEval.lean",
+        "formal/FrontierResearch/LayersFork.lean",
+        "formal/FrontierResearch/LayersGeo.lean",
+        "formal/FrontierResearch/LayersGeoDistance.lean",
+        "formal/FrontierResearch/LayersGeoRows.lean",
+        "formal/FrontierResearch/LayersGrid.lean",
+        "formal/FrontierResearch/LayersLift.lean",
+        "formal/FrontierResearch/LayersMap.lean",
+        "formal/FrontierResearch/LayersObs.lean",
+        "formal/FrontierResearch/LayersObsBeta.lean",
+        "formal/FrontierResearch/LayersObsSide.lean",
+        "formal/FrontierResearch/LayersPair.lean",
+        "formal/FrontierResearch/LayersRead.lean",
+        "formal/FrontierResearch/LayersRounds.lean",
+        "formal/FrontierResearch/LayersSep.lean",
+        "formal/FrontierResearch/LayersSepKeys.lean",
+        "formal/FrontierResearch/LayersSepRows.lean",
+        "formal/FrontierResearch/LayersShift.lean",
+        "formal/FrontierResearch/LayersSyntax.lean",
+        "formal/FrontierResearch/LayersTime.lean",
+        "formal/FrontierResearch/LayersTimeMarks.lean",
+        "formal/FrontierResearch/LayersTimeSub.lean",
+        "formal/FrontierResearch/LayersResult.lean",
+        "results/layers-joining.json"
+      ],
+      "reviews": [
+        "reviews/layers-proof.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "One computable joining strategy using only single β-contractions",
+      "path": "research/claims/C099.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can a total algorithm also decide conversion on closed fixed points of complete development, as in C036?",
+      "depends_on": [
+        "A049",
+        "C038",
+        "C089",
+        "C098"
+      ],
+      "evidence": [
+        "research/claims/C099.md",
+        "formal/FrontierResearch/LayersResult.lean",
+        "formal/FrontierResearch/LayersSearch.lean",
+        "formal/FrontierResearch/LayersControls.lean",
+        "formal/FrontierResearch/LayersCertificate.lean",
+        "formal/FrontierResearch/StrictSchedule.lean",
+        "formal/FrontierResearch/StrictProgram.lean",
+        "formal/FrontierResearch/EndProgram.lean",
+        "results/layers-joining.json"
+      ],
+      "reviews": [
+        "reviews/layers-proof.md"
+      ]
     }
   ]
 }
