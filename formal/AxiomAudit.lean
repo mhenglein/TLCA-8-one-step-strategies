@@ -1520,3 +1520,4 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Anchors.beyond
 #print axioms FrontierResearch.Anchors.single
 #print axioms FrontierResearch.Anchors.double
+#print axioms FrontierResearch.Anchors.enumerable

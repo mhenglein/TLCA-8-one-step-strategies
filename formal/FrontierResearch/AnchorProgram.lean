@@ -80,4 +80,36 @@ include d in
 theorem sufficient (c : Unique A) (b : CoversFailures A) : ProtectBeta.Goal :=
   let ⟨f,h,l,_,r⟩ := program d c b; ⟨f,h,l,r⟩
 
+/-- Membership needs a single successful computation at some stage.
+The test is one total Boolean program on paired term and stage codes. -/
+def Enumerable (A : Tm → Prop) :=
+  ∃ b : Tm × Nat → Bool, C code b ∧ ∀ t, A t ↔ ∃ k, b (t,k) = true
+
+theorem enumerable : Enumerable A ↔ Nonempty (Recognizer A) := by
+  constructor
+  · rintro ⟨b,h,f⟩
+    let check (t : Tm) : Probe (A t) := {
+      test := fun n => (List.range (n+1)).any fun k => b (t,k)
+      sound := by
+        intro n e
+        obtain ⟨k,_,i⟩ := List.any_eq_true.mp e
+        exact (f t).mpr ⟨k,i⟩
+      full := by
+        intro e
+        obtain ⟨k,i⟩ := (f t).mp e
+        exact ⟨k,fun _ l => List.any_eq_true.mpr ⟨k,List.mem_range.mpr (by omega),i⟩⟩ }
+    refine ⟨check,?_⟩
+    intro δ a n u hu hn
+    apply hn.succ.range.any (g := fun i k => b (u i,k))
+    exact (h.reindex fun z : δ × Nat => (u z.1,z.2)).rebase
+      ((hu.carry Nat).pair (C.arg a Nat)).num
+  rintro ⟨r⟩
+  have i := C.id (Tm × Nat)
+  refine ⟨fun z => (r.check z.1).test z.2,r.code i.fst i.snd,fun t => ⟨?_,?_⟩⟩
+  · intro m
+    obtain ⟨k,f⟩ := (r.check t).full m
+    exact ⟨k,f k (Nat.le_refl _)⟩
+  rintro ⟨k,f⟩
+  exact (r.check t).sound k f
+
 end FrontierResearch.Anchors
