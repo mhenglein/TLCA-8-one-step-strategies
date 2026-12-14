@@ -19,7 +19,7 @@ theorem reduce (c : ClosedRoots) (n : Nat) (b a : Tm)
   | zero => exact c _ _ z p d
   | succ k ih =>
     obtain ⟨m,h,e⟩ := marker (size (app (lam b) a))
-    have q : Test (app (lam b) a) k m := ⟨p,z,h,e⟩
+    have q : Test (app (lam b) a) k m := ofSize p z h e
     apply reflect q
     exact ih _ _ (smaller h z) (sendMember h k (show Member (app (lam b) a) _
       from ⟨refl G _,p⟩)).2 (infinite q d)

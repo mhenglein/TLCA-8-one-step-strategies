@@ -64,7 +64,7 @@ theorem close (t : Test) (n : Nat) (b a : Tm) (c : ClosedAt n (lam b ⬝ a))
   | zero => exact t _ _ c p d g
   | succ k ih =>
     obtain ⟨m,h,e⟩ := Seal.marker (size (lam b ⬝ a))
-    have q : Seal.Test (lam b ⬝ a) k m := ⟨p,c,h,e⟩
+    have q : Seal.Test (lam b ⬝ a) k m := Seal.ofSize p c h e
     obtain ⟨l,f⟩ := g
     apply Seal.reflect q
     exact ih _ _ (Seal.smaller h c) (Seal.sendMember h k (show Member (lam b ⬝ a) _

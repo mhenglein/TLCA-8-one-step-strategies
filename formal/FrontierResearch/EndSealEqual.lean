@@ -10,11 +10,22 @@ open Ray (stage develops)
 open Root (Member)
 variable {x y u v t a b r m : Tm} {k i j : Nat} {l : List Tm}
 
+/-- Every way to read copies of the marker as the fresh variable
+admits a reduction that loses the fresh variable. -/
+def Vacant (x : Tm) (k : Nat) (m : Tm) :=
+  ∀ w, fill k m w = x → ∃ v, G.Red w v ∧ ClosedAt k v
+
 structure Test (x : Tm) (k : Nat) (m : Tm) : Prop where
   periodic : Periodic x
   scope : ClosedAt (k+1) x
   inert : Inert m
-  big : size x < size m
+  vacant : Vacant x (k+1) m
+
+theorem ofSize (p : Periodic x) (c : ClosedAt (k+1) x)
+    (h : Inert m) (e : size x < size m) : Test x k m := by
+  refine ⟨p,c,h,fun w a => ?_⟩
+  have d := short h (x := w) (k := k+1) (by rw [a]; exact e)
+  exact ⟨w,.nil _,(a.symm.trans d) ▸ c⟩
 
 theorem eventually (p : G.Red x y) : ∃ i, G.Red y (stage x i) := by
   apply p.snocInd (motive := fun t => ∃ i, G.Red t (stage x i)) ⟨0,.nil _⟩
@@ -31,10 +42,9 @@ theorem forget (h : Test x k m) (p : G.Red x u) :
   obtain ⟨a,c⟩ := restore h.inert (within h.scope p)
   have r : G.Red (fill (k+1) m w) x := a.symm ▸ h.periodic.recurs _ p
   obtain ⟨t,b,e⟩ := liftPath h.inert r
-  have d := short h.inert (x := t) (k := k+1) (by rw [← e]; exact h.big)
-  have q : G.Red w x := (e.trans d).symm ▸ b
-  obtain ⟨n,j⟩ := eventually q
-  have z := within h.scope j
+  obtain ⟨v,q,d⟩ := h.vacant t e.symm
+  obtain ⟨n,j⟩ := eventually (b.trans q)
+  have z := within d j
   refine ⟨n,?_⟩
   calc
     stage u n = stage (fill (k+1) m w) n := congrArg (stage · n) a.symm

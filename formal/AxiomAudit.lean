@@ -1,3 +1,4 @@
+import FrontierResearch.TransientControls
 import FrontierResearch.NamesWrapper
 import FrontierResearch.AnchorControls
 import FrontierResearch.ForcedExample
@@ -1579,3 +1580,52 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Names.unwrapLoop
 #print axioms FrontierResearch.Names.projectLoop
 #print axioms FrontierResearch.Names.necessary
+#print axioms FrontierResearch.Ends.Seal.ofSize
+#print axioms FrontierResearch.Transient.covered
+#print axioms FrontierResearch.Transient.pull
+#print axioms FrontierResearch.Transient.invariant
+#print axioms FrontierResearch.Transient.periodicAt
+#print axioms FrontierResearch.Transient.cutoff
+#print axioms FrontierResearch.Transient.loop
+#print axioms FrontierResearch.Transient.stacked
+#print axioms FrontierResearch.Transient.inert
+#print axioms FrontierResearch.Transient.checked
+#print axioms FrontierResearch.Transient.prior
+#print axioms FrontierResearch.Transient.chosen
+#print axioms FrontierResearch.Transient.pickEq
+#print axioms FrontierResearch.Transient.equalNeed
+#print axioms FrontierResearch.Transient.rootFill
+#print axioms FrontierResearch.Transient.stepTest
+#print axioms FrontierResearch.Transient.periodStep
+#print axioms FrontierResearch.Transient.commonStep
+#print axioms FrontierResearch.Transient.equalStep
+#print axioms FrontierResearch.Transient.scope
+#print axioms FrontierResearch.Transient.rootClose
+#print axioms FrontierResearch.Transient.periodClose
+#print axioms FrontierResearch.Transient.equivalent
+#print axioms FrontierResearch.Transient.transfers
+#print axioms FrontierResearch.Transient.onto
+#print axioms FrontierResearch.Transient.roots
+#print axioms FrontierResearch.Transient.unique
+#print axioms FrontierResearch.Transient.hits
+#print axioms FrontierResearch.Transient.restrictHits
+#print axioms FrontierResearch.Transient.liftsCode
+#print axioms FrontierResearch.Transient.tagCode
+#print axioms FrontierResearch.Transient.fillCode
+#print axioms FrontierResearch.Transient.needCode
+#print axioms FrontierResearch.Transient.boundCode
+#print axioms FrontierResearch.Transient.checkCode
+#print axioms FrontierResearch.Transient.pickCode
+#print axioms FrontierResearch.Transient.asFold
+#print axioms FrontierResearch.Transient.closeCode
+#print axioms FrontierResearch.Transient.equivalence
+#print axioms FrontierResearch.Transient.criterion
+#print axioms FrontierResearch.Transient.strategy
+#print axioms FrontierResearch.Transient.literal
+#print axioms FrontierResearch.Transient.split
+#print axioms FrontierResearch.Transient.loses
+#print axioms FrontierResearch.Transient.generated
+#print axioms FrontierResearch.Transient.permanent
+#print axioms FrontierResearch.Transient.first
+#print axioms FrontierResearch.Transient.contrast
+#print axioms FrontierResearch.Transient.openRoot
