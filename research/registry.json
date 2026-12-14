@@ -4335,6 +4335,88 @@
       "reviews": [
         "reviews/layers-line.md"
       ]
+    },
+    {
+      "id": "A044",
+      "title": "Times on syntax links along periodic paths",
+      "path": "research/approaches/A044.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "depends_on": [
+        "C030",
+        "C087",
+        "C088",
+        "C090",
+        "A043"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "research/claims/C095.md"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Integer labels for periodic paths",
+      "path": "research/claims/C094.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "depends_on": [
+        "A044",
+        "C030"
+      ],
+      "evidence": [
+        "research/claims/C094.md",
+        "research/claims/C030.md"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "C095",
+      "title": "Failure of finite avoidance forces opposite shifts of one block of coordinates",
+      "path": "research/claims/C095.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?",
+      "depends_on": [
+        "A044",
+        "C094",
+        "C087",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/claims/C095.md",
+        "research/claims/C094.md",
+        "research/claims/C087.md",
+        "research/claims/C088.md"
+      ],
+      "reviews": [
+        "reviews/layers.md"
+      ]
+    },
+    {
+      "id": "A047",
+      "title": "Delaying contractions that depend on two groups of times",
+      "path": "research/approaches/A047.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "active",
+      "next_step": "Can the two independent groups keep producing different cycles if their simultaneous development with mixed redexes frozen repeats?",
+      "depends_on": [
+        "C093",
+        "C094",
+        "C095"
+      ],
+      "evidence": [
+        "research/approaches/A047.md"
+      ],
+      "reviews": []
     }
   ]
 }

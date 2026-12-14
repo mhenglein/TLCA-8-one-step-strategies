@@ -178,6 +178,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: C093 refutes the midpoint proposal. Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
 
+- [A044: Times on syntax links along periodic paths](../research/approaches/A044.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
+
 - [A045: Can weak head reduction always escape a finite deletion?](../research/approaches/A045.md) (completed)
   - Owner: Codex TLCA-8 / Q005
   - Next: Can ordinary contractions always supply the common source even if no periodic start can reach a weak head path missing the deletion?
@@ -185,6 +189,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A046: Two distinguishable stacks with slow growth](../research/approaches/A046.md) (completed)
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+
+- [A047: Delaying contractions that depend on two groups of times](../research/approaches/A047.md) (active)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the two independent groups keep producing different cycles if their simultaneous development with mixed redexes frozen repeats?
 
 ## Claims
 
@@ -559,6 +567,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C093: A beta class whose entire cycle graph is the integer line](../research/claims/C093.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two tails in different components of the cycle graph after a finite deletion also lack a common periodic predecessor by ordinary paths outside a finite set of terms?
+
+- [C094: Integer labels for periodic paths](../research/claims/C094.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
+
+- [C095: Failure of finite avoidance forces opposite shifts of one block of coordinates](../research/claims/C095.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must the two opposite shifts of an independent block admit a common periodic predecessor after a finite deletion?
 
 ## Experiments
 

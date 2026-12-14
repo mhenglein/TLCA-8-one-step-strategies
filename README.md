@@ -31,6 +31,8 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 [Lean verifies each stage of this search](research/claims/C089.md). [Each later target has some start](output/pdf/contractions.pdf#page=67). Must the search succeed for **a single start serving a whole layer**, or an empty layer, at every centre and radius? A proof would solve the contraction-only question. One failed stage is inconclusive.
 
+**[A common return time](research/claims/C094.md) can be computed.** If a term with s syntax nodes returns after a positive number p of rounds, every periodic term convertible to it returns after p·s! rounds. The same argument [reduces a possible failure](research/claims/C095.md) to two sequences computed from one periodic term. These are [ordinary proofs](reviews/layers.md).
+
 **Two shortcuts fail.** The [graph of periodic cycles can be the integer line](research/claims/C093.md). Removing one vertex separates the two tails. In another class [two terms catch every weak head path](research/claims/C092.md) after any permitted detour, even though those paths never repeat. Ordinary contractions still pass the layer test at every radius in both examples.
 
 <details>
