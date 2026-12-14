@@ -1,4 +1,4 @@
-import FrontierResearch.LayersControls
+import FrontierResearch.LayersCertificate
 import FrontierResearch.LayersLineEscape
 import FrontierResearch.LayersTrapDrift
 import FrontierResearch.SphereExamples
@@ -2326,3 +2326,12 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Layers.Time.Insert.top
 #print axioms FrontierResearch.Layers.Time.contract
 #print axioms FrontierResearch.Layers.contractOnly
+#print axioms FrontierResearch.Layers.Certificate.invalid
+#print axioms FrontierResearch.Layers.Certificate.valid
+#print axioms FrontierResearch.Layers.Certificate.later
+#print axioms FrontierResearch.Layers.Certificate.empty
+#print axioms FrontierResearch.Layers.Certificate.exhausted
+#print axioms FrontierResearch.Layers.Certificate.covers
+#print axioms FrontierResearch.Layers.Certificate.computed
+#print axioms FrontierResearch.Layers.Certificate.total
+#print axioms FrontierResearch.Layers.Certificate.chain
