@@ -154,6 +154,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
+- [A038: Test finite avoidance by intersecting sets of periodic predecessors](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -484,6 +488,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
 
+- [C083: Global finite avoidance is equivalent to intersection for arbitrary convertible targets](../research/claims/C083.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?
+
 ## Experiments
 
 No records yet.
@@ -512,4 +520,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can two incomparable recurrent families after a finite deletion both contain arbitrarily large parallel balls? Distinct component classes remain open.
+  - Next: Must the periodic predecessor sets of any two convertible targets intersect after a finite deletion if both sets are infinite?

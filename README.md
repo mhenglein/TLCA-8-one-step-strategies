@@ -27,6 +27,11 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md).
 
+**[Theorem 27.1](output/pdf/contractions.pdf#page=58) gives an equivalent test.** Delete any finite set of terms. For each target, collect the surviving periodic terms that can reach it without touching the deletion. If two convertible targets each have infinitely many such predecessors, [must they have one in common](research/claims/C083.md)? The targets can be any terms, including open ones.
+
+<details>
+<summary>Other sufficient conditions, examples and limits in Sections 13–26</summary>
+
 [Sections 13–15](output/pdf/contractions.pdf#page=20) reduce the test to closed periodic root redexes and prove it for several families. [Section 18](output/pdf/contractions.pdf#page=35) shows that it suffices to check redexes that return in exactly two weak head steps. Weak head reduction contracts at the root when possible and otherwise follows the left side. The period of parallel development remains unrestricted.
 
 [Section 16](output/pdf/contractions.pdf#page=28) handles one direction when a recurrent term’s weak head path never repeats. Every sufficiently late position can reach almost all periodic targets after a finite deletion. [Section 17](output/pdf/contractions.pdf#page=32) gives a sufficient test for the other direction using distance between development orbits.
@@ -47,12 +52,21 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 [Section 26.2](output/pdf/contractions.pdf#page=56) shows why infinitude alone is too weak. [Two erasing terms](research/claims/C081.md) give such families. Yet every recurrent term in their class hits the deletion within two complete developments. A failure would require [both families to contain whole balls](research/claims/C082.md) of arbitrarily large radius for parallel reduction.
 
-**What remains.** Construct [this list](research/claims/C073.md), prove the [pair condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
+</details>
+
+**What remains.** Prove the [intersection condition](research/questions/Q006.md), construct a [list of representatives](research/claims/C073.md), establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/balls.json) · [Paper checks](results/balls-paper.json) · [Section 26 reviews](reviews/sides.md), [recurrence](reviews/components.md) and [parallel balls](reviews/balls.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/sources.json) · [Paper checks](results/sources-paper.json) · [Section 27 review](reviews/sources.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+
+<details>
+<summary>Earlier checks and reviews</summary>
+
+[Section 26 proof checks](results/balls.json) · [Paper checks](results/balls-paper.json) · [Section 26 reviews](reviews/sides.md), [recurrence](reviews/components.md) and [parallel balls](reviews/balls.md) · [Section 25 review](reviews/transient.md) · [Section 24 review](reviews/names.md) · [Section 23 review](reviews/anchors.md) · [Sections 21–22 review](reviews/origins.md) · [Section 20 review](reviews/trap.md)
+
+</details>
 
 AI-assisted research with internal review. No priority or external peer review claim.
