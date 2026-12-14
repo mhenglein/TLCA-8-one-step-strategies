@@ -1,3 +1,4 @@
+import FrontierResearch.NamesWrapper
 import FrontierResearch.AnchorControls
 import FrontierResearch.ForcedExample
 import FrontierResearch.OriginsExample
@@ -1521,3 +1522,60 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Anchors.single
 #print axioms FrontierResearch.Anchors.double
 #print axioms FrontierResearch.Anchors.enumerable
+#print axioms FrontierResearch.Names.exactList
+#print axioms FrontierResearch.Names.existsList
+#print axioms FrontierResearch.Names.rowCode
+#print axioms FrontierResearch.Names.testCode
+#print axioms FrontierResearch.Names.smallest
+#print axioms FrontierResearch.Names.report
+#print axioms FrontierResearch.Names.members
+#print axioms FrontierResearch.Names.original
+#print axioms FrontierResearch.Names.mergedRoots
+#print axioms FrontierResearch.Names.separate
+#print axioms FrontierResearch.Names.mergedUnique
+#print axioms FrontierResearch.Names.earlier
+#print axioms FrontierResearch.Names.fromReport
+#print axioms FrontierResearch.Names.mergedComplete
+#print axioms FrontierResearch.Names.rootCode
+#print axioms FrontierResearch.Names.branch
+#print axioms FrontierResearch.Names.oldSpec
+#print axioms FrontierResearch.Names.oldCode
+#print axioms FrontierResearch.Names.leastSpec
+#print axioms FrontierResearch.Names.leastCode
+#print axioms FrontierResearch.Names.freshSpec
+#print axioms FrontierResearch.Names.freshCode
+#print axioms FrontierResearch.Names.recognized
+#print axioms FrontierResearch.Names.stable
+#print axioms FrontierResearch.Names.Named.period
+#print axioms FrontierResearch.Names.rootShape
+#print axioms FrontierResearch.Names.varOnly
+#print axioms FrontierResearch.Names.noHead
+#print axioms FrontierResearch.Names.onlyRoot
+#print axioms FrontierResearch.Names.unique
+#print axioms FrontierResearch.Names.infiniteOf
+#print axioms FrontierResearch.Names.factors
+#print axioms FrontierResearch.Names.name
+#print axioms FrontierResearch.Names.covers
+#print axioms FrontierResearch.Names.sound
+#print axioms FrontierResearch.Names.full
+#print axioms FrontierResearch.Names.lamCode
+#print axioms FrontierResearch.Names.acceptCode
+#print axioms FrontierResearch.Names.sufficient
+#print axioms FrontierResearch.Names.firstAt
+#print axioms FrontierResearch.Names.existsFirst
+#print axioms FrontierResearch.Names.firstUnique
+#print axioms FrontierResearch.Names.extractRoots
+#print axioms FrontierResearch.Names.extractUnique
+#print axioms FrontierResearch.Names.extractHits
+#print axioms FrontierResearch.Names.firstCode
+#print axioms FrontierResearch.Names.equivalence
+#print axioms FrontierResearch.Names.strategy
+#print axioms FrontierResearch.Names.finiteSix
+#print axioms FrontierResearch.Names.twoRoots
+#print axioms FrontierResearch.Names.timing
+#print axioms FrontierResearch.Names.loopOnly
+#print axioms FrontierResearch.Names.loopMember
+#print axioms FrontierResearch.Names.loopStable
+#print axioms FrontierResearch.Names.unwrapLoop
+#print axioms FrontierResearch.Names.projectLoop
+#print axioms FrontierResearch.Names.necessary
