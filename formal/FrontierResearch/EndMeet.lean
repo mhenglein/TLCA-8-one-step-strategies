@@ -49,11 +49,15 @@ theorem cofinite (a : Ready p) :
   exact c.imp fun _ h _ e d =>
     (access (fun u v _ k => h (u,v) k) e d).resolve_left (fun g => g rfl)
 
-theorem sharing (a : Ready p) (e : Same G x z) (d : Periodic z) :
+/-- Only certificates at keys reachable from this start enter the proof. -/
+def Clear (p : Table Tm) (x : Tm) :=
+  ∀ u v, Route p x u → Fixed p u v → Key p u
+
+theorem Clear.sharing (a : Clear p x) (e : Same G x z) (d : Periodic z) :
     Share (G.Allows p) x z := by
   have c : CoversFrom p x (Share (G.Allows p) x) := by
     intro u v r h
-    obtain ⟨n,b⟩ := (a (u,v) h).2
+    obtain ⟨n,b⟩ := (a u v r h).2
     have f {t} (s : Share (G.Allows p) u t) : Share (G.Allows p) x t :=
       let ⟨w,j,k⟩ := s; ⟨w,r.trans j,k⟩
     refine ⟨n,fun t m => ⟨f (b _ m).1,fun w l => ?_⟩⟩
@@ -61,13 +65,17 @@ theorem sharing (a : Ready p) (e : Same G x z) (d : Periodic z) :
     exact ⟨k,fun i hi => f (g _ hi),wk⟩
   exact (access c e d).elim id fun r => ⟨z,r,.nil _⟩
 
+theorem sharing (a : Ready p) (e : Same G x z) (d : Periodic z) :
+    Share (G.Allows p) x z :=
+  Clear.sharing (fun u v _ h => a (u,v) h) e d
+
 theorem Ready.good (a : Ready p) : Ray.Good p := by
   rintro ⟨u,v⟩ m
   rcases (a _ m).1 with b|⟨t,h,r⟩
   · exact .inr b
   exact .inl (transfer (sym G (down G (r.map fun _ _ k => k.1))) h.repeats)
 
-theorem anchor (a : Ready p) (d : Repeats x) : ∃ t, Periodic t ∧ Route p x t := by
+theorem Clear.anchor (a : Clear p x) (d : Repeats x) : ∃ t, Periodic t ∧ Route p x t := by
   by_cases h : ∃ t, Periodic t ∧ Route p x t
   · exact h
   have jump {t} (r : Route p x t) : ∃ n, Route p x (stage (star t) n) := by
@@ -81,7 +89,7 @@ theorem anchor (a : Ready p) (d : Repeats x) : ∃ t, Periodic t ∧ Route p x t
       intro eq
       by_cases l : ∃ w, Fixed p u w
       · obtain ⟨w,k⟩ := l
-        rcases (a (u,w) k).1 with b|⟨z,dz,zr⟩
+        rcases (a u w j k).1 with b|⟨z,dz,zr⟩
         · obtain ⟨i,s⟩ := b _ (Ray.finite e.2)
           exact ⟨i,j.trans s⟩
         exact (h ⟨z,dz,j.trans zr⟩).elim
@@ -97,6 +105,9 @@ theorem anchor (a : Ready p) (d : Repeats x) : ∃ t, Periodic t ∧ Route p x t
       exact ⟨i+1+k,by omega,by rw [Ray.add x (i+1)]; exact s⟩
   obtain ⟨i,m,r⟩ := l
   exact ⟨_,f _ m,r⟩
+
+theorem anchor (a : Ready p) (d : Repeats x) : ∃ t, Periodic t ∧ Route p x t :=
+  Clear.anchor (fun u v _ h => a (u,v) h) d
 
 theorem meet (a : Ready p) (e : Same G x y) : Share (G.Allows p) x y := by
   by_cases d : Repeats x

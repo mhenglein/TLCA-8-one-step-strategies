@@ -1,3 +1,4 @@
+import FrontierResearch.AnchorControls
 import FrontierResearch.ForcedExample
 import FrontierResearch.OriginsExample
 import FrontierResearch.TrapExample
@@ -1482,3 +1483,40 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Forced.distinct
 #print axioms FrontierResearch.Forced.approach
 #print axioms FrontierResearch.Forced.counterexample
+#print axioms FrontierResearch.Ends.Clear.sharing
+#print axioms FrontierResearch.Ends.Clear.anchor
+#print axioms FrontierResearch.Anchors.related
+#print axioms FrontierResearch.Anchors.Good.ray
+#print axioms FrontierResearch.Anchors.fork
+#print axioms FrontierResearch.Anchors.split
+#print axioms FrontierResearch.Anchors.against
+#print axioms FrontierResearch.Anchors.meet
+#print axioms FrontierResearch.Anchors.restore
+#print axioms FrontierResearch.Anchors.many
+#print axioms FrontierResearch.Anchors.install
+#print axioms FrontierResearch.Anchors.clear
+#print axioms FrontierResearch.Anchors.cofinite
+#print axioms FrontierResearch.Anchors.finiteCase
+#print axioms FrontierResearch.Anchors.infiniteCase
+#print axioms FrontierResearch.Anchors.extend
+#print axioms FrontierResearch.Anchors.probeCode
+#print axioms FrontierResearch.Anchors.testCode
+#print axioms FrontierResearch.Anchors.program
+#print axioms FrontierResearch.Anchors.sufficient
+#print axioms FrontierResearch.Anchors.preserve
+#print axioms FrontierResearch.Anchors.retain
+#print axioms FrontierResearch.Anchors.finiteExceptions
+#print axioms FrontierResearch.Anchors.finiteOnly
+#print axioms FrontierResearch.Anchors.obstruction
+#print axioms FrontierResearch.Anchors.self
+#print axioms FrontierResearch.Anchors.fixed
+#print axioms FrontierResearch.Anchors.downOne
+#print axioms FrontierResearch.Anchors.inject
+#print axioms FrontierResearch.Anchors.same
+#print axioms FrontierResearch.Anchors.valid
+#print axioms FrontierResearch.Anchors.safe
+#print axioms FrontierResearch.Anchors.good
+#print axioms FrontierResearch.Anchors.locked
+#print axioms FrontierResearch.Anchors.beyond
+#print axioms FrontierResearch.Anchors.single
+#print axioms FrontierResearch.Anchors.double
