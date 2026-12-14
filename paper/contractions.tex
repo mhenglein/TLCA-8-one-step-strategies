@@ -4061,10 +4061,10 @@ Exclude the finite rectangle
 \[
          \{u\,v:u\in L\cup H,\ v\in R\}
 \]
-as the extra set for the lemma. When choosing the served term $t$,
-also impose the cycle exclusions of \cref{thm:sides} at depth $k+n$.
-Both depths are fixed before choosing $t$, so only finitely many
-periodic terms are lost. This gives
+at depth $k$. At depth $k+n$ use the exclusions of \cref{thm:sides}
+with the original rectangle $L\times R$. Impose both conditions
+before choosing $t$, losing only finitely many periodic terms.
+This gives
 $t\Rightarrow^k u\,v$ as in the lemma, with recurrent children.
 Confinement gives $v\in R$, hence $u\in A\setminus H$.
 
@@ -4106,9 +4106,10 @@ $j=1-i$. Define the terms and contexts by
  &H_i&=(\lambda z.D_j\,(D_j\,I_i\,z\,D_j)\,z\,D_j)\,D_i .
 \end{aligned}
 \]
-Every $S_i(X)$ contracts to $P_i$ by erasing $X$. On the other hand,
+Erasing $X$ gives $S_i(X)\to P_i$. At each $H_i$ choose the outer
+redex to obtain
 \[
-                    P_i\to H_i\to S_j(A_j).
+        P_0\to H_0\to S_1(A_1)\to P_1\to H_1\to S_0(A_0).
 \]
 Here $dP_i=H_i$. Under the binder of $H_i$, contracting
 $D_j\,(D_j\,I_i\,z\,D_j)$ erases the entire argument and leaves
@@ -4116,10 +4117,11 @@ $E_j$. Developing the outer redex as well gives $dH_i=P_j$.
 Hence $d^4P_i=P_i$. Both $P_i$ are periodic, so they and all their
 reducts are recurrent.
 
-Starting at $P_0$ we can thus reach both $S_i(A_i)$. In the
-argument position replace $A_i$ by $S_j(A_j)$ via $P_i$, then
-repeat inside the new argument. The sizes grow without bound for
-each fixed outer index. Delete $P_0,P_1$. A step from $S_i(X)$
+Take the two families $S_i(X_{i,m})$ for $m\ge0$, where
+$X_{i,0}=A_i$ and $X_{i,m+1}=S_j(X_{j,m})$. Starting from $S_i(A_i)$,
+replace the innermost $A_i$ by $S_j(A_j)$ via $P_i$ and repeat
+with indices exchanged. The sizes grow without bound.
+Delete $P_0,P_1$. A step from $S_i(X)$
 either hits $P_i$ or changes only $X$, since both $D_i,D_j$ are
 normal. Thus every surviving path keeps its outer index, as can
 also be read from its last argument $D_i$. This proves the first
