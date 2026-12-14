@@ -3821,9 +3821,9 @@ In particular every matching application with both components
 larger than all terms of $F$ reaches $z$ avoiding $F$.
 \end{theorem}
 
-The choice is uniform over the starting applications. Neither they
-nor their components need be periodic. We make no effective choice
-of side.
+For fixed $F$ and $z$, the same side works for all matching starts.
+Neither the starts nor their components need be periodic. We make
+no effective choice of side.
 
 \begin{proof}
 First, for $u\conv f$ there is a bound $k$ such that
@@ -3833,8 +3833,8 @@ First, for $u\conv f$ there is a bound $k$ such that
 \]
 Indeed take a common reduct $c$ of $u$ and $f$. For $k$ steps
 from $f$ to $c$ the iterated triangle gives $c\red d^k f$.
-Continue to $d^n f$ and use that development preserves reduction.
-The bound is independent of $g$.
+Then $d^k f\red d^n f\red d^n g$, since development preserves
+reduction. The bound is independent of $g$.
 
 Fix $n\ge0$. We claim there are $f\red g$ and $a\red b$ such that
 \[
@@ -3888,15 +3888,15 @@ or all their right components lie in $R$.
 \end{corollary}
 
 \begin{proof}
-Neither origin can reach the other avoiding $F$, since any periodic
-term served by the first could then reach both. For each origin
-choose the side of $q$ outside its projection for arbitrarily large
-$n$ in the proof above. If the choices differed, a $q$ reached
-from the first would pass the test for the second, since the
-\emph{opposite} side works there. Hence the choices agree. The
+For each origin choose a side of $q$ outside its projection for
+arbitrarily large $n$ in the proof above. If the choices differed,
+a $q$ reached from $z$ would pass the test for $w$, since the
+\emph{opposite} side works there. Any periodic term served by $z$
+could then reach $z$ and continue via $q$ to $w$, avoiding $F$.
+This contradicts the hypothesis. Hence the choices agree and the
 opposite side works at both origins. Its component at any reachable
-match must therefore lie in the corresponding projection, or that
-match would give a path to the other origin.
+match must lie in the corresponding projection, or the same argument
+would give a path from a periodic term to both origins.
 \end{proof}
 
 \begin{example}\label{ex:sides}
