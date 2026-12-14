@@ -1,3 +1,4 @@
+import FrontierResearch.BallsBoundary
 import FrontierResearch.ComponentExample
 import FrontierResearch.SidesExample
 import FrontierResearch.TransientControls
@@ -1674,3 +1675,31 @@ import FrontierResearch.Strengthening
 #print axioms FrontierResearch.Component.Test.misses
 #print axioms FrontierResearch.Component.Test.enclosed
 #print axioms FrontierResearch.Component.Test.joins
+#print axioms FrontierResearch.Balls.Tower.normal
+#print axioms FrontierResearch.Balls.Tower.erase
+#print axioms FrontierResearch.Balls.Tower.twice
+#print axioms FrontierResearch.Balls.Tower.periodic
+#print axioms FrontierResearch.Balls.Tower.emit
+#print axioms FrontierResearch.Balls.Tower.lift
+#print axioms FrontierResearch.Balls.Tower.build
+#print axioms FrontierResearch.Balls.Tower.base
+#print axioms FrontierResearch.Balls.Tower.outside
+#print axioms FrontierResearch.Balls.Tower.inside
+#print axioms FrontierResearch.Balls.Tower.next
+#print axioms FrontierResearch.Balls.Tower.preserve
+#print axioms FrontierResearch.Balls.Tower.family
+#print axioms FrontierResearch.Balls.Tower.distinct
+#print axioms FrontierResearch.Balls.Tower.blocked
+#print axioms FrontierResearch.Balls.Tower.divided
+#print axioms FrontierResearch.Balls.Tower.failsOne
+#print axioms FrontierResearch.Balls.center
+#print axioms FrontierResearch.Balls.first
+#print axioms FrontierResearch.Balls.second
+#print axioms FrontierResearch.Balls.necessary
+#print axioms FrontierResearch.Balls.Tower.Form.nextQ
+#print axioms FrontierResearch.Balls.Tower.Form.advance
+#print axioms FrontierResearch.Balls.Tower.Form.reduct
+#print axioms FrontierResearch.Balls.Tower.Form.close
+#print axioms FrontierResearch.Balls.Tower.bounded
+#print axioms FrontierResearch.Balls.Tower.noSplit
+#print axioms FrontierResearch.Balls.Tower.strict
