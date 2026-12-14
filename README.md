@@ -33,12 +33,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **[Section 19](output/pdf/contractions.pdf#page=38) shows that this test can fail even when avoidance holds.** In [one nonrepeating class](research/claims/C055.md), infinitely many terms are fixed by parallel development. All such terms visit a common position. [Other contractions](research/claims/C056.md) can avoid it.
 
+**[Section 20](output/pdf/contractions.pdf#page=40) gives a different restriction.** If finite avoidance fails anywhere, it fails in a class with a closed periodic root redex and a [finite trap](research/claims/C061.md). After any path avoiding the trap from a periodic start, weak head steps must hit it. Even a [one-term trap](research/claims/C062.md) can coexist with avoidance.
+
 **What remains.** Prove the [finite deletion condition](research/questions/Q006.md) in general, establish the [comparison criterion](research/claims/C036.md), find another construction, or rule out all strategies. It would suffice to decide conversion on closed terms fixed by one complete development. Neither [surviving labels](research/claims/C034.md) nor [separate comparison of the two parts of an application](research/claims/C037.md) suffice. The [closed-term formulation](research/claims/C021.md) is equivalent to the full question. See [all approaches and limits](research/questions/Q005.md).
 
 ## Verify
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/delay.json) · [Paper checks](results/passage-paper.json) · [Section 18 review](reviews/passage.md) · [Section 19 review](reviews/delay.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/trap.json) · [Paper checks](results/trap-paper.json) · [Section 20 review](reviews/trap.md) · [Article reviews](reviews/journal.md) · [Research state and earlier reviews](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 AI-assisted research with internal review. No priority or external peer review claim.

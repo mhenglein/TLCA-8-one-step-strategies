@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Prove finite avoidance without assuming the distance test, compare closed fixed points or rule out every strategy.",
+      "next_step": "Prove avoidance for trapped classes with closed periodic root redexes, compare closed fixed points or rule out all strategies.",
       "depends_on": [
         "A005",
         "C014",
@@ -571,7 +571,12 @@
         "C054",
         "C055",
         "C056",
-        "C057"
+        "C057",
+        "C058",
+        "C059",
+        "C060",
+        "C061",
+        "C062"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -652,7 +657,14 @@
         "formal/FrontierResearch/DelayLimit.lean",
         "results/passage.json",
         "results/delay.json",
-        "results/passage-paper.json"
+        "results/passage-paper.json",
+        "formal/FrontierResearch/MarkerCycle.lean",
+        "formal/FrontierResearch/MarkerSmall.lean",
+        "formal/FrontierResearch/TrapAccess.lean",
+        "formal/FrontierResearch/TrapCriterion.lean",
+        "formal/FrontierResearch/TrapExample.lean",
+        "results/trap.json",
+        "results/trap-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -674,7 +686,8 @@
         "reviews/context.md",
         "reviews/sync.md",
         "reviews/passage.md",
-        "reviews/delay.md"
+        "reviews/delay.md",
+        "reviews/trap.md"
       ]
     },
     {
@@ -1710,7 +1723,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion? Test descent in the repeating case.",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
       "depends_on": [
         "A018",
         "C038",
@@ -1732,7 +1745,12 @@
         "C054",
         "C055",
         "C056",
-        "C057"
+        "C057",
+        "C058",
+        "C059",
+        "C060",
+        "C061",
+        "C062"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1775,7 +1793,14 @@
         "formal/FrontierResearch/DelayLimit.lean",
         "results/passage.json",
         "results/delay.json",
-        "results/passage-paper.json"
+        "results/passage-paper.json",
+        "formal/FrontierResearch/MarkerCycle.lean",
+        "formal/FrontierResearch/MarkerSmall.lean",
+        "formal/FrontierResearch/TrapAccess.lean",
+        "formal/FrontierResearch/TrapCriterion.lean",
+        "formal/FrontierResearch/TrapExample.lean",
+        "results/trap.json",
+        "results/trap-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1785,7 +1810,8 @@
         "reviews/context.md",
         "reviews/sync.md",
         "reviews/passage.md",
-        "reviews/delay.md"
+        "reviews/delay.md",
+        "reviews/trap.md"
       ]
     },
     {
@@ -2362,7 +2388,7 @@
       "path": "research/approaches/A026.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
       "depends_on": [
         "C038",
         "C040",
@@ -2405,7 +2431,7 @@
       "path": "research/claims/C052.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
       "depends_on": [
         "A026",
         "C049"
@@ -2434,7 +2460,7 @@
       "path": "research/claims/C053.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
       "depends_on": [
         "A026",
         "C052"
@@ -2463,7 +2489,7 @@
       "path": "research/claims/C054.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
       "depends_on": [
         "A026",
         "C038",
@@ -2592,6 +2618,203 @@
       ],
       "reviews": [
         "reviews/delay.md"
+      ]
+    },
+    {
+      "id": "A028",
+      "title": "A whole argument on a finite marked cycle",
+      "path": "research/approaches/A028.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "C040",
+        "C046",
+        "C052",
+        "C053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MarkerControls.lean",
+        "formal/FrontierResearch/MarkerCycle.lean",
+        "formal/FrontierResearch/MarkerDepth.lean",
+        "formal/FrontierResearch/MarkerRead.lean",
+        "formal/FrontierResearch/MarkerReflect.lean",
+        "formal/FrontierResearch/MarkerReturn.lean",
+        "formal/FrontierResearch/MarkerSmall.lean",
+        "formal/FrontierResearch/MarkerSpine.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "A recurring argument in a finite marked reduction graph",
+      "path": "research/claims/C058.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "A028",
+        "C052"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MarkerDepth.lean",
+        "formal/FrontierResearch/MarkerRead.lean",
+        "formal/FrontierResearch/MarkerReflect.lean",
+        "formal/FrontierResearch/MarkerReturn.lean",
+        "formal/FrontierResearch/MarkerSpine.lean",
+        "formal/FrontierResearch/MarkerCycle.lean",
+        "formal/FrontierResearch/MarkerControls.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "Exposure of a single marker at a least failure",
+      "path": "research/claims/C059.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "A028",
+        "C040",
+        "C053",
+        "C058"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MarkerCycle.lean",
+        "formal/FrontierResearch/MarkerSmall.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "A finite trap after every allowed detour",
+      "path": "research/approaches/A029.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "C038",
+        "C040",
+        "C046",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TrapAccess.lean",
+        "formal/FrontierResearch/TrapBlock.lean",
+        "formal/FrontierResearch/TrapCatch.lean",
+        "formal/FrontierResearch/TrapCriterion.lean",
+        "formal/FrontierResearch/TrapExample.lean",
+        "formal/FrontierResearch/TrapExpose.lean",
+        "formal/FrontierResearch/TrapResidual.lean",
+        "formal/FrontierResearch/TrapStack.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "Uniform access in a least failure without a restriction on weak head paths",
+      "path": "research/claims/C060.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "A029",
+        "C046",
+        "C059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ContextChallenge.lean",
+        "formal/FrontierResearch/ContextDescent.lean",
+        "formal/FrontierResearch/ContextInside.lean",
+        "formal/FrontierResearch/ContextRemote.lean",
+        "formal/FrontierResearch/ContextUniform.lean",
+        "formal/FrontierResearch/TrapResidual.lean",
+        "formal/FrontierResearch/TrapBlock.lean",
+        "formal/FrontierResearch/TrapExpose.lean",
+        "formal/FrontierResearch/TrapAccess.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Finite avoidance reduces to closed root redexes with a finite trap",
+      "path": "research/claims/C061.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "A029",
+        "C038",
+        "C040",
+        "C060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CountTrap.lean",
+        "formal/FrontierResearch/TrapAccess.lean",
+        "formal/FrontierResearch/TrapCriterion.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "A singleton trap can coexist with finite avoidance",
+      "path": "research/claims/C062.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?",
+      "depends_on": [
+        "A029",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DelayCore.lean",
+        "formal/FrontierResearch/TrapStack.lean",
+        "formal/FrontierResearch/TrapCatch.lean",
+        "formal/FrontierResearch/TrapExample.lean",
+        "results/trap.json",
+        "results/trap-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/trap.md"
       ]
     }
   ]

@@ -108,11 +108,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A026: Repeated passage of an argument](../research/approaches/A026.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 - [A027: A common position on nonrepeating weak head paths](../research/approaches/A027.md) (completed)
   - Owner: Codex TLCA-8 / Q005
   - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [A028: A whole argument on a finite marked cycle](../research/approaches/A028.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+
+- [A029: A finite trap after every allowed detour](../research/approaches/A029.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 ## Claims
 
@@ -322,15 +330,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C052: A repeatedly passed variable stays independent](../research/claims/C052.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 - [C053: Separate reductions and smaller witnesses of failure](../research/claims/C053.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 - [C054: Exact weak head period two suffices to test finite avoidance](../research/claims/C054.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can one extract a repeatedly passed argument from a finite graph of reducts of a marked term in a smallest failure of finite avoidance?
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 - [C055: Infinitely many fixed predecessors on a nonrepeating weak head path](../research/claims/C055.md) (established)
   - Owner: Codex TLCA-8 / Q005
@@ -343,6 +351,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C057: Bounded orbit distance is not necessary for finite avoidance](../research/claims/C057.md) (established)
   - Owner: Codex TLCA-8 / Q005
   - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion?
+
+- [C058: A recurring argument in a finite marked reduction graph](../research/claims/C058.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+
+- [C059: Exposure of a single marker at a least failure](../research/claims/C059.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+
+- [C060: Uniform access in a least failure without a restriction on weak head paths](../research/claims/C060.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+
+- [C061: Finite avoidance reduces to closed root redexes with a finite trap](../research/claims/C061.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
+
+- [C062: A singleton trap can coexist with finite avoidance](../research/claims/C062.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
 
 ## Experiments
 
@@ -368,8 +396,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Prove finite avoidance without assuming the distance test, compare closed fixed points or rule out every strategy.
+  - Next: Prove avoidance for trapped classes with closed periodic root redexes, compare closed fixed points or rule out all strategies.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can ordinary steps grow an inner term before a weak head step consumes its surrounding application, with every intermediate outside the finite deletion? Test descent in the repeating case.
+  - Next: Can an internal reduction build a large target before a forced visit to a finite trap, with every intermediate outside the original deletion?
