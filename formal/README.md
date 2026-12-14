@@ -50,7 +50,7 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Recurrent components
 
-[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../output/pdf/contractions.pdf#page=53) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
+[ProtectBeta.Goal](FrontierResearch/ProtectBeta.lean) states the unresolved contraction-only question. The [proof note](../output/pdf/contractions.pdf#page=55) explains the four partial results. Run the same standalone command above. [The combined replay](../results/recurrence.json) covers the original proofs and the following declarations.
 
 * [DirectedBeta.uniform](FrontierResearch/DirectedBeta.lean) excludes failures in classes with no nontrivial recurrent component. [StrictSchedule.runRule](FrontierResearch/StrictProgram.lean) allows an additional certified condition on tables. The old theorem remains a corollary.
 * [ProtectBeta.numerical](FrontierResearch/ProtectBeta.lean) takes any total recursive binary radius. Its output is a single total recursive cofinal contraction strategy with a precisely bounded guarantee. The theorems `bounded` and `fourControl` give positive controls.
@@ -59,15 +59,15 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 
 ## Equivalent form of the open question
 
-[Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../output/pdf/contractions.pdf#page=59) and [combined verification](../results/forks.json).
+[Tail.equivalence](FrontierResearch/TailProgram.lean) proves `ProtectBeta.Goal ↔ Tail.Core`. The [guide](FrontierResearch/TailGuide.lean) must be effective, legal and cofinal on every term. Only its orbit intersection requirement is restricted to recurrent forks. [Tail.extend](FrontierResearch/TailExtend.lean) gives termination. [Tail.testCode](FrontierResearch/TailProgram.lean) proves computability of the additional test. [Tail.Controls](FrontierResearch/TailControls.lean) separates the full test from a weaker one on a concrete two-cycle. See the [proof](../output/pdf/contractions.pdf#page=61) and [combined verification](../results/forks.json).
 
 ## Closed terms and changing steps
 
-[Proper.equivalence](FrontierResearch/ProperJoin.lean) proves `ProtectBeta.Goal ↔ Proper.Restricted`. See the [exact input conditions](FrontierResearch/ProperRule.lean), [handling of erasure](FrontierResearch/ProperLift.lean) and [proof](../output/pdf/contractions.pdf#page=56). [Proper.numerical](FrontierResearch/ProperBound.lean) sharpens the guarantee in C017. [Proper.against and Proper.far](FrontierResearch/ProperLimits.lean) show that the C018 obstruction survives. The [two-term cycle and scope controls](FrontierResearch/ProperExamples.lean) require no assumed solution. See the [combined replay](../results/proper-forks.json).
+[Proper.equivalence](FrontierResearch/ProperJoin.lean) proves `ProtectBeta.Goal ↔ Proper.Restricted`. See the [exact input conditions](FrontierResearch/ProperRule.lean), [handling of erasure](FrontierResearch/ProperLift.lean) and [proof](../output/pdf/contractions.pdf#page=58). [Proper.numerical](FrontierResearch/ProperBound.lean) sharpens the guarantee in C017. [Proper.against and Proper.far](FrontierResearch/ProperLimits.lean) show that the C018 obstruction survives. The [two-term cycle and scope controls](FrontierResearch/ProperExamples.lean) require no assumed solution. See the [combined replay](../results/proper-forks.json).
 
 ## A counter inside a term
 
-[Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../output/pdf/contractions.pdf#page=61) and [combined replay](../results/clock.json).
+[Clock.improve](FrontierResearch/ClockCode.lean) joins whole classes of [tagged terms](FrontierResearch/ClockCover.lean) and preserves the input strategy elsewhere. [Clock.unbounded](FrontierResearch/ClockResult.lean) fixes the strategy before quantifying over recursive radii. [Clock.stronger](FrontierResearch/ClockResult.lean) instead starts with a given radius and reduces the exceptional set in C022. [Clock.strict and Clock.omegaOutside](FrontierResearch/ClockChecks.lean) check the scope. See the [proof](../output/pdf/contractions.pdf#page=63) and [combined replay](../results/clock.json).
 
 ## Complete developments
 
@@ -150,3 +150,9 @@ The [receipt](../results/extensions.json) records the proof revision, checked fi
 [Section 23](../output/pdf/contractions.pdf#page=46) proves a sufficient condition for Q005. [Uniqueness](FrontierResearch/AnchorMeet.lean#L12) and [coverage](FrontierResearch/AnchorMeet.lean#L17) concern periodic terms. A [recognizer](FrontierResearch/AnchorProgram.lean#L14) gives a total recursive depth test. This is [equivalent](FrontierResearch/AnchorProgram.lean#L88) to one total Boolean program with an existential stage witness. The [program](FrontierResearch/AnchorProgram.lean#L60) uses this test without deciding avoidance or conversion. The old sharing and access theorems now follow from [local versions](FrontierResearch/EndMeet.lean#L52).
 
 [Finite additions](FrontierResearch/AnchorFinite.lean#L34) are existential. [One and two loops](FrontierResearch/AnchorControls.lean#L72) test the local rule. The global premise remains open. See [review](../reviews/anchors.md) and [replay](../results/anchors.json).
+
+## Representatives at the root
+
+[Section 24](../output/pdf/contractions.pdf#page=48) compares two sufficient conditions. [Names.equivalence](FrontierResearch/NamesEquivalence.lean#L51) and [Names.strategy](FrontierResearch/NamesEquivalence.lean#L62) retain open terms. A general name gives its [first root phase](FrontierResearch/NamesFirst.lean#L27) if it has one. Conversely [exact finite lists](FrontierResearch/NamesCertificate.lean#L21) supply missing root names by [bounded tests](FrontierResearch/NamesTests.lean#L91). The [constructor rules](FrontierResearch/NamesBuild.lean#L25) preserve uniqueness. [Induction](FrontierResearch/NamesLift.lean#L35) gives coverage and the [program](FrontierResearch/NamesProgram.lean#L67) is effective.
+
+[Different report times](FrontierResearch/NamesControls.lean#L47) can change the selection. [An application with Ω](FrontierResearch/NamesWrapper.lean#L45) checks the need for finite factors under the assumption of a failure. See the [review](../reviews/names.md) and [replay](../results/names.json).

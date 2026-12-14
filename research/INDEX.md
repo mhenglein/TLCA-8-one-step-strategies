@@ -132,7 +132,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A032: Give exceptional classes a common periodic representative](../research/approaches/A032.md) (completed)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+
+- [A033: Select periodic representatives only at the root](../research/approaches/A033.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
 
 ## Claims
 
@@ -402,15 +406,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C067: A partial transversal covering the failures suffices](../research/claims/C067.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
 
 - [C068: Finitely many missed classes can be added](../research/claims/C068.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
 
 - [C069: One fixed loop can be admitted while two can separate orbits](../research/claims/C069.md) (established)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Can the representatives be restricted to failures containing a periodic root redex?
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+
+- [C070: The partial transversal premise reduces exactly to periodic root redexes](../research/claims/C070.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+
+- [C071: Exact finite reports can be merged with a partial list](../research/claims/C071.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
+
+- [C072: Delaying a report can change its name and finite factors can matter](../research/claims/C072.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?
 
 ## Experiments
 
@@ -436,7 +452,7 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find a computably enumerable partial transversal for failures as in C067, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
+  - Next: Find a computably enumerable partial transversal at periodic root redexes as in C070, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005

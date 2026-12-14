@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find a computably enumerable partial transversal for failures as in C067, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
+      "next_step": "Find a computably enumerable partial transversal at periodic root redexes as in C070, prove the pair test, compare closed fixed points, construct another program or refute the general strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -583,7 +583,10 @@
         "C066",
         "C067",
         "C068",
-        "C069"
+        "C069",
+        "C070",
+        "C071",
+        "C072"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -682,7 +685,12 @@
         "formal/FrontierResearch/AnchorFinite.lean",
         "formal/FrontierResearch/AnchorControls.lean",
         "results/anchors.json",
-        "results/anchors-paper.json"
+        "results/anchors-paper.json",
+        "formal/FrontierResearch/NamesEquivalence.lean",
+        "formal/FrontierResearch/NamesControls.lean",
+        "formal/FrontierResearch/NamesWrapper.lean",
+        "results/names.json",
+        "results/names-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -707,7 +715,8 @@
         "reviews/delay.md",
         "reviews/trap.md",
         "reviews/origins.md",
-        "reviews/anchors.md"
+        "reviews/anchors.md",
+        "reviews/names.md"
       ]
     },
     {
@@ -3023,7 +3032,7 @@
       "path": "research/approaches/A032.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "completed",
-      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
       "depends_on": [
         "C027",
         "C038"
@@ -3051,7 +3060,7 @@
       "path": "research/claims/C067.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
       "depends_on": [
         "A032",
         "C038"
@@ -3077,7 +3086,7 @@
       "path": "research/claims/C068.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
       "depends_on": [
         "C067"
       ],
@@ -3099,7 +3108,7 @@
       "path": "research/claims/C069.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "established",
-      "next_step": "Can the representatives be restricted to failures containing a periodic root redex?",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
       "depends_on": [
         "A032",
         "C039"
@@ -3113,6 +3122,114 @@
       ],
       "reviews": [
         "reviews/anchors.md"
+      ]
+    },
+    {
+      "id": "A033",
+      "title": "Select periodic representatives only at the root",
+      "path": "research/approaches/A033.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "depends_on": [
+        "C040",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NamesCertificate.lean",
+        "formal/FrontierResearch/NamesChoice.lean",
+        "formal/FrontierResearch/NamesCover.lean",
+        "formal/FrontierResearch/NamesTests.lean",
+        "formal/FrontierResearch/NamesBuild.lean",
+        "formal/FrontierResearch/NamesLift.lean",
+        "formal/FrontierResearch/NamesProgram.lean",
+        "formal/FrontierResearch/NamesFirst.lean",
+        "formal/FrontierResearch/NamesEquivalence.lean",
+        "formal/FrontierResearch/NamesControls.lean",
+        "formal/FrontierResearch/NamesWrapper.lean",
+        "results/names.json",
+        "results/names-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "The partial transversal premise reduces exactly to periodic root redexes",
+      "path": "research/claims/C070.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "depends_on": [
+        "A033",
+        "C067",
+        "C071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NamesBuild.lean",
+        "formal/FrontierResearch/NamesLift.lean",
+        "formal/FrontierResearch/NamesProgram.lean",
+        "formal/FrontierResearch/NamesFirst.lean",
+        "formal/FrontierResearch/NamesEquivalence.lean",
+        "results/names.json",
+        "results/names-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
+    },
+    {
+      "id": "C071",
+      "title": "Exact finite reports can be merged with a partial list",
+      "path": "research/claims/C071.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "depends_on": [
+        "A033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NamesCertificate.lean",
+        "formal/FrontierResearch/NamesChoice.lean",
+        "formal/FrontierResearch/NamesCover.lean",
+        "formal/FrontierResearch/NamesTests.lean",
+        "results/names.json",
+        "results/names-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "Delaying a report can change its name and finite factors can matter",
+      "path": "research/claims/C072.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can representatives be restricted to closed periodic root redexes by choosing a marker uniformly within each periodic class?",
+      "depends_on": [
+        "C070",
+        "C071"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NamesControls.lean",
+        "formal/FrontierResearch/NamesWrapper.lean",
+        "formal/FrontierResearch/PeakTerms.lean",
+        "formal/FrontierResearch/EndSealControls.lean",
+        "results/names.json",
+        "results/names-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/names.md"
       ]
     }
   ]
