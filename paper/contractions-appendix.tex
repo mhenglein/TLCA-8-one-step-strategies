@@ -573,9 +573,8 @@ finite schedule through the first stage containing an input yields one total
 recursive strategy.  The class distinctions are proof-level alternatives, not
 runtime tests.
 
-This is the equivalence used by the main theorem
-\cref{thm:restricted}.  It is an exact reduction, not a solution of the open
-question.  The comparison diagonal in \cref{app:proper} prevents replacing the
+This proves the equivalence in \cref{thm:restricted}. The unconditional
+construction in \cref{sec:programs} uses finite avoidance.  The comparison diagonal in \cref{app:proper} prevents replacing the
 finite-extension argument by a total test for conversion of recurrent forks.
 
 
@@ -731,8 +730,8 @@ between the actual failure sets of the two strategies.
 The tagged family cannot cover the original switch examples.  A recurrent
 application cannot be convertible to a bracketed lambda term, because a common
 reduct would have to be a lambda and no lambda reduces to an application.  Both switch inputs are recurrent applications.  We therefore have no construction that
-introduces a reversible counter into every conversion class.  The unrestricted
-contraction-only question remains open.
+introduces a reversible counter into every conversion class.
+\Cref{thm:joinall} achieves unrestricted joining without such counters.
 
 
 \section{Formal declarations, sources, and verification map}
@@ -829,8 +828,9 @@ The independent mathematical reviews are \repo{reviews/forks.md}{the guide
 review}, \repo{reviews/proper-forks.md}{the proper-fork review},
 \repo{reviews/clock.md}{the counter review}, and
 \repo{reviews/recurrence.md}{the finite-commitment review}.  They are internal
-reviews rather than external peer review.  None of the checked results above
-settles Q005.  In particular, a bounded comparison failure is not a permanent
-orbit-separation result, the graph counterexample is not a beta counterexample,
-and a strategy chosen for each radius does not provide one strategy for all
-radii.
+reviews. External peer review is outside their scope. The proof of
+Q005 is in \cref{sec:grid,sec:marking,sec:colours,sec:keys,sec:programs}.
+The earlier limitations still apply. A bounded comparison can miss an
+eventual meeting, the graph counterexample concerns an abstract system,
+and choosing a strategy separately for each radius gives no uniform
+strategy by itself.

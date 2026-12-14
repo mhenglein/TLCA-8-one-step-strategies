@@ -362,7 +362,9 @@ The project check is \texttt{./formal/check.sh} with Lean 4.33.1.
   \repo{formal/FrontierResearch/Effective.lean}{Effective}.
 \end{description}
 
-For the exact source hashes and audit results see the \repo{results/fixed.json}{combined replay},
+For the exact source hashes and audit results see the
+\repo{results/layers-joining.json}{full replay},
+\repo{results/fixed.json}{earlier combined replay},
 \repo{results/all.json}{four-result replay}, and
 \repo{results/strengthened.json}{strengthened replay}.
 
@@ -394,7 +396,10 @@ It concerns a function of two terms without a proof of conversion as
 input. His \statman{8}{enumeration construction} uses an existential
 seed. In \statman{10}{Section 5, formula (2)}, both arrows to the
 meeting point are reductions. The orbits may use expansions. Statman
-separately mentions the restriction to contractions.
+separately mentions the restriction to contractions. The companion
+\repo{output/pdf/contractions.pdf}{contraction paper} answers it
+with normal forms fixed. Its finite avoidance argument is independent
+of the enumeration by expansions in the present paper.
 
 For parallel reduction and the triangle property see
 \cite{takahashi95,setzer,kaiser19}. For the earlier many-step strategies

@@ -15,7 +15,7 @@
 
 \title{One step at a time\\Effective strategies in the untyped lambda calculus}
 \author{TLCA 8 project\thanks{AI-assisted research paper.}}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -30,6 +30,8 @@ We certify finite commitments by parallel reduction and join orbits by
 redirecting an enumeration. No total recursive function on
 pairs can return a common reduct whenever one exists. A diagonal argument
 excludes even a size bound with one input fixed. Lean checks all four results.
+A companion paper also establishes joining by contractions alone when
+normal forms are fixed.
 \end{abstract}
 
 \section{Introduction}
@@ -54,8 +56,11 @@ its abstract, references and metadata. See also \survey~\cite{klop07}.
 The first proof replaces infinitely many possible targets by the complete
 development of one term. The second and third constructions use expansions.
 An expansion can take a normal term to a reducible one, as in \(I\biconv I\,I\).
-Whether contractions alone suffice for joining is a stronger question.
-It remains open here. We make no priority claim.
+The companion paper
+\repo{output/pdf/contractions.pdf}{\emph{Can two contraction orbits always meet?}}
+answers the separate contraction question affirmatively. Its strategy
+takes a single contraction at every reducible term and fixes normal
+forms. We make no priority claim.
 
 \section{Terms, reductions, and effective strategies}
 \label{sec:definitions}
@@ -359,8 +364,9 @@ status and use closed wrappers. The construction then preserves closedness.
 \end{proof}
 
 The strategy uses conversion steps.  This is exactly the scope of Statman's
-second clause.  The question for contractions alone is discussed in
-\cite[\S5]{statman96} and \cite[\S6]{klop07}.
+second clause. For the question about contractions alone see
+\cite[\S5]{statman96} and \cite[\S6]{klop07}. The companion proof
+extends finite tables by finding paths around finite sets.
 
 \section{The nonexistence of a total common-reduct function}
 \label{sec:impossibility}
@@ -479,17 +485,26 @@ The positive constructions search for finite witnesses. The proofs of
 existence establish termination without giving the programs any oracle.
 The computational cost of these searches is unrestricted. Expansions are
 essential to the enumeration argument. For joining we have used the
-step condition of \cref{thm:main}. The question with contractions alone
-is the subject of the companion
-\repo{output/pdf/contractions.pdf}{\emph{Can two contraction orbits always meet?}}
+step condition of \cref{thm:main}. For the contraction variant,
+the companion constructs a single total recursive function that makes
+one contraction on each reducible input, fixes normal forms, joins
+every convertible pair and is cofinal. The orbit lengths may differ.
+\begingroup
+\renewcommand{\proofrev}{f353328bfaa49e9ca29a7f70b2e15dbea6171231}
+See the \lean{LayersResult}{49}{combined contraction theorem} and
+the \lean{LayersResult}{21}{function it verifies}.
+\endgroup
 
 The \href{\proofbase/FrontierResearch.lean\#L48}{combined Lean theorem}
 proves all four assertions. \Cref{app:formal,app:reproduction} give the
 declaration map and the independent checks. Run \texttt{./formal/check.sh}
-with Lean 4.33.1 and Python 3 from a source checkout. The \repo{results/fixed.json}{combined check}
+with Lean 4.33.1 and Python 3 from a source checkout. The earlier
+\repo{results/fixed.json}{combined check}
 at \href{\project/tree/ea3adafbb0fe6af597c5328b54959c4c38dcce70/formal}{\texttt{ea3adaf}}
 replays all proofs in a fresh kernel and checks 609 exact axiom
-inventories, including the later work on contractions. Each inventory uses only axioms from \texttt{propext}, \texttt{Classical.choice}
+inventories. The \repo{results/layers-joining.json}{full replay} includes
+the contraction theorem and checks 2284 inventories. Each uses only
+axioms from \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. The formal programs use the recursive schemes
 of \cref{app:coding}.
 
