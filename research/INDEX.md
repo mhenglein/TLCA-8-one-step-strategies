@@ -170,6 +170,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
 
+- [A042: Search for finite evidence on two spheres](../research/approaches/A042.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -524,6 +528,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
 
+- [C089: Finite avoidance is equivalent to eventual acceptance of a total stage test](../research/claims/C089.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
+
 ## Experiments
 
 No records yet.
@@ -548,8 +556,8 @@ No records yet.
 
 - [Q005: Can a total contraction strategy join every convertible pair?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-8
-  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair condition of C088, compare closed fixed points, construct another program or refute the general strategy.
+  - Next: Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove eventual acceptance in C089, compare closed fixed points, construct another program or refute the general strategy.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?
+  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?

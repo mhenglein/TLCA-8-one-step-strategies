@@ -525,7 +525,7 @@
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-8",
       "status": "open",
-      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove the pair condition of C088, compare closed fixed points, construct another program or refute the general strategy.",
+      "next_step": "Find a computably enumerable partial transversal at closed periodic root redexes as in C073, prove eventual acceptance in C089, compare closed fixed points, construct another program or refute the general strategy.",
       "depends_on": [
         "A005",
         "C014",
@@ -602,7 +602,8 @@
         "C085",
         "C086",
         "C087",
-        "C088"
+        "C088",
+        "C089"
       ],
       "evidence": [
         "formal/FrontierResearch/ProtectBeta.lean",
@@ -752,7 +753,13 @@
         "formal/FrontierResearch/BoundaryCover.lean",
         "formal/FrontierResearch/BoundaryExamples.lean",
         "results/boundary.json",
-        "results/boundary-paper.json"
+        "results/boundary-paper.json",
+        "formal/FrontierResearch/SphereCheck.lean",
+        "formal/FrontierResearch/SphereCriterion.lean",
+        "formal/FrontierResearch/SphereCode.lean",
+        "formal/FrontierResearch/SphereExamples.lean",
+        "results/sphere.json",
+        "results/sphere-paper.json"
       ],
       "reviews": [
         "reviews/recurrence.md",
@@ -786,7 +793,8 @@
         "reviews/sources.md",
         "reviews/separator.md",
         "reviews/linear.md",
-        "reviews/boundary.md"
+        "reviews/boundary.md",
+        "reviews/sphere.md"
       ]
     },
     {
@@ -1822,7 +1830,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "If neither eligible term in C088 reaches the other outside the deletion, must they have a surviving periodic common predecessor?",
+      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
       "depends_on": [
         "A018",
         "C038",
@@ -1866,7 +1874,8 @@
         "C085",
         "C086",
         "C087",
-        "C088"
+        "C088",
+        "C089"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1963,7 +1972,13 @@
         "formal/FrontierResearch/BoundaryCover.lean",
         "formal/FrontierResearch/BoundaryExamples.lean",
         "results/boundary.json",
-        "results/boundary-paper.json"
+        "results/boundary-paper.json",
+        "formal/FrontierResearch/SphereCheck.lean",
+        "formal/FrontierResearch/SphereCriterion.lean",
+        "formal/FrontierResearch/SphereCode.lean",
+        "formal/FrontierResearch/SphereExamples.lean",
+        "results/sphere.json",
+        "results/sphere-paper.json"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1982,7 +1997,8 @@
         "reviews/sources.md",
         "reviews/separator.md",
         "reviews/linear.md",
-        "reviews/boundary.md"
+        "reviews/boundary.md",
+        "reviews/sphere.md"
       ]
     },
     {
@@ -4030,6 +4046,65 @@
       ],
       "reviews": [
         "reviews/boundary.md"
+      ]
+    },
+    {
+      "id": "A042",
+      "title": "Search for finite evidence on two spheres",
+      "path": "research/approaches/A042.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
+      "depends_on": [
+        "C030",
+        "C038",
+        "C039",
+        "C087",
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SphereList.lean",
+        "formal/FrontierResearch/SphereCriterion.lean",
+        "formal/FrontierResearch/SphereCheck.lean",
+        "formal/FrontierResearch/SphereCode.lean",
+        "formal/FrontierResearch/SphereExamples.lean",
+        "results/sphere.json",
+        "results/sphere-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sphere.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "Finite avoidance is equivalent to eventual acceptance of a total stage test",
+      "path": "research/claims/C089.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
+      "depends_on": [
+        "A042",
+        "C030",
+        "C038",
+        "C039",
+        "C087",
+        "C088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SphereList.lean",
+        "formal/FrontierResearch/SphereCriterion.lean",
+        "formal/FrontierResearch/SphereCheck.lean",
+        "formal/FrontierResearch/SphereCode.lean",
+        "formal/FrontierResearch/SphereExamples.lean",
+        "results/sphere.json",
+        "results/sphere-paper.json",
+        "paper/contractions.tex",
+        "output/pdf/contractions.pdf"
+      ],
+      "reviews": [
+        "reviews/sphere.md"
       ]
     }
   ]

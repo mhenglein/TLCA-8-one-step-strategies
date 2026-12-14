@@ -27,10 +27,14 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 **A second route needs no cycle bound.** [Theorem 12.2](output/pdf/contractions.pdf#page=17) would give one strategy for all classes if the following holds. In each class with infinitely many periodic terms, forbid any finite set of terms. Some remaining periodic start must still reach all but finitely many periodic targets. We [verified this for an entire infinite class](research/claims/C039.md).
 
-**[Theorem 29.1](output/pdf/contractions.pdf#page=64) reduces this condition to pairs on a finite list.** From each forbidden term, list the results of contracting any selection of its redexes in parallel. A periodic term on this list qualifies if it can reach and return from infinitely many periodic terms by ordinary contractions avoiding the deletion. Must any two qualifying terms in the same class have [a surviving periodic predecessor in common](research/claims/C088.md)? Lean verifies [the program that computes the list](research/claims/C087.md). The program leaves eligibility and the pair condition undecided.
+**[Theorem 30.1](output/pdf/contractions.pdf#page=66) gives a finite test.** Measure distance from a periodic term by the fewest parallel steps. Delete every term at distance at most n. A layer consists of the periodic terms at one distance. Look for an empty layer beyond n+1, or one periodic start at distance n+1 that reaches a whole later layer by ordinary contractions avoiding the deletion.
+
+[Lean verifies each stage of this search](research/claims/C089.md). [Each later target has some start](output/pdf/contractions.pdf#page=67). Must the search succeed for **a single start serving a whole layer**, or an empty layer, at every centre and radius? A proof would solve the contraction-only question. One failed stage is inconclusive.
 
 <details>
-<summary>Other tests, examples and limits in Sections 13–28</summary>
+<summary>Other tests, examples and limits in Sections 13–29</summary>
+
+**[Theorem 29.1](output/pdf/contractions.pdf#page=64) reduces this condition to pairs on a finite list.** From each forbidden term, list the results of contracting any selection of its redexes in parallel. A periodic term on this list qualifies if it can reach and return from infinitely many periodic terms by ordinary contractions avoiding the deletion. Must any two qualifying terms in the same class have [a surviving periodic predecessor in common](research/claims/C088.md)? Lean verifies [the program that computes the list](research/claims/C087.md). The program leaves eligibility and the pair condition undecided.
 
 **[Theorem 27.1](output/pdf/contractions.pdf#page=58) gives an equivalent test.** Delete any finite set of terms. For each target, collect the surviving periodic terms that can reach it without touching the deletion. If two convertible targets each have infinitely many such predecessors, [must they have one in common](research/claims/C083.md)? The targets can be any terms, including open ones.
 
@@ -64,10 +68,12 @@ A periodic term returns to itself after one or more rounds of contracting all cu
 
 Run `./formal/check.sh` with Lean 4.33.1 and Python 3. It compiles from clean source, checks the [axiom inventory](formal/audit.json) and replays the proofs in a fresh kernel. To reproduce the PDFs, install [the paper dependencies](paper/README.md#rebuild-or-verify) and run `python3 paper/build.py --check`.
 
-[Proof checks](results/boundary.json) · [Paper checks](results/boundary-paper.json) · [Section 29 review](reviews/boundary.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
+[Proof checks](results/sphere.json) · [Paper checks](results/sphere-paper.json) · [Section 30 review](reviews/sphere.md) · [Article reviews](reviews/journal.md) · [Research state](STATE.md) · [Claim index](research/INDEX.md) · [Contributing](CONTRIBUTING.md)
 
 <details>
 <summary>Earlier checks and reviews</summary>
+
+[Proof checks](results/boundary.json) · [Paper checks](results/boundary-paper.json) · [Section 29 review](reviews/boundary.md)
 
 [Proof checks](results/linear.json) · [Paper checks](results/linear-paper.json) · [Section 28.2 review](reviews/linear.md)
 

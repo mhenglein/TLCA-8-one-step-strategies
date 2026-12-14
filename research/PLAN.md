@@ -103,6 +103,12 @@ Next, test whether two active origins in a trapped class can have disjoint sets 
 
 The next question is whether two eligible members of this finite list can have disjoint sets of surviving periodic predecessors. Both have infinite mutual return sets. If either reaches the other, it is a common predecessor. Focus on the case with no path in either direction. Listing the parallel outcomes does not decide which ones qualify. Keep this test separate from selecting one program for [Q005](questions/Q005.md).
 
+## Finite certificates on two layers
+
+[A042](approaches/A042.md) replaces eligibility by a finite search in [issue 109](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/109). [C089](claims/C089.md) proves the equivalence and gives a total checker for one stage. See [the readings](../reviews/sphere.md).
+
+Every periodic target beyond the first surviving layer can be reached from some periodic start on that layer. Can beta reduction supply a single start for all periodic targets of some later layer? Determine whether this holds at every radius and every periodic centre. A uniform bound on the search is unnecessary. A finite failed stage leaves the search open.
+
 ## Article and working paper editions
 
 [Issue 46](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/46) applies the [permanent publication rules](../AGENTS.md#publication-standard) after the investigation in [issue 45](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/45) reached a safe checkpoint. Keep editable LaTeX, the bibliography and style, the matching PDFs at both stable paths and the downloadable source package together on main for every revision. Check the [main paper](../paper/one-step.tex) and [working paper](../paper/contractions.tex) including their appendices against the previous edition, declarations and original statements. Require independent readings, clean source and package builds, visual inspection of every page, repository checks and public readback. Keep conditional results distinct from an answer to [Q005](questions/Q005.md).
