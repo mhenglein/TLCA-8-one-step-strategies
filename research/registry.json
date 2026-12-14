@@ -1830,7 +1830,7 @@
       "path": "research/questions/Q006.md",
       "owner": "Codex TLCA-8 / Q005",
       "status": "open",
-      "next_step": "Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?",
+      "next_step": "Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?",
       "depends_on": [
         "A018",
         "C038",
@@ -1875,7 +1875,9 @@
         "C086",
         "C087",
         "C088",
-        "C089"
+        "C089",
+        "C090",
+        "C091"
       ],
       "evidence": [
         "formal/FrontierResearch/EndAvoid.lean",
@@ -1978,7 +1980,9 @@
         "formal/FrontierResearch/SphereCode.lean",
         "formal/FrontierResearch/SphereExamples.lean",
         "results/sphere.json",
-        "results/sphere-paper.json"
+        "results/sphere-paper.json",
+        "research/claims/C090.md",
+        "research/claims/C091.md"
       ],
       "reviews": [
         "reviews/ends.md",
@@ -1998,7 +2002,8 @@
         "reviews/separator.md",
         "reviews/linear.md",
         "reviews/boundary.md",
-        "reviews/sphere.md"
+        "reviews/sphere.md",
+        "reviews/lines.md"
       ]
     },
     {
@@ -4105,6 +4110,88 @@
       ],
       "reviews": [
         "reviews/sphere.md"
+      ]
+    },
+    {
+      "id": "A043",
+      "title": "Can two shortest paths witness a failure of finite avoidance?",
+      "path": "research/approaches/A043.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "completed",
+      "next_step": "As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?",
+      "depends_on": [
+        "C025",
+        "C030",
+        "C039",
+        "C083",
+        "C087",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/claims/C088.md",
+        "research/claims/C089.md",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryStep.lean",
+        "formal/FrontierResearch/SphereList.lean",
+        "paper/contractions.tex"
+      ],
+      "reviews": [
+        "reviews/lines.md"
+      ]
+    },
+    {
+      "id": "C090",
+      "title": "Finite avoidance is equivalent to common access along shortest lines",
+      "path": "research/claims/C090.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?",
+      "depends_on": [
+        "A043",
+        "C025",
+        "C030",
+        "C087",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "research/approaches/A043.md",
+        "research/claims/C088.md",
+        "research/claims/C089.md",
+        "formal/FrontierResearch/BoundaryPair.lean",
+        "formal/FrontierResearch/BoundaryStep.lean",
+        "formal/FrontierResearch/SphereList.lean",
+        "paper/contractions.tex"
+      ],
+      "reviews": [
+        "reviews/lines.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "A beta class with a shortest line and finite avoidance",
+      "path": "research/claims/C091.md",
+      "owner": "Codex TLCA-8 / Q005",
+      "status": "established",
+      "next_step": "As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?",
+      "depends_on": [
+        "A043",
+        "C030",
+        "C039",
+        "C087",
+        "C090"
+      ],
+      "evidence": [
+        "research/approaches/A043.md",
+        "research/claims/C030.md",
+        "research/claims/C039.md",
+        "research/claims/C087.md",
+        "formal/FrontierResearch/BoundaryStep.lean",
+        "formal/FrontierResearch/PhasePath.lean"
+      ],
+      "reviews": [
+        "reviews/lines.md"
       ]
     }
   ]

@@ -8,6 +8,8 @@ The [direct lookup](research/claims/C010.md), [absence of a meeting deadline](re
 
 ## Extensions and open question
 
+[C090](research/claims/C090.md) gives an **ordinary proof** that failure of [finite avoidance](research/questions/Q006.md) in a class requires a doubly infinite shortest path in the graph of periodic cycles. After one finite deletion of ordinary terms, no periodic survivor can reach both distant tails. These two features together are also sufficient for failure. [C091](research/claims/C091.md) constructs a beta class with a shortest line. Two chains of identities let paths go around every finite deletion. Whether separation can occur in another class remains open. See [the readings and control check](reviews/lines.md). Both follow-ups are ordinary proofs without new Lean declarations. [Q005](research/questions/Q005.md) remains open.
+
 [Theorem 30.1](output/pdf/contractions.pdf#page=66) replaces the infinite eligibility test with [finite certificates](research/claims/C089.md). From a periodic centre delete the ball of parallel radius n. A certificate gives an empty later periodic layer or one periodic start immediately outside the ball with ordinary paths to every periodic term of one later layer. Paths avoid the ball. Every valid input has an accepting stage exactly if [finite avoidance](research/questions/Q006.md) holds globally. This would imply [Q005](research/questions/Q005.md). We have proved the equivalence and verified a [total program for one stage](formal/FrontierResearch/SphereCode.lean#L84). Universal eventual success remains open.
 
 [Independent readings](reviews/sphere.md) · [1904 exact axiom checks and fresh kernel replay](results/sphere.json) · [Paper checks](results/sphere-paper.json)
@@ -129,6 +131,8 @@ The [journal edition](paper/README.md) includes the original [article](output/pd
 * See the [new paper review](reviews/exposition.md), [first reconstruction](reviews/first-reader.md), [source comparison](reviews/source-and-proof.md), [first release review](reviews/recheck.md) and [follow-up review](reviews/strengthening.md). These were internal AI reviews. A meeting strategy restricted to contractions is a separate problem. The full 1996 report supplies the definitions. The 1997 proceedings comparison was limited to its abstract, references and metadata. No priority claim.
 
 ## Ownership
+
+[Issue 111](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/111) asks whether two shortest paths can remain separated. [Issue 113](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/113) tests the two chains. [Issue 112](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/112) records the supporting argument, review and release of paths.
 
 [Issue 109](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/109) covers the finite certificate test. [Issue 110](https://github.com/mhenglein/TLCA-8-one-step-strategies/issues/110) records review, integration and release of paths.
 

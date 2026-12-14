@@ -174,6 +174,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
 
+- [A043: Can two shortest paths witness a failure of finite avoidance?](../research/approaches/A043.md) (completed)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?
+
 ## Claims
 
 - [C001: Full beta steps and sound transport of marks](../research/claims/C001.md) (established)
@@ -532,6 +536,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-8 / Q005
   - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
 
+- [C090: Finite avoidance is equivalent to common access along shortest lines](../research/claims/C090.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?
+
+- [C091: A beta class with a shortest line and finite avoidance](../research/claims/C091.md) (established)
+  - Owner: Codex TLCA-8 / Q005
+  - Next: As the radius varies, must every isometric line of beta cycles admit infinitely many midpoints of shortest paths between opposite positions?
+
 ## Experiments
 
 No records yet.
@@ -560,4 +572,4 @@ No records yet.
 
 - [Q006: Can a periodic start reach almost every periodic target after a finite deletion?](../research/questions/Q006.md) (open)
   - Owner: Codex TLCA-8 / Q005
-  - Next: Does each periodic centre with a positive return time and each inner radius admit an accepting stage of C089?
+  - Next: Can the cycle graph of beta reduction contain an isometric integer line whose two tails have no common surviving periodic predecessor after one finite deletion?
