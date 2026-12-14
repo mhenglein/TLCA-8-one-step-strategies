@@ -3634,8 +3634,10 @@ copies keep appearing.
 
 \subsection{An exact test for erasure}
 
-Write $h(x)$ for the least closing depth. Number free indices from
-zero. For $h(x)\le K$ reserve the fresh variable $c$ of index $K$.
+Number free indices from zero. The closing depth $h(x)$ is zero for
+a closed term and one more than the largest free index otherwise.
+Thus $h(x)\le K$ means that adding $K$ outer lambdas closes $x$.
+In this case reserve the fresh variable $c$ of index $K$.
 Let $M$ be closed, a nonabstraction fixed by $d$, with no contraction
 changing it. Say that $M$ \emph{passes} at $(x,K)$ if
 \begin{equation}\label{eq:vacant}
@@ -3655,15 +3657,19 @@ of $y$ append the reduction supplied by \eqref{eq:vacant}.
 This proves the assertion for $x$. Periodic members of the class
 reach one another, so they also have the same closing depth.
 
-Build a finite list by recursing on $x$. At each node allow the
-variable $c$ or retain the constructor and combine all choices below it.
-Under a binder increase the index used for $c$ by one. Keep the original
-variable as an option at a leaf. Every preimage occurs, by induction
-on that preimage. Let $N$ be the length before filtering by $w[c:=M]=x$.
+Build a list $L_K(x)$ by recursion. Always include the variable of
+index $K$. For a variable also include the original variable. For a
+lambda with body $b$ include a lambda over each entry of $L_{K+1}(b)$.
+For an application $f\,a$ include $u\,v$ for every $u\in L_K(f)$
+and $v\in L_K(a)$. Induction on $w$ shows that every preimage occurs.
+The replaced variable is the first option. Every other constructor is
+preserved, with the fresh index shifted under a binder. Let $N$ be
+the list length before filtering by $w[c:=M]=x$.
 
 For a genuine preimage $w$, all $d^{ip}w$ are preimages by commutation.
-Among the first $N+1$ of them two agree, so $d^{Np}w$ is periodic.
-Consequently
+Hence $d^{ip}w=d^{jp}w$ for some $0\le i<j\le N$. Applying another
+$(N-i)p$ developments gives a positive return of length $(j-i)p$
+at $d^{Np}w$. Consequently
 \[
  (\exists v\quad w\red v,\ h(v)\le K)
  \quad\Longleftrightarrow\quad h(d^{Np}w)\le K .
@@ -3718,15 +3724,38 @@ For a reduct $u$ of $x$, mark every literal $M_i$ in $u$ with $c$ to
 get $w$, and lift the return to $x$. The endpoint $w'$ now need only
 satisfy $w'[c:=M_i]=x$. By \eqref{eq:vacant}, continue to $v$ with
 $h(v)\le K$. Project the combined path $w\red v$ as before to obtain
-$v\red d^j w$ for some $j$. The variable $c$ is thus absent from
-every $d^n w$ for $n\ge j$. Substitution of $M_i$ or $a$ for $c$
-gives identical late iterates. The reading identity $R(\sigma u)=R(u)$
-still holds since an inserted copy cannot lie strictly inside another
-copy of the same size. This recovers eventual equality and the
-bijection exactly as in \cref{lem:recover}. The correction of avoiding
-paths in \cref{sec:heads} uses only this equality, the bijection,
-lifting and commutation. Hence \emph{(E)} still reflects along
-$\sigma$, proving the assertion about failures.
+$v\red d^j w$ for some $j$. All free indices of $v$ are strictly
+below $K$ and reduction introduces none. Thus $c$ is absent from
+$d^n w$ for $n\ge j$. Substituting $M_i$ or $a$ for $c$ and using
+commutation gives
+\[
+ d^n u=d^n w=d^n R(u)\qquad(n\ge j),
+\]
+where $R$ replaces literal copies of $M_i$ by $a$. As an inserted
+copy cannot lie strictly inside another copy of the same size,
+$R(\sigma u)=R(u)$. Any two reducts of $x$ with equal images therefore
+have identical iterates beyond the larger of their two thresholds.
+
+Every member of $T(x)$ is a reduct of $x$. Its image is periodic
+by commutation. Taking a sufficiently late common multiple of two
+periods gives injectivity. For $y\in T(\sigma x)$ lift a path
+$\sigma x\red y$ from $x$, obtaining a reduct $u$ with $\sigma u=y$.
+By \cref{lem:invariant}, $d^n u$ is eventually periodic in the sense
+that it belongs to $T(x)$ for all large $n$. Choose such an $n$
+divisible by a period of $y$ to obtain a periodic preimage.
+
+Finally suppose the image class satisfies \emph{(E)}. For a finite
+deletion $F$ use $\sigma F$ there and lift the chosen source to its
+periodic preimage. Discard target cycles whose images meet the finite
+exception set or $\sigma B(F)$ of \cref{sec:heads}. This loses only
+finitely many targets by injectivity. A remaining target $t$ has an
+avoiding path in the image to $\sigma t$. Lift from the chosen source
+to a reduct $u$ with $\sigma u=\sigma t$. The lift avoids $F$.
+Eventual equality gives $d^n u=t$ for a large multiple $n$ of a period of $t$.
+If serialization of these developments met $F$, the next endpoint
+would belong to $B(F)$, putting its image on the excluded list.
+Thus the corrected path avoids $F$. This proves \emph{(E)} in the
+original class. The bijection preserves infinitude, as required.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:vacant}]
@@ -3739,16 +3768,22 @@ By \cref{lem:common}, $C$ induces a bijection on the two periodic
 sets, carries failures to failures and preserves and reflects root
 redexes. We require injectivity only within a given class.
 
-Given a set $A$ as in the theorem, enumerate all root
-redexes $x$ with a witnessed positive return and $C(x)\in A$.
+\emph{From closed to unrestricted root redexes.}
+Let $A$ be the assumed enumeration of closed periodic root redexes.
+Report each root redex $x$ with a witnessed positive return and
+$C(x)\in A$.
 This is a computably enumerable test by \cref{lem:vacant}, using
 bounded calculations for each proposed period and enumeration stage.
 Two convertible outputs have equal images by uniqueness in $A$, so
 are equal. For any failure containing a periodic root redex, its
 closed image has a name in $A$. The periodic preimage of that name
-is a root redex and is reported. Conversely restrict the root list
-of \cref{thm:names} to closed terms. Depth is constant on $T(x)$,
-so every required class is still covered.
+is a root redex and is reported.
+
+\emph{From unrestricted to closed root redexes.}
+Restrict the root list of \cref{thm:names} to closed terms.
+Depth is constant on $T(x)$, so every required class is still covered.
+This proves equivalence to the second condition there and hence
+also to the first.
 \end{proof}
 
 \begin{example}\label{ex:close}
