@@ -4808,9 +4808,9 @@ In the conversion class of $x$ the following are equivalent.
                          s\leadsto_{\mathcal B_n} t .
 \end{equation}
 \end{enumerate}
-There is one total recursive Boolean test on $(x,p-1,n,h)$.
-It rejects a false period. Otherwise it checks whether \eqref{eq:sphere} holds for
-some $n<m\le n+h+1$ with paths of at most $h$ ordinary contractions.
+One total recursive test on $(x,p-1,n,h)$ rejects false periods.
+Otherwise, for the given $n$, it checks \eqref{eq:sphere} for some
+$m\in\{n+1,\ldots,n+h+1\}$ with paths of at most $h$ ordinary contractions.
 Thus the global hypothesis of \cref{thm:escape} holds exactly when
 every valid triple $(x,p,n)$ has some accepting stage $h$.
 \end{theorem}
@@ -4829,13 +4829,13 @@ list only increase the bound.
 \end{proof}
 
 \begin{proof}[Proof of \cref{thm:sphere}]
-Every ordinary contraction is parallel. Thus the union of the balls
-contains every reduct of $x$ and, by recurrence, every periodic member
-of its class. Conversely each ball consists of reducts of $x$.
-Consequently one ball contains any prescribed finite set of reducts.
+The balls exhaust the reducts of $x$ since each ordinary contraction
+is parallel and every parallel step serializes. By \cref{lem:invariant}
+every periodic member of the class is recurrent, hence a reduct of $x$.
+Any finite set of reducts lies in a single ball.
 
-If the periodic set is finite, a large enough ball contains all its
-members, giving the empty layer in \eqref{eq:sphere}. Otherwise suppose
+If the periodic set is finite, assertion 1 is vacuous and any ball
+containing that set gives an empty next layer. Otherwise suppose
 (E) holds. Take $F=\mathcal B_n$. The image $J(F)$ contains $x$,
 so by \cref{lem:boundarycover} there is a finite exception set $D$
 outside which every periodic member has an eligible representative.
@@ -4862,9 +4862,9 @@ $\mathcal B_{n+1}=J(\mathcal B_n)$ since $m>n$. By
 The resulting path uses only reducts of $x$, hence avoids $F$.
 The finite ball $\mathcal B_m$ contains all exceptions.
 
-For the program, first test the return equation. Use the list
-program of \cref{sec:boundary} and \cref{lem:layer} to compute each
-required layer. From each proposed $s$ start the list at $[s]$.
+Every natural number decodes to a quadruple by unpairing and
+decoding the term. Test the return equation, then compute the layers
+by \cref{sec:boundary} and \cref{lem:layer}. For each $s$ start with $[s]$.
 For $h$ rounds retain the list and append all ordinary successors
 of entries outside $\mathcal B_n$. Test inclusion of the outer layer
 in the result. A deleted term can be appended but never expanded,
